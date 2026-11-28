@@ -2058,6 +2058,68 @@ export default function App() {
   // Password hide/show
   const [showPassword, setShowPassword] = useState(false);
 
+  // Bepul foydalanish (FREE tariff access)
+  const [showFreeModal, setShowFreeModal] = useState(false);
+  const [freeLoading, setFreeLoading] = useState(false);
+  const [freeError, setFreeError] = useState('');
+  const [freeForm, setFreeForm] = useState({ name: '', email: '', phone: '' });
+
+  const handleFreeSubmit = async (e) => {
+    e.preventDefault();
+    if (!freeForm.email || !freeForm.email.includes('@')) {
+      setFreeError("Iltimos, to'g'ri elektron pochta (Gmail) kiriting.");
+      return;
+    }
+    setFreeLoading(true);
+    setFreeError('');
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/clerk-login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: freeForm.email,
+          name: freeForm.name || freeForm.email.split('@')[0],
+          phone: freeForm.phone || ''
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || "Bepul kirishda xatolik yuz berdi.");
+      }
+
+      localStorage.setItem('student_token', data.token);
+      try {
+        localStorage.setItem('student_user', JSON.stringify(data.user));
+      } catch (err) {}
+
+      const studentProfile = {
+        id: data.user.id || null,
+        firstName: data.user.name.split(' ')[0] || data.user.name,
+        lastName: data.user.name.split(' ').slice(1).join(' ') || '',
+        email: data.user.email,
+        phone: data.user.phone || '',
+        avatar: data.user.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop',
+        course: data.user.course || 'Speaking Practice (Free)',
+        tariff: 'FREE',
+        streak: data.user.streak || 0,
+        coins: data.user.coins || 0,
+        xp: data.user.xp || 0,
+        dailyXp: data.user.dailyXp || 0,
+        weeklyXp: data.user.weeklyXp || 0,
+        monthlyXp: data.user.monthlyXp || 0,
+        activityDates: Array.isArray(data.user.activityDates) ? data.user.activityDates : []
+      };
+      setProfile(studentProfile);
+      setShowFreeModal(false);
+      setCurrentPage('dashboard');
+      alert("Xush kelibsiz! FREE tarifi faollashtirildi.");
+    } catch (err) {
+      setFreeError(err.message);
+    } finally {
+      setFreeLoading(false);
+    }
+  };
+
   // Dark Mode & effective dark-preset surface synchronization
   useEffect(() => {
     if (isDarkSurface) {
@@ -3526,6 +3588,17 @@ export default function App() {
                 Tizimga kirish
               </button>
 
+              <button
+                type="button"
+                onClick={() => { setShowFreeModal(true); setFreeError(''); }}
+                data-testid="login-free-access-btn"
+                className="w-full h-11 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-lg text-xs transition-all mt-3 cursor-pointer flex items-center justify-center gap-2 shadow-sm shadow-emerald-700/20 active:scale-[0.99]"
+              >
+                <span className="material-symbols-outlined text-[18px]">auto_awesome</span>
+                <span>Bepul foydalanish</span>
+                <span className="text-[9px] bg-white/25 px-1.5 py-0.5 rounded-full font-black uppercase tracking-wider">FREE</span>
+              </button>
+
               <a
                 href="https://t.me/azizbekbro"
                 target="_blank"
@@ -3538,6 +3611,116 @@ export default function App() {
               </a>
             </form>
           </div>
+
+          {/* Bepul foydalanish (FREE Access Modal) */}
+          {showFreeModal && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
+              <div className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-2xl flex flex-col gap-4 text-slate-900 dark:text-white">
+                <div className="flex items-start justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                      <span className="material-symbols-outlined text-[24px]">auto_awesome</span>
+                    </div>
+                    <div>
+                      <h3 className="text-base font-black flex items-center gap-2">
+                        <span>Bepul foydalanish</span>
+                        <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full font-black">FREE</span>
+                      </h3>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Speaking va bepul darslardan darhol foydalaning</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowFreeModal(false)}
+                    className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg transition-colors cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[20px]">close</span>
+                  </button>
+                </div>
+
+                {freeError && (
+                  <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs rounded-xl flex items-center gap-2 font-medium">
+                    <span className="material-symbols-outlined text-[16px] shrink-0">error</span>
+                    <span>{freeError}</span>
+                  </div>
+                )}
+
+                <form onSubmit={handleFreeSubmit} className="space-y-3.5 mt-1">
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                      Ism va familiyangiz:
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={freeForm.name}
+                      onChange={(e) => setFreeForm({ ...freeForm, name: e.target.value })}
+                      placeholder="Masalan: Azizbek Aliyev"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                      Elektron pochta (Gmail):
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={freeForm.email}
+                      onChange={(e) => setFreeForm({ ...freeForm, email: e.target.value })}
+                      placeholder="student@gmail.com"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                      Telefon raqamingiz (ixtiyoriy):
+                    </label>
+                    <input
+                      type="tel"
+                      value={freeForm.phone}
+                      onChange={(e) => setFreeForm({ ...freeForm, phone: e.target.value })}
+                      placeholder="+998 90 123 45 67"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+
+                  <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-200 dark:border-emerald-800/60 text-[11px] text-emerald-900 dark:text-emerald-300 leading-relaxed font-medium">
+                    ✨ <strong>FREE tarifi imkoniyatlari:</strong> Siz platformaga bepul kirasiz, Speaking Partner va bepul darslarni to'siqsiz mashq qilasiz. Premium darslarni esa keyinroq xohlagan vaqtingizda ochishingiz mumkin.
+                  </div>
+
+                  <div className="flex gap-2.5 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setShowFreeModal(false)}
+                      className="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    >
+                      Bekor qilish
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={freeLoading}
+                      className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-md shadow-emerald-600/30 transition-all cursor-pointer disabled:opacity-60 flex items-center justify-center gap-1.5"
+                    >
+                      {freeLoading ? (
+                        <>
+                          <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                          <span>Yuklanmoqda...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span className="material-symbols-outlined text-[16px]">rocket_launch</span>
+                          <span>FREE hisob bilan kirish</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
         </div>
       )}
 

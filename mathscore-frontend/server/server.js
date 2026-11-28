@@ -141,7 +141,7 @@ const serveStaticUpload = (req, res, next) => {
 app.use('/uploads', (req, res, next) => {
   const ext = path.extname(req.path).toLowerCase();
   const publicExtensions = [
-    '.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg',
+    '.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg', '.heic', '.heif',
     '.pdf', '.doc', '.docx', '.zip',
     '.mp3', '.wav', '.ogg', '.m4a', '.webm', '.aac', '.flac', '.opus'
   ];
@@ -1081,6 +1081,87 @@ app.post('/api/auth/login', authRateLimiter, async (req, res) => {
       ...gamification
     }
   });
+});
+
+app.post('/api/auth/clerk-login', authRateLimiter, async (req, res) => {
+  try {
+    const { email, name, avatar, clerkId } = req.body;
+    if (!email) {
+      return res.status(400).json({ error: "Elektron pochta kiritilmadi." });
+    }
+
+    const cleanEmail = String(email).trim().toLowerCase();
+    const cleanName = String(name || cleanEmail.split('@')[0] || 'Talaba').trim();
+    const cleanAvatar = avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop';
+
+    // Check if user exists in database
+    let user = await db.prisma.user.findFirst({
+      where: { email: { equals: cleanEmail, mode: 'insensitive' } }
+    });
+
+    if (!user) {
+      // Create new student in database with FREE tariff
+      const tempPass = uuidv4();
+      const hashedPass = await bcrypt.hash(tempPass, 10);
+      user = await db.prisma.user.create({
+        data: {
+          id: uuidv4(),
+          email: cleanEmail,
+          name: cleanName,
+          password: hashedPass,
+          role: 'student',
+          avatar: cleanAvatar,
+          course: 'Speaking Practice (Free)',
+          status: 'Faol'
+        }
+      });
+      // Set student tariff to FREE
+      setStudentTariff(user.id, 'FREE');
+    } else {
+      // If user exists and is a student, ensure tariff is FREE if logging in via Free Access (unless admin set them to VIP)
+      const existingTariff = getStudentTariff(user.id);
+      if (!existingTariff || existingTariff !== 'VIP') {
+        setStudentTariff(user.id, 'FREE');
+      }
+    }
+
+    if (user.status === 'Chetlashtirilgan') {
+      return res.status(403).json({ error: 'Siz tizimdan chetlashtirilgansiz. Kirish taqiqlangan.' });
+    }
+
+    const currentTariff = getStudentTariff(user.id);
+    const token = jwt.sign(
+      { id: user.id, name: user.name, email: user.email, role: user.role },
+      JWT_SECRET,
+      { expiresIn: '7d' }
+    );
+
+    res.json({
+      token,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        tariff: currentTariff,
+        avatar: user.avatar,
+        phone: user.phone || '',
+        course: user.course || 'Speaking Practice (Free)',
+        dailyGoalXp: 100,
+        mustChangePassword: false,
+        streak: user.streak || 0,
+        coins: user.coins || 0,
+        xp: user.xp || 0,
+        dailyXp: user.dailyXp || 0,
+        weeklyXp: user.weeklyXp || 0,
+        monthlyXp: user.monthlyXp || 0,
+        activityDates: Array.isArray(user.activityDates) ? user.activityDates : []
+      }
+    });
+  } catch (err) {
+    console.error("Clerk login error:", err);
+    res.status(500).json({ error: "Serverda xatolik yuz berdi: " + err.message });
+  }
 });
 
 app.post('/api/auth/logout', authenticateToken, async (req, res) => {
@@ -3497,9 +3578,14 @@ app.post('/api/tasks/:id/submit', upload.single('file'), async (req, res) => {
       return res.status(400).json({ error: "Fayl yuklanmadi." });
     }
 
-    const allowedExts = ['.pdf', '.doc', '.docx', '.mp3', '.wav', '.webm', '.ogg', '.m4a', '.aac', '.mp4', '.opus', '.flac', '.zip'];
+    const allowedExts = [
+      '.pdf', '.doc', '.docx',
+      '.jpg', '.jpeg', '.png', '.heic', '.heif', '.webp',
+      '.mp3', '.wav', '.webm', '.ogg', '.m4a', '.aac', '.mp4', '.opus', '.flac', '.zip'
+    ];
     const ext = path.extname(req.file.originalname).toLowerCase();
     const isAudio = ['.mp3', '.wav', '.webm', '.ogg', '.m4a', '.aac', '.opus', '.flac'].includes(ext) || (req.file.mimetype && req.file.mimetype.startsWith('audio/'));
+    const isImage = ['.jpg', '.jpeg', '.png', '.heic', '.heif', '.webp'].includes(ext) || (req.file.mimetype && req.file.mimetype.startsWith('image/'));
     const isRecordedMic = req.file.originalname.includes('ovozli_yechim') || req.file.originalname.includes('recording');
     const maxLimitBytes = (isAudio && !isRecordedMic) ? 70 * 1024 * 1024 : 50 * 1024 * 1024;
     const maxLimitLabel = (isAudio && !isRecordedMic) ? '70 MB' : '50 MB';
@@ -3508,8 +3594,8 @@ app.post('/api/tasks/:id/submit', upload.single('file'), async (req, res) => {
       return res.status(400).json({ error: `Xatolik: Fayl hajmi ${maxLimitLabel} dan oshmasligi kerak!` });
     }
 
-    if (!allowedExts.includes(ext) && !isAudio) {
-      return res.status(400).json({ error: "Xatolik: Faqat .pdf, .doc, .docx yoki audio fayllar qabul qilinadi!" });
+    if (!allowedExts.includes(ext) && !isAudio && !isImage) {
+      return res.status(400).json({ error: "Xatolik: Faqat rasm (.jpg, .png, .heic), hujjat (.pdf, .doc, .docx) yoki audio fayllar qabul qilinadi!" });
     }
 
     const dbData = readLandingDB();

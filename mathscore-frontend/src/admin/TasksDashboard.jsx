@@ -10,6 +10,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import AudioWaveformPlayer, { isAudioMediaFile, resolveAudioMediaUrl } from './AudioWaveformPlayer';
 
+export function isImageMediaFile(fileName = '', fileUrl = '') {
+  const combined = `${fileName || ''} ${fileUrl || ''}`.toLowerCase();
+  if (combined.startsWith('data:image/')) return true;
+  return /\.(png|jpe?g|webp|gif|svg|bmp|heic|heif)(\?|#|$)/i.test(combined);
+}
+
 const INITIAL_TASKS = [];
 
 export default function TasksDashboard({ adminProfile, courses = [], students = [] }) {
@@ -859,13 +865,32 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
                               type="button"
                               onClick={() => handleDownloadSubmissionFile(sub)}
                               className="px-3.5 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 rounded-xl text-xs font-bold flex items-center gap-1.5 border border-emerald-200 dark:border-emerald-800 transition-colors self-start sm:self-auto cursor-pointer"
-                              title="Talaba topshirgan yeçim faylini yuklab olish"
+                              title="Talaba topshirgan yechim faylini yuklab olish"
                             >
                               <span className="material-symbols-outlined text-[16px]">file_download</span>
-                              <span>Faylni yuklab olish ({sub.fileName || 'yeçim.docx'})</span>
+                              <span>Faylni yuklab olish ({sub.fileName || 'yechim.docx'})</span>
                             </button>
                           )}
                         </div>
+
+                        {sub.fileUrl && isImageMediaFile(sub.fileName, sub.fileUrl) && (
+                          <div className="mt-2.5 max-w-xs">
+                            <a
+                              href={resolveAudioMediaUrl(sub.fileUrl) || sub.fileUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:opacity-90 transition-opacity bg-white dark:bg-slate-900 p-1"
+                              title="Rasmni to'liq ko'rish"
+                            >
+                              <img
+                                src={resolveAudioMediaUrl(sub.fileUrl) || sub.fileUrl}
+                                alt="Talaba yechimi (rasm)"
+                                className="w-full h-auto max-h-48 object-contain rounded-lg mx-auto"
+                              />
+                              <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-bold block text-center mt-1">Rasmni to'liq ochish ↗</span>
+                            </a>
+                          </div>
+                        )}
 
                         {sub.fileUrl && isAudioMediaFile(sub.fileName, sub.fileUrl) && (
                           <AudioWaveformPlayer

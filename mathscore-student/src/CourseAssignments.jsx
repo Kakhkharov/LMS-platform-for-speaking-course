@@ -13,7 +13,7 @@ import AudioWaveformPlayer, { isAudioMediaFile, resolveAudioMediaUrl } from './A
 export function isImageMediaFile(fileName = '', fileUrl = '') {
   const combined = `${fileName || ''} ${fileUrl || ''}`.toLowerCase();
   if (combined.startsWith('data:image/')) return true;
-  return /\.(png|jpe?g|webp|gif|svg|bmp)(\?|#|$)/i.test(combined);
+  return /\.(png|jpe?g|webp|gif|svg|bmp|heic|heif)(\?|#|$)/i.test(combined);
 }
 
 export default function CourseAssignments({
@@ -368,10 +368,11 @@ export default function CourseAssignments({
     }
 
     const isAudio = isAudioMediaFile(file.name, file.type);
+    const isImage = isImageMediaFile(file.name, file.type);
     const maxSizeBytes = isAudio ? 70 * 1024 * 1024 : 50 * 1024 * 1024;
     const maxMbText = isAudio ? '70 MB' : '50 MB';
 
-    // Hajmni tekshirish (Audio max 70 MB, Hujjat max 50 MB)
+    // Hajmni tekshirish (Audio max 70 MB, Hujjat va rasm max 50 MB)
     if (file.size > maxSizeBytes) {
       setFileErrors(prev => ({
         ...prev,
@@ -382,13 +383,17 @@ export default function CourseAssignments({
       return;
     }
 
-    // Formatni tekshirish
-    const validExtensions = ['.pdf', '.doc', '.docx', '.mp3', '.wav', '.ogg', '.m4a', '.webm', '.aac', '.opus', '.flac', '.mp4', '.zip'];
+    // Formatni tekshirish (Rasm, Hujjat, Audio)
+    const validExtensions = [
+      '.jpg', '.jpeg', '.png', '.heic', '.heif', '.webp',
+      '.pdf', '.doc', '.docx',
+      '.mp3', '.wav', '.ogg', '.m4a', '.webm', '.aac', '.opus', '.flac', '.mp4', '.zip'
+    ];
     const ext = file.name.slice(file.name.lastIndexOf('.')).toLowerCase();
-    if (!validExtensions.includes(ext) && !file.type.startsWith('audio/')) {
+    if (!validExtensions.includes(ext) && !file.type.startsWith('audio/') && !file.type.startsWith('image/')) {
       setFileErrors(prev => ({
         ...prev,
-        [taskId]: "Xatolik: Faqat .pdf, .doc, .docx yoki audio (.mp3, .wav, .m4a, .ogg, .webm, .aac) formatdagi fayllar qabul qilinadi!"
+        [taskId]: "Xatolik: Faqat rasm (.jpg, .png, .heic), hujjat (.pdf, .doc, .docx) yoki audio formatdagi fayllar qabul qilinadi!"
       }));
       setSelectedFiles(prev => ({ ...prev, [taskId]: null }));
       e.target.value = '';
@@ -399,7 +404,7 @@ export default function CourseAssignments({
     setSelectedFiles(prev => ({ ...prev, [taskId]: file }));
     setSelectedFilePreviews(prev => {
       if (prev[taskId]) URL.revokeObjectURL(prev[taskId]);
-      if (isAudio) {
+      if (isAudio || isImage) {
         return { ...prev, [taskId]: URL.createObjectURL(file) };
       }
       const next = { ...prev };
@@ -815,6 +820,24 @@ export default function CourseAssignments({
                           </div>
                         </div>
 
+                        {mySubmission.fileUrl && isImageMediaFile(mySubmission.fileName, mySubmission.fileUrl) && (
+                          <div className="mt-2.5 p-2 bg-emerald-50/50 dark:bg-emerald-950/20 rounded-xl border border-emerald-200 dark:border-emerald-800/60 max-w-xs">
+                            <a
+                              href={resolveAudioMediaUrl(mySubmission.fileUrl) || `${API_BASE}/uploads/${mySubmission.fileUrl}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="block rounded-lg overflow-hidden border border-emerald-300 dark:border-emerald-700 hover:opacity-90 transition-opacity"
+                            >
+                              <img
+                                src={resolveAudioMediaUrl(mySubmission.fileUrl) || `${API_BASE}/uploads/${mySubmission.fileUrl}`}
+                                alt="Topshirilgan rasm"
+                                className="w-full h-auto max-h-48 object-contain bg-white dark:bg-slate-900 mx-auto"
+                              />
+                            </a>
+                            <span className="text-[10px] text-emerald-700 dark:text-emerald-400 font-bold block text-center mt-1">Rasmni to'liq ko'rish ↗</span>
+                          </div>
+                        )}
+
                         {mySubmission.fileUrl && isAudioMediaFile(mySubmission.fileName, mySubmission.fileUrl) && (
                           <AudioWaveformPlayer
                             src={mySubmission.fileUrl}
@@ -954,17 +977,28 @@ export default function CourseAssignments({
 
                             <input
                               type="file"
-                              accept=".pdf,.doc,.docx,.mp3,.wav,.ogg,.m4a,.webm,.aac,.mp4"
+                              accept=".jpg,.jpeg,.png,.heic,.HEIC,.webp,.pdf,.doc,.docx,.mp3,.wav,.ogg,.m4a,.webm,.aac,.mp4,image/*,audio/*"
                               onChange={(e) => handleStudentFileSelect(task.id, e)}
                               className="w-full text-xs text-slate-500 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer"
                             />
 
                             {selectedFiles[task.id] && selectedFilePreviews[task.id] && (
-                              <AudioWaveformPlayer
-                                src={selectedFilePreviews[task.id]}
-                                fileName={selectedFiles[task.id].name}
-                                fileSize={selectedFiles[task.id].size}
-                              />
+                              isAudioMediaFile(selectedFiles[task.id].name, selectedFiles[task.id].type) ? (
+                                <AudioWaveformPlayer
+                                  src={selectedFilePreviews[task.id]}
+                                  fileName={selectedFiles[task.id].name}
+                                  fileSize={selectedFiles[task.id].size}
+                                />
+                              ) : isImageMediaFile(selectedFiles[task.id].name, selectedFiles[task.id].type) ? (
+                                <div className="mt-2.5 max-w-[240px] rounded-xl overflow-hidden border border-blue-300 dark:border-blue-700 shadow-xs bg-white dark:bg-slate-900 p-1.5">
+                                  <img
+                                    src={selectedFilePreviews[task.id]}
+                                    alt="Yangi rasm yechimi"
+                                    className="w-full h-auto max-h-48 object-contain rounded-lg mx-auto"
+                                  />
+                                  <p className="text-[10px] text-slate-500 text-center mt-1 truncate">{selectedFiles[task.id].name}</p>
+                                </div>
+                              ) : null
                             )}
 
                             {/* Ovozli yozuv yuborish (Voice Recorder) */}
@@ -1058,7 +1092,7 @@ export default function CourseAssignments({
                       <div className="dashboard-subcard bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200/70 dark:border-slate-700 space-y-3">
                         <div>
                           <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 block mb-1.5">
-                            Yechimni yuklash (.pdf, .doc, .docx, audio - max 70 MB):
+                            Yechimni yuklash (.jpg, .png, .heic, .pdf, .doc, .docx, audio - max 70 MB):
                           </label>
 
                           <div className="flex items-center gap-2">
@@ -1066,7 +1100,7 @@ export default function CourseAssignments({
                               Выберите файл
                               <input
                                 type="file"
-                                accept=".pdf,.doc,.docx,.mp3,.wav,.ogg,.m4a,.webm,.aac,.opus,.flac,.mp4,audio/*"
+                                accept=".jpg,.jpeg,.png,.heic,.HEIC,.webp,.pdf,.doc,.docx,.mp3,.wav,.ogg,.m4a,.webm,.aac,.opus,.flac,.mp4,image/*,audio/*"
                                 onChange={(e) => handleStudentFileSelect(task.id, e)}
                                 className="hidden"
                               />
@@ -1077,11 +1111,22 @@ export default function CourseAssignments({
                           </div>
                           {selectedFiles[task.id] && selectedFilePreviews[task.id] && (
                             <div className="mt-2.5">
-                              <AudioWaveformPlayer
-                                src={selectedFilePreviews[task.id]}
-                                fileName={selectedFiles[task.id].name}
-                                fileSize={selectedFiles[task.id].size}
-                              />
+                              {isAudioMediaFile(selectedFiles[task.id].name, selectedFiles[task.id].type) ? (
+                                <AudioWaveformPlayer
+                                  src={selectedFilePreviews[task.id]}
+                                  fileName={selectedFiles[task.id].name}
+                                  fileSize={selectedFiles[task.id].size}
+                                />
+                              ) : isImageMediaFile(selectedFiles[task.id].name, selectedFiles[task.id].type) ? (
+                                <div className="max-w-[240px] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-xs bg-white dark:bg-slate-900 p-1.5">
+                                  <img
+                                    src={selectedFilePreviews[task.id]}
+                                    alt="Rasm yechimi"
+                                    className="w-full h-auto max-h-48 object-contain rounded-lg mx-auto"
+                                  />
+                                  <p className="text-[10px] text-slate-500 text-center mt-1 truncate">{selectedFiles[task.id].name}</p>
+                                </div>
+                              ) : null}
                             </div>
                           )}
                         </div>
