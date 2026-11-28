@@ -4,7 +4,7 @@ import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 
 const API_BASE =
-  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL)
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL && !String(import.meta.env.VITE_API_URL).includes('railway.app'))
     ? import.meta.env.VITE_API_URL
     : ((typeof window !== 'undefined' &&
         (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
