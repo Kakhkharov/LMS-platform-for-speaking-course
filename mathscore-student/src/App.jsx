@@ -21,12 +21,12 @@ import { getCroppedImg } from './cropImage';
 import 'katex/dist/katex.min.css';
 import katex from 'katex';
 import './studentDesign.css';
-import { ClerkProvider, SignUp, SignIn, useUser, useClerk } from '@clerk/clerk-react';
+import { ClerkProvider, useUser, useClerk } from '@clerk/clerk-react';
 
 const CLERK_PUBLISHABLE_KEY =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_CLERK_PUBLISHABLE_KEY)
     ? String(import.meta.env.VITE_CLERK_PUBLISHABLE_KEY).trim()
-    : 'pk_test_bWVycnktc2F3Zmx5LTYzNTQuY2xlcmsuYWNjb3VudHMuZGV2JA';
+    : '';
 
 // Global active input tracker for Uzbek Alphabet Toolbar
 let lastFocusedInput = null;
@@ -413,19 +413,9 @@ const studentTests = [
   }
 ];
 
-function ClerkSyncHandler({ onLogin, onSignOutRegister }) {
+function ClerkSyncHandler({ onLogin }) {
   const { user, isLoaded, isSignedIn } = useUser();
-  const clerk = useClerk();
   const syncedRef = useRef(false);
-
-  useEffect(() => {
-    if (onSignOutRegister) {
-      onSignOutRegister(() => {
-        syncedRef.current = false;
-        try { clerk?.signOut?.(); } catch (e) {}
-      });
-    }
-  }, [clerk, onSignOutRegister]);
 
   useEffect(() => {
     if (isLoaded && isSignedIn && user && !syncedRef.current) {
@@ -483,7 +473,6 @@ function StudentAppInner() {
     return false;
   });
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const clerkSignOutRef = useRef(null);
   const [designPreset, setDesignPreset] = useState(() => {
     try {
       return localStorage.getItem('student_design_preset') || 'original';
@@ -2116,23 +2105,9 @@ function StudentAppInner() {
 
   // Bepul foydalanish (FREE tariff access)
   const [showFreeModal, setShowFreeModal] = useState(false);
-  const [authMode, setAuthMode] = useState('signup');
   const [freeLoading, setFreeLoading] = useState(false);
   const [freeError, setFreeError] = useState('');
   const [freeForm, setFreeForm] = useState({ name: '', email: '', phone: '' });
-
-  useEffect(() => {
-    const handleHash = () => {
-      if (typeof window !== 'undefined' && window.location.hash.includes('signin')) {
-        setAuthMode('signin');
-      } else {
-        setAuthMode('signup');
-      }
-    };
-    handleHash();
-    window.addEventListener('hashchange', handleHash);
-    return () => window.removeEventListener('hashchange', handleHash);
-  }, []);
 
   const handleFreeSubmit = async (e) => {
     e.preventDefault();
@@ -3111,8 +3086,6 @@ function StudentAppInner() {
 
   const handleLogout = () => {
     localStorage.removeItem('student_token');
-    try { localStorage.removeItem('student_user'); } catch (e) {}
-    try { clerkSignOutRef.current?.(); } catch (e) {}
     setSupportChatOpen(false);
     setSupportChatThread({ adminName: 'Azizbek', adminAvatar: '', unreadByStudent: 0, messages: [] });
     setPremiumLockModal(null);
@@ -3718,7 +3691,7 @@ function StudentAppInner() {
 
               <button
                 type="button"
-                onClick={() => { setAuthMode('signup'); setShowFreeModal(true); setFreeError(''); }}
+                onClick={() => { setShowFreeModal(true); setFreeError(''); }}
                 data-testid="login-free-access-btn"
                 className="w-full h-11 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-lg text-xs transition-all mt-3 cursor-pointer flex items-center justify-center gap-2 shadow-sm shadow-emerald-700/20 active:scale-[0.99]"
               >
@@ -3740,45 +3713,123 @@ function StudentAppInner() {
             </form>
           </div>
 
-          {/* Bepul foydalanish (Clerk Sign Up / Sign In Modal) */}
+          {/* Bepul foydalanish (FREE Access Modal) */}
           {showFreeModal && (
-            <div
-              className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in overflow-y-auto"
-              onClick={(e) => {
-                if (e.target === e.currentTarget) {
-                  setShowFreeModal(false);
-                  if (typeof window !== 'undefined' && window.location.hash) {
-                    try { window.history.replaceState(null, '', window.location.pathname); } catch (err) {}
-                  }
-                }
-              }}
-            >
-              <div className="relative my-auto">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowFreeModal(false);
-                    if (typeof window !== 'undefined' && window.location.hash) {
-                      try { window.history.replaceState(null, '', window.location.pathname); } catch (err) {}
-                    }
-                  }}
-                  className="absolute -top-3.5 -right-3.5 z-30 w-8 h-8 rounded-full bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all cursor-pointer border border-slate-300 dark:border-slate-700"
-                  title="Yopish"
-                >
-                  <span className="material-symbols-outlined text-[18px]">close</span>
-                </button>
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-fade-in">
+              <div className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-2xl flex flex-col gap-4 text-slate-900 dark:text-white">
+                <div className="flex items-start justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                      <span className="material-symbols-outlined text-[24px]">auto_awesome</span>
+                    </div>
+                    <div>
+                      <h3 className="text-base font-black flex items-center gap-2">
+                        <span>Bepul foydalanish</span>
+                        <span className="text-[10px] bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full font-black">FREE</span>
+                      </h3>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Speaking va bepul darslardan darhol foydalaning</p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowFreeModal(false)}
+                    className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg transition-colors cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[20px]">close</span>
+                  </button>
+                </div>
 
-                {authMode === 'signin' ? (
-                  <SignIn
-                    routing="hash"
-                    signUpUrl="#signup"
-                  />
-                ) : (
-                  <SignUp
-                    routing="hash"
-                    signInUrl="#signin"
-                  />
+                {freeError && (
+                  <div className="p-3 bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs rounded-xl flex items-center gap-2 font-medium">
+                    <span className="material-symbols-outlined text-[16px] shrink-0">error</span>
+                    <span>{freeError}</span>
+                  </div>
                 )}
+
+                {CLERK_PUBLISHABLE_KEY ? (
+                  <div className="space-y-2 mt-1">
+                    <ClerkLoginButton onError={(msg) => setFreeError(msg)} />
+                    <div className="flex items-center gap-2 my-2 text-slate-400 text-[10px] uppercase font-bold tracking-wider">
+                      <div className="flex-1 h-px bg-slate-200 dark:border-slate-700"></div>
+                      <span>yoki ma'lumotlar bilan</span>
+                      <div className="flex-1 h-px bg-slate-200 dark:border-slate-700"></div>
+                    </div>
+                  </div>
+                ) : null}
+
+                <form onSubmit={handleFreeSubmit} className="space-y-3.5 mt-1">
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                      Ism va familiyangiz:
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={freeForm.name}
+                      onChange={(e) => setFreeForm({ ...freeForm, name: e.target.value })}
+                      placeholder="Masalan: Azizbek Aliyev"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                      Elektron pochta (Gmail):
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={freeForm.email}
+                      onChange={(e) => setFreeForm({ ...freeForm, email: e.target.value })}
+                      placeholder="student@gmail.com"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                      Telefon raqamingiz (ixtiyoriy):
+                    </label>
+                    <input
+                      type="tel"
+                      value={freeForm.phone}
+                      onChange={(e) => setFreeForm({ ...freeForm, phone: e.target.value })}
+                      placeholder="+998 90 123 45 67"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+
+                  <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-200 dark:border-emerald-800/60 text-[11px] text-emerald-900 dark:text-emerald-300 leading-relaxed font-medium">
+                    ✨ <strong>FREE tarifi imkoniyatlari:</strong> Siz platformaga bepul kirasiz, Speaking Partner va bepul darslarni to'siqsiz mashq qilasiz. Premium darslarni esa keyinroq xohlagan vaqtingizda ochishingiz mumkin.
+                  </div>
+
+                  <div className="flex gap-2.5 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => setShowFreeModal(false)}
+                      className="flex-1 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+                    >
+                      Bekor qilish
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={freeLoading}
+                      className="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-md shadow-emerald-600/30 transition-all cursor-pointer disabled:opacity-60 flex items-center justify-center gap-1.5"
+                    >
+                      {freeLoading ? (
+                        <>
+                          <span className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                          <span>Yuklanmoqda...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span className="material-symbols-outlined text-[16px]">rocket_launch</span>
+                          <span>FREE hisob bilan kirish</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
               </div>
             </div>
           )}
@@ -7732,7 +7783,7 @@ function StudentAppInner() {
         </div>
       )}
 
-      {CLERK_PUBLISHABLE_KEY ? <ClerkSyncHandler onLogin={handleClerkUserLogin} onSignOutRegister={(fn) => { clerkSignOutRef.current = fn; }} /> : null}
+      {CLERK_PUBLISHABLE_KEY ? <ClerkSyncHandler onLogin={handleClerkUserLogin} /> : null}
     </div>
   );
 }
