@@ -1,0 +1,1869 @@
+{
+  "settings": {
+    "heroTitle": "SAT Matematikani zamonaviy metodlar yordamida, ingliz tilida tez va samarali o'rganing",
+    "heroSubtitle": "Jahon standartlariga mos ta'lim. Yuqori ball oling va nufuzli xorijiy universitetlarga grant yutish imkoniyatini qo'lga kiriting.",
+    "contactPhone": "+998 99 824 46 18",
+    "contactAddress": "Toshkent shahri, Sergeli tumani",
+    "telegramLink": "https://t.me/math_teacher_m"
+  },
+  "results": [
+    {
+      "id": 1780124367654,
+      "score": "A Level",
+      "name": "Musulmon",
+      "color": "text-secondary",
+      "imageUrl": "https://api.mathscore.uz/uploads/919f1cad-42c0-4c41-9984-86929d1494bb.jpg",
+      "imagePosition": "object-bottom"
+    },
+    {
+      "id": 1780124404928,
+      "score": "SAT: 1430 ball",
+      "name": "Mirzoxon Muxtorov",
+      "color": "text-primary",
+      "imageUrl": "https://api.mathscore.uz/uploads/8eadd075-de6a-4860-9f42-6255a9ef7e64.jpg"
+    },
+    {
+      "id": 1780132689119,
+      "score": "SAT 1400",
+      "name": "Fayzullayev Jonibek",
+      "color": "text-secondary",
+      "imageUrl": "https://api.mathscore.uz/uploads/8a57a913-3377-41e6-a617-038949356d93.jpg",
+      "imagePosition": "object-center"
+    },
+    {
+      "id": 1780134000900,
+      "score": "A level",
+      "name": "Asliddin",
+      "color": "text-tertiary",
+      "imageUrl": "",
+      "imagePosition": "object-center"
+    },
+    {
+      "id": 1780134018675,
+      "score": "SAT 1500",
+      "name": "Abdulla",
+      "color": "text-secondary"
+    }
+  ],
+  "pricing": [
+    {
+      "id": 2,
+      "title": "A-Level Math",
+      "description": "Kembrij dasturi asosida chuqurlashtirilgan matematika. Pure Math va Mechanics.",
+      "price": "700,000",
+      "type": "tertiary"
+    },
+    {
+      "id": 1,
+      "title": "SAT Matematika",
+      "description": "Noldan boshlab yuqori darajagacha intensiv tayyorgarlik. Ingliz tilida masalalar yechish.",
+      "price": "600,000",
+      "type": "primary"
+    },
+    {
+      "id": 3,
+      "title": "Matematika Foundation",
+      "description": "Asosiy matematik bilimlarni mustahkamlash va ingliz tilidagi terminlarga moslashish.",
+      "price": "500,000",
+      "type": "secondary"
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1795020000000,
+      "courseTitle": "IELTS Speaking Masterclass",
+      "courses": [
+        "All Courses",
+        "IELTS Speaking Masterclass"
+      ],
+      "title": "Homework 1",
+      "description": "Vazifani audio shaklida yuboring hurmatli shogird!",
+      "deadline": "2026-11-18T23:59:00.000Z",
+      "linkUrl": "",
+      "fileUrl": "",
+      "fileName": "",
+      "fileSize": 0,
+      "coins": 50,
+      "xp": 100,
+      "tasksCount": 1,
+      "uploadedStudentsCount": 2,
+      "linksCount": 0,
+      "submissions": [
+        {
+          "id": 1795021024000,
+          "studentName": "Marjona Muxammadiyeva",
+          "studentId": "2899aa7a-537b-4efa-88e4-1e450cf58ab3",
+          "studentEmail": "safarovaferuza140@gmail.com",
+          "studentPhone": "+998 90 072 44 41",
+          "studentAvatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=256&auto=format&fit=crop",
+          "fileName": "ovozli_yechim_1795021022245.webm",
+          "fileUrl": "ovozli_yechim_1795021022245.webm",
+          "fileSize": 4613734,
+          "duration": "04:45",
+          "submittedAt": "2026-11-18T16:57:04.000Z",
+          "attemptNumber": 1,
+          "attemptsAllowed": 1,
+          "resubmitAllowed": false,
+          "grade": null,
+          "feedback": ""
+        },
+        {
+          "id": 1795022498000,
+          "studentName": "Komola Abjalilova",
+          "studentId": "39bc2715-e49d-4eaf-8d29-be111a14d8e1",
+          "studentEmail": "kamola00002012@gmail.com",
+          "studentPhone": "+998 93 257 59 56",
+          "studentAvatar": "/uploads/8a013267-3a58-4fd1-8d3d-46981145e8a4.jpg",
+          "fileName": "ovozli_yechim_1795022496846.webm",
+          "fileUrl": "ovozli_yechim_1795022496846.webm",
+          "fileSize": 3460300,
+          "duration": "00:55",
+          "submittedAt": "2026-11-18T17:21:40.000Z",
+          "attemptNumber": 1,
+          "attemptsAllowed": 1,
+          "resubmitAllowed": false,
+          "grade": null,
+          "feedback": ""
+        }
+      ],
+      "createdAt": "2026-11-18T10:00:00.000Z"
+    },
+    {
+      "id": 1794235721439,
+      "courseTitle": "IELTS Speaking Masterclass",
+      "courses": [
+        "IELTS Speaking Masterclass"
+      ],
+      "title": "audio task",
+      "description": "vazifani audio shaklida yuboring hurmatli shogird!",
+      "deadline": "2026-11-16T18:59:59.000Z",
+      "linkUrl": "",
+      "fileUrl": "http://localhost:5000/uploads/c353d763-11d4-4ea8-9756-90e6ca09e9fb.mp4",
+      "fileName": "!_Main.mp4",
+      "coins": 200,
+      "xp": 100,
+      "tasksCount": 1,
+      "uploadedStudentsCount": 1,
+      "linksCount": 0,
+      "submissions": [
+        {
+          "id": 1794392490200,
+          "studentName": "Mirzoxon Muxtorov",
+          "studentId": "61550dee-0bdc-4940-b12a-e109b743366b",
+          "studentEmail": "student@mathscore.uz",
+          "studentPhone": "+998 94 024 13 71",
+          "studentAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop",
+          "fileName": "ovozli_yechim_1794392489995.webm",
+          "fileUrl": "http://localhost:5000/uploads/269b7141-fd06-4d0d-84b6-b0ded226d3b0.webm",
+          "fileSize": 166448,
+          "submittedAt": "2026-11-11T10:21:30.200Z",
+          "attemptNumber": 1,
+          "attemptsAllowed": 1,
+          "resubmitAllowed": false,
+          "grade": null,
+          "feedback": ""
+        }
+      ],
+      "createdAt": "2026-11-09T14:48:41.439Z"
+    },
+    {
+      "id": 1794162500272,
+      "courseTitle": "IELTS Speaking Masterclass",
+      "courses": [
+        "IELTS Speaking Masterclass"
+      ],
+      "title": "New Task English",
+      "description": "qisqacha",
+      "deadline": "2026-11-15T18:59:59.000Z",
+      "linkUrl": "",
+      "fileUrl": "http://localhost:5000/uploads/b74d52b3-81d3-44e8-9adc-dce0cbb75af1.mp3",
+      "fileName": "audio-3.mp3",
+      "coins": 50,
+      "xp": 120,
+      "tasksCount": 1,
+      "uploadedStudentsCount": 0,
+      "linksCount": 0,
+      "submissions": [],
+      "createdAt": "2026-11-08T18:28:20.272Z"
+    }
+  ],
+  "liveClasses": [
+    {
+      "id": 1794242182149,
+      "title": "Speaking Club",
+      "platform": "google-meet",
+      "url": "https://meet.google.com/nas-xczz-ast",
+      "date": "09-11-2026",
+      "time": "21:37",
+      "description": "izoh",
+      "createdAt": "2026-11-09T16:36:22.149Z"
+    },
+    {
+      "id": 1794200001,
+      "title": "IELTS Speaking: Band 8.0 Live Mock Interview & Part 2 Strategy",
+      "platform": "google-meet",
+      "url": "https://meet.google.com/abc-defg-hij",
+      "date": "09-11-2026",
+      "time": "19:00",
+      "description": "Part 2 Cue kartalari, intonatsiya va ravon gapirish bo'yicha jonli interaktiv master-klass.",
+      "createdAt": "2026-11-08T18:15:31.804Z"
+    },
+    {
+      "id": 1794200002,
+      "title": "Everyday English Fluency: Idioms & American Accent Live Practice",
+      "platform": "youtube",
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "date": "10-11-2026",
+      "time": "20:00",
+      "description": "Jonli efirda amerika talaffuzi, birikmalar va tezkor javob berish mashqlari.",
+      "createdAt": "2026-11-08T18:15:31.811Z"
+    }
+  ],
+  "library": [
+    {
+      "id": 1,
+      "title": "I WANT MY HAT",
+      "author": "Jon Klassen",
+      "date": "2024",
+      "cover": "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=300&auto=format&fit=crop",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    },
+    {
+      "id": 2,
+      "title": "THE HOBBIT",
+      "author": "J.R.R. Tolkien",
+      "date": "2023",
+      "cover": "https://images.unsplash.com/photo-1629992101753-56d196c8aabb?q=80&w=300&auto=format&fit=crop",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    },
+    {
+      "id": 3,
+      "title": "Harry Potter",
+      "author": "J.K. Rowling",
+      "date": "2024",
+      "cover": "https://images.unsplash.com/photo-1618666012174-83b441c0bc76?q=80&w=300&auto=format&fit=crop",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    },
+    {
+      "id": 4,
+      "title": "What Do You Want To Do Before You Die?",
+      "author": "The Buried Life",
+      "date": "2022",
+      "cover": "https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=300&auto=format&fit=crop",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    },
+    {
+      "id": 5,
+      "title": "THINKING, FAST AND SLOW",
+      "author": "Daniel Kahneman",
+      "date": "2023",
+      "cover": "https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=300&auto=format&fit=crop",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    },
+    {
+      "id": 6,
+      "title": "Fifty Shades Darker",
+      "author": "E L James",
+      "date": "2021",
+      "cover": "https://images.unsplash.com/photo-1543002588-bfa74002ed7e?q=80&w=300&auto=format&fit=crop",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    },
+    {
+      "id": 7,
+      "title": "TOWNIE",
+      "author": "Andre Dubus III",
+      "date": "2022",
+      "cover": "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=300&auto=format&fit=crop",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    },
+    {
+      "id": 8,
+      "title": "Steve Jobs",
+      "author": "Walter Isaacson",
+      "date": "2023",
+      "cover": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=300&auto=format&fit=crop",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    },
+    {
+      "id": 9,
+      "title": "SUTTON",
+      "author": "J.R. Moehringer",
+      "date": "2022",
+      "cover": "https://images.unsplash.com/photo-1495640388908-05fa85288e61?q=80&w=300&auto=format&fit=crop",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    },
+    {
+      "id": 10,
+      "title": "JOSEPH ANTON",
+      "author": "Salman Rushdie",
+      "date": "2021",
+      "cover": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=300&auto=format&fit=crop",
+      "pdfUrl": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"
+    },
+    {
+      "id": 1794242638159,
+      "title": "Harry Potter",
+      "author": "KimChin In",
+      "date": "2026-11-09",
+      "cover": "http://localhost:5000/uploads/8e05e3fe-ee0e-4951-a826-3fbbecf2a6a7.jpg",
+      "pdfUrl": "http://localhost:5000/uploads/e725a35c-e2c4-47c2-b3fd-8f860bc36214.pdf",
+      "createdAt": "2026-11-09T16:43:58.159Z"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "ch_day_1_1794244694642",
+      "day": 1,
+      "title": "Day 1: Speaking Practice",
+      "description": "Day 1 mavzusi bo&#x27;yicha berilgan materiallarni ko&#x27;rib chiqing va vazifalarni o&#x27;z muddatida bajaring.",
+      "image": "/uploads/1409dd1e-f0f8-4fd7-ad52-de1c682fe201.jpg",
+      "images": [
+        "/uploads/1409dd1e-f0f8-4fd7-ad52-de1c682fe201.jpg"
+      ],
+      "tasks": [
+        "1. Mavzu materiallari va rasmlarini diqqat bilan o‘rganing",
+        "2. Asosiy iboralar bilan amaliy mashqni bajaring"
+      ],
+      "xp": 100,
+      "coins": 30,
+      "streakBonus": 2,
+      "deadline": "2026-11-11T18:59:00.000Z",
+      "urgentWindowMinutes": 360,
+      "completedBy": [
+        "9d66fc1c-2fc9-486d-a4de-58e3a41f7f96"
+      ],
+      "submissions": {
+        "9d66fc1c-2fc9-486d-a4de-58e3a41f7f96": {
+          "submittedAt": "2026-11-09T17:18:54.198Z",
+          "bonusPercent": 100,
+          "bonusStatus": "on_time",
+          "awarded": {
+            "xp": 100,
+            "coins": 30,
+            "streak": 2
+          },
+          "note": ""
+        }
+      },
+      "createdAt": "2026-11-09T17:18:14.642Z",
+      "updatedAt": "2026-11-09T17:18:14.642Z"
+    }
+  ],
+  "speakingChats": [
+    {
+      "id": 1794244316198,
+      "topic": "speak 2",
+      "color": "rose",
+      "creatorId": "9d66fc1c-2fc9-486d-a4de-58e3a41f7f96",
+      "creatorName": "Azizbek Turg`unboyev",
+      "creatorEmail": "demouserrr333@gmail.com",
+      "creatorAvatar": "http://localhost:5000/uploads/a99a7336-2627-4eb9-8b16-a9e4a2f9f728.jpg",
+      "partnerId": "61550dee-0bdc-4940-b12a-e109b743366b",
+      "partnerName": "Mirzoxon Muxtorov",
+      "partnerEmail": "student@mathscore.uz",
+      "partnerAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop",
+      "status": "active",
+      "messages": [],
+      "createdAt": "2026-11-09T17:11:56.198Z",
+      "updatedAt": "2026-11-09T17:12:10.987Z"
+    },
+    {
+      "id": 1794244060934,
+      "topic": "Practise with my friends",
+      "color": "indigo",
+      "creatorId": "9d66fc1c-2fc9-486d-a4de-58e3a41f7f96",
+      "creatorName": "Azizbek Turg`unboyev",
+      "creatorEmail": "demouserrr333@gmail.com",
+      "creatorAvatar": "http://localhost:5000/uploads/a99a7336-2627-4eb9-8b16-a9e4a2f9f728.jpg",
+      "partnerId": "61550dee-0bdc-4940-b12a-e109b743366b",
+      "partnerName": "Mirzoxon Muxtorov",
+      "partnerEmail": "student@mathscore.uz",
+      "partnerAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop",
+      "status": "active",
+      "messages": [
+        {
+          "id": 1794244158680,
+          "chatId": 1794244060934,
+          "senderId": "9d66fc1c-2fc9-486d-a4de-58e3a41f7f96",
+          "senderName": "Azizbek Turg`unboyev",
+          "senderEmail": "demouserrr333@gmail.com",
+          "audioUrl": "http://localhost:5000/uploads/fc3e4b6e-3c78-4fb3-8f22-aa64527e9f32.webm",
+          "duration": "00:03",
+          "createdAt": "2026-11-09T17:09:18.680Z"
+        },
+        {
+          "id": 1794244188937,
+          "chatId": 1794244060934,
+          "senderId": "61550dee-0bdc-4940-b12a-e109b743366b",
+          "senderName": "Mirzoxon Muxtorov",
+          "senderEmail": "student@mathscore.uz",
+          "audioUrl": "http://localhost:5000/uploads/ef0bdace-0f8a-4351-b4d4-6b85de82a7a1.webm",
+          "duration": "00:04",
+          "createdAt": "2026-11-09T17:09:48.937Z"
+        }
+      ],
+      "createdAt": "2026-11-09T17:07:40.934Z",
+      "updatedAt": "2026-11-09T17:08:28.582Z",
+      "lastMessageAt": "2026-11-09T17:09:48.937Z"
+    }
+  ],
+  "challengesInitialized": true,
+  "scheduledPushes": [
+    {
+      "id": "push_1794430966238_mm9z",
+      "title": "30 day Challenge boshlandi! 🎙️🏆",
+      "message": "Admin tomonidan yangi 30 day Challenge e&#x27;lon qilindi! Har kuni vazifani bajarib Coin, Streak va XP ballar yuting.",
+      "scheduledAt": "2026-11-11T21:02:46.213Z",
+      "createdAt": "2026-11-11T21:02:46.238Z",
+      "usageDate": "2026-11-12",
+      "status": "sent",
+      "sentAt": "2026-11-11T21:02:46.242Z",
+      "recipientCount": 3
+    },
+    {
+      "id": "push_1794244821682_oqc6",
+      "title": "E`lon!",
+      "message": "Yangi kurs ochdim",
+      "scheduledAt": "2026-11-09T17:20:00.000Z",
+      "createdAt": "2026-11-09T17:20:21.682Z",
+      "usageDate": "2026-11-09",
+      "status": "sent",
+      "sentAt": "2026-11-09T17:20:21.685Z",
+      "recipientCount": 3
+    },
+    {
+      "id": "push_1794244780112_u5bq",
+      "title": "E`lon!",
+      "message": "Yangi kurs ochdim",
+      "scheduledAt": "2026-11-09T17:20:00.000Z",
+      "createdAt": "2026-11-09T17:19:40.113Z",
+      "usageDate": "2026-11-09",
+      "status": "sent",
+      "sentAt": "2026-11-09T17:20:00.975Z",
+      "recipientCount": 3
+    }
+  ],
+  "passwordResetTokens": [],
+  "studentDesign": {
+    "preset": "burnt-orange",
+    "updatedAt": "2026-11-11T16:11:49.610Z",
+    "updatedBy": "ver_sp_adm_1794413475777@test.local"
+  },
+  "battles": [
+    {
+      "id": "battle_1794643300337_kzv8d",
+      "status": "pending",
+      "coinPerCorrect": 10,
+      "xpPerCorrect": 10,
+      "challengerId": "a74a014c-3129-4435-8628-5ee6ac844d25",
+      "challengerName": "Muborakxon Keldiyeva",
+      "challengerAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop",
+      "challengerXp": 10,
+      "opponentId": "850b552f-9064-4be2-bb65-09c781094c32",
+      "opponentName": "O'quvchi (Demo)",
+      "opponentAvatar": "",
+      "opponentXp": 10,
+      "questions": [
+        {
+          "id": "bq8",
+          "q": "\"Hit the nail on the head\" qachon ishlatiladi?",
+          "options": [
+            "Xato javob berganda",
+            "Aynan to'g'ri fikrni topib aytganda",
+            "Mix qoqqanda",
+            "Charchaganda"
+          ],
+          "correct": 1
+        },
+        {
+          "id": "bq3",
+          "q": "Suhbatdosh fikriga muloyim tarzda qo'shilmaslik uchun qaysi ibora ishlatiladi?",
+          "options": [
+            "You are totally wrong!",
+            "I see your point, however I tend to think differently.",
+            "Never say that!",
+            "I don't care."
+          ],
+          "correct": 1
+        },
+        {
+          "id": "bq9",
+          "q": "\"Piece of cake\" iborasining to'g'ri ma'nosi qaysi?",
+          "options": [
+            "Juda qiyin masala",
+            "Shirinlik pishirish",
+            "Juda oson ish",
+            "Qimmat sovg'a"
+          ],
+          "correct": 2
+        },
+        {
+          "id": "bq2",
+          "q": "\"I haven't seen him in ages\" iborasi nimani anglatadi?",
+          "options": [
+            "Men uni ancha yillardan beri ko'rmadim",
+            "U juda qari odam",
+            "Men uni kecha ko'rdim",
+            "Men uni tanimayman"
+          ],
+          "correct": 0
+        },
+        {
+          "id": "bq6",
+          "q": "\"Once in a blue moon\" iborasi qanday ma'noda qo'llanadi?",
+          "options": [
+            "Har kuni muntazam",
+            "Juda kamdan-kam hollarda",
+            "Kecha tunda",
+            "Oy yorug'ida"
+          ],
+          "correct": 1
+        }
+      ],
+      "challengerAnswers": [],
+      "opponentAnswers": [],
+      "challengerScore": 0,
+      "opponentScore": 0,
+      "challengerCoinsEarned": 0,
+      "opponentCoinsEarned": 0,
+      "winnerId": null,
+      "createdAt": "2026-11-14T08:01:40.337Z",
+      "acceptedAt": null,
+      "completedAt": null
+    },
+    {
+      "id": "battle_1794429042227_au1u2",
+      "status": "active",
+      "coinPerCorrect": 10,
+      "xpPerCorrect": 10,
+      "challengerId": "c332d7b2-55cd-4c91-9296-764d7ab2fe22",
+      "challengerName": "Muborak Xonkeldiyeva",
+      "challengerAvatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=256&auto=format&fit=crop",
+      "challengerXp": 10,
+      "opponentId": "61550dee-0bdc-4940-b12a-e109b743366b",
+      "opponentName": "Mirzoxon Muxtorov",
+      "opponentAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop",
+      "opponentXp": 565,
+      "questions": [
+        {
+          "id": "bq12",
+          "q": "Do'stona suhbatda \"How have you been keeping?\" savoliga tabiiy javob:",
+          "options": [
+            "I am keeping a book.",
+            "I've been doing great, thanks!",
+            "Yes, yesterday night.",
+            "In the supermarket."
+          ],
+          "correct": 1
+        },
+        {
+          "id": "bq6",
+          "q": "\"Once in a blue moon\" iborasi qanday ma'noda qo'llanadi?",
+          "options": [
+            "Har kuni muntazam",
+            "Juda kamdan-kam hollarda",
+            "Kecha tunda",
+            "Oy yorug'ida"
+          ],
+          "correct": 1
+        },
+        {
+          "id": "bq4",
+          "q": "\"Eloquent\" so'zining ma'nosiga eng yaqin sinonim qaysi?",
+          "options": [
+            "Boring",
+            "Articulate",
+            "Silent",
+            "Careless"
+          ],
+          "correct": 1
+        },
+        {
+          "id": "bq8",
+          "q": "\"Hit the nail on the head\" qachon ishlatiladi?",
+          "options": [
+            "Xato javob berganda",
+            "Aynan to'g'ri fikrni topib aytganda",
+            "Mix qoqqanda",
+            "Charchaganda"
+          ],
+          "correct": 1
+        },
+        {
+          "id": "bq13",
+          "q": "\"Look forward to\" iborasidan keyin fe'l qanday shaklda keladi?",
+          "options": [
+            "Infinitive (go)",
+            "Gerund (-ing, meeting)",
+            "Past simple (went)",
+            "Base form with to"
+          ],
+          "correct": 1
+        }
+      ],
+      "challengerAnswers": [
+        {
+          "qIndex": 0,
+          "selectedIdx": 0,
+          "correctIdx": 1,
+          "isCorrect": false,
+          "coinsAwarded": 0,
+          "answeredAt": "2026-11-11T20:31:00.865Z"
+        },
+        {
+          "qIndex": 1,
+          "selectedIdx": 1,
+          "correctIdx": 1,
+          "isCorrect": true,
+          "coinsAwarded": 10,
+          "answeredAt": "2026-11-11T20:31:04.300Z"
+        }
+      ],
+      "opponentAnswers": [
+        {
+          "qIndex": 0,
+          "selectedIdx": 0,
+          "correctIdx": 1,
+          "isCorrect": false,
+          "coinsAwarded": 0,
+          "answeredAt": "2026-11-11T20:30:56.134Z"
+        },
+        {
+          "qIndex": 1,
+          "selectedIdx": 1,
+          "correctIdx": 1,
+          "isCorrect": true,
+          "coinsAwarded": 10,
+          "answeredAt": "2026-11-11T20:31:07.386Z"
+        },
+        {
+          "qIndex": 2,
+          "selectedIdx": 1,
+          "correctIdx": 1,
+          "isCorrect": true,
+          "coinsAwarded": 10,
+          "answeredAt": "2026-11-11T20:31:09.862Z"
+        }
+      ],
+      "challengerScore": 1,
+      "opponentScore": 2,
+      "challengerCoinsEarned": 10,
+      "opponentCoinsEarned": 20,
+      "winnerId": null,
+      "createdAt": "2026-11-11T20:30:42.228Z",
+      "acceptedAt": "2026-11-11T20:30:50.573Z",
+      "completedAt": null,
+      "updatedAt": "2026-11-11T20:30:50.573Z"
+    },
+    {
+      "id": "battle_1794245085731_4f0ji",
+      "status": "active",
+      "coinPerCorrect": 10,
+      "xpPerCorrect": 10,
+      "challengerId": "9d66fc1c-2fc9-486d-a4de-58e3a41f7f96",
+      "challengerName": "Azizbek Turg`unboyev",
+      "challengerAvatar": "http://localhost:5000/uploads/a99a7336-2627-4eb9-8b16-a9e4a2f9f728.jpg",
+      "challengerXp": 325,
+      "opponentId": "61550dee-0bdc-4940-b12a-e109b743366b",
+      "opponentName": "Mirzoxon Muxtorov",
+      "opponentAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop",
+      "opponentXp": 180,
+      "questions": [
+        {
+          "id": "bq5",
+          "q": "\"Break the ice\" idiomasi suhbatda nimani bildiradi?",
+          "options": [
+            "Muzni sindirish",
+            "Ilk suhbatdagi noqulaylikni yo'qotish",
+            "Sovuq choy ichish",
+            "Janjal chiqarish"
+          ],
+          "correct": 1
+        },
+        {
+          "id": "bq14",
+          "q": "\"Bite the bullet\" idiomasi nimani anglatadi?",
+          "options": [
+            "Qiyin vaziyatga mardona chidab kirishish",
+            "Tez ovqatlanish",
+            "So'zlarni unutish",
+            "Qochib ketish"
+          ],
+          "correct": 0
+        },
+        {
+          "id": "bq4",
+          "q": "\"Eloquent\" so'zining ma'nosiga eng yaqin sinonim qaysi?",
+          "options": [
+            "Boring",
+            "Articulate",
+            "Silent",
+            "Careless"
+          ],
+          "correct": 1
+        },
+        {
+          "id": "bq9",
+          "q": "\"Piece of cake\" iborasining to'g'ri ma'nosi qaysi?",
+          "options": [
+            "Juda qiyin masala",
+            "Shirinlik pishirish",
+            "Juda oson ish",
+            "Qimmat sovg'a"
+          ],
+          "correct": 2
+        },
+        {
+          "id": "bq13",
+          "q": "\"Look forward to\" iborasidan keyin fe'l qanday shaklda keladi?",
+          "options": [
+            "Infinitive (go)",
+            "Gerund (-ing, meeting)",
+            "Past simple (went)",
+            "Base form with to"
+          ],
+          "correct": 1
+        }
+      ],
+      "challengerAnswers": [
+        {
+          "qIndex": 0,
+          "selectedIdx": 0,
+          "correctIdx": 1,
+          "isCorrect": false,
+          "coinsAwarded": 0,
+          "answeredAt": "2026-11-09T17:25:14.551Z"
+        },
+        {
+          "qIndex": 1,
+          "selectedIdx": 2,
+          "correctIdx": 0,
+          "isCorrect": false,
+          "coinsAwarded": 0,
+          "answeredAt": "2026-11-09T17:25:27.429Z"
+        },
+        {
+          "qIndex": 2,
+          "selectedIdx": 1,
+          "correctIdx": 1,
+          "isCorrect": true,
+          "coinsAwarded": 10,
+          "answeredAt": "2026-11-09T17:27:53.893Z"
+        },
+        {
+          "qIndex": 3,
+          "selectedIdx": 1,
+          "correctIdx": 2,
+          "isCorrect": false,
+          "coinsAwarded": 0,
+          "answeredAt": "2026-11-09T17:28:08.115Z"
+        },
+        {
+          "qIndex": 4,
+          "selectedIdx": 0,
+          "correctIdx": 1,
+          "isCorrect": false,
+          "coinsAwarded": 0,
+          "answeredAt": "2026-11-09T18:56:51.557Z"
+        }
+      ],
+      "opponentAnswers": [
+        {
+          "qIndex": 0,
+          "selectedIdx": 2,
+          "correctIdx": 1,
+          "isCorrect": false,
+          "coinsAwarded": 0,
+          "answeredAt": "2026-11-09T17:25:20.480Z"
+        },
+        {
+          "qIndex": 1,
+          "selectedIdx": 0,
+          "correctIdx": 0,
+          "isCorrect": true,
+          "coinsAwarded": 10,
+          "answeredAt": "2026-11-09T17:25:32.922Z"
+        }
+      ],
+      "challengerScore": 1,
+      "opponentScore": 1,
+      "challengerCoinsEarned": 10,
+      "opponentCoinsEarned": 10,
+      "winnerId": null,
+      "createdAt": "2026-11-09T17:24:45.812Z",
+      "acceptedAt": "2026-11-09T17:25:03.776Z",
+      "completedAt": null,
+      "updatedAt": "2026-11-09T17:25:03.776Z"
+    }
+  ],
+  "oneTimePasswordUsers": {
+    "6e75e9b2-e83b-4119-8892-47ea5640f0cd": {
+      "active": true,
+      "issuedAt": "2026-11-11T18:35:43.023Z",
+      "loginUrl": "http://localhost:5173/student"
+    },
+    "8858587a-4e9f-4f67-a74c-94fe033580f2": {
+      "active": false,
+      "issuedAt": "2026-11-11T18:52:40.639Z",
+      "loginUrl": "http://localhost:5173/student",
+      "clearedAt": "2026-11-11T18:53:35.934Z"
+    },
+    "a1023b88-647c-4c56-8ca7-b4d3c25467a5": {
+      "active": false,
+      "issuedAt": "2026-11-11T18:55:55.132Z",
+      "loginUrl": "http://localhost:5173/student",
+      "clearedAt": "2026-11-11T18:56:46.012Z"
+    },
+    "87ad721b-0d55-42ac-8bab-446bafc09fbb": {
+      "active": false,
+      "issuedAt": "2026-11-11T18:58:58.392Z",
+      "loginUrl": "http://localhost:5173/student",
+      "clearedAt": "2026-11-11T18:59:18.584Z"
+    },
+    "e511bce7-1b72-4ff1-b767-07d71d1bc90d": {
+      "active": false,
+      "issuedAt": "2026-11-11T19:02:51.746Z",
+      "loginUrl": "http://localhost:5173/student",
+      "clearedAt": "2026-11-11T19:03:20.865Z"
+    },
+    "c623f1f9-8704-4ca3-a4f5-159ef42323e5": {
+      "active": false,
+      "issuedAt": "2026-11-11T19:14:58.437Z",
+      "loginUrl": "http://localhost:5173/student",
+      "clearedAt": "2026-11-11T19:16:04.971Z"
+    },
+    "60e26fb1-d186-47b2-b724-7d4fe7ab75f0": {
+      "active": true,
+      "issuedAt": "2026-11-11T19:17:45.329Z",
+      "loginUrl": "http://localhost:5173/student"
+    },
+    "c332d7b2-55cd-4c91-9296-764d7ab2fe22": {
+      "active": false,
+      "issuedAt": "2026-11-11T19:30:21.286Z",
+      "loginUrl": "http://localhost:5174",
+      "clearedAt": "2026-11-11T19:35:46.702Z"
+    },
+    "427a6128-1832-4104-9199-c0c7d785e28b": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:19:02.487Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "78835708-aa0e-4dd8-b7c7-742de7fce64b": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:19:22.658Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "97aa4815-ac52-41d8-9369-4dc9364c3008": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:19:31.571Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "11fd0e34-93a3-4438-8c7e-0753d7632bcc": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:19:39.903Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "12a63b51-9d9d-4916-8308-e987f29b3b2a": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:19:48.566Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "546f2b36-4329-4ef2-9577-d3f51f0cdbea": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:19:57.474Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "54d1ee5b-af72-4253-8b90-ce1ea5cdb11f": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:20:06.487Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "e8de1496-7fe6-48df-9aa7-f8c00eef5045": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:20:15.498Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "15e80d84-e333-4bca-b7c9-d4d50c59230b": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:20:24.867Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "57f25af7-8997-4de1-8b67-7efc4b3c05d0": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:20:34.040Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "8ba3110e-9036-4680-a948-48bee3d0aaf9": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:20:44.032Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "4193b2ef-0649-489f-a6b8-6ff6a636c617": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:20:52.676Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "674a3c6c-420d-4a7d-8d9d-da7df6b3cd64": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:21:02.706Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "5a0d082c-f992-42a3-a89b-6f9c1eb784f0": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:21:11.545Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "72d406f8-b982-47b5-b8a2-767b575b263f": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:21:20.315Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "4efddc79-14a3-44fe-af33-416e1cedd8e5": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:21:28.623Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "9ead6781-3ebe-44ba-90b7-b22bb5321e0c": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:21:37.825Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "46e4145a-6283-4e79-a496-948fd1021b62": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:21:47.189Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "fb921216-1e03-479a-93eb-0dbdc616424a": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:21:56.379Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "96cb4ce8-ea57-4263-b6de-5329ddcfb7a6": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:22:05.800Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "760b88e0-77fd-4776-a8e6-1d1fbcbbca98": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:22:14.894Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "8f22d938-4d06-4750-9500-224cd474c335": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:22:24.018Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "6fec5a94-1708-45a9-ba9c-4732fe6e5433": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:22:33.450Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "f597c1a5-98f9-4db2-ac81-ddb73bf6bb00": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:22:42.399Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "c59c272c-62c9-479f-99fa-0daf1ebd49b4": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:22:51.482Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "a3305ab7-d306-42fc-a539-3a89c9e5427a": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:23:01.113Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "310b689b-e60e-4651-9887-20eea4f5e13b": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:23:10.088Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "3d0941cf-a327-49b7-93b7-7c08fb151cd1": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:23:19.651Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "8980ae9b-45db-4893-ad8a-681588f80cb2": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:23:28.723Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "fef94406-869d-4cb0-a3f9-c033198e377d": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:23:38.270Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "3ec66ec9-dba7-48ee-804f-438e034bad03": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:23:46.554Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "59f5c338-c242-440a-af0d-0f2c16437176": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:23:57.190Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "68c7f076-2508-4760-a541-b3b2e64b30b3": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:24:37.852Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "61f327fa-0b9a-4a32-b732-5c31c7c69823": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:24:46.854Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "7ab845ed-3cd9-4d11-bca9-9fe01c0adc4a": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:24:55.661Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "0e2bb81e-f8d4-4367-83e1-7a78bcf17aca": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:25:04.163Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "d6a169f3-3fc6-4713-8d7e-fe6481f9aafc": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:25:13.287Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "ee12e80e-73da-4804-bedc-932b09caec15": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:25:22.388Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "3c8a0ff0-c164-4037-a1c7-ad2e86279e08": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:25:31.847Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "bca64939-c61a-4faa-87be-c7b61b9e4a98": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:25:40.614Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "a614c83f-298b-48dd-92ce-e7a2db984446": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:25:49.116Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "0c41be97-669f-405c-8343-dab57cdc1e32": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:25:56.604Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "dfb222f7-8c09-4823-a157-4e6775bb9c0e": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:26:05.395Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "b6ff71f9-2626-4ee7-b33e-8c312770e820": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:26:13.333Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "8ed0254f-8ba4-410d-91fb-0a153a3fffcc": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:26:21.369Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "08e68305-ef6f-4fca-82e1-104d62f02e9e": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:26:29.909Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "5a3973f4-fa0f-4eec-ab51-89f0b8336fe3": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:26:37.970Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "28654013-ccf7-4322-806a-1896be8a54a8": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:26:45.842Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "bb5b5af5-b2cd-490d-92e2-166b28be41b4": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:26:53.898Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "a2ee3dc4-45b3-4d83-b67d-07875923f766": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:27:01.924Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "2e883d76-cb62-4561-ba79-71db2e17ab1e": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:27:10.086Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "28b9e87b-f7e1-4f99-aade-bf96a6363ebe": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:27:17.935Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "c35044df-577e-4680-a179-91475a847ef5": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:27:25.896Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "c8faba55-bf7e-4ad7-8fcb-4b95e1483a33": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:27:33.662Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "9f4d58db-0cb1-412e-a7a4-4a075c1347ba": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:27:41.957Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "11a5e5c7-bf03-4dd7-bc0e-131e9e41e85b": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:27:49.752Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "176d7f4a-14b7-4fa2-a837-58234d92f360": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:27:57.930Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "a9026425-91b5-4ea8-9719-bfb5903f6c45": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:28:05.823Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "5e621de6-5823-4440-8cc0-b851d6c94f9f": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:28:13.904Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "9c50d650-6080-41b7-988e-256c9cb6884f": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:28:21.590Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "cb5a7845-616a-4b33-b161-97f151b5b2e1": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:28:29.776Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "afd11613-ccec-4bb9-98f6-76d73a335b22": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:28:37.764Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "dc20348b-fec0-4a21-99f1-3af22b9cfbc6": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:28:45.534Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "fef2383c-36bd-4ac4-b78e-42a9a4cfdbf5": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:28:56.196Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "53d29865-b36d-4922-980c-ef6f4e3d9d1b": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:29:04.154Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "6dbce497-dcea-4ef5-892c-ef5e675aa964": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:29:12.785Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "97ffd3cb-5c85-4757-9ba6-00bde844a421": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:29:20.567Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "7eb34437-51eb-47eb-99b3-20ac388e16e4": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:29:28.315Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "d3b6cc01-daec-4367-9700-934fb84c02a3": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:29:35.824Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "b47e969c-186a-4d29-a1d3-d1963656ae19": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:29:43.710Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "85d0d633-de86-4df9-8734-163c5f9af72e": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:29:51.373Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "a6ebdc1f-77c5-4cef-bfd2-9640d2fb3629": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:29:59.044Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "d40a112e-2bce-4b87-91d8-da57db9e214c": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:30:07.055Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "02a9cb75-376d-40e7-b8c3-e2348cb783dd": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:30:15.571Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "9d60cf72-2d95-483f-9e38-f883ba497bdc": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:30:23.887Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "88927622-eb24-44a7-9b8f-68099bb204be": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:30:32.655Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "8578f4d2-c1de-42e0-bb12-399bd86cfa04": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:30:40.450Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "6e681ede-1c15-40d4-a3de-8519944250d7": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:30:48.329Z",
+      "loginUrl": "https://practise.uz/student"
+    },
+    "15ebe6ff-7c9f-4deb-95fe-46fd4093823f": {
+      "active": true,
+      "issuedAt": "2026-11-15T06:30:56.207Z",
+      "loginUrl": "https://practise.uz/student"
+    }
+  },
+  "studentDailyGoals": {
+    "61550dee-0bdc-4940-b12a-e109b743366b": 100
+  },
+  "practiseQuestions": [
+    {
+      "id": "sp_q_1",
+      "question": "Speaking English smoothly without long awkward pauses is called _____.",
+      "answer": "FLUENCY",
+      "hint": "Starts with F (7 letters)",
+      "category": "IELTS Speaking",
+      "xp": 15,
+      "coins": 10,
+      "createdAt": "2026-11-09T18:06:27.791Z",
+      "updatedAt": "2026-11-09T18:06:27.791Z"
+    },
+    {
+      "id": "sp_q_2",
+      "question": "Could you _____ that question, please? I did not catch the last word.",
+      "answer": "REPEAT",
+      "hint": "Say it one more time (6 letters)",
+      "category": "Conversation",
+      "xp": 15,
+      "coins": 10,
+      "createdAt": "2026-11-09T18:06:27.791Z",
+      "updatedAt": "2026-11-09T18:06:27.791Z"
+    },
+    {
+      "id": "sp_q_3",
+      "question": "In my _____, practising English aloud every morning builds strong confidence.",
+      "answer": "OPINION",
+      "hint": "Personal point of view (7 letters)",
+      "category": "Expressing Ideas",
+      "xp": 15,
+      "coins": 10,
+      "createdAt": "2026-11-09T18:06:27.791Z",
+      "updatedAt": "2026-11-09T18:06:27.791Z"
+    },
+    {
+      "id": "sp_q_4",
+      "question": "Before giving a two-minute talk in IELTS Part 2, take a deep breath to stay _____.",
+      "answer": "CALM",
+      "hint": "Relaxed and not nervous (4 letters)",
+      "category": "Speaking Confidence",
+      "xp": 15,
+      "coins": 10,
+      "createdAt": "2026-11-09T18:06:27.791Z",
+      "updatedAt": "2026-11-09T18:06:27.791Z"
+    },
+    {
+      "id": "sp_q_5",
+      "question": "An English _____ like \"break a leg\" has a figurative meaning rather than a literal one.",
+      "answer": "IDIOM",
+      "hint": "Natural expression (5 letters)",
+      "category": "Vocabulary",
+      "xp": 20,
+      "coins": 12,
+      "createdAt": "2026-11-09T18:06:27.791Z",
+      "updatedAt": "2026-11-09T18:06:27.791Z"
+    },
+    {
+      "id": "sp_q_6",
+      "question": "To make your IELTS Speaking answer convincing, always support your point with a real _____.",
+      "answer": "EXAMPLE",
+      "hint": "Case or illustration (7 letters)",
+      "category": "IELTS Part 3",
+      "xp": 20,
+      "coins": 12,
+      "createdAt": "2026-11-09T18:06:27.791Z",
+      "updatedAt": "2026-11-09T18:06:27.791Z"
+    },
+    {
+      "id": "sp_q_7",
+      "question": "Good speakers maintain natural eye _____ with the listener while talking.",
+      "answer": "CONTACT",
+      "hint": "Looking directly at someone (7 letters)",
+      "category": "Body Language",
+      "xp": 20,
+      "coins": 12,
+      "createdAt": "2026-11-09T18:06:27.791Z",
+      "updatedAt": "2026-11-09T18:06:27.791Z"
+    },
+    {
+      "id": "sp_q_8",
+      "question": "Could you _____ what you mean by that phrase using simpler words?",
+      "answer": "EXPLAIN",
+      "hint": "Make something clear (7 letters)",
+      "category": "Conversation",
+      "xp": 20,
+      "coins": 15,
+      "createdAt": "2026-11-09T18:06:27.791Z",
+      "updatedAt": "2026-11-09T18:06:27.791Z"
+    },
+    {
+      "id": "sp_q_9",
+      "question": "Practising shadowing native audio helps improve your natural English _____ and rhythm.",
+      "answer": "ACCENT",
+      "hint": "Way of pronouncing words (6 letters)",
+      "category": "Pronunciation",
+      "xp": 25,
+      "coins": 15,
+      "createdAt": "2026-11-09T18:06:27.791Z",
+      "updatedAt": "2026-11-09T18:06:27.791Z"
+    },
+    {
+      "id": "sp_q_10",
+      "question": "Delivering a short _____ in front of an audience improves your public speaking skills.",
+      "answer": "SPEECH",
+      "hint": "Spoken talk or presentation (6 letters)",
+      "category": "Public Speaking",
+      "xp": 25,
+      "coins": 15,
+      "createdAt": "2026-11-09T18:06:27.791Z",
+      "updatedAt": "2026-11-09T18:06:27.791Z"
+    }
+  ],
+  "practiseInitialized": true,
+  "adminPanelSettings": {
+    "brandName": "Practise",
+    "primaryColor": "Ko&#x27;k (Royal Indigo)",
+    "supabaseKey": "sb_proj_key_mathscore_18972412",
+    "vimeoToken": ""
+  },
+  "studentTariffs": {
+    "c332d7b2-55cd-4c91-9296-764d7ab2fe22": "FREE",
+    "61550dee-0bdc-4940-b12a-e109b743366b": "VIP",
+    "427a6128-1832-4104-9199-c0c7d785e28b": "VIP",
+    "78835708-aa0e-4dd8-b7c7-742de7fce64b": "VIP",
+    "97aa4815-ac52-41d8-9369-4dc9364c3008": "VIP",
+    "11fd0e34-93a3-4438-8c7e-0753d7632bcc": "VIP",
+    "12a63b51-9d9d-4916-8308-e987f29b3b2a": "VIP",
+    "546f2b36-4329-4ef2-9577-d3f51f0cdbea": "VIP",
+    "54d1ee5b-af72-4253-8b90-ce1ea5cdb11f": "VIP",
+    "e8de1496-7fe6-48df-9aa7-f8c00eef5045": "VIP",
+    "15e80d84-e333-4bca-b7c9-d4d50c59230b": "VIP",
+    "57f25af7-8997-4de1-8b67-7efc4b3c05d0": "VIP",
+    "8ba3110e-9036-4680-a948-48bee3d0aaf9": "VIP",
+    "4193b2ef-0649-489f-a6b8-6ff6a636c617": "VIP",
+    "674a3c6c-420d-4a7d-8d9d-da7df6b3cd64": "VIP",
+    "5a0d082c-f992-42a3-a89b-6f9c1eb784f0": "VIP",
+    "72d406f8-b982-47b5-b8a2-767b575b263f": "VIP",
+    "4efddc79-14a3-44fe-af33-416e1cedd8e5": "VIP",
+    "9ead6781-3ebe-44ba-90b7-b22bb5321e0c": "VIP",
+    "46e4145a-6283-4e79-a496-948fd1021b62": "VIP",
+    "fb921216-1e03-479a-93eb-0dbdc616424a": "VIP",
+    "96cb4ce8-ea57-4263-b6de-5329ddcfb7a6": "VIP",
+    "760b88e0-77fd-4776-a8e6-1d1fbcbbca98": "VIP",
+    "8f22d938-4d06-4750-9500-224cd474c335": "VIP",
+    "6fec5a94-1708-45a9-ba9c-4732fe6e5433": "VIP",
+    "f597c1a5-98f9-4db2-ac81-ddb73bf6bb00": "VIP",
+    "c59c272c-62c9-479f-99fa-0daf1ebd49b4": "VIP",
+    "a3305ab7-d306-42fc-a539-3a89c9e5427a": "VIP",
+    "310b689b-e60e-4651-9887-20eea4f5e13b": "VIP",
+    "3d0941cf-a327-49b7-93b7-7c08fb151cd1": "VIP",
+    "8980ae9b-45db-4893-ad8a-681588f80cb2": "VIP",
+    "fef94406-869d-4cb0-a3f9-c033198e377d": "VIP",
+    "3ec66ec9-dba7-48ee-804f-438e034bad03": "VIP",
+    "59f5c338-c242-440a-af0d-0f2c16437176": "VIP",
+    "68c7f076-2508-4760-a541-b3b2e64b30b3": "VIP",
+    "61f327fa-0b9a-4a32-b732-5c31c7c69823": "VIP",
+    "7ab845ed-3cd9-4d11-bca9-9fe01c0adc4a": "VIP",
+    "0e2bb81e-f8d4-4367-83e1-7a78bcf17aca": "VIP",
+    "d6a169f3-3fc6-4713-8d7e-fe6481f9aafc": "VIP",
+    "ee12e80e-73da-4804-bedc-932b09caec15": "VIP",
+    "3c8a0ff0-c164-4037-a1c7-ad2e86279e08": "VIP",
+    "bca64939-c61a-4faa-87be-c7b61b9e4a98": "VIP",
+    "a614c83f-298b-48dd-92ce-e7a2db984446": "VIP",
+    "0c41be97-669f-405c-8343-dab57cdc1e32": "VIP",
+    "dfb222f7-8c09-4823-a157-4e6775bb9c0e": "VIP",
+    "b6ff71f9-2626-4ee7-b33e-8c312770e820": "VIP",
+    "8ed0254f-8ba4-410d-91fb-0a153a3fffcc": "VIP",
+    "08e68305-ef6f-4fca-82e1-104d62f02e9e": "VIP",
+    "5a3973f4-fa0f-4eec-ab51-89f0b8336fe3": "VIP",
+    "28654013-ccf7-4322-806a-1896be8a54a8": "VIP",
+    "bb5b5af5-b2cd-490d-92e2-166b28be41b4": "VIP",
+    "a2ee3dc4-45b3-4d83-b67d-07875923f766": "VIP",
+    "2e883d76-cb62-4561-ba79-71db2e17ab1e": "VIP",
+    "28b9e87b-f7e1-4f99-aade-bf96a6363ebe": "VIP",
+    "c35044df-577e-4680-a179-91475a847ef5": "VIP",
+    "c8faba55-bf7e-4ad7-8fcb-4b95e1483a33": "VIP",
+    "9f4d58db-0cb1-412e-a7a4-4a075c1347ba": "VIP",
+    "11a5e5c7-bf03-4dd7-bc0e-131e9e41e85b": "VIP",
+    "176d7f4a-14b7-4fa2-a837-58234d92f360": "VIP",
+    "a9026425-91b5-4ea8-9719-bfb5903f6c45": "VIP",
+    "5e621de6-5823-4440-8cc0-b851d6c94f9f": "VIP",
+    "9c50d650-6080-41b7-988e-256c9cb6884f": "VIP",
+    "cb5a7845-616a-4b33-b161-97f151b5b2e1": "VIP",
+    "afd11613-ccec-4bb9-98f6-76d73a335b22": "VIP",
+    "dc20348b-fec0-4a21-99f1-3af22b9cfbc6": "VIP",
+    "fef2383c-36bd-4ac4-b78e-42a9a4cfdbf5": "VIP",
+    "53d29865-b36d-4922-980c-ef6f4e3d9d1b": "VIP",
+    "6dbce497-dcea-4ef5-892c-ef5e675aa964": "VIP",
+    "97ffd3cb-5c85-4757-9ba6-00bde844a421": "VIP",
+    "7eb34437-51eb-47eb-99b3-20ac388e16e4": "VIP",
+    "d3b6cc01-daec-4367-9700-934fb84c02a3": "VIP",
+    "b47e969c-186a-4d29-a1d3-d1963656ae19": "VIP",
+    "85d0d633-de86-4df9-8734-163c5f9af72e": "VIP",
+    "a6ebdc1f-77c5-4cef-bfd2-9640d2fb3629": "VIP",
+    "d40a112e-2bce-4b87-91d8-da57db9e214c": "VIP",
+    "02a9cb75-376d-40e7-b8c3-e2348cb783dd": "VIP",
+    "9d60cf72-2d95-483f-9e38-f883ba497bdc": "VIP",
+    "88927622-eb24-44a7-9b8f-68099bb204be": "VIP",
+    "8578f4d2-c1de-42e0-bb12-399bd86cfa04": "VIP",
+    "6e681ede-1c15-40d4-a3de-8519944250d7": "VIP",
+    "15ebe6ff-7c9f-4deb-95fe-46fd4093823f": "VIP"
+  },
+  "supportAdmins": {},
+  "adminActivityLogs": [
+    {
+      "id": "act_1795858580963_6mjkg",
+      "action": "login",
+      "label": "Kirish",
+      "userId": "c0431906-8504-437d-9293-bfcc8e0021a5",
+      "name": "Azizbek Turg'unboyev",
+      "email": "turgunboevsss@gmail.com",
+      "adminType": "primary",
+      "roleLabel": "Asosiy Admin",
+      "ip": "127.0.0.1",
+      "timestamp": "2026-11-28T09:36:20.963Z"
+    },
+    {
+      "id": "act_1795858523040_6ffn4",
+      "action": "login",
+      "label": "Kirish",
+      "userId": "c0431906-8504-437d-9293-bfcc8e0021a5",
+      "name": "Azizbek Turg'unboyev",
+      "email": "turgunboevsss@gmail.com",
+      "adminType": "primary",
+      "roleLabel": "Asosiy Admin",
+      "ip": "127.0.0.1",
+      "timestamp": "2026-11-28T09:35:23.040Z"
+    },
+    {
+      "id": "act_1794676968804_bt9aw",
+      "action": "login",
+      "label": "Kirish",
+      "userId": "c0431906-8504-437d-9293-bfcc8e0021a5",
+      "name": "Azizbek Turg'unboyev",
+      "email": "turgunboevsss@gmail.com",
+      "adminType": "primary",
+      "roleLabel": "Asosiy Admin",
+      "ip": "::1",
+      "timestamp": "2026-11-14T17:22:48.804Z"
+    },
+    {
+      "id": "act_1794676954988_an9x1",
+      "action": "login",
+      "label": "Kirish",
+      "userId": "fa6bd95b-2a1a-4276-b31e-86db92b8e0b3",
+      "name": "Musurmon Qahharov",
+      "email": "musurmonqahharov747@gmail.com",
+      "adminType": "primary",
+      "roleLabel": "Asosiy Admin",
+      "ip": "::1",
+      "timestamp": "2026-11-14T17:22:34.988Z"
+    },
+    {
+      "id": "act_1794643215030_w3lxt",
+      "action": "login",
+      "label": "Kirish",
+      "userId": "c0431906-8504-437d-9293-bfcc8e0021a5",
+      "name": "Azizbek Turg'unboyev",
+      "email": "turgunboevsss@gmail.com",
+      "adminType": "primary",
+      "roleLabel": "Asosiy Admin",
+      "ip": "::1",
+      "timestamp": "2026-11-14T08:00:15.030Z"
+    },
+    {
+      "id": "act_1794643210354_ujdar",
+      "action": "logout",
+      "label": "Chiqish",
+      "userId": "65cc421c-bd27-4494-8393-eb1d6ca5d765",
+      "name": "Malika Toxirova",
+      "email": "malikatoxirova31@gmail.com",
+      "adminType": "support",
+      "roleLabel": "Yordamchi Admin",
+      "ip": "::1",
+      "timestamp": "2026-11-14T08:00:10.354Z"
+    },
+    {
+      "id": "act_1794643023958_3qadz",
+      "action": "login",
+      "label": "Kirish",
+      "userId": "fa6bd95b-2a1a-4276-b31e-86db92b8e0b3",
+      "name": "Musurmon Qahharov",
+      "email": "musurmonqahharov747@gmail.com",
+      "adminType": "primary",
+      "roleLabel": "Asosiy Admin",
+      "ip": "::1",
+      "timestamp": "2026-11-14T07:57:03.958Z"
+    },
+    {
+      "id": "act_1794643021355_3yazm",
+      "action": "login",
+      "label": "Kirish",
+      "userId": "c0431906-8504-437d-9293-bfcc8e0021a5",
+      "name": "Azizbek Turg'unboyev",
+      "email": "turgunboevsss@gmail.com",
+      "adminType": "primary",
+      "roleLabel": "Asosiy Admin",
+      "ip": "::1",
+      "timestamp": "2026-11-14T07:57:01.355Z"
+    },
+    {
+      "id": "act_1794642795101_iffs0",
+      "action": "login",
+      "label": "Kirish",
+      "userId": "65cc421c-bd27-4494-8393-eb1d6ca5d765",
+      "name": "Malika Toxirova",
+      "email": "malikatoxirova31@gmail.com",
+      "adminType": "support",
+      "roleLabel": "Yordamchi Admin",
+      "ip": "::1",
+      "timestamp": "2026-11-14T07:53:15.101Z"
+    },
+    {
+      "id": "act_1794642666277_j5y1u",
+      "action": "login",
+      "label": "Kirish",
+      "userId": "1325800a-ad4c-4d45-a301-411ca53b489b",
+      "name": "Asosiy Admin",
+      "email": "admin@mathscore.uz",
+      "adminType": "support",
+      "roleLabel": "Yordamchi Admin",
+      "ip": "::1",
+      "timestamp": "2026-11-14T07:51:06.277Z"
+    },
+    {
+      "id": "act_1794642659309_98lbm",
+      "action": "login",
+      "label": "Kirish",
+      "userId": "65cc421c-bd27-4494-8393-eb1d6ca5d765",
+      "name": "Malika Toxirova",
+      "email": "malikatoxirova31@gmail.com",
+      "adminType": "support",
+      "roleLabel": "Yordamchi Admin",
+      "ip": "::1",
+      "timestamp": "2026-11-14T07:50:59.309Z"
+    },
+    {
+      "id": "act_1794430896691_fhw9a",
+      "action": "login",
+      "label": "Kirish",
+      "userId": "c2e7fe13-147b-4b1e-94da-19d6c5e11039",
+      "name": "Azizbek Turg`unboyev",
+      "email": "turgunboevsss@gmail.com",
+      "adminType": "primary",
+      "roleLabel": "Asosiy Admin",
+      "ip": "::1",
+      "timestamp": "2026-11-11T21:01:36.691Z"
+    },
+    {
+      "id": "act_1794430894029_ga4s7",
+      "action": "logout",
+      "label": "Chiqish",
+      "userId": "c2e7fe13-147b-4b1e-94da-19d6c5e11039",
+      "name": "Azizbek Turg`unboyev",
+      "email": "turgunboevsss@gmail.com",
+      "adminType": "primary",
+      "roleLabel": "Asosiy Admin",
+      "ip": "::1",
+      "timestamp": "2026-11-11T21:01:34.029Z"
+    },
+    {
+      "id": "act_1794429985727_bhamf",
+      "action": "login",
+      "label": "Kirish",
+      "userId": "c2e7fe13-147b-4b1e-94da-19d6c5e11039",
+      "name": "Azizbek Turg`unboyev",
+      "email": "turgunboevsss@gmail.com",
+      "adminType": "primary",
+      "roleLabel": "Asosiy Admin",
+      "ip": "::1",
+      "timestamp": "2026-11-11T20:46:25.727Z"
+    },
+    {
+      "id": "act_1794426610772_scc87",
+      "action": "login",
+      "label": "Kirish",
+      "userId": "c2e7fe13-147b-4b1e-94da-19d6c5e11039",
+      "name": "Azizbek Turg`unboyev",
+      "email": "turgunboevsss@gmail.com",
+      "adminType": "primary",
+      "roleLabel": "Asosiy Admin",
+      "ip": "::1",
+      "timestamp": "2026-11-11T19:50:10.772Z"
+    },
+    {
+      "id": "act_1794426575083_uw2tj",
+      "action": "login",
+      "label": "Kirish",
+      "userId": "c2e7fe13-147b-4b1e-94da-19d6c5e11039",
+      "name": "Azizbek Turg`unboyev",
+      "email": "turgunboevsss@gmail.com",
+      "adminType": "primary",
+      "roleLabel": "Asosiy Admin",
+      "ip": "::1",
+      "timestamp": "2026-11-11T19:49:35.083Z"
+    }
+  ],
+  "supportChats": {
+    "61550dee-0bdc-4940-b12a-e109b743366b": {
+      "studentId": "61550dee-0bdc-4940-b12a-e109b743366b",
+      "unreadByAdmin": 0,
+      "unreadByStudent": 0,
+      "updatedAt": "2026-11-12T09:46:22.741Z",
+      "messages": [
+        {
+          "id": "greet_61550dee-0bdc-4940-b12a-e109b743366b",
+          "senderRole": "admin",
+          "senderId": "c2e7fe13-147b-4b1e-94da-19d6c5e11039",
+          "senderName": "Azizbek",
+          "senderAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop",
+          "type": "text",
+          "text": "Assalomu alaykum! Men Azizbekman. Sizga qanday yordam bera olaman?",
+          "audioUrl": null,
+          "duration": null,
+          "createdAt": "2026-11-11T19:24:31.740Z"
+        },
+        {
+          "id": "msg_1794425188810_wz2l",
+          "senderRole": "student",
+          "senderId": "61550dee-0bdc-4940-b12a-e109b743366b",
+          "senderName": "Mirzoxon Muxtorov",
+          "senderAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop",
+          "type": "text",
+          "text": "Hello teacher! here it has a problem that ....",
+          "audioUrl": null,
+          "duration": null,
+          "createdAt": "2026-11-11T19:26:28.810Z"
+        },
+        {
+          "id": "msg_1794425258973_htul",
+          "senderRole": "admin",
+          "senderId": "c2e7fe13-147b-4b1e-94da-19d6c5e11039",
+          "senderName": "Azizbek Turg`unboyev",
+          "senderAvatar": "http://localhost:5000/uploads/9bd7d9c5-1b47-4900-b43b-a59e316b2991",
+          "type": "audio",
+          "text": "",
+          "audioUrl": "http://localhost:5000/uploads/e0c8cf45-bd42-4013-84e3-2a30f6137efd.webm",
+          "duration": "00:08",
+          "createdAt": "2026-11-11T19:27:38.973Z"
+        },
+        {
+          "id": "msg_1794476772868_594n",
+          "senderRole": "student",
+          "senderId": "61550dee-0bdc-4940-b12a-e109b743366b",
+          "senderName": "Mirzoxon Muxtorov",
+          "senderAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop",
+          "type": "text",
+          "text": "Hi?",
+          "audioUrl": null,
+          "duration": null,
+          "createdAt": "2026-11-12T09:46:12.868Z"
+        },
+        {
+          "id": "msg_1794476782741_1r77",
+          "senderRole": "admin",
+          "senderId": "c2e7fe13-147b-4b1e-94da-19d6c5e11039",
+          "senderName": "Azizbek Turg`unboyev",
+          "senderAvatar": "http://localhost:5000/uploads/9bd7d9c5-1b47-4900-b43b-a59e316b2991",
+          "type": "text",
+          "text": "HI",
+          "audioUrl": null,
+          "duration": null,
+          "createdAt": "2026-11-12T09:46:22.741Z"
+        }
+      ]
+    },
+    "c332d7b2-55cd-4c91-9296-764d7ab2fe22": {
+      "studentId": "c332d7b2-55cd-4c91-9296-764d7ab2fe22",
+      "unreadByAdmin": 0,
+      "unreadByStudent": 0,
+      "updatedAt": "2026-11-12T09:46:49.796Z",
+      "messages": [
+        {
+          "id": "greet_c332d7b2-55cd-4c91-9296-764d7ab2fe22",
+          "senderRole": "admin",
+          "senderId": "c2e7fe13-147b-4b1e-94da-19d6c5e11039",
+          "senderName": "Azizbek",
+          "senderAvatar": "http://localhost:5000/uploads/9bd7d9c5-1b47-4900-b43b-a59e316b2991",
+          "type": "text",
+          "text": "Assalomu alaykum! Men Azizbekman. Sizga qanday yordam bera olaman?",
+          "audioUrl": null,
+          "duration": null,
+          "createdAt": "2026-11-11T19:35:23.939Z"
+        },
+        {
+          "id": "msg_1794425957830_fi5k",
+          "senderRole": "student",
+          "senderId": "c332d7b2-55cd-4c91-9296-764d7ab2fe22",
+          "senderName": "Muborak Xonkeldiyeva",
+          "senderAvatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=256&auto=format&fit=crop",
+          "type": "text",
+          "text": "Assalomu alaykum! Meni VIP tarifga o`tkazing. Kartaga to`lov qildim ustoz",
+          "audioUrl": null,
+          "duration": null,
+          "createdAt": "2026-11-11T19:39:17.830Z"
+        },
+        {
+          "id": "msg_1794425972913_k3q6",
+          "senderRole": "admin",
+          "senderId": "c2e7fe13-147b-4b1e-94da-19d6c5e11039",
+          "senderName": "Azizbek Turg`unboyev",
+          "senderAvatar": "http://localhost:5000/uploads/9bd7d9c5-1b47-4900-b43b-a59e316b2991",
+          "type": "text",
+          "text": "xop",
+          "audioUrl": null,
+          "duration": null,
+          "createdAt": "2026-11-11T19:39:32.913Z"
+        },
+        {
+          "id": "msg_1794425977936_zc16",
+          "senderRole": "admin",
+          "senderId": "c2e7fe13-147b-4b1e-94da-19d6c5e11039",
+          "senderName": "Azizbek Turg`unboyev",
+          "senderAvatar": "http://localhost:5000/uploads/9bd7d9c5-1b47-4900-b43b-a59e316b2991",
+          "type": "audio",
+          "text": "",
+          "audioUrl": "http://localhost:5000/uploads/8526c98e-7a53-4bd9-9498-15033a6220da.webm",
+          "duration": "00:03",
+          "createdAt": "2026-11-11T19:39:37.936Z"
+        },
+        {
+          "id": "msg_1794426017358_q1q7",
+          "senderRole": "student",
+          "senderId": "c332d7b2-55cd-4c91-9296-764d7ab2fe22",
+          "senderName": "Muborak Xonkeldiyeva",
+          "senderAvatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=256&auto=format&fit=crop",
+          "type": "text",
+          "text": "✅",
+          "audioUrl": null,
+          "duration": null,
+          "createdAt": "2026-11-11T19:40:17.358Z"
+        },
+        {
+          "id": "msg_1794426051498_4wa3",
+          "senderRole": "admin",
+          "senderId": "c2e7fe13-147b-4b1e-94da-19d6c5e11039",
+          "senderName": "Azizbek Turg`unboyev",
+          "senderAvatar": "http://localhost:5000/uploads/9bd7d9c5-1b47-4900-b43b-a59e316b2991",
+          "type": "text",
+          "text": ":))",
+          "audioUrl": null,
+          "duration": null,
+          "createdAt": "2026-11-11T19:40:51.498Z"
+        },
+        {
+          "id": "msg_1794476746251_1yl9",
+          "senderRole": "student",
+          "senderId": "c332d7b2-55cd-4c91-9296-764d7ab2fe22",
+          "senderName": "Muborak Xonkeldiyeva",
+          "senderAvatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=256&auto=format&fit=crop",
+          "type": "text",
+          "text": "Hello?",
+          "audioUrl": null,
+          "duration": null,
+          "createdAt": "2026-11-12T09:45:46.251Z"
+        },
+        {
+          "id": "msg_1794476762081_a1x4",
+          "senderRole": "admin",
+          "senderId": "c2e7fe13-147b-4b1e-94da-19d6c5e11039",
+          "senderName": "Azizbek Turg`unboyev",
+          "senderAvatar": "http://localhost:5000/uploads/9bd7d9c5-1b47-4900-b43b-a59e316b2991",
+          "type": "text",
+          "text": "hi",
+          "audioUrl": null,
+          "duration": null,
+          "createdAt": "2026-11-12T09:46:02.081Z"
+        },
+        {
+          "id": "msg_1794476809796_p2a8",
+          "senderRole": "student",
+          "senderId": "c332d7b2-55cd-4c91-9296-764d7ab2fe22",
+          "senderName": "Muborak Xonkeldiyeva",
+          "senderAvatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?q=80&w=256&auto=format&fit=crop",
+          "type": "text",
+          "text": ":)",
+          "audioUrl": null,
+          "duration": null,
+          "createdAt": "2026-11-12T09:46:49.796Z"
+        }
+      ]
+    },
+    "a74a014c-3129-4435-8628-5ee6ac844d25": {
+      "studentId": "a74a014c-3129-4435-8628-5ee6ac844d25",
+      "unreadByAdmin": 0,
+      "unreadByStudent": 0,
+      "updatedAt": "2026-11-14T07:59:15.463Z",
+      "messages": [
+        {
+          "id": "greet_a74a014c-3129-4435-8628-5ee6ac844d25",
+          "senderRole": "admin",
+          "senderId": "c0431906-8504-437d-9293-bfcc8e0021a5",
+          "senderName": "Azizbek",
+          "senderAvatar": "",
+          "type": "text",
+          "text": "Assalomu alaykum! Men Azizbekman. Sizga qanday yordam bera olaman?",
+          "audioUrl": null,
+          "duration": null,
+          "createdAt": "2026-11-14T07:59:15.463Z"
+        }
+      ]
+    }
+  },
+  "challengeProgressOverrides": {},
+  "gamificationResetDate": "2026-11-14",
+  "gamificationResetAt": "2026-11-14T08:02:50.988Z",
+  "gamificationResetBy": "turgunboevsss@gmail.com",
+  "liveClassesInitialized": true,
+  "libraryInitialized": true,
+  "defaultCoursesSeeded": true,
+  "courses": [
+    {
+      "id": "3029c72c-07bf-4465-86d5-1b43b82600f2",
+      "title": "IELTS Speaking Masterclass",
+      "category": "Speaking Course",
+      "instructor": "Musurmon Qahharov",
+      "price": "249000",
+      "image": "https://cdn.jsdelivr.net/gh/Kakhkharov/LMS-platform-for-speaking-course@main/image/course_default_cover.jpg",
+      "description": "IELTS Speaking Masterclass bo'yicha to'liq ta'lim dasturi.",
+      "createdAt": "2026-11-15T07:09:35.732Z",
+      "updatedAt": "2026-11-15T13:55:52.124Z",
+      "lessons": []
+    }
+  ]
+}

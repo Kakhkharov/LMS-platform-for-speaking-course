@@ -38,4 +38,12 @@ if (Test-Path "mathscore-admin\public") { Copy-Item "mathscore-admin\public\*" "
 if (Test-Path "mathscore-student\public") { Copy-Item "mathscore-student\public\*" "mathscore-frontend\public\" -Recurse -Force -ErrorAction SilentlyContinue }
 if (Test-Path "mathscore-landing\public") { Copy-Item "mathscore-landing\public\*" "mathscore-frontend\public\" -Recurse -Force -ErrorAction SilentlyContinue }
 
+# Backend va Prisma fayllarini serverless uchun ko'chirish
+if (Test-Path "mathscore-backend") {
+    New-Item -ItemType Directory -Path "mathscore-frontend\server" -Force | Out-Null
+    Copy-Item "mathscore-backend\*.js" "mathscore-frontend\server\" -Force
+    Copy-Item "mathscore-backend\db.json" "mathscore-frontend\server\" -Force -ErrorAction SilentlyContinue
+    Copy-Item "mathscore-backend\prisma" "mathscore-frontend\" -Recurse -Force
+}
+
 Write-Host "✅ Sinxronizatsiya muvaffaqiyatli yakunlandi!" -ForegroundColor Green
