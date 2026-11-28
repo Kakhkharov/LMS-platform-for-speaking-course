@@ -1,12 +1,12 @@
 {
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "/api"
+      "source": "/api/:path*",
+      "destination": "https://marvelous-nourishment-production-c87958d0.up.railway.app/api/:path*"
     },
     {
-      "source": "/uploads/(.*)",
-      "destination": "/api"
+      "source": "/uploads/:path*",
+      "destination": "https://marvelous-nourishment-production-c87958d0.up.railway.app/uploads/:path*"
     },
     {
       "source": "/((?!api|uploads).*)",

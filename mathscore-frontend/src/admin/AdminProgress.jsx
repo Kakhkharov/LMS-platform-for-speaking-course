@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import * as XLSX from 'xlsx';
 
 const API_BASE =
-  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL && !String(import.meta.env.VITE_API_URL).includes('railway.app'))
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL !== undefined && import.meta.env?.VITE_API_URL !== '')
     ? import.meta.env.VITE_API_URL
     : ((typeof window !== 'undefined' &&
         (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&

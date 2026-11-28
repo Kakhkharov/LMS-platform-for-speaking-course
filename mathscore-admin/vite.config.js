@@ -3,14 +3,12 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 // https://vite.dev/config/
-const rawApiUrl = process.env.VITE_API_URL || '';
-const cleanApiUrl = (rawApiUrl && !rawApiUrl.includes('railway.app')) ? rawApiUrl : '';
-
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   define: {
-    'import.meta.env.VITE_API_URL': JSON.stringify(cleanApiUrl),
-    'process.env.VITE_API_URL': JSON.stringify(cleanApiUrl)
+    'import.meta.env.VITE_API_URL': JSON.stringify(
+      process.env.VITE_API_URL || 'https://marvelous-nourishment-production-c87958d0.up.railway.app'
+    )
   },
   server: {
     port: 5175
