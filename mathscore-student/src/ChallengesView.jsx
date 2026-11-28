@@ -2,26 +2,21 @@ import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 const API_BASE =
-  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL)
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL !== undefined && import.meta.env?.VITE_API_URL !== '')
     ? import.meta.env.VITE_API_URL
     : ((typeof window !== 'undefined' &&
         (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
         ['5173', '5174', '5175'].includes(window.location.port))
         ? 'http://localhost:5000'
-        : 'https://marvelous-nourishment-production-c87958d0.up.railway.app');
+        : '');
 
 const resolveChallengeImageUrl = (url) => {
   if (!url) return '';
   let str = String(url).trim();
-  if (str.includes('localhost:5000') || str.includes('127.0.0.1:5000')) {
-    const idx = str.indexOf('/uploads/');
-    if (idx !== -1) {
-      str = str.substring(idx);
-    }
-  }
-  if (str.startsWith('/uploads/') || str.startsWith('uploads/')) {
-    const cleanPath = str.startsWith('/') ? str : `/${str}`;
-    return API_BASE ? `${API_BASE}${cleanPath}` : cleanPath;
+  const idx = str.indexOf('/uploads/');
+  if (idx !== -1) {
+    const rel = str.substring(idx);
+    return API_BASE ? `${API_BASE}${rel}` : rel;
   }
   return str;
 };

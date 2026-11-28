@@ -1,20 +1,26 @@
 {
   "version": 2,
-  "buildCommand": "cd mathscore-frontend && npm install && npm run build",
+  "buildCommand": "cd mathscore-backend && npx prisma generate && cd ../mathscore-frontend && npm install && npm run build",
   "outputDirectory": "mathscore-frontend/dist",
+  "functions": {
+    "api/*.js": {
+      "memory": 1024,
+      "maxDuration": 60
+    }
+  },
   "build": {
     "env": {
-      "VITE_API_URL": "https://marvelous-nourishment-production-c87958d0.up.railway.app"
+      "VITE_API_URL": ""
     }
   },
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://marvelous-nourishment-production-c87958d0.up.railway.app/api/:path*"
+      "destination": "/api/index.js"
     },
     {
       "source": "/uploads/:path*",
-      "destination": "https://marvelous-nourishment-production-c87958d0.up.railway.app/uploads/:path*"
+      "destination": "/api/index.js"
     },
     {
       "source": "/((?!api|uploads).*)",

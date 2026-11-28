@@ -1,11 +1,11 @@
 const API_BASE =
-  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL)
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL !== undefined && import.meta.env?.VITE_API_URL !== '')
     ? import.meta.env.VITE_API_URL
     : ((typeof window !== 'undefined' &&
         (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
         ['5173', '5174', '5175'].includes(window.location.port))
         ? 'http://localhost:5000'
-        : 'https://marvelous-nourishment-production-c87958d0.up.railway.app');
+        : '');
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Cropper from 'react-easy-crop';
 import { getCroppedImg } from './cropImage';
@@ -151,12 +151,15 @@ function App() {
 
   const getAuthMediaUrl = (url) => {
     if (!url) return '';
+    let finalUrl = url;
     if (url.includes('/uploads/')) {
+      finalUrl = url.substring(url.indexOf('/uploads/'));
+      if (API_BASE) finalUrl = `${API_BASE}${finalUrl}`;
       const token = localStorage.getItem('admin_token');
-      const separator = url.includes('?') ? '&' : '?';
-      return `${url}${separator}token=${token}`;
+      const separator = finalUrl.includes('?') ? '&' : '?';
+      return `${finalUrl}${separator}token=${token}`;
     }
-    return url;
+    return finalUrl;
   };
   const getInitialsAvatar = (fullName = 'User') => {
     const parts = String(fullName || 'U').trim().split(/\s+/);

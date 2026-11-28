@@ -1,11 +1,11 @@
 const API_BASE =
-  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL)
+  (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL !== undefined && import.meta.env?.VITE_API_URL !== '')
     ? import.meta.env.VITE_API_URL
     : ((typeof window !== 'undefined' &&
         (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') &&
         ['5173', '5174', '5175'].includes(window.location.port))
         ? 'http://localhost:5000'
-        : 'https://marvelous-nourishment-production-c87958d0.up.railway.app');
+        : '');
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
@@ -3246,8 +3246,9 @@ export default function App() {
   const getVideoSrc = (url) => {
     if (!url) return '';
     let finalUrl = url;
-    if (url.startsWith('/uploads/')) {
-      finalUrl = `${API_BASE}${url}`;
+    if (url.includes('/uploads/')) {
+      finalUrl = url.substring(url.indexOf('/uploads/'));
+      if (API_BASE) finalUrl = `${API_BASE}${finalUrl}`;
     }
     if (finalUrl.includes('/uploads/')) {
       const token = localStorage.getItem('student_token');

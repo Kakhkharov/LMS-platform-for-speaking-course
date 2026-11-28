@@ -8,9 +8,9 @@
     "start": "node server.js",
     "dev": "nodemon server.js",
     "build": "prisma generate",
-    "migrate": "prisma db push",
-    "prebuild": "prisma generate && prisma db push",
-    "railway:deploy": "prisma generate && prisma db push"
+    "migrate": "prisma generate",
+    "prebuild": "prisma generate",
+    "railway:deploy": "prisma generate"
   },
   "dependencies": {
     "@prisma/client": "^5.22.0",
