@@ -39,6 +39,7 @@ const { v4: uuidv4 } = require('uuid');
 const { transporter, sendStudentCredentials, sendCourseAssignedNotification, sendPasswordReset, sendPasswordChangeNotification } = require('./mailer');
 
 const db = require('./db');
+const s3 = require('./storage');
 const { gradeShortAnswerQuestion } = require('./geminiGrader');
 const {
   JWT_SECRET,
@@ -52,6 +53,13 @@ const {
 
 const app = express();
 app.set('trust proxy', 1);
+
+// Requests wait until the S3 data store is loaded (only matters for the first moments after start).
+app.use((req, res, next) => {
+  landingStoreReady.then(() => next(), (err) => {
+    res.status(503).json({ error: "Ma'lumotlar ombori (S3) bilan bog'lanib bo'lmadi.", details: err.message });
+  });
+});
 
 // Normalize URL for Vercel Serverless Function rewrites
 app.use((req, res, next) => {
@@ -115,7 +123,11 @@ app.use(express.static(path.join(__dirname, 'public')));
 const localUploadDir = path.join(__dirname, 'uploads');
 const tmpUploadDir = path.join(os.tmpdir(), 'mathscore-uploads');
 let uploadDir = localUploadDir;
-try {
+if (s3.enabled) {
+  // S3 mode: multer only writes a short-lived temp copy here; pushUploadsToS3 moves it to S3 and deletes it.
+  uploadDir = tmpUploadDir;
+  try { fs.mkdirSync(uploadDir, { recursive: true }); } catch (e) {}
+} else try {
   if (!fs.existsSync(localUploadDir)) {
     fs.mkdirSync(localUploadDir, { recursive: true });
   }
@@ -158,7 +170,7 @@ app.use('/uploads', (req, res, next) => {
     if (err) return res.status(403).json({ error: 'Ruxsat etilmagan token.' });
     next();
   });
-}, serveStaticUpload);
+}, s3.serveUploadFromS3(), serveStaticUpload); // S3 first; old files still on the local disk keep working as a fallback
 
 // Multer Storage Configuration
 const storage = multer.diskStorage({
@@ -177,10 +189,16 @@ const storage = multer.diskStorage({
     cb(null, uuidv4() + ext);
   }
 });
-const upload = multer({ 
+const multerUpload = multer({
   storage,
   limits: { fileSize: 500 * 1024 * 1024 } // 500MB limit for videos
 });
+// Every route gets multer + an S3 push step (no-op when S3 is not configured).
+const upload = {
+  single: (name) => [multerUpload.single(name), s3.pushUploadsToS3],
+  fields: (fields) => [multerUpload.fields(fields), s3.pushUploadsToS3],
+  array: (name, max) => [multerUpload.array(name, max), s3.pushUploadsToS3]
+};
 
 app.get('/api', (req, res) => res.json({ status: 'ok', service: 'Practise LMS API' }));
 app.get('/api/health', (req, res) => res.json({ status: 'ok', time: new Date().toISOString() }));
@@ -3235,7 +3253,83 @@ const defaultLandingData = {
   ]
 };
 
+// ---- S3-backed JSON store ----
+// In S3 mode the data lives in the bucket (db/db.json). It is loaded once at startup
+// into memory; every readLandingDB() returns a private copy (same semantics as reading
+// the file), and every writeLandingDB() updates memory and is persisted to S3 in order.
+// Nothing is written to the server's disk.
+let landingCache = null;          // parsed object (source of truth while running)
+let landingCacheJson = null;      // last JSON written to memory
+let landingPersistedJson = null;  // last JSON confirmed in S3
+let landingPersistPromise = null;
+let landingLastBackupAt = 0;
+const LANDING_BACKUP_INTERVAL_MS = 6 * 60 * 60 * 1000;
+
+async function persistLandingToS3() {
+  // Serialize writes and always send the newest state; retries until it succeeds.
+  while (landingCacheJson !== landingPersistedJson) {
+    const json = landingCacheJson;
+    try {
+      await s3.writeDbJson(json);
+      landingPersistedJson = json;
+      if (Date.now() - landingLastBackupAt > LANDING_BACKUP_INTERVAL_MS) {
+        landingLastBackupAt = Date.now();
+        s3.backupDbJson(json, 'auto').catch((e) => console.error('[S3] backup failed', e.message));
+      }
+    } catch (err) {
+      console.error('[S3] db.json saqlanmadi, qayta urinilmoqda:', err.message);
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+  }
+}
+function scheduleLandingPersist() {
+  if (landingPersistPromise) return landingPersistPromise;
+  landingPersistPromise = persistLandingToS3().finally(() => {
+    landingPersistPromise = null;
+    if (landingCacheJson !== landingPersistedJson) scheduleLandingPersist();
+  });
+  return landingPersistPromise;
+}
+
+async function initLandingStore() {
+  if (!s3.enabled) {
+    console.log('[storage] S3 sozlanmagan -> lokal disk ishlatiladi (faqat development uchun).');
+    return;
+  }
+  const data = await s3.readDbJson();
+  if (data) {
+    landingCache = data;
+  } else if (String(process.env.S3_DB_SEED_FROM_LOCAL || '').toLowerCase() === 'true' && fs.existsSync(LANDING_DB_FILE)) {
+    // One-time migration: the server's current db.json becomes the S3 copy.
+    landingCache = JSON.parse(fs.readFileSync(LANDING_DB_FILE, 'utf8'));
+    const json = JSON.stringify(landingCache, null, 2);
+    await s3.writeDbJson(json);
+    await s3.backupDbJson(json, 'initial-seed');
+    console.log(`[storage] Serverdagi db.json S3 ga ko'chirildi (${json.length} bayt).`);
+  } else {
+    throw new Error(
+      `S3 da ${s3.DB_KEY} topilmadi. Ma'lumot yo'qolmasligi uchun server to'xtatildi. ` +
+      `Avval scripts/migrate-to-s3.js ni ishga tushiring yoki S3_DB_SEED_FROM_LOCAL=true qo'ying.`
+    );
+  }
+  landingCacheJson = JSON.stringify(landingCache, null, 2);
+  landingPersistedJson = landingCacheJson;
+  landingLastBackupAt = Date.now();
+  s3.backupDbJson(landingCacheJson, 'startup').catch((e) => console.error('[S3] backup failed', e.message));
+  console.log(`[storage] db.json S3 dan yuklandi: s3://${s3.config.bucket}/${s3.DB_KEY}`);
+}
+const landingStoreReady = initLandingStore();
+
+async function flushLandingStore() {
+  if (!s3.enabled) return;
+  await scheduleLandingPersist();
+}
+
 function readLandingDB() {
+  if (s3.enabled) {
+    if (!landingCache) throw new Error("Ma'lumotlar ombori hali yuklanmagan");
+    return JSON.parse(landingCacheJson);
+  }
   if (fs.existsSync(LANDING_DB_FILE)) {
     try {
       return JSON.parse(fs.readFileSync(LANDING_DB_FILE, 'utf8'));
@@ -3256,6 +3350,13 @@ function readLandingDB() {
 
 function writeLandingDB(data) {
   const json = JSON.stringify(data, null, 2);
+  if (s3.enabled) {
+    if (json === landingCacheJson) return;
+    landingCache = data;
+    landingCacheJson = json;
+    scheduleLandingPersist();
+    return;
+  }
   try {
     fs.writeFileSync(LANDING_DB_FILE, json);
   } catch (err) {}
@@ -6603,7 +6704,31 @@ app.use((err, req, res, next) => {
   });
 });
 
+// Never crash on an unhandled rejection of the startup promise; startup below decides what to do.
+landingStoreReady.catch(() => {});
+
+// Railway sends SIGTERM before replacing the container: make sure the last writes reach S3.
+let shuttingDown = false;
+async function gracefulShutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`[storage] ${signal}: oxirgi o'zgarishlar S3 ga yozilmoqda...`);
+  try {
+    await Promise.race([flushLandingStore(), new Promise((r) => setTimeout(r, 15000))]);
+  } catch (e) {}
+  process.exit(0);
+}
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+
 if (!process.env.VERCEL && require.main === module) {
+  landingStoreReady.then(startHttpServer, (err) => {
+    console.error('[storage] ISHGA TUSHMADI:', err.message);
+    process.exit(1);
+  });
+}
+
+function startHttpServer() {
   app.listen(PORT, () => {
     console.log(`==================================================`);
     console.log(`🔒 MathScore SECURE BACKEND RUNNING ON PORT: ${PORT}`);

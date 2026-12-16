@@ -37,3 +37,6 @@ mathscore-backend/target_students_to_resend.json
 mathscore-backend/resend_execution_results.json
 
 
+
+# Railway backups (student data, never commit)
+backup-railway-*/
