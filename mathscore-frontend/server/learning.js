@@ -12,6 +12,7 @@
 const fs = require('fs');
 const crypto = require('crypto');
 const path = require('path');
+const tools = require('./learning-content-tools');
 
 const CONTENT_DIR = path.join(__dirname, 'content');
 const LOCAL_DATA_DIR = path.join(__dirname, 'data');
@@ -42,7 +43,22 @@ const readJsonIfExists = (file, fallback) => {
 
 // Bump when new seed content ships: on startup the stored content gets the missing
 // seed items added once (admin edits, approvals and deletions of existing items are kept).
-const SEED_VERSION = 2;
+// v3: IELTS gets derived fields (emoji, clusters, gaps, distractors, idea→question links) and
+// no longer has an approval step (automatic validation replaces it).
+const SEED_VERSION = 3;
+const loadEnrich = () => readJsonIfExists(path.join(CONTENT_DIR, 'phase3', 'enrich.json'), {});
+// IELTS content is published without a human approval step
+function publishAllIelts(ielts) {
+  (ielts.topics || []).forEach((t) => {
+    t.reviewed = true;
+    (t.vocab || []).forEach((v) => { v.reviewed = true; });
+    if (t.article) t.article.reviewed = true;
+  });
+  Object.values(ielts.categories || {}).forEach((c) => {
+    (c.vocab || []).forEach((v) => { v.reviewed = true; });
+    (c.tfng || []).forEach((v) => { v.reviewed = true; });
+  });
+}
 
 // Adds topics / vocab / TFNG / articles that exist in the seed but not in the store.
 function mergeSeed(doc, seed) {
@@ -111,12 +127,15 @@ function buildSeed() {
     const src = (extra.part2Categories || {})[c.id] || {};
     categories[c.id] = { ...c, vocab: src.vocab || [], tfng: src.tfng || [] };
   });
+  const ielts = { topics: ieltsTopics, categories };
+  tools.enrichIelts(ielts, loadEnrich());
+  publishAllIelts(ielts);
   return {
     version: 1,
     seedVersion: SEED_VERSION,
     updatedAt: new Date().toISOString(),
     grammar: { tracks: GRAMMAR_TRACKS, levels: GRAMMAR_LEVELS, hiddenLevels: ['C2'], topics: grammarTopics },
-    ielts: { topics: ieltsTopics, categories }
+    ielts
   };
 }
 
@@ -213,19 +232,16 @@ function publicGrammar(g) {
   return { tracks: g.tracks || GRAMMAR_TRACKS, levels: g.levels || GRAMMAR_LEVELS, hiddenLevels: g.hiddenLevels || ['C2'], topics };
 }
 
+// IELTS: no approval step (content is checked automatically before it is stored)
 function publicIelts(data) {
-  const topics = (data.topics || []).filter((t) => isPublished(t) && t.reviewed !== false).map((t) => {
+  const topics = (data.topics || []).filter((t) => isPublished(t)).map((t) => {
     const out = { ...t };
     delete out.needsReview;
-    if (Array.isArray(t.vocab)) out.vocab = onlyReviewed(t.vocab);
-    if (t.article) {
-      if (t.article.reviewed === false) delete out.article;
-    }
     return out;
   });
   const categories = {};
   Object.entries(data.categories || {}).forEach(([id, c]) => {
-    categories[id] = { ...c, vocab: onlyReviewed(c.vocab), tfng: onlyReviewed(c.tfng) };
+    categories[id] = { ...c, vocab: c.vocab || [], tfng: c.tfng || [] };
   });
   return { topics, categories };
 }
@@ -346,10 +362,13 @@ module.exports = function registerLearningRoutes(app, { authenticateToken, requi
   const contentStore = createDocStore(s3, 'learning-content', buildSeed, (doc) => {
     if ((Number(doc.seedVersion) || 1) >= SEED_VERSION) return false;
     const added = mergeSeed(doc, buildSeed());
+    const enriched = tools.enrichIelts(doc.ielts, loadEnrich());
+    publishAllIelts(doc.ielts);
+    console.log(`[learning] seed v${SEED_VERSION}: ${enriched} ta maydon to'ldirildi`);
     doc.seedVersion = SEED_VERSION;
     doc.version = (Number(doc.version) || 0) + 1;
     doc.updatedAt = new Date().toISOString();
-    console.log(`[learning] seed v${SEED_VERSION}: ${added} ta yangi element qo'shildi (tekshirilmagan holatda)`);
+    console.log(`[learning] seed v${SEED_VERSION}: ${added} ta yangi element qo'shildi`);
     return true;
   });
   const progressStore = createDocStore(s3, 'learning-progress', () => ({ users: {} }));
@@ -363,6 +382,19 @@ module.exports = function registerLearningRoutes(app, { authenticateToken, requi
     return true;
   };
   const publicCache = new Map();
+  // Automatic quality gate for IELTS writes: derived fields are (re)generated, then every item is
+  // validated. Item-level errors block the write; count rules (e.g. 32 words) are only warnings.
+  const COUNT_TYPES = ['category', 'topic'];
+  function gateIelts(ielts) {
+    tools.enrichIelts(ielts, loadEnrich());
+    Object.values(ielts.categories || {}).forEach((c) => {
+      c.vocab = (c.vocab || []).map((v) => (tools.validateVocabItem(v, c.id, c.vocab).length ? tools.autoRepairVocab(v, c.vocab) : v));
+    });
+    publishAllIelts(ielts);
+    const { errors } = tools.validateIelts(ielts);
+    return { blocking: errors.filter((e) => !COUNT_TYPES.includes(e.type)), warnings: errors.filter((e) => COUNT_TYPES.includes(e.type)) };
+  }
+  const cloneIelts = (doc) => JSON.parse(JSON.stringify(doc.ielts || { topics: [], categories: {} }));
   const touch = (doc) => { doc.version = (Number(doc.version) || 0) + 1; doc.updatedAt = new Date().toISOString(); };
 
   // ---- student: content ----
@@ -433,8 +465,9 @@ module.exports = function registerLearningRoutes(app, { authenticateToken, requi
   // ---- admin ----
   const admin = [authenticateToken, requireRole('admin')];
 
-  app.get('/api/admin/learning/:module', ...admin, async (req, res) => {
-    if (!guardModule(req, res)) return;
+  app.get('/api/admin/learning/:module', ...admin, async (req, res, next) => {
+    // /api/admin/learning/reports is registered later
+    if (!MODULES.includes(req.params.module)) return next();
     const doc = await contentStore.load();
     res.json({ version: doc.version, updatedAt: doc.updatedAt, ...(doc[req.params.module] || {}) });
   });
@@ -447,6 +480,16 @@ module.exports = function registerLearningRoutes(app, { authenticateToken, requi
     const topic = req.body || {};
     if (!topic.id || !topic.title) return res.status(400).json({ error: 'id va title majburiy' });
     if (findTopic(doc, req.params.module, topic.id) !== -1) return res.status(409).json({ error: 'Bu id band' });
+    if (req.params.module === 'ielts') {
+      const draft = cloneIelts(doc);
+      draft.topics.push(topic);
+      const g = gateIelts(draft);
+      if (g.blocking.length) return res.status(422).json({ error: "Avtomatik tekshiruvdan o'tmadi", errors: g.blocking });
+      doc.ielts = draft;
+      touch(doc);
+      contentStore.schedule(200);
+      return res.json({ success: true, topic: draft.topics[draft.topics.length - 1], warnings: g.warnings });
+    }
     doc[req.params.module].topics.push(topic);
     touch(doc);
     contentStore.schedule(200);
@@ -459,6 +502,18 @@ module.exports = function registerLearningRoutes(app, { authenticateToken, requi
     const idx = findTopic(doc, req.params.module, req.params.id);
     if (idx === -1) return res.status(404).json({ error: 'Mavzu topilmadi' });
     const topic = { ...(req.body || {}), id: doc[req.params.module].topics[idx].id };
+    if (req.params.module === 'ielts') {
+      const draft = cloneIelts(doc);
+      draft.topics[idx] = topic;
+      const g = gateIelts(draft);
+      if (g.blocking.length) return res.status(422).json({ error: "Avtomatik tekshiruvdan o'tmadi", errors: g.blocking });
+      doc.ielts = draft;
+      touch(doc);
+      contentStore.schedule(200);
+      if (topic.part === 3) await resolveReportsFor('article', topic.id, 'Tahrirlandi');
+      for (const v of topic.vocab || []) await resolveReportsFor('phrase', v.id, 'Tahrirlandi');
+      return res.json({ success: true, topic: draft.topics[idx], warnings: g.warnings });
+    }
     doc[req.params.module].topics[idx] = topic;
     touch(doc);
     contentStore.schedule(200);
@@ -502,8 +557,15 @@ module.exports = function registerLearningRoutes(app, { authenticateToken, requi
     const cat = doc.ielts.categories[req.params.cat];
     if (!cat) return res.status(404).json({ error: 'Kategoriya topilmadi' });
     const { vocab, tfng, title, icon } = req.body || {};
-    if (Array.isArray(vocab)) cat.vocab = vocab;
-    if (Array.isArray(tfng)) cat.tfng = tfng;
+    const draft = cloneIelts(doc);
+    const dc = draft.categories[req.params.cat];
+    if (Array.isArray(vocab)) dc.vocab = vocab;
+    if (Array.isArray(tfng)) dc.tfng = tfng;
+    const g = gateIelts(draft);
+    if (g.blocking.length) return res.status(422).json({ error: "Avtomatik tekshiruvdan o'tmadi", errors: g.blocking });
+    cat.vocab = dc.vocab;
+    cat.tfng = dc.tfng;
+    if (cat.clusters === undefined && dc.clusters) cat.clusters = dc.clusters;
     if (title) cat.title = clampText(title, 80);
     if (icon) cat.icon = clampText(icon, 40);
     touch(doc);
@@ -517,6 +579,27 @@ module.exports = function registerLearningRoutes(app, { authenticateToken, requi
     const doc = await contentStore.load();
     const { topics = [], categories = null, mode = 'merge' } = req.body || {};
     if (!Array.isArray(topics)) return res.status(400).json({ error: 'topics massiv bo\'lishi kerak' });
+    if (req.params.module === 'ielts') {
+      // dry run on a copy: nothing is stored unless every item passes the automatic checks
+      const draft = cloneIelts(doc);
+      const dl = draft.topics;
+      if (mode === 'replace') draft.topics = topics;
+      else topics.forEach((t) => { if (!t || !t.id) return; const i = dl.findIndex((x) => String(x.id) === String(t.id)); if (i === -1) dl.push(t); else dl[i] = { ...dl[i], ...t }; });
+      if (categories && typeof categories === 'object') {
+        Object.entries(categories).forEach(([id, c]) => {
+          if (!draft.categories[id]) draft.categories[id] = { id, title: id, icon: 'category', order: 9, vocab: [], tfng: [] };
+          if (Array.isArray(c.vocab)) draft.categories[id].vocab = c.vocab;
+          if (Array.isArray(c.tfng)) draft.categories[id].tfng = c.tfng;
+        });
+      }
+      const g = gateIelts(draft);
+      if (g.blocking.length) return res.status(422).json({ error: "Import avtomatik tekshiruvdan o'tmadi, hech narsa saqlanmadi", errors: g.blocking.slice(0, 50) });
+      await contentStore.backup('before-import').catch(() => {});
+      doc.ielts = draft;
+      touch(doc);
+      contentStore.schedule(200);
+      return res.json({ success: true, added: topics.length, updated: 0, warnings: g.warnings });
+    }
     await contentStore.backup('before-import').catch(() => {});
     const list = doc[req.params.module].topics;
     let added = 0;
@@ -600,8 +683,274 @@ module.exports = function registerLearningRoutes(app, { authenticateToken, requi
     res.json({ success: true, added });
   });
 
+  // ======================= IELTS: single items (edit / regenerate / validate) =======================
+  // Addressing: phrase → Part 1 vocab id; vocab|gameQuestion → Part 2 vocab id;
+  // tfng → passage id (optionally "#<statement index>"); article → Part 3 topic id; keyIdea → "<topicId>#<index>".
+  const REPORT_TYPES = ['phrase', 'vocab', 'gameQuestion', 'tfng', 'article', 'keyIdea'];
+  const REPORT_REASONS = ['Tarjima noto\'g\'ri', 'Misol gap xato yoki g\'alati', 'Ibora noto\'g\'ri ishlatilgan', 'Imlo yoki grammatika xatosi', 'Boshqa'];
+  const KIND_OF = { phrase: 'phrase', vocab: 'vocab', gameQuestion: 'vocab', tfng: 'tfng', article: 'article', keyIdea: 'article' };
+
+  function locateItem(doc, type, rawId) {
+    const kind = KIND_OF[type];
+    const [baseId] = String(rawId || '').split('#');
+    const ielts = doc.ielts || {};
+    if (kind === 'phrase') {
+      const topic = (ielts.topics || []).find((t) => t.part === 1 && (t.vocab || []).some((v) => v.id === baseId));
+      if (!topic) return null;
+      const i = topic.vocab.findIndex((v) => v.id === baseId);
+      return { kind, baseId, item: topic.vocab[i], topic, set: (x) => { topic.vocab[i] = { ...x, id: baseId }; }, validate: (x) => tools.validatePhrase(x) };
+    }
+    if (kind === 'vocab' || kind === 'tfng') {
+      for (const [catId, c] of Object.entries(ielts.categories || {})) {
+        const list = kind === 'vocab' ? (c.vocab || []) : (c.tfng || []);
+        const i = list.findIndex((v) => v.id === baseId);
+        if (i !== -1) {
+          return {
+            kind, baseId, catId, item: list[i], category: c,
+            set: (x) => { list[i] = { ...x, id: baseId }; },
+            validate: (x) => (kind === 'vocab' ? tools.validateVocabItem(x, catId, list.map((v, k) => (k === i ? x : v))) : tools.validateTfng(x))
+          };
+        }
+      }
+      return null;
+    }
+    if (kind === 'article') {
+      const topic = (ielts.topics || []).find((t) => t.part === 3 && t.id === baseId);
+      if (!topic || !topic.article) return null;
+      return { kind, baseId, item: topic.article, topic, set: (x) => { topic.article = { ...x, topicId: baseId }; }, validate: (x) => tools.validateArticle(x, topic) };
+    }
+    return null;
+  }
+
+  function itemText(loc, type, rawId) {
+    if (!loc) return '';
+    const it = loc.item;
+    const idx = Number(String(rawId).split('#')[1]);
+    if (loc.kind === 'phrase') return `${it.term} — ${it.meaningUz}\nExample: ${it.example}`;
+    if (loc.kind === 'vocab') return `${it.term} (${it.pos}) — ${it.meaningUz}\n${it.definitionEn}\nExample: ${it.example}`;
+    if (loc.kind === 'tfng') {
+      const st = Number.isInteger(idx) && it.statements?.[idx];
+      return st ? `${it.title || it.id}: "${st.text}" → ${st.answer}` : `${it.title || it.id}: ${String(it.passage || '').slice(0, 300)}`;
+    }
+    if (type === 'keyIdea') {
+      const k = it.keyIdeas?.[idx];
+      return k ? (typeof k === 'string' ? k : k.text) : '';
+    }
+    return `${loc.topic.title}: ${String(it.bodyEn || '').slice(0, 300)}…`;
+  }
+
+  const reportStore = createDocStore(s3, 'learning-reports', () => ({ reports: [] }));
+  const reportKey = (type, id) => `${KIND_OF[type] || type}:${String(id).split('#')[0]}`;
+
+  async function resolveReportsFor(kind, baseId, note) {
+    const rdoc = await reportStore.load();
+    let n = 0;
+    rdoc.reports.forEach((r) => {
+      if (reportKey(r.contentType, r.contentId) === `${kind}:${baseId}` && ['Yangi', "Ko'rib chiqilmoqda"].includes(r.status)) {
+        r.status = 'Hal qilindi';
+        r.resolution = note;
+        r.updatedAt = new Date().toISOString();
+        n += 1;
+      }
+    });
+    if (n) reportStore.schedule(200);
+    return n;
+  }
+
+  // ---- student: report a content error ----
+  app.get('/api/learning/reports/mine', authenticateToken, async (req, res) => {
+    const rdoc = await reportStore.load();
+    const uid = String(req.user.id);
+    res.json({ keys: rdoc.reports.filter((r) => String(r.userId) === uid).map((r) => `${r.contentType}:${r.contentId}`) });
+  });
+
+  app.post('/api/learning/reports', authenticateToken, async (req, res) => {
+    try {
+      const { contentType, contentId, reason, comment = '' } = req.body || {};
+      if (!REPORT_TYPES.includes(contentType)) return res.status(400).json({ error: "Noma'lum kontent turi" });
+      if (!REPORT_REASONS.includes(reason)) return res.status(400).json({ error: 'Sababni tanlang' });
+      const doc = await contentStore.load();
+      const loc = locateItem(doc, contentType, contentId);
+      if (!loc) return res.status(404).json({ error: 'Kontent topilmadi' });
+      const rdoc = await reportStore.load();
+      const uid = String(req.user.id);
+      const cid = clampText(contentId, 80);
+      if (rdoc.reports.some((r) => String(r.userId) === uid && r.contentType === contentType && r.contentId === cid)) {
+        return res.status(409).json({ error: 'Bu element haqida allaqachon xabar yuborgansiz' });
+      }
+      const day = new Date().toISOString().slice(0, 10);
+      const todayCount = rdoc.reports.filter((r) => String(r.userId) === uid && String(r.createdAt).startsWith(day)).length;
+      if (todayCount >= 10) return res.status(429).json({ error: "Bugun uchun xabarlar limiti (10 ta) tugadi. Ertaga qayta urinib ko'ring." });
+      const report = {
+        id: `r-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
+        userId: uid,
+        userName: clampText(req.user.name || '', 80),
+        contentType,
+        contentId: cid,
+        contentText: clampText(itemText(loc, contentType, cid), 600),
+        reason,
+        comment: clampText(String(comment).trim(), 300),
+        status: 'Yangi',
+        createdAt: new Date().toISOString()
+      };
+      rdoc.reports.push(report);
+      if (rdoc.reports.length > 5000) rdoc.reports = rdoc.reports.slice(-5000);
+      reportStore.schedule(300);
+      res.json({ success: true });
+    } catch (err) {
+      console.error('[learning] report error', err);
+      res.status(500).json({ error: 'Xabar yuborilmadi' });
+    }
+  });
+
+  // ---- admin: reports ----
+  app.get('/api/admin/learning/reports/count', ...admin, async (req, res) => {
+    const rdoc = await reportStore.load();
+    res.json({ new: rdoc.reports.filter((r) => r.status === 'Yangi').length });
+  });
+
+  app.get('/api/admin/learning/reports', ...admin, async (req, res) => {
+    const rdoc = await reportStore.load();
+    const doc = await contentStore.load();
+    const open = (r) => ['Yangi', "Ko'rib chiqilmoqda"].includes(r.status);
+    const users = {};
+    rdoc.reports.filter(open).forEach((r) => {
+      const k = reportKey(r.contentType, r.contentId);
+      (users[k] = users[k] || new Set()).add(String(r.userId));
+    });
+    const reports = [...rdoc.reports].reverse().map((r) => {
+      const k = reportKey(r.contentType, r.contentId);
+      const loc = locateItem(doc, r.contentType, r.contentId);
+      return {
+        ...r,
+        key: k,
+        attention: open(r) && (users[k]?.size || 0) >= 3,
+        reporters: users[k]?.size || 0,
+        currentText: loc ? itemText(loc, r.contentType, r.contentId) : '',
+        exists: Boolean(loc)
+      };
+    });
+    reports.sort((a, b) => Number(b.attention) - Number(a.attention));
+    res.json({ reports, newCount: rdoc.reports.filter((r) => r.status === 'Yangi').length });
+  });
+
+  app.patch('/api/admin/learning/reports/:id', ...admin, async (req, res) => {
+    const rdoc = await reportStore.load();
+    const r = rdoc.reports.find((x) => x.id === req.params.id);
+    if (!r) return res.status(404).json({ error: 'Xabar topilmadi' });
+    const status = req.body?.status;
+    if (!['Yangi', "Ko'rib chiqilmoqda", 'Hal qilindi', 'Rad etildi'].includes(status)) return res.status(400).json({ error: "Holat noto'g'ri" });
+    r.status = status;
+    r.updatedAt = new Date().toISOString();
+    reportStore.schedule(200);
+    res.json({ success: true, report: r });
+  });
+
+  // ---- admin: single item read / edit ----
+  app.get('/api/admin/learning/ielts/item', ...admin, async (req, res) => {
+    const doc = await contentStore.load();
+    const loc = locateItem(doc, String(req.query.type), String(req.query.id));
+    if (!loc) return res.status(404).json({ error: 'Element topilmadi' });
+    res.json({ kind: loc.kind, id: loc.baseId, item: loc.item });
+  });
+
+  app.put('/api/admin/learning/ielts/item', ...admin, async (req, res) => {
+    const { type, id, data } = req.body || {};
+    const doc = await contentStore.load();
+    const loc = locateItem(doc, type, id);
+    if (!loc) return res.status(404).json({ error: 'Element topilmadi' });
+    if (!data || typeof data !== 'object') return res.status(400).json({ error: "Ma'lumot yo'q" });
+    let next = { ...data, id: loc.baseId, reviewed: true };
+    if (loc.kind === 'vocab') next = tools.autoRepairVocab(next, loc.category.vocab);
+    const errors = loc.validate(next);
+    if (errors.length) return res.status(422).json({ error: 'Avtomatik tekshiruvdan o\'tmadi', errors });
+    loc.set(next);
+    touch(doc);
+    contentStore.schedule(200);
+    const resolved = await resolveReportsFor(loc.kind, loc.baseId, 'Tahrirlandi');
+    res.json({ success: true, item: next, resolved });
+  });
+
+  // ---- admin: regenerate one item with AI (Gemini), validated before it is stored ----
+  const SHAPES = {
+    phrase: '{"term": string, "meaningUz": string (natural Uzbek, Latin script), "example": string (8-16 words, first person, natural)}',
+    vocab: '{"term": string, "pos": "adj"|"noun"|"verb"|"phrase", "meaningUz": string, "definitionEn": string (1 simple sentence), "example": string (natural, 10-20 words, contains the term), "synonym": string, "cluster": string (keep the same)}',
+    tfng: '{"title": string, "passage": string (4-5 sentences), "statements": [{"text": string, "answer": "TRUE"|"FALSE"|"NOT GIVEN", "explanationUz": string}] (exactly 5, mixed answers, each answer must follow strictly from the passage)}',
+    article: '{"bodyEn": string (150-200 words, B2-C1, 2-3 paragraphs separated by \\n\\n, balanced analysis), "highlights": [{"phrase": string (exact substring of bodyEn), "uz": string}] (6-8), "keyIdeas": [{"text": string, "forQuestions": [question numbers]}] (3-4)}'
+  };
+
+  async function geminiJson(prompt) {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey || apiKey.startsWith('gen-lang-client')) throw Object.assign(new Error("AI sozlanmagan (GEMINI_API_KEY yo'q)"), { status: 503 });
+    const model = process.env.GEMINI_MODEL || 'gemini-1.5-flash';
+    const controller = new AbortController();
+    const to = setTimeout(() => controller.abort(), 40000);
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${apiKey}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          systemInstruction: { parts: [{ text: 'You write IELTS Speaking learning content for Uzbek learners. Return only valid JSON in the requested shape. Uzbek must be natural Latin-script Uzbek; English must be natural and spoken-style.' }] },
+          generationConfig: { temperature: 0.6, responseMimeType: 'application/json' }
+        })
+      });
+      if (!r.ok) throw Object.assign(new Error(`AI xatosi (${r.status})`), { status: 502 });
+      const data = await r.json();
+      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      return JSON.parse(raw.replace(/^```json\s*/i, '').replace(/```\s*$/i, ''));
+    } finally {
+      clearTimeout(to);
+    }
+  }
+
+  app.post('/api/admin/learning/ielts/regenerate', ...admin, async (req, res) => {
+    const { type, id, reason = '', comment = '', save = true } = req.body || {};
+    const doc = await contentStore.load();
+    const loc = locateItem(doc, type, id);
+    if (!loc) return res.status(404).json({ error: 'Element topilmadi' });
+    const context = loc.kind === 'phrase'
+      ? `Part 1 topic: "${loc.topic.title}". Questions: ${(loc.topic.questions || []).map((q) => q.text).join(' | ')}. Other phrases in this topic (do not repeat): ${(loc.topic.vocab || []).filter((v) => v.id !== loc.baseId).map((v) => v.term).join(', ')}.`
+      : loc.kind === 'vocab'
+        ? `Part 2 category: "${loc.category.title}". Other words in the category (do not repeat): ${(loc.category.vocab || []).filter((v) => v.id !== loc.baseId).map((v) => v.term).join(', ')}. Level B2-C1 / Band 6.5-8.`
+        : loc.kind === 'tfng'
+          ? `Part 2 category: "${loc.category.title}". Use some of these words: ${(loc.category.vocab || []).slice(0, 20).map((v) => v.term).join(', ')}.`
+          : `Part 3 topic: "${loc.topic.title}". Questions: ${(loc.topic.questions || []).map((q) => `${q.order}. ${q.text}`).join(' | ')}. Cover several viewpoints (pros/cons, young/old, past/present, individual/society, Uzbekistan). Neutral analysis, not a ready answer.`;
+    const prompt =
+      `Rewrite this ${loc.kind} item so that it fixes the reported problem.\n${context}\n` +
+      `Reported problem: ${clampText(reason, 80)}${comment ? ` — "${clampText(comment, 300)}"` : ''}\n` +
+      `Current item: ${JSON.stringify(loc.item)}\nReturn JSON exactly in this shape: ${SHAPES[loc.kind]}`;
+    try {
+      let next = null;
+      let errors = [];
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        const gen = await geminiJson(attempt ? `${prompt}\nYour previous answer failed these checks, fix them: ${errors.join('; ')}` : prompt);
+        next = { ...loc.item, ...gen, id: loc.baseId, reviewed: true };
+        if (loc.kind === 'vocab') { delete next.exampleGap; delete next.gapAnswer; next = tools.autoRepairVocab(next, loc.category.vocab); }
+        if (loc.kind === 'article') next.readingTimeMin = Math.max(1, Math.round(tools.words(next.bodyEn) / 180));
+        errors = loc.validate(next);
+        if (!errors.length) break;
+      }
+      if (errors.length) return res.status(422).json({ error: "AI varianti avtomatik tekshiruvdan o'tmadi", errors, item: next });
+      if (!save) return res.json({ success: true, item: next, saved: false });
+      loc.set(next);
+      touch(doc);
+      contentStore.schedule(200);
+      const resolved = await resolveReportsFor(loc.kind, loc.baseId, 'AI bilan qayta generatsiya qilindi');
+      res.json({ success: true, item: next, saved: true, resolved });
+    } catch (err) {
+      res.status(err.status || 500).json({ error: err.message || 'Qayta generatsiya qilinmadi' });
+    }
+  });
+
+  app.get('/api/admin/learning/ielts/validate', ...admin, async (req, res) => {
+    const doc = await contentStore.load();
+    res.json(tools.validateIelts(doc.ielts || {}));
+  });
+
   // server.js calls flushAll() from its SIGTERM/SIGINT handler
-  const flushAll = () => Promise.all([contentStore.flush(), progressStore.flush()]);
+  const flushAll = () => Promise.all([contentStore.flush(), progressStore.flush(), reportStore.flush()]);
   return { flushAll, buildSeed };
 };
 

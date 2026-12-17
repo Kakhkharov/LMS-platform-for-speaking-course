@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import LearningSummary from './learning/LearningSummary';
 
 const API_BASE =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL !== undefined && import.meta.env?.VITE_API_URL !== '')
@@ -312,6 +313,8 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
           <span>{refreshing ? 'Yangilanmoqda...' : 'Yangilash'}</span>
         </button>
       </div>
+
+      <LearningSummary />
 
       {/* Standing Rank Cards in Both Reports */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">

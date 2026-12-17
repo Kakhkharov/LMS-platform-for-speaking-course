@@ -2283,7 +2283,15 @@ app.delete('/api/support-admins/:id', authenticateToken, requireRole('admin'), a
 });
 
 // ==================== SUPPORT CHATS (ADMIN <-> INDIVIDUAL STUDENT) ====================
+// The automatic first message is always in English; threads created earlier stored the Uzbek text,
+// so it is swapped when messages are read.
+const SUPPORT_GREETING = "Hello! I'm Azizbek. How can I help you?";
+const LEGACY_SUPPORT_GREETING = 'Assalomu alaykum! Men Azizbekman. Sizga qanday yordam bera olaman?';
 const decodeChatEntities = (str) => {
+  const out = decodeChatEntitiesRaw(str);
+  return out === LEGACY_SUPPORT_GREETING ? SUPPORT_GREETING : out;
+};
+const decodeChatEntitiesRaw = (str) => {
   if (!str || typeof str !== 'string') return '';
   let out = str;
   for (let i = 0; i < 2; i++) {
@@ -2324,7 +2332,7 @@ app.get('/api/support-chats/my', authenticateToken, async (req, res) => {
             senderName: 'Azizbek',
             senderAvatar: azizbek.avatar || '',
             type: 'text',
-            text: 'Assalomu alaykum! Men Azizbekman. Sizga qanday yordam bera olaman?',
+            text: SUPPORT_GREETING,
             audioUrl: null,
             duration: null,
             createdAt: new Date().toISOString()
@@ -2399,7 +2407,7 @@ app.post('/api/support-chats/my/messages', authenticateToken, async (req, res) =
             senderName: 'Azizbek',
             senderAvatar: azizbek.avatar || '',
             type: 'text',
-            text: 'Assalomu alaykum! Men Azizbekman. Sizga qanday yordam bera olaman?',
+            text: SUPPORT_GREETING,
             audioUrl: null,
             duration: null,
             createdAt: new Date().toISOString()
@@ -2525,7 +2533,7 @@ app.post('/api/support-chats/:studentId/messages', authenticateToken, requireRol
             senderName: 'Azizbek',
             senderAvatar: azizbek.avatar || '',
             type: 'text',
-            text: 'Assalomu alaykum! Men Azizbekman. Sizga qanday yordam bera olaman?',
+            text: SUPPORT_GREETING,
             audioUrl: null,
             duration: null,
             createdAt: new Date().toISOString()

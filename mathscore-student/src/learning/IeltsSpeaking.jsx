@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { DAY, addDays, award, fetchContent, fetchProgress, flushPendingAwards, getCachedContent, getLocalProgress, isDue, saveProgress } from './api';
-import { BADGE_ORDER, Chips, EmptyState, ExerciseRunner, Icon, PageHeader, PeriodBadge, Pill, SearchBox, SpeakRecorder, Toast, TtsButton, normalize, shuffle } from './ui';
+import { DAY, addDays, award, fetchContent, fetchProgress, flushPendingAwards, getCachedContent, getLocalProgress, isDue, saveProgress, syncReportedKeys } from './api';
+import { BADGE_ORDER, Chips, EmptyState, ExerciseRunner, Icon, PageHeader, PeriodBadge, Pill, ReportButton, SearchBox, SpeakRecorder, Toast, TtsButton, normalize, shuffle, withinOneEdit } from './ui';
 
 const GAME_XP = 15;
 const GAME_BONUS_XP = 5;
@@ -95,7 +95,7 @@ function Part1List({ topics, progress, onOpen }) {
                 <span className="text-[11px] font-bold text-outline">#{t.number}</span>
                 <PeriodBadge badge={t.badge} />
               </div>
-              <h3 className="font-outfit font-black text-base text-on-surface">{t.title}</h3>
+              <h3 className="font-outfit font-black text-base text-on-surface">{t.emoji && <span className="mr-1.5" aria-hidden="true">{t.emoji}</span>}{t.title}</h3>
               <div className="flex items-center justify-between text-xs font-bold mt-auto">
                 <span className="text-amber-600 dark:text-amber-400">{(t.questions || []).length} savol{t.vocab?.length ? ` · ${t.vocab.length} ibora` : ''}</span>
                 {progress[t.id]?.viewed && <span className="text-emerald-500 flex items-center gap-1"><Icon name="check_circle" className="text-[16px]" />Ko'rilgan</span>}
@@ -125,18 +125,25 @@ function Part1Topic({ topic, progress, onBack, onViewed, onPractise }) {
         </ol>
       </section>
       <section className="rounded-3xl border border-outline-variant bg-surface p-5 space-y-3">
-        <h2 className="font-outfit font-black text-lg text-on-surface">Mavzuga oid so'z va iboralar</h2>
+        <div>
+          <h2 className="font-outfit font-black text-lg text-on-surface">Mavzuga oid so'z va iboralar</h2>
+          <p className="text-sm font-bold text-amber-600 dark:text-amber-400 mt-0.5">{topic.emoji && <span className="mr-1.5" aria-hidden="true">{topic.emoji}</span>}{topic.title}</p>
+        </div>
         {(topic.vocab || []).length === 0 ? (
           <p className="text-xs text-outline">Bu mavzu uchun iboralar tez orada qo'shiladi.</p>
         ) : (
-          <ul className="space-y-2.5">
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {topic.vocab.map((v) => (
-              <li key={v.id || v.term} className="flex items-start gap-3 p-3 rounded-2xl bg-surface-container/50">
-                <TtsButton text={`${v.term}. ${v.example}`} />
-                <div className="min-w-0">
-                  <p className="text-sm text-on-surface"><b>{v.term}</b> — {v.meaningUz}</p>
-                  <p className="text-xs text-outline mt-0.5"><span className="font-bold">Example:</span> {v.example}</p>
+              <li key={v.id || v.term} className="flex flex-col gap-2 p-4 rounded-2xl bg-surface-container/50 border border-outline-variant/50">
+                <div className="flex items-start gap-2">
+                  <p className="text-sm text-on-surface flex-1 min-w-0"><b>{v.term}</b> — {v.meaningUz}</p>
+                  <TtsButton text={v.term} label="Iborani tinglash" />
                 </div>
+                <div className="flex items-start gap-2">
+                  <p className="text-xs text-outline flex-1 min-w-0"><span className="font-bold text-on-surface/80">Example:</span> {v.example}</p>
+                  <TtsButton text={v.example} label="Misolni tinglash" />
+                </div>
+                {v.id && <div className="mt-auto"><ReportButton type="phrase" id={v.id} /></div>}
               </li>
             ))}
           </ul>
@@ -260,32 +267,49 @@ const vocabStateOf = (catProgress, id) => catProgress?.vocabState?.[id]?.state |
 function WordsTab({ cat, catProgress, onGame }) {
   const vocab = cat.vocab || [];
   const [q, setQ] = useState('');
+  const [cluster, setCluster] = useState('all');
+  const [openId, setOpenId] = useState(null);
   if (!vocab.length) return <EmptyState title="So'zlar tez orada qo'shiladi" text="Bu kategoriya uchun so'zlar tayyorlanmoqda." />;
   const counts = { new: 0, learning: 0, mastered: 0 };
   vocab.forEach((v) => { counts[vocabStateOf(catProgress, v.id)] += 1; });
   const due = vocab.filter((v) => isDue(catProgress?.vocabState?.[v.id]?.nextReviewDate)).length;
   const games = [
-    { id: 'flash', icon: 'style', title: 'Flashcards', text: "Bilaman / Yana takrorlayman" },
-    { id: 'mcq', icon: 'quiz', title: 'Multiple choice', text: "Ta'rif, bo'sh joy, sinonim" },
+    { id: 'flash', icon: 'style', title: 'Flashcards', text: 'Bilaman / Yana takrorlayman' },
+    { id: 'mcq', icon: 'quiz', title: 'Multiple choice', text: "Ta'rif, bo'sh joy, ma'no · 10 savol" },
     { id: 'match', icon: 'join', title: 'Matching', text: '6 juftlik har raundda' },
+    { id: 'gap', icon: 'edit_note', title: 'Fill in the gap', text: "Yozish yoki so'z banki" },
     { id: 'tfng', icon: 'fact_check', title: 'True / False / Not Given', text: `${(cat.tfng || []).length} ta matn`, disabled: !(cat.tfng || []).length },
     { id: 'useit', icon: 'mic', title: 'Use it', text: "5 so'z bilan 1-2 daqiqalik javob" }
   ];
-  const list = vocab.filter((v) => !q || `${v.term} ${v.meaningUz} ${v.definitionEn}`.toLowerCase().includes(q.toLowerCase()));
+  const clusters = cat.clusters || [...new Set(vocab.map((v) => v.cluster).filter(Boolean))];
+  const list = vocab.filter((v) => (cluster === 'all' || v.cluster === cluster) && (!q || `${v.term} ${v.meaningUz} ${v.definitionEn}`.toLowerCase().includes(q.toLowerCase())));
   const stateCls = { new: 'bg-surface-container text-outline', learning: 'bg-amber-500/15 text-amber-600 dark:text-amber-400', mastered: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' };
   const stateLabel = { new: 'Yangi', learning: "O'rganilmoqda", mastered: "O'zlashtirildi" };
+  const pct = Math.round((counts.mastered / vocab.length) * 100);
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-3 gap-2">
-        {['new', 'learning', 'mastered'].map((k) => (
-          <div key={k} className="rounded-2xl bg-surface border border-outline-variant p-3 text-center">
-            <p className="text-[10px] font-bold text-outline">{stateLabel[k]}</p>
-            <p className="font-black text-xl text-on-surface">{counts[k]}</p>
+      <div className="rounded-3xl border border-outline-variant bg-surface p-4 sm:p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold text-outline">O'zlashtirildi</p>
+            <p className="font-outfit font-black text-2xl text-on-surface">{counts.mastered}<span className="text-outline text-base">/{vocab.length}</span></p>
           </div>
-        ))}
+          <div className="flex gap-2 text-[11px] font-bold">
+            <span className={`px-2.5 py-1 rounded-full ${stateCls.new}`}>Yangi {counts.new}</span>
+            <span className={`px-2.5 py-1 rounded-full ${stateCls.learning}`}>O'rganilmoqda {counts.learning}</span>
+          </div>
+          <button
+            type="button"
+            disabled={!due}
+            onClick={() => onGame('review')}
+            className="px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-black cursor-pointer disabled:bg-surface-container disabled:text-outline disabled:cursor-not-allowed flex items-center gap-1.5"
+          >
+            <Icon name="replay" className="text-[18px]" />Takrorlash{due ? ` (${due})` : ''}
+          </button>
+        </div>
+        <div className="h-2 rounded-full bg-surface-container overflow-hidden" aria-hidden="true"><div className="h-full bg-emerald-500 transition-all" style={{ width: `${pct}%` }} /></div>
       </div>
-      {due > 0 && <p className="text-xs font-bold text-amber-600 dark:text-amber-400">Takrorlash vaqti kelgan so'zlar: {due} — Flashcards'dan boshlang.</p>}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
         {games.map((g) => (
           <button key={g.id} type="button" disabled={g.disabled} onClick={() => onGame(g.id)} className="text-left rounded-2xl p-4 border border-outline-variant bg-surface hover:border-amber-400 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex flex-col gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
             <Icon name={g.icon} className="text-amber-500 text-[24px]" />
@@ -295,26 +319,52 @@ function WordsTab({ cat, catProgress, onGame }) {
           </button>
         ))}
       </div>
-      <SearchBox value={q} onChange={setQ} placeholder="So'z qidirish..." />
-      <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
-        {list.map((v) => {
-          const st = vocabStateOf(catProgress, v.id);
-          return (
-            <li key={v.id} className="rounded-2xl border border-outline-variant bg-surface p-4 space-y-1.5">
-              <div className="flex items-start justify-between gap-2">
-                <p className="font-black text-on-surface">{v.term} <span className="text-[10px] font-bold text-outline">{v.pos}</span></p>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${stateCls[st]}`}>{stateLabel[st]}</span>
-                  <TtsButton text={`${v.term}. ${v.example}`} />
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <Chips
+          ariaLabel="Klaster bo'yicha filtr"
+          value={cluster}
+          onChange={setCluster}
+          options={[{ value: 'all', label: 'Hammasi', count: vocab.length }, ...clusters.map((c) => ({ value: c, label: c, count: vocab.filter((v) => v.cluster === c).length }))]}
+        />
+        <SearchBox value={q} onChange={setQ} placeholder="So'z qidirish..." />
+      </div>
+      {list.length === 0 ? <EmptyState icon="search_off" title="Hech narsa topilmadi" /> : (
+        <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {list.map((v) => {
+            const st = vocabStateOf(catProgress, v.id);
+            const open = openId === v.id;
+            return (
+              <li key={v.id} className={`rounded-2xl border bg-surface transition-colors ${open ? 'border-amber-400' : 'border-outline-variant'}`}>
+                <div className="flex items-center gap-2 p-3 sm:p-4">
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    onClick={() => setOpenId(open ? null : v.id)}
+                    className="flex-1 min-w-0 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 rounded-lg"
+                  >
+                    <span className="font-black text-on-surface">{v.term}</span> <span className="text-[10px] font-bold text-outline">{v.pos}</span>
+                    {v.cluster && <span className="block text-[10px] text-outline mt-0.5">{v.cluster}</span>}
+                  </button>
+                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${stateCls[st]}`}>{stateLabel[st]}</span>
+                  <TtsButton text={v.term} />
+                  <Icon name={open ? 'expand_less' : 'expand_more'} className="text-outline text-[20px] shrink-0" />
                 </div>
-              </div>
-              <p className="text-sm text-on-surface">{v.meaningUz}</p>
-              <p className="text-xs text-outline italic">{v.definitionEn}</p>
-              <p className="text-xs text-on-surface/80">“{v.example}”</p>
-            </li>
-          );
-        })}
-      </ul>
+                {open && (
+                  <div className="px-4 pb-4 space-y-1.5 border-t border-outline-variant/60 pt-3">
+                    <p className="text-sm font-bold text-on-surface">{v.meaningUz}</p>
+                    <p className="text-xs text-outline italic">{v.definitionEn}</p>
+                    <div className="flex items-start gap-2">
+                      <p className="text-xs text-on-surface/80 flex-1">“{v.example}”</p>
+                      <TtsButton text={v.example} label="Misolni tinglash" />
+                    </div>
+                    <ReportButton type="vocab" id={v.id} />
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }
@@ -338,36 +388,46 @@ async function finishGame({ cat, gameId, percent, onSave, onStatsUpdate, flash }
 }
 
 function GameHost({ game, cat, cards, catProgress, onSave, onBack, onStatsUpdate, flash }) {
-  const titles = { flash: 'Flashcards', mcq: 'Multiple choice', match: 'Matching', tfng: 'True / False / Not Given', useit: 'Use it' };
-  const done = (percent) => finishGame({ cat, gameId: game, percent, onSave, onStatsUpdate, flash });
+  const titles = { flash: 'Flashcards', review: 'Takrorlash', mcq: 'Multiple choice', match: 'Matching', gap: 'Fill in the gap', tfng: 'True / False / Not Given', useit: 'Use it' };
+  // review uses the flashcards XP slot, so it cannot be farmed separately
+  const done = (percent) => finishGame({ cat, gameId: game === 'review' ? 'flash' : game, percent, onSave, onStatsUpdate, flash });
+  const finish = (p) => { done(p); onBack(); };
   return (
     <div className="space-y-5 animate-fade-in pb-16">
       <PageHeader icon="sports_esports" title={titles[game]} subtitle={cat.title} onBack={onBack} />
-      <section className="rounded-3xl border border-outline-variant bg-surface p-5">
-        {game === 'flash' && <Flashcards cat={cat} catProgress={catProgress} onSave={onSave} onDone={(p) => { done(p); onBack(); }} />}
-        {game === 'mcq' && <McqGame cat={cat} onDone={(p) => { done(p); onBack(); }} />}
-        {game === 'match' && <MatchGame cat={cat} onDone={(p) => { done(p); onBack(); }} />}
-        {game === 'tfng' && <TfngGame cat={cat} onDone={(p) => { done(p); onBack(); }} />}
-        {game === 'useit' && <UseItGame cat={cat} cards={cards} onDone={(p) => { done(p); onBack(); }} />}
+      <section className="rounded-3xl border border-outline-variant bg-surface p-4 sm:p-5">
+        {(game === 'flash' || game === 'review') && <Flashcards cat={cat} catProgress={catProgress} onlyDue={game === 'review'} onSave={onSave} onDone={finish} />}
+        {game === 'mcq' && <McqGame cat={cat} onDone={finish} />}
+        {game === 'match' && <MatchGame cat={cat} onDone={finish} />}
+        {game === 'gap' && <GapGame cat={cat} onDone={finish} />}
+        {game === 'tfng' && <TfngGame cat={cat} onDone={finish} />}
+        {game === 'useit' && <UseItGame cat={cat} cards={cards} onDone={finish} />}
       </section>
     </div>
   );
 }
 
-function Flashcards({ cat, catProgress, onSave, onDone }) {
+function Flashcards({ cat, catProgress, onSave, onDone, onlyDue = false }) {
   const deck = useMemo(() => {
     const vs = catProgress?.vocabState || {};
     const all = cat.vocab || [];
     const due = all.filter((v) => isDue(vs[v.id]?.nextReviewDate));
+    if (onlyDue) return due.slice(0, 20);
     const fresh = all.filter((v) => !vs[v.id]);
     const learning = all.filter((v) => vs[v.id]?.state === 'learning' && !isDue(vs[v.id]?.nextReviewDate));
     return [...due, ...shuffle(fresh), ...learning].slice(0, 12);
-  }, [cat, catProgress]);
+    // deck is fixed for the session
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cat]);
   const [i, setI] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [known, setKnown] = useState(0);
   const v = deck[i];
-  if (!v) return <EmptyState icon="task_alt" title="Hamma so'zlar o'zlashtirilgan!" text="Takrorlash vaqti kelganda bu yerda paydo bo'ladi." />;
+  if (!v) {
+    return onlyDue
+      ? <EmptyState icon="task_alt" title="Hozircha takrorlanadigan so'z yo'q" text="So'zlar 1, 3 va 7 kundan keyin shu yerda qaytadi." />
+      : <EmptyState icon="task_alt" title="Hamma so'zlar o'zlashtirilgan!" text="Takrorlash vaqti kelganda bu yerda paydo bo'ladi." />;
+  }
   const answer = (knows) => {
     const prev = catProgress?.vocabState?.[v.id] || { stage: 0 };
     const stage = knows ? Math.min(3, (prev.stage || 0) + 1) : 0;
@@ -402,7 +462,7 @@ function Flashcards({ cat, catProgress, onSave, onDone }) {
           </>
         )}
       </button>
-      <div className="flex justify-center"><TtsButton text={v.term} size="lg" /></div>
+      <div className="flex justify-center items-center gap-3"><TtsButton text={v.term} size="lg" />{flipped && <ReportButton type="vocab" id={v.id} />}</div>
       <div className="grid grid-cols-2 gap-3">
         <button type="button" onClick={() => answer(false)} className="py-3 rounded-2xl border border-outline-variant text-sm font-black text-on-surface cursor-pointer">Yana takrorlayman</button>
         <button type="button" onClick={() => answer(true)} className="py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-black cursor-pointer">Bilaman</button>
@@ -411,28 +471,39 @@ function Flashcards({ cat, catProgress, onSave, onDone }) {
   );
 }
 
+const optionsFor = (v, vocab) => {
+  const ds = (v.distractors && v.distractors.length >= 3 ? v.distractors : shuffle(vocab.filter((x) => x.id !== v.id)).slice(0, 3).map((x) => x.term)).slice(0, 3);
+  return shuffle([v.term, ...ds]);
+};
+
+// 10 questions, three kinds mixed: definition → word, gap (exampleGap), word → Uzbek meaning
 function buildMcq(cat) {
   const vocab = cat.vocab || [];
-  const pick = shuffle(vocab).slice(0, 10);
-  return pick.map((v, n) => {
-    const others = shuffle(vocab.filter((x) => x.id !== v.id)).slice(0, 3).map((x) => x.term);
-    const options = shuffle([v.term, ...others]);
+  return shuffle(vocab).slice(0, 10).map((v, n) => {
     const kind = n % 3;
-    const re = new RegExp(v.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/one's|someone's|someone/gi, '\\w+'), 'i');
-    if (kind === 1 && re.test(v.example)) {
-      return { id: `mcq-${v.id}`, type: 'mcq', prompt: v.example.replace(re, '_____'), options, answer: v.term, explanationUz: `${v.term} — ${v.meaningUz}` };
+    const base = { id: `mcq-${v.id}`, vocabId: v.id, type: 'mcq', explanationUz: `${v.term} — ${v.meaningUz}` };
+    if (kind === 1 && v.exampleGap) {
+      return { ...base, prompt: `Bo'sh joyni to'ldiring: ${v.exampleGap}`, options: optionsFor(v, vocab), answer: v.term };
     }
-    if (kind === 2 && v.synonym) {
-      return { id: `mcq-${v.id}`, type: 'mcq', prompt: `Which expression is closest in meaning to “${v.synonym}”?`, options, answer: v.term, explanationUz: `${v.term} — ${v.meaningUz}` };
+    if (kind === 2) {
+      const byTerm = (t) => vocab.find((x) => x.term === t);
+      const wrong = (v.distractors || []).map((t) => byTerm(t)?.meaningUz).filter(Boolean);
+      const fill = shuffle(vocab.filter((x) => x.id !== v.id && !wrong.includes(x.meaningUz))).map((x) => x.meaningUz);
+      const opts = [...new Set([...wrong, ...fill])].slice(0, 3);
+      return { ...base, prompt: `“${v.term}” qaysi ma'noni bildiradi?`, options: shuffle([v.meaningUz, ...opts]), answer: v.meaningUz };
     }
-    return { id: `mcq-${v.id}`, type: 'mcq', prompt: v.definitionEn, options, answer: v.term, explanationUz: `${v.term} — ${v.meaningUz}` };
+    return { ...base, prompt: `Which word or phrase means: “${v.definitionEn}”?`, options: optionsFor(v, vocab), answer: v.term };
   });
 }
 
+const gameReport = (ex) => (ex.vocabId ? { type: 'gameQuestion', id: ex.vocabId } : null);
+
 function McqGame({ cat, onDone }) {
   const items = useMemo(() => buildMcq(cat), [cat]);
-  return <ExerciseRunner title="Multiple choice" exercises={items} onFinish={(r) => onDone(r.percent)} />;
+  return <ExerciseRunner title="Multiple choice" exercises={items} report={gameReport} onFinish={(r) => onDone(r.percent)} />;
 }
+
+const fmtTime = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
 
 function MatchGame({ cat, onDone }) {
   const rounds = useMemo(() => {
@@ -446,6 +517,13 @@ function MatchGame({ cat, onDone }) {
   const [matched, setMatched] = useState([]);
   const [wrong, setWrong] = useState(0);
   const [wrongFlash, setWrongFlash] = useState(null);
+  const [seconds, setSeconds] = useState(0);
+  const [result, setResult] = useState(null);
+  useEffect(() => {
+    if (result) return undefined;
+    const t = setInterval(() => setSeconds((x) => x + 1), 1000);
+    return () => clearInterval(t);
+  }, [result]);
   const pairs = rounds[round] || [];
   const useDef = round % 2 === 1;
   const rightSide = useMemo(() => shuffle(pairs), [pairs]);
@@ -460,7 +538,7 @@ function MatchGame({ cat, onDone }) {
       if (m.length === pairs.length) {
         setTimeout(() => {
           if (round < rounds.length - 1) { setRound(round + 1); setMatched([]); }
-          else onDone(Math.max(0, Math.round(((totalPairs - wrong) / totalPairs) * 100)));
+          else setResult(Math.max(0, Math.round(((totalPairs - wrong) / totalPairs) * 100)));
         }, 500);
       }
     } else {
@@ -469,11 +547,33 @@ function MatchGame({ cat, onDone }) {
       setTimeout(() => setWrongFlash(null), 500);
     }
   };
+  if (result !== null) {
+    return (
+      <div className="space-y-4">
+        <div className="rounded-2xl bg-surface-container/50 p-4 text-center">
+          <p className="font-outfit font-black text-3xl text-on-surface">{result}%</p>
+          <p className="text-xs text-outline">Vaqt: {fmtTime(seconds)} · xatolar: {wrong}</p>
+        </div>
+        <ul className="space-y-2">
+          {rounds.flat().map((v) => (
+            <li key={v.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs p-2.5 rounded-xl border border-outline-variant">
+              <b className="text-on-surface">{v.term}</b><span className="text-outline flex-1 min-w-0">{v.meaningUz}</span>
+              <ReportButton type="gameQuestion" id={v.id} />
+            </li>
+          ))}
+        </ul>
+        <button type="button" onClick={() => onDone(result)} className="w-full py-3 rounded-2xl bg-amber-500 hover:bg-amber-400 text-black font-black text-sm cursor-pointer">Yakunlash</button>
+      </div>
+    );
+  }
   const btn = 'w-full text-left px-3 py-2.5 rounded-xl border text-sm font-semibold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400';
   return (
     <div className="space-y-3">
-      <p className="text-xs font-bold text-outline">Raund {round + 1} / {rounds.length} · xatolar: {wrong} · {useDef ? "so'z ↔ ta'rif" : "so'z ↔ o'zbekcha ma'no"}</p>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-outline">
+        <span>Raund {round + 1} / {rounds.length} · xatolar: {wrong} · {useDef ? "so'z ↔ ta'rif" : "so'z ↔ o'zbekcha ma'no"}</span>
+        <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400"><Icon name="timer" className="text-[16px]" />{fmtTime(seconds)}</span>
+      </div>
+      <div className="grid grid-cols-2 gap-2 sm:gap-3">
         <div className="space-y-2">
           {pairs.map((v) => (
             <button key={v.id} type="button" disabled={matched.includes(v.id)} onClick={() => setLeft(v)} className={`${btn} ${matched.includes(v.id) ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 opacity-60' : left?.id === v.id ? 'border-amber-500 bg-amber-500/15 text-on-surface' : 'border-outline-variant bg-surface text-on-surface hover:border-amber-400'}`}>
@@ -483,7 +583,7 @@ function MatchGame({ cat, onDone }) {
         </div>
         <div className="space-y-2">
           {rightSide.map((v) => (
-            <button key={v.id} type="button" disabled={matched.includes(v.id)} onClick={() => pickRight(v)} className={`${btn} text-xs ${matched.includes(v.id) ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 opacity-60' : wrongFlash === v.id ? 'border-rose-500 bg-rose-500/10 text-on-surface' : 'border-outline-variant bg-surface text-on-surface hover:border-amber-400'}`}>
+            <button key={v.id} type="button" disabled={matched.includes(v.id)} onClick={() => pickRight(v)} className={`${btn} text-xs ${matched.includes(v.id) ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 opacity-60' : wrongFlash === v.id ? 'border-rose-500 bg-rose-500/10 text-on-surface animate-shake' : 'border-outline-variant bg-surface text-on-surface hover:border-amber-400'}`}>
               {useDef ? v.definitionEn : v.meaningUz}
             </button>
           ))}
@@ -493,11 +593,101 @@ function MatchGame({ cat, onDone }) {
   );
 }
 
+// Fill in the gap: type the answer (first letter given, one small typo allowed) or pick from a word bank
+function GapGame({ cat, onDone }) {
+  const [mode, setMode] = useState(null);
+  const items = useMemo(() => shuffle((cat.vocab || []).filter((v) => v.exampleGap)).slice(0, 10), [cat]);
+  const bank = useMemo(() => shuffle(items.map((v) => v.gapAnswer || v.term)), [items]);
+  const [i, setI] = useState(0);
+  const [value, setValue] = useState('');
+  const [checked, setChecked] = useState(null);
+  const [score, setScore] = useState(0);
+  const [used, setUsed] = useState([]);
+  if (!mode) {
+    return (
+      <div className="space-y-4 max-w-xl mx-auto text-center">
+        <p className="text-sm font-bold text-on-surface">Rejimni tanlang</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" onClick={() => setMode('type')} className="rounded-2xl border border-outline-variant p-4 text-left hover:border-amber-400 cursor-pointer">
+            <Icon name="keyboard" className="text-amber-500 text-[24px]" />
+            <p className="font-black text-sm text-on-surface mt-1">Yozish</p>
+            <p className="text-[11px] text-outline">Birinchi harf beriladi, kichik imlo xatosiga ruxsat bor</p>
+          </button>
+          <button type="button" onClick={() => setMode('bank')} className="rounded-2xl border border-outline-variant p-4 text-left hover:border-amber-400 cursor-pointer">
+            <Icon name="view_module" className="text-amber-500 text-[24px]" />
+            <p className="font-black text-sm text-on-surface mt-1">So'z banki</p>
+            <p className="text-[11px] text-outline">Javobni berilgan so'zlar ichidan tanlaysiz</p>
+          </button>
+        </div>
+      </div>
+    );
+  }
+  const v = items[i];
+  if (!v) return <EmptyState title="Mashq uchun so'z topilmadi" />;
+  const answer = v.gapAnswer || v.term;
+  const check = (given) => {
+    if (checked) return;
+    const exact = normalize(given) === normalize(answer) || normalize(given) === normalize(v.term);
+    const typo = !exact && mode === 'type' && withinOneEdit(given, answer);
+    const ok = exact || typo;
+    setChecked({ ok, typo, given });
+    if (ok) setScore((x) => x + 1);
+    if (mode === 'bank') setUsed((u) => [...u, given]);
+  };
+  const next = () => {
+    if (i < items.length - 1) { setI(i + 1); setValue(''); setChecked(null); }
+    else onDone(Math.round((score / items.length) * 100));
+  };
+  const [before, after] = v.exampleGap.split('____');
+  return (
+    <div className="space-y-4 max-w-2xl mx-auto">
+      <div className="flex justify-between text-[11px] font-bold text-outline"><span>{mode === 'type' ? 'Yozish' : "So'z banki"}</span><span>{i + 1} / {items.length}</span></div>
+      <p className="text-base text-on-surface leading-relaxed rounded-2xl bg-surface-container/50 p-4">
+        {before}
+        <span className={`inline-block min-w-[90px] border-b-2 px-1 font-black ${checked ? (checked.ok ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400' : 'border-rose-500 text-rose-500') : 'border-amber-500 text-amber-600 dark:text-amber-400'}`}>
+          {checked ? (checked.ok ? answer : checked.given || '—') : (mode === 'type' ? `${answer[0]}…` : '\u00a0')}
+        </span>
+        {after}
+      </p>
+      {!checked && mode === 'type' && (
+        <form onSubmit={(e) => { e.preventDefault(); if (value.trim()) check(value.trim()); }} className="flex gap-2">
+          <input
+            autoFocus
+            value={value}
+            onChange={(e) => setValue(e.target.value)}
+            placeholder={`${answer[0]}...`}
+            aria-label="Javob"
+            autoComplete="off"
+            className="flex-1 px-3 py-2.5 rounded-xl bg-surface border border-outline-variant text-sm text-on-surface focus:outline-none focus:border-amber-400"
+          />
+          <button type="submit" className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-black cursor-pointer">Tekshirish</button>
+        </form>
+      )}
+      {!checked && mode === 'bank' && (
+        <div className="flex flex-wrap gap-2">
+          {bank.map((w) => (
+            <button key={w} type="button" disabled={used.includes(w)} onClick={() => check(w)} className="px-3 py-1.5 rounded-full text-xs font-bold border border-outline-variant text-on-surface hover:border-amber-400 cursor-pointer disabled:opacity-30">{w}</button>
+          ))}
+        </div>
+      )}
+      {checked && (
+        <div role="alert" className={`rounded-2xl p-3 border text-xs space-y-1 ${checked.ok ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-rose-500/40 bg-rose-500/10'}`}>
+          <p className="font-black text-on-surface">{checked.ok ? (checked.typo ? "To'g'ri (kichik imlo xatosi bor)" : "To'g'ri!") : "Noto'g'ri"}</p>
+          {(!checked.ok || checked.typo) && <p className="text-on-surface"><span className="font-bold">To'g'ri yozilishi:</span> {answer}</p>}
+          <p className="text-outline">{v.term} — {v.meaningUz}</p>
+          <ReportButton type="gameQuestion" id={v.id} />
+        </div>
+      )}
+      {checked && <div className="flex justify-end"><button type="button" onClick={next} className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-black cursor-pointer">{i < items.length - 1 ? 'Keyingi' : "Natijani ko'rish"}</button></div>}
+    </div>
+  );
+}
+
 function TfngGame({ cat, onDone }) {
   const [pi, setPi] = useState(0);
   const passages = cat.tfng || [];
   const p = passages[pi];
-  const items = useMemo(() => (p?.statements || []).map((s, n) => ({ id: `${p.id}-${n}`, type: 'tfng', prompt: s.text, answer: s.answer, explanationUz: s.explanationUz })), [p]);
+  const items = useMemo(() => (p?.statements || []).map((s, n) => ({ id: `${p.id}-${n}`, reportId: `${p.id}#${n}`, type: 'tfng', prompt: s.text, answer: s.answer, explanationUz: s.explanationUz })), [p]);
   if (!p) return null;
   return (
     <div className="space-y-4">
@@ -510,7 +700,7 @@ function TfngGame({ cat, onDone }) {
         <TtsButton text={p.passage} />
         <p>{p.passage}</p>
       </div>
-      <ExerciseRunner key={p.id} title={p.title} exercises={items} onFinish={(r) => onDone(r.percent)} />
+      <ExerciseRunner key={p.id} title={p.title} exercises={items} report={(ex) => ({ type: 'tfng', id: ex.reportId })} onFinish={(r) => onDone(r.percent)} />
     </div>
   );
 }
@@ -622,22 +812,23 @@ function Part3List({ topics, all, progress, onOpen }) {
   );
 }
 
-function ArticleBody({ article }) {
+function Paragraph({ text, highlights }) {
   const [open, setOpen] = useState(null);
   const parts = useMemo(() => {
-    const hs = (article.highlights || []).filter((h) => h.phrase);
-    if (!hs.length) return [{ t: article.bodyEn }];
+    const hs = (highlights || []).filter((h) => h.phrase && text.includes(h.phrase));
+    if (!hs.length) return [{ t: text }];
     const esc = [...hs].sort((a, b) => b.phrase.length - a.phrase.length).map((h) => h.phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-    return article.bodyEn.split(new RegExp(`(${esc.join('|')})`, 'g')).filter((s) => s !== '').map((s) => ({ t: s, h: hs.find((h) => h.phrase === s) }));
-  }, [article]);
+    return text.split(new RegExp(`(${esc.join('|')})`, 'g')).filter((x) => x !== '').map((x) => ({ t: x, h: hs.find((h) => h.phrase === x) }));
+  }, [text, highlights]);
   return (
     <p className="text-sm sm:text-base text-on-surface leading-relaxed">
       {parts.map((p, i) =>
         p.h ? (
-          <span key={i} className="relative inline">
+          <span key={i} className="relative inline" onMouseEnter={() => setOpen(i)} onMouseLeave={() => setOpen(null)}>
             <button
               type="button"
               aria-expanded={open === i}
+              aria-describedby={open === i ? `hl-${i}` : undefined}
               onClick={() => setOpen(open === i ? null : i)}
               onBlur={() => setOpen(null)}
               className="font-bold text-amber-700 dark:text-amber-300 bg-amber-400/20 rounded px-0.5 underline decoration-dotted underline-offset-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
@@ -645,7 +836,7 @@ function ArticleBody({ article }) {
               {p.t}
             </button>
             {open === i && (
-              <span role="tooltip" className="absolute left-0 top-full mt-1 z-20 w-max max-w-[240px] px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl">
+              <span id={`hl-${i}`} role="tooltip" className="absolute left-0 top-full mt-1 z-20 w-max max-w-[240px] px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-xl">
                 {p.h.uz}
               </span>
             )}
@@ -656,6 +847,11 @@ function ArticleBody({ article }) {
       )}
     </p>
   );
+}
+
+function ArticleBody({ article }) {
+  const paras = String(article.bodyEn || '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+  return <div className="space-y-3">{paras.map((t, i) => <Paragraph key={i} text={t} highlights={article.highlights} />)}</div>;
 }
 
 function Part3Topic({ topic, all, onBack, onOpenPart2, onViewed, onPractise }) {
@@ -679,15 +875,37 @@ function Part3Topic({ topic, all, onBack, onOpenPart2, onViewed, onPractise }) {
       {topic.article ? (
         <>
           <section className="rounded-3xl border border-outline-variant bg-surface p-5 space-y-3">
-            <h2 className="font-outfit font-black text-lg text-on-surface flex items-center justify-between gap-2">Mini-maqola <TtsButton text={topic.article.bodyEn} /></h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-outfit font-black text-lg text-on-surface">Mini-maqola: g'oyalar banki</h2>
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-bold text-outline flex items-center gap-1"><Icon name="schedule" className="text-[15px]" />{topic.article.readingTimeMin || Math.max(1, Math.round(String(topic.article.bodyEn).split(/\s+/).length / 180))} daqiqa</span>
+                <TtsButton text={String(topic.article.bodyEn).replace(/\n+/g, ' ')} label="Maqolani tinglash" />
+              </div>
+            </div>
             <ArticleBody article={topic.article} />
-            <p className="text-[11px] text-outline">Ajratilgan iboralarni bosing — o'zbekcha tarjimasi chiqadi.</p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[11px] text-outline">Ajratilgan iboralarni bosing — o'zbekcha tarjimasi chiqadi.</p>
+              <ReportButton type="article" id={topic.id} />
+            </div>
           </section>
           {topic.article.keyIdeas?.length > 0 && (
             <section className="rounded-3xl border border-outline-variant bg-surface p-5 space-y-2">
               <h2 className="font-outfit font-black text-lg text-on-surface">Asosiy g'oyalar</h2>
-              <ul className="space-y-1.5">
-                {topic.article.keyIdeas.map((k, i) => <li key={i} className="text-sm text-on-surface flex gap-2"><span className="text-amber-500">•</span>{k}</li>)}
+              <ul className="space-y-2">
+                {topic.article.keyIdeas.map((k, i) => {
+                  const text = typeof k === 'string' ? k : k.text;
+                  const qs = typeof k === 'string' ? [] : (k.forQuestions || []);
+                  return (
+                    <li key={i} className="text-sm text-on-surface flex gap-2 items-start">
+                      <span className="text-amber-500 mt-0.5">•</span>
+                      <div className="flex-1 min-w-0">
+                        <span>{text}</span>
+                        {qs.length > 0 && <span className="ml-1.5 text-[11px] font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap">(Savol {qs.join(', ')} uchun)</span>}
+                        <div><ReportButton type="keyIdea" id={`${topic.id}#${i}`} /></div>
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           )}
@@ -731,6 +949,7 @@ export default function IeltsSpeaking({ page, onNavigate, onStatsUpdate, onPract
       .finally(() => alive && setLoading(false));
     fetchProgress().then((p) => alive && setProgress(p.ielts || {}));
     flushPendingAwards(onStatsUpdate);
+    syncReportedKeys();
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

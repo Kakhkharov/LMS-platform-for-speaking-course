@@ -17,8 +17,37 @@ async function api(path, { method = 'GET', body } = {}) {
     body: body ? JSON.stringify(body) : undefined
   });
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || `Xatolik (${res.status})`);
+  if (!res.ok) {
+    const details = Array.isArray(data.errors) ? data.errors.slice(0, 8).map((e) => (typeof e === 'string' ? e : `${e.id}: ${(e.messages || []).join('; ')}`)) : [];
+    throw new Error([data.error || `Xatolik (${res.status})`, ...details].join(' — '));
+  }
   return data;
+}
+
+// AI regenerate of one IELTS item (validated on the server before it is stored)
+function RegenButton({ type, id, notify, onDone, label = 'AI' }) {
+  const [busy, setBusy] = useState(false);
+  return (
+    <button
+      type="button"
+      disabled={busy}
+      title="AI bilan qayta generatsiya qilish"
+      onClick={async (e) => {
+        e.stopPropagation();
+        const comment = window.prompt("AI uchun izoh (ixtiyoriy): nimani o'zgartirish kerak?", '');
+        if (comment === null) return;
+        setBusy(true);
+        try {
+          const r = await api('/api/admin/learning/ielts/regenerate', { method: 'POST', body: { type, id, reason: 'Boshqa', comment } });
+          notify(`Qayta generatsiya qilindi${r.resolved ? ` · ${r.resolved} ta xabar hal qilindi` : ''}`);
+          onDone?.();
+        } catch (err) { notify(err.message); } finally { setBusy(false); }
+      }}
+      className="ml-1 px-1.5 py-0.5 rounded-md text-[10px] font-black bg-violet-600 text-white hover:bg-violet-500 cursor-pointer disabled:opacity-50 align-middle"
+    >
+      {busy ? '...' : `↻ ${label}`}
+    </button>
+  );
 }
 
 const BADGES = [
@@ -256,7 +285,7 @@ function JsonEditor({ value, onSave, onCancel, title }) {
 }
 
 // ---- preview of a topic for review (what students will see) ----
-function TopicPreview({ t, module }) {
+function TopicPreview({ t, module, notify, onChanged }) {
   if (module === 'grammar') {
     const l = t.lesson || {};
     return (
@@ -272,15 +301,22 @@ function TopicPreview({ t, module }) {
     <div className="text-[11px] text-slate-600 dark:text-slate-300 space-y-1.5 pt-2">
       {t.cueCard && <p><b>{t.cueCard.prompt}</b> — {(t.cueCard.bullets || []).join(' · ')}</p>}
       {(t.questions || []).map((q) => <p key={q.order}>{q.order}. {q.text}</p>)}
-      {(t.vocab || []).map((v) => <p key={v.id || v.term}>• <b>{v.term}</b> — {v.meaningUz} <span className="text-slate-400">({v.example})</span> {v.reviewed === false && <span className="text-amber-600 font-bold">[tekshirilmagan]</span>}</p>)}
-      {t.article && <p className="whitespace-pre-line"><b>Maqola{t.article.reviewed === false ? ' [tekshirilmagan]' : ''}:</b> {t.article.bodyEn}</p>}
+      {t.emoji && <p><b>Emoji:</b> {t.emoji}</p>}
+      {(t.vocab || []).map((v) => <p key={v.id || v.term}>• <b>{v.term}</b> — {v.meaningUz} <span className="text-slate-400">({v.example})</span>{v.id && <RegenButton type="phrase" id={v.id} notify={notify} onDone={onChanged} />}</p>)}
+      {t.article && (
+        <>
+          <p className="whitespace-pre-line"><b>Maqola ({t.article.readingTimeMin || 1} daqiqa):</b> <RegenButton type="article" id={t.id} notify={notify} onDone={onChanged} label="Maqolani AI bilan qayta yaratish" /><br />{t.article.bodyEn}</p>
+          {(t.article.keyIdeas || []).map((k, i) => <p key={i}>💡 {typeof k === 'string' ? k : k.text} {typeof k !== 'string' && (k.forQuestions || []).length > 0 && <span className="text-indigo-500 font-bold">(Savol {k.forQuestions.join(', ')})</span>}</p>)}
+        </>
+      )}
     </div>
   );
 }
 
 function CategoryPanel({ cat, onChanged, notify }) {
   const [edit, setEdit] = useState(null);
-  const pending = [...(cat.vocab || []), ...(cat.tfng || [])].filter((x) => x.reviewed === false).length;
+  const [open, setOpen] = useState(false);
+  const pending = 0;
   return (
     <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 flex flex-wrap items-center justify-between gap-2">
       <div>
@@ -288,9 +324,19 @@ function CategoryPanel({ cat, onChanged, notify }) {
         <p className="text-[11px] text-slate-500">{(cat.vocab || []).length} so'z · {(cat.tfng || []).length} TFNG matn {pending > 0 && <span className="text-amber-600 font-bold">· {pending} tekshirilmagan</span>}</p>
       </div>
       <div className="flex gap-1.5">
-        {pending > 0 && <Btn tone="success" onClick={async () => { const r = await api('/api/admin/learning/ielts/approve', { method: 'POST', body: { topicIds: [], categories: [cat.id] } }); notify(`${r.approved} ta element tasdiqlandi`); onChanged(); }}>Tasdiqlash</Btn>}
+        <Btn onClick={() => setOpen(!open)}>{open ? 'Yopish' : "Ro'yxat"}</Btn>
         <Btn onClick={() => setEdit({ vocab: cat.vocab || [], tfng: cat.tfng || [] })}>So'zlar / TFNG (JSON)</Btn>
       </div>
+      {open && (
+        <div className="w-full text-[11px] text-slate-600 dark:text-slate-300 space-y-1 max-h-80 overflow-y-auto pt-1">
+          {(cat.vocab || []).map((v) => (
+            <p key={v.id}>• <b>{v.term}</b> <span className="text-slate-400">[{v.cluster || '—'}]</span> — {v.meaningUz}<RegenButton type="vocab" id={v.id} notify={notify} onDone={onChanged} /></p>
+          ))}
+          {(cat.tfng || []).map((p) => (
+            <p key={p.id}>📄 <b>{p.title || p.id}</b> ({(p.statements || []).length} tasdiq)<RegenButton type="tfng" id={p.id} notify={notify} onDone={onChanged} /></p>
+          ))}
+        </div>
+      )}
       {edit && (
         <JsonEditor
           title={`${cat.title}: so'zlar va TFNG matnlari`}
@@ -367,7 +413,7 @@ export default function AdminLearning() {
         payload = Array.isArray(parsed) ? { topics: parsed, mode: 'merge' } : { topics: parsed.topics || [], categories: parsed.categories || null, mode: parsed.mode || 'merge' };
       }
       const r = await api(`/api/admin/learning/${module}/import`, { method: 'POST', body: payload });
-      notify(`Import: ${r.added} ta yangi, ${r.updated} ta yangilandi`);
+      notify(`Import: ${r.added} ta yangi, ${r.updated} ta yangilandi${(r.warnings || []).length ? ` · ogohlantirish: ${r.warnings.map((w) => `${w.id}: ${w.messages.join('; ')}`).join(' | ')}` : ''}`);
       setImportOpen(false);
       setImportText('');
       load();
@@ -393,7 +439,7 @@ export default function AdminLearning() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
         <div>
           <h1 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2"><span className="material-symbols-outlined text-indigo-500">school</span> O'quv kontenti</h1>
-          <p className="text-xs text-slate-500 mt-0.5">Grammar va IELTS Speaking: tekshirish, tasdiqlash, qo'shish, import. Tekshirilmagan kontent studentlarga ko'rinmaydi.</p>
+          <p className="text-xs text-slate-500 mt-0.5">{module === 'grammar' ? "Grammar: tekshirish, tasdiqlash, qo'shish, import. Tekshirilmagan kontent studentlarga ko'rinmaydi." : "IELTS Speaking: tahrirlash, AI bilan qayta yaratish, import. Tasdiqlash bosqichi yo'q — har bir o'zgarish saqlashdan oldin avtomatik tekshiriladi va darhol saytda ko'rinadi."}</p>
         </div>
         <div className="flex gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800">
           {[{ v: 'grammar', l: 'Grammar' }, { v: 'ielts', l: 'IELTS Speaking' }].map((m) => (
@@ -407,7 +453,9 @@ export default function AdminLearning() {
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3"><p className="text-[10px] font-bold text-slate-500">Mavzular</p><p className="text-xl font-black text-slate-900 dark:text-white">{allTopics.length}</p></div>
-        <button type="button" onClick={() => setFilter({ ...filter, onlyPending: !filter.onlyPending })} className={`text-left rounded-2xl border p-3 cursor-pointer ${filter.onlyPending ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/30' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}`}><p className="text-[10px] font-bold text-amber-600">Tekshirish navbati</p><p className="text-xl font-black text-slate-900 dark:text-white">{pendingTotal}</p></button>
+        {module === 'grammar' ? <button type="button" onClick={() => setFilter({ ...filter, onlyPending: !filter.onlyPending })} className={`text-left rounded-2xl border p-3 cursor-pointer ${filter.onlyPending ? 'border-amber-400 bg-amber-50 dark:bg-amber-950/30' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}`}><p className="text-[10px] font-bold text-amber-600">Tekshirish navbati</p><p className="text-xl font-black text-slate-900 dark:text-white">{pendingTotal}</p></button> : (
+          <button type="button" onClick={async () => { try { const r = await api('/api/admin/learning/ielts/validate'); notify(r.ok ? "Avtomatik tekshiruv: hammasi talablarga mos" : `Avtomatik tekshiruv: ${r.errors.length} ta muammo — ${r.errors.slice(0, 5).map((e) => `${e.id}: ${e.messages.join('; ')}`).join(' | ')}`); } catch (e) { notify(e.message); } }} className="text-left rounded-2xl border p-3 cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400"><p className="text-[10px] font-bold text-indigo-600">Avtomatik tekshiruv</p><p className="text-sm font-black text-slate-900 dark:text-white">Tekshirish</p></button>
+        )}
         <button type="button" onClick={() => setFilter({ ...filter, onlyFlags: !filter.onlyFlags })} className={`text-left rounded-2xl border p-3 cursor-pointer ${filter.onlyFlags ? 'border-rose-400 bg-rose-50 dark:bg-rose-950/30' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'}`}><p className="text-[10px] font-bold text-rose-600">"Tekshirish kerak" belgisi</p><p className="text-xl font-black text-slate-900 dark:text-white">{flagsTotal}</p></button>
         <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 flex flex-wrap gap-1.5 items-center">
           <Btn tone="primary" onClick={() => setAdding(true)}>+ Yangi mavzu</Btn>
@@ -416,7 +464,7 @@ export default function AdminLearning() {
         </div>
       </div>
 
-      {pendingTotal > 0 && (
+      {module === 'grammar' && pendingTotal > 0 && (
         <div className="rounded-2xl border border-amber-300 bg-amber-50 dark:bg-amber-950/30 dark:border-amber-800 p-3 flex flex-wrap items-center justify-between gap-2">
           <p className="text-xs text-amber-800 dark:text-amber-200 font-semibold">{pendingTotal} ta element AI yordamida tayyorlangan va hali tasdiqlanmagan. Ko'rib chiqing (mavzuni oching) va tasdiqlang.</p>
           <Btn tone="success" onClick={async () => {
@@ -468,7 +516,7 @@ export default function AdminLearning() {
                     </p>
                     <p className="text-[10px] text-slate-500">{t.id}{module === 'grammar' ? ` · ${t.trackId}` : ` · ${t.period}`}</p>
                   </button>
-                  {pend > 0 ? <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300">{pend} tekshirilmagan</span> : <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">✓ tasdiqlangan</span>}
+                  {module === 'ielts' ? null : pend > 0 ? <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300">{pend} tekshirilmagan</span> : <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">✓ tasdiqlangan</span>}
                   {module === 'ielts' && (
                     <select aria-label="Badge" className={`text-[10px] font-black px-2 py-1 rounded-full border-0 cursor-pointer ${BADGES.find((b) => b.value === t.badge)?.cls || ''}`} value={t.badge} onChange={(e) => patch(t, { badge: e.target.value }, 'Badge yangilandi')}>
                       {BADGES.map((b) => <option key={b.value} value={b.value}>{b.label}</option>)}
@@ -479,7 +527,7 @@ export default function AdminLearning() {
                       {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
                     </select>
                   )}
-                  {pend > 0 && <Btn tone="success" onClick={() => patch(t, { reviewedAll: true }, 'Tasdiqlandi')}>Tasdiqlash</Btn>}
+                  {module === 'grammar' && pend > 0 && <Btn tone="success" onClick={() => patch(t, { reviewedAll: true }, 'Tasdiqlandi')}>Tasdiqlash</Btn>}
                   <Btn onClick={() => patch(t, { status: t.status === 'draft' ? 'published' : 'draft' }, t.status === 'draft' ? 'Nashr qilindi' : 'Qoralamaga olindi')}>{t.status === 'draft' ? 'Nashr qilish' : 'Yashirish'}</Btn>
                   <Btn onClick={() => setEditing(t)}>Tahrirlash</Btn>
                   <Btn tone="danger" onClick={async () => { if (window.confirm(`"${t.title}" o'chirilsinmi? (S3 da zaxira olinadi)`)) { await api(`/api/admin/learning/${module}/topics/${encodeURIComponent(t.id)}`, { method: 'DELETE' }); notify("O'chirildi"); load(); } }}>O'chirish</Btn>
@@ -490,7 +538,7 @@ export default function AdminLearning() {
                     <button type="button" className="font-bold underline cursor-pointer" onClick={() => patch(t, { needsReview: [] }, 'Belgi olib tashlandi')}>Tekshirildi</button>
                   </div>
                 )}
-                {isOpen && <TopicPreview t={t} module={module} />}
+                {isOpen && <TopicPreview t={t} module={module} notify={notify} onChanged={load} />}
               </div>
             );
           })}

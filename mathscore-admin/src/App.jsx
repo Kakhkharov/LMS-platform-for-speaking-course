@@ -24,6 +24,7 @@ import AdminLeaderboard from './AdminLeaderboard';
 import AdminDesign from './AdminDesign';
 import AdminPractise from './AdminPractise';
 import AdminLearning from './AdminLearning';
+import AdminReports, { fetchNewReportsCount } from './AdminReports';
 import MathDiagramStudio from './MathDiagramStudio';
 import SupportAdminsView from './SupportAdminsView';
 import AdminChatsView from './AdminChatsView';
@@ -2654,6 +2655,15 @@ function App() {
   };
 
   const totalUnreadChats = supportChats.reduce((sum, c) => sum + (c.unreadByAdmin || 0), 0);
+  // "Xabarlar": students' content error reports (new count shown as a sidebar badge)
+  const [newReportsCount, setNewReportsCount] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    const tick = () => fetchNewReportsCount().then((n) => alive && setNewReportsCount(n));
+    tick();
+    const t = setInterval(tick, 60000);
+    return () => { alive = false; clearInterval(t); };
+  }, []);
   const getThemeStyles = () => {
     if (settings.primaryColor === "Yashil (Forest Emerald)") {
       return `
@@ -3011,6 +3021,7 @@ function App() {
                       { id: 'live-classes', icon: 'videocam', label: 'Live Classes' },
                       { id: 'practise', icon: 'record_voice_over', label: 'Speaking Practise' },
                       { id: 'learning', icon: 'school', label: 'Grammar & IELTS' },
+                      { id: 'reports', icon: 'flag', label: 'Xabarlar', badge: newReportsCount },
                       { id: 'leaderboard', icon: 'leaderboard', label: 'Leaderboard' },
                       { id: 'design', icon: 'palette', label: 'Design' },
                       { id: 'chats', icon: 'forum', label: 'Chatlar', badge: totalUnreadChats },
@@ -3101,6 +3112,7 @@ function App() {
                 { id: 'challenges', icon: 'military_tech', label: '30 day Challenge' },
                 { id: 'practise', icon: 'record_voice_over', label: 'Speaking Practise' },
                       { id: 'learning', icon: 'school', label: 'Grammar & IELTS' },
+                { id: 'reports', icon: 'flag', label: 'Xabarlar', badge: newReportsCount },
                 { id: 'leaderboard', icon: 'leaderboard', label: 'Leaderboard' },
                 { id: 'design', icon: 'palette', label: 'Design' },
                 { id: 'settings', icon: 'settings', label: 'Sozlamalar' },
@@ -4032,6 +4044,7 @@ function App() {
 
                 {/* VIEW 9.1d2: SPEAKING PRACTISE MANAGEMENT */}
                 {currentPage === 'learning' && <AdminLearning />}
+                {currentPage === 'reports' && <AdminReports onCountChange={setNewReportsCount} />}
                 {currentPage === 'practise' && (
                   <AdminPractise />
                 )}

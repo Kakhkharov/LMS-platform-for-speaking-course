@@ -7672,10 +7672,12 @@ function StudentAppInner() {
           {supportChatOpen && (
             <div
               data-testid="student-support-chat-window"
-              className="w-[330px] sm:w-[365px] rounded-3xl bg-surface dark:bg-slate-900 border border-outline-variant shadow-2xl overflow-hidden animate-fade-in flex flex-col"
+              role="dialog"
+              aria-label="Yordam chati"
+              className="support-chat w-[calc(100vw-2.5rem)] max-w-[370px] rounded-3xl bg-surface border border-outline-variant shadow-2xl overflow-hidden animate-fade-in flex flex-col"
             >
               {/* Compact Header */}
-              <div className="px-4 py-3 bg-gradient-to-r from-amber-500/15 via-primary/10 to-surface dark:from-amber-500/10 dark:via-slate-800 dark:to-slate-900 border-b border-outline-variant flex items-center justify-between gap-2.5">
+              <div className="px-4 py-3 bg-surface border-b border-outline-variant flex items-center justify-between gap-2.5">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div className="relative shrink-0">
                     <img
@@ -7687,7 +7689,7 @@ function StudentAppInner() {
                       }}
                       className="w-9 h-9 rounded-full object-cover border border-amber-400/60 shadow-2xs"
                     />
-                    <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-surface dark:ring-slate-900" />
+                    <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-surface" />
                   </div>
                   <div className="min-w-0">
                     <h4 className="font-outfit font-black text-xs sm:text-sm text-on-surface truncate">
@@ -7712,7 +7714,7 @@ function StudentAppInner() {
               </div>
 
               {/* Compact Messages Feed (4-5 messages height) */}
-              <div className="h-[255px] overflow-y-auto px-3.5 py-3 space-y-3 bg-surface-container-low/75 dark:bg-slate-950/60">
+              <div className="h-[min(300px,50vh)] overflow-y-auto px-3.5 py-3.5 space-y-3 bg-surface-container/40" aria-live="polite">
                 {(supportChatThread.messages && supportChatThread.messages.length > 0
                   ? supportChatThread.messages
                   : [
@@ -7722,7 +7724,7 @@ function StudentAppInner() {
                         senderName: 'Azizbek',
                         senderAvatar: supportChatThread.adminAvatar || '',
                         type: 'text',
-                        text: 'Assalomu alaykum! Men Azizbekman. Sizga qanday yordam bera olaman?'
+                        text: "Hello! I'm Azizbek. How can I help you?"
                       }
                     ]
                 ).map((msg) => {
@@ -7742,7 +7744,7 @@ function StudentAppInner() {
                         />
                         <div className="min-w-0 flex-1 space-y-1">
                           {msg.type === 'audio' && msg.audioUrl ? (
-                            <div className="rounded-2xl rounded-tl-sm bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 p-1.5 shadow-xs">
+                            <div className="rounded-2xl rounded-tl-sm bg-surface border border-outline-variant p-1.5 shadow-xs">
                               <AudioWaveformPlayer
                                 compact
                                 src={msg.audioUrl}
@@ -7756,11 +7758,11 @@ function StudentAppInner() {
                                 className="w-full"
                               />
                               {msg.text && (
-                                <p className="text-[11px] text-slate-700 dark:text-slate-200 px-2 pt-1.5 pb-0.5">{formatChatMessageText(msg.text)}</p>
+                                <p className="text-[11px] text-on-surface px-2 pt-1.5 pb-0.5">{formatChatMessageText(msg.text)}</p>
                               )}
                             </div>
                           ) : (
-                            <div className="inline-block rounded-2xl rounded-tl-sm bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200/80 dark:border-slate-700 px-3.5 py-2 text-xs leading-relaxed shadow-xs">
+                            <div className="inline-block rounded-2xl rounded-tl-sm bg-surface text-on-surface border border-outline-variant px-3.5 py-2 text-[13px] leading-relaxed shadow-xs break-words">
                               {formatChatMessageText(msg.text)}
                             </div>
                           )}
@@ -7770,7 +7772,7 @@ function StudentAppInner() {
                   }
                   return (
                     <div key={msg.id} className="flex justify-end">
-                      <div className="max-w-[82%] rounded-2xl rounded-br-sm bg-[#2D3139] dark:bg-primary text-white px-3.5 py-2 text-xs leading-relaxed shadow-xs">
+                      <div className="support-chat-own max-w-[82%] rounded-2xl rounded-br-sm px-3.5 py-2 text-[13px] leading-relaxed shadow-xs break-words">
                         {formatChatMessageText(msg.text)}
                       </div>
                     </div>
@@ -7782,21 +7784,22 @@ function StudentAppInner() {
               {/* Screenshot 4 Pill Input Bar */}
               <form
                 onSubmit={handleSendSupportMessage}
-                className="p-2.5 bg-surface-container-low/75 dark:bg-slate-950/60 border-t border-outline-variant/60"
+                className="p-3 bg-surface border-t border-outline-variant"
               >
-                <div className="rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm pl-4 pr-1.5 py-1.5 flex items-center gap-2">
+                <div className="support-chat-pill rounded-full border border-outline-variant pl-4 pr-1.5 py-1.5 flex items-center gap-2 transition-colors focus-within:border-amber-500">
                   <input
                     type="text"
                     value={supportChatInput}
                     onChange={(e) => setSupportChatInput(e.target.value)}
                     placeholder="Xabaringizni yozing..."
-                    className="flex-1 bg-transparent text-xs font-medium text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none min-w-0"
+                    aria-label="Xabar matni"
+                    className="chat-input-bare flex-1 h-8 bg-transparent border-0 p-0 text-[13px] font-medium text-on-surface placeholder:text-outline focus:outline-none focus:ring-0 min-w-0"
                   />
                   <button
                     type="submit"
                     disabled={supportChatSending || !supportChatInput.trim()}
                     aria-label="Xabar yuborish"
-                    className="w-8 h-8 rounded-full bg-amber-50 hover:bg-amber-100 dark:bg-primary/20 dark:hover:bg-primary/30 text-amber-600 dark:text-primary flex items-center justify-center shrink-0 transition-all cursor-pointer disabled:opacity-45"
+                    className="support-chat-send w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-all cursor-pointer disabled:cursor-not-allowed"
                   >
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                       <line x1="12" y1="19" x2="12" y2="5" />

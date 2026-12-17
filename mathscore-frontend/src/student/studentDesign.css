@@ -378,7 +378,7 @@ html[data-student-design]:not([data-student-design="original"]) :is(.text-primar
 }
 
 /* Inputs, Selects & Textareas */
-html[data-student-design]:not([data-student-design="original"]) input:not([type="checkbox"]):not([type="radio"]):not(.practise-letter-box),
+html[data-student-design]:not([data-student-design="original"]) input:not([type="checkbox"]):not([type="radio"]):not(.practise-letter-box):not(.chat-input-bare),
 html[data-student-design]:not([data-student-design="original"]) select,
 html[data-student-design]:not([data-student-design="original"]) textarea {
   background-color: var(--design-surface-alt) !important;
@@ -808,3 +808,14 @@ html[data-student-design]:not([data-student-design="original"]) .speaking-plus-c
 .student-shell a[data-testid="sidebar-telegram-link"]:hover {
   border-color: #229ED9 !important;
 }
+
+/* ---------- Support chat widget (works in every design preset and in original light/dark) ---------- */
+.support-chat .support-chat-pill { background-color: var(--design-surface-alt, #F1F5F9); }
+html.dark .support-chat .support-chat-pill { background-color: var(--design-surface-alt, #1E293B); }
+.support-chat .chat-input-bare,
+html[data-student-design] .support-chat .chat-input-bare { background-color: transparent !important; border: 0 !important; box-shadow: none !important; }
+.support-chat .support-chat-own { background-color: var(--design-button, #2563EB); color: #FFFFFF; }
+.support-chat .support-chat-send { background-color: var(--design-button, #2563EB); color: #FFFFFF; }
+.support-chat .support-chat-send:hover:not(:disabled) { background-color: var(--design-button-hover, #1D4ED8); }
+.support-chat .support-chat-send:disabled { background-color: var(--design-surface-high, #CBD5E1); color: var(--design-muted, #64748B); }
+html.dark .support-chat .support-chat-send:disabled { background-color: var(--design-surface-high, #334155); color: var(--design-muted, #94A3B8); }

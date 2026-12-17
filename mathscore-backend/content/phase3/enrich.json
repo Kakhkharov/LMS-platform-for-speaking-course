@@ -1,0 +1,2651 @@
+{
+ "emoji": {
+  "p1-1": "💼",
+  "p1-2": "🏘️",
+  "p1-3": "🏠",
+  "p1-4": "👩‍🏫",
+  "p1-5": "📱",
+  "p1-6": "🎯",
+  "p1-7": "🪞",
+  "p1-8": "🎵",
+  "p1-9": "🧹",
+  "p1-10": "🌐",
+  "p1-11": "⌚",
+  "p1-12": "🛒",
+  "p1-13": "🚗",
+  "p1-14": "🌳",
+  "p1-15": "🔬",
+  "p1-16": "🌌",
+  "p1-17": "🎧",
+  "p1-18": "🎤",
+  "p1-19": "🎨",
+  "p1-20": "👕",
+  "p1-21": "😂",
+  "p1-22": "⏰",
+  "p1-23": "🌙",
+  "p1-24": "📜",
+  "p1-25": "🏛️",
+  "p1-26": "🎬",
+  "p1-27": "📺",
+  "p1-28": "🛍️",
+  "p1-29": "✈️",
+  "p1-30": "🪙",
+  "p1-31": "💻",
+  "p1-32": "👟",
+  "p1-33": "♻️",
+  "p1-34": "🙏",
+  "p1-35": "🏷️",
+  "p1-36": "🥱"
+ },
+ "clusters": {
+  "person-17": "Appearance",
+  "person-18": "Appearance",
+  "person-23": "Appearance",
+  "person-30": "Appearance",
+  "person-01": "Personality",
+  "person-02": "Personality",
+  "person-03": "Personality",
+  "person-07": "Personality",
+  "person-08": "Personality",
+  "person-09": "Personality",
+  "person-13": "Personality",
+  "person-14": "Personality",
+  "person-16": "Personality",
+  "person-21": "Personality",
+  "person-22": "Personality",
+  "person-26": "Personality",
+  "person-27": "Personality",
+  "person-04": "Relationship & feelings",
+  "person-05": "Relationship & feelings",
+  "person-06": "Relationship & feelings",
+  "person-11": "Relationship & feelings",
+  "person-12": "Relationship & feelings",
+  "person-15": "Relationship & feelings",
+  "person-24": "Relationship & feelings",
+  "person-28": "Relationship & feelings",
+  "person-29": "Relationship & feelings",
+  "person-31": "Relationship & feelings",
+  "person-32": "Relationship & feelings",
+  "person-10": "Achievements & career",
+  "person-19": "Achievements & career",
+  "person-20": "Achievements & career",
+  "person-25": "Achievements & career",
+  "place-01": "Atmosphere",
+  "place-02": "Atmosphere",
+  "place-05": "Atmosphere",
+  "place-08": "Atmosphere",
+  "place-15": "Atmosphere",
+  "place-24": "Atmosphere",
+  "place-27": "Atmosphere",
+  "place-04": "Appearance & architecture",
+  "place-07": "Appearance & architecture",
+  "place-10": "Appearance & architecture",
+  "place-11": "Appearance & architecture",
+  "place-12": "Appearance & architecture",
+  "place-17": "Appearance & architecture",
+  "place-19": "Appearance & architecture",
+  "place-20": "Appearance & architecture",
+  "place-26": "Appearance & architecture",
+  "place-06": "Activities",
+  "place-13": "Activities",
+  "place-16": "Activities",
+  "place-21": "Activities",
+  "place-22": "Activities",
+  "place-28": "Activities",
+  "place-03": "Feelings & why it matters",
+  "place-09": "Feelings & why it matters",
+  "place-14": "Feelings & why it matters",
+  "place-18": "Feelings & why it matters",
+  "place-23": "Feelings & why it matters",
+  "place-25": "Feelings & why it matters",
+  "thing-03": "Appearance & features",
+  "thing-05": "Appearance & features",
+  "thing-06": "Appearance & features",
+  "thing-07": "Appearance & features",
+  "thing-08": "Appearance & features",
+  "thing-17": "Appearance & features",
+  "thing-23": "Appearance & features",
+  "thing-25": "Appearance & features",
+  "thing-27": "Appearance & features",
+  "thing-01": "Function & use",
+  "thing-13": "Function & use",
+  "thing-14": "Function & use",
+  "thing-20": "Function & use",
+  "thing-21": "Function & use",
+  "thing-22": "Function & use",
+  "thing-02": "Value & ownership",
+  "thing-04": "Value & ownership",
+  "thing-10": "Value & ownership",
+  "thing-11": "Value & ownership",
+  "thing-12": "Value & ownership",
+  "thing-26": "Value & ownership",
+  "thing-09": "Feelings",
+  "thing-15": "Feelings",
+  "thing-16": "Feelings",
+  "thing-18": "Feelings",
+  "thing-19": "Feelings",
+  "thing-24": "Feelings",
+  "thing-28": "Feelings",
+  "event-03": "Atmosphere",
+  "event-06": "Atmosphere",
+  "event-10": "Atmosphere",
+  "event-21": "Atmosphere",
+  "event-25": "Atmosphere",
+  "event-04": "What happened (sequence)",
+  "event-05": "What happened (sequence)",
+  "event-12": "What happened (sequence)",
+  "event-14": "What happened (sequence)",
+  "event-17": "What happened (sequence)",
+  "event-19": "What happened (sequence)",
+  "event-20": "What happened (sequence)",
+  "event-22": "What happened (sequence)",
+  "event-24": "What happened (sequence)",
+  "event-26": "What happened (sequence)",
+  "event-27": "What happened (sequence)",
+  "event-07": "Emotions",
+  "event-08": "Emotions",
+  "event-09": "Emotions",
+  "event-13": "Emotions",
+  "event-15": "Emotions",
+  "event-23": "Emotions",
+  "event-01": "Why memorable",
+  "event-02": "Why memorable",
+  "event-11": "Why memorable",
+  "event-16": "Why memorable",
+  "event-18": "Why memorable",
+  "event-28": "Why memorable",
+  "experience-01": "Challenge & process",
+  "experience-02": "Challenge & process",
+  "experience-04": "Challenge & process",
+  "experience-06": "Challenge & process",
+  "experience-08": "Challenge & process",
+  "experience-09": "Challenge & process",
+  "experience-10": "Challenge & process",
+  "experience-11": "Challenge & process",
+  "experience-12": "Challenge & process",
+  "experience-13": "Challenge & process",
+  "experience-18": "Challenge & process",
+  "experience-19": "Challenge & process",
+  "experience-23": "Challenge & process",
+  "experience-24": "Challenge & process",
+  "experience-14": "Emotions",
+  "experience-15": "Emotions",
+  "experience-25": "Emotions",
+  "experience-28": "Emotions",
+  "experience-03": "Outcome & lessons",
+  "experience-05": "Outcome & lessons",
+  "experience-07": "Outcome & lessons",
+  "experience-16": "Outcome & lessons",
+  "experience-17": "Outcome & lessons",
+  "experience-26": "Outcome & lessons",
+  "experience-27": "Outcome & lessons",
+  "experience-20": "Time & frequency",
+  "experience-21": "Time & frequency",
+  "experience-22": "Time & frequency"
+ },
+ "gaps": {
+  "person-03": {
+   "exampleGap": "The woman I met on the train was a real ____; she chatted with everyone.",
+   "gapAnswer": "people person"
+  },
+  "person-04": {
+   "exampleGap": "My piano teacher always ____ to give me extra practice time.",
+   "gapAnswer": "went out of her way"
+  },
+  "person-05": {
+   "exampleGap": "I ____ with him while we were waiting for a delayed flight.",
+   "gapAnswer": "struck up a conversation"
+  },
+  "person-06": {
+   "exampleGap": "I have always ____ my grandfather because he never gave up.",
+   "gapAnswer": "looked up to"
+  },
+  "person-10": {
+   "exampleGap": "For me, my aunt is a real ____ because she built her business from nothing.",
+   "gapAnswer": "role model"
+  },
+  "person-11": {
+   "exampleGap": "When I joined the chess club, an older player ____.",
+   "gapAnswer": "took me under his wing"
+  },
+  "person-24": {
+   "exampleGap": "I only met him once, but he ____ on me.",
+   "gapAnswer": "left a lasting impression"
+  },
+  "person-28": {
+   "exampleGap": "Watching her train every morning ____ me to start running too.",
+   "gapAnswer": "inspired"
+  },
+  "person-32": {
+   "exampleGap": "I ____ her at a bookshop and we ended up talking for hours.",
+   "gapAnswer": "bumped into"
+  },
+  "thing-08": {
+   "exampleGap": "The book that made me happy was a real ____, and I finished it in two days.",
+   "gapAnswer": "page-turner"
+  },
+  "thing-13": {
+   "exampleGap": "The interesting video I watched ____ within a few hours.",
+   "gapAnswer": "went viral"
+  },
+  "event-02": {
+   "exampleGap": "I was nervous about organising my sister's birthday party, but in the end it ____.",
+   "gapAnswer": "went off without a hitch"
+  },
+  "event-14": {
+   "exampleGap": "My parents ____ for their anniversary party and decorated the whole garden.",
+   "gapAnswer": "went all out"
+  },
+  "experience-09": {
+   "exampleGap": "After months of hesitation, I ____ and moved to Tashkent to study.",
+   "gapAnswer": "took the plunge"
+  },
+  "experience-10": {
+   "exampleGap": "Our project was nearly late, but the whole team ____ and finished it on time.",
+   "gapAnswer": "pulled together"
+  },
+  "experience-11": {
+   "exampleGap": "In our group project, I made sure I ____ by doing all the research.",
+   "gapAnswer": "pulled my weight"
+  },
+  "experience-14": {
+   "exampleGap": "When my essay file disappeared the night before the deadline, I was ____.",
+   "gapAnswer": "tearing my hair out"
+  },
+  "experience-19": {
+   "exampleGap": "The shop assistant ____ to find the right size for me.",
+   "gapAnswer": "went out of her way"
+  }
+ },
+ "articles": {
+  "p3-1": {
+   "paragraphs": [
+    "People choose between domestic travel and going abroad for a mix of practical and emotional reasons. Travelling within your own country is usually cheaper, requires no visa and involves no language barrier, so it feels safe and stress-free. In Uzbekistan, for example, many families prefer a trip to Samarkand, Bukhara or the Chimgan mountains because they can explore their own heritage on a modest budget. Some people avoid foreign trips altogether because of the paperwork, fear of flying or simple homesickness, and older people in particular may feel uncomfortable with unfamiliar food and customs.",
+    "On the other hand, travelling abroad offers something that domestic tourism cannot: genuine culture shock, which broadens the mind and builds independence. Young people often go abroad to study, gain work experience or earn a higher salary, while others are drawn by a better quality of life. In the past, foreign travel was a luxury for a privileged few, but budget airlines and online booking have made it far more accessible, so the choice now depends less on money and more on personal priorities."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Domestic travel is cheaper and easier: no visa, no language barrier.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Some people avoid going abroad because of paperwork, fear or homesickness.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Travelling or living abroad gives education, career chances and new experiences.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Cheap flights have made foreign travel accessible to ordinary people, not just the rich.",
+     "forQuestions": [
+      3
+     ]
+    }
+   ]
+  },
+  "p3-2": {
+   "paragraphs": [
+    "Food plays a central role in celebrations almost everywhere. In Uzbekistan, no wedding or Navruz celebration is complete without plov, sumalak or freshly baked bread, and these dishes are tied to tradition rather than taste alone. In many Western countries, by contrast, special meals are often more individual, such as a birthday cake or a restaurant dinner.",
+    "People are willing to splash out on food on special days because a lavish table shows hospitality and respect for guests, and in some communities it is also a matter of social status. However, critics argue that this leads to huge waste and puts financial pressure on families.",
+    "Another issue is how we behave at the table. Using mobile phones during a meal is widely seen as rude, since family meals are one of the few chances to catch up with each other. Meanwhile, more and more people, especially busy young professionals, are unwilling to cook. Long working hours, cheap food delivery apps and ready meals make cooking seem unnecessary, although home-cooked food is usually healthier and cheaper in the long run."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Special-occasion food reflects tradition and hospitality, not just taste.",
+     "forQuestions": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "Spending a lot shows respect for guests but can cause waste and financial pressure.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Phones at the table damage family communication.",
+     "forQuestions": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "Busy lifestyles and delivery apps explain why fewer people cook at home.",
+     "forQuestions": [
+      6
+     ]
+    }
+   ]
+  },
+  "p3-3": {
+   "paragraphs": [
+    "Tall buildings are becoming a defining feature of modern cities, and Tashkent is a good example, with new high-rise towers appearing every year. The main reason is simple: land in city centres is scarce and expensive, so developers build upwards to fit more people into a limited space. Skyscrapers can also be a symbol of prestige, showing that a city is modern and attracting international investment.",
+    "However, not everyone wants to live high above the ground. Many families, especially older people, still prefer a bungalow or a traditional house with a courtyard, because it offers privacy, a garden and a sense of community with neighbours. Apartments, on the other hand, are usually more affordable and closer to workplaces, which appeals to young professionals.",
+    "Looking ahead, buildings of the future are likely to be smarter and greener. We can expect energy-efficient designs, solar panels, vertical gardens and automated systems that control lighting and temperature. Some experts even predict that houses will be 3D-printed, which could make construction faster and cheaper, although it may also make cities look increasingly uniform."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Cities build taller because land is scarce and expensive.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Skyscrapers signal prestige and attract investment.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Older people often prefer houses with gardens; young people value affordable flats near work.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Future buildings will be greener and smarter, possibly 3D-printed.",
+     "forQuestions": [
+      1
+     ]
+    }
+   ]
+  },
+  "p3-4": {
+   "paragraphs": [
+    "People get up early for different reasons. Some have no choice because of work, school or a long commute, while others are natural early birds who feel most productive in the quiet morning hours. In traditional Uzbek families, rising early was once considered a sign of discipline, and many older people still wake up at dawn out of habit. Night owls, by contrast, stay up late because they feel more creative in the evening, or simply because they use that time to relax, study or scroll through social media. Getting up early is not easy for everyone; it depends on a person's body clock and how much sleep they get.",
+    "Arriving early is generally seen as a sign of respect and reliability, especially for job interviews, exams or flights, where being late could have serious consequences. However, there are situations when turning up too early is not ideal. If you arrive at someone's home before the agreed time, the host may not be ready, which can create an awkward situation. So punctuality, rather than extreme earliness, is usually the best approach."
+   ],
+   "keyIdeas": [
+    {
+     "text": "People rise early because of work, commuting or a natural preference.",
+     "forQuestions": [
+      1,
+      5
+     ]
+    },
+    {
+     "text": "Older generations see early rising as discipline; young people are often night owls.",
+     "forQuestions": [
+      1,
+      4
+     ]
+    },
+    {
+     "text": "Arriving early shows reliability at interviews, exams and airports.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Arriving too early at someone's home can be inconvenient for the host.",
+     "forQuestions": [
+      2
+     ]
+    }
+   ]
+  },
+  "p3-5": {
+   "paragraphs": [
+    "In most societies, the majority of people are law-abiding, although minor offences such as speeding or jaywalking are still common. In Uzbekistan, traffic rules have become much stricter in recent years, and the widespread use of cameras has made drivers more careful. Schools and workplaces also have their own rules: students are expected to wear a uniform and respect teachers, while employees must follow a dress code and arrive on time. Good behaviour is usually defined as being polite, honest and considerate towards others, especially elders.",
+    "Parents play the most important role in teaching children to obey rules, mainly by setting a good example. If a father ignores red lights, his children will learn that rules are optional. Explaining the reasons behind rules is also more effective than simply punishing children.",
+    "The benefits of obeying rules are clear: society becomes safer, more predictable and fairer for everyone. Finally, children can certainly learn about the law outside school, for instance through family discussions, television programmes, or even by observing how adults behave in public places."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Most people obey the law, but small offences like speeding are common.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Schools and workplaces have rules on uniforms, punctuality and respect.",
+     "forQuestions": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "Parents teach rules best by example and by explaining the reasons.",
+     "forQuestions": [
+      4,
+      6
+     ]
+    },
+    {
+     "text": "Obeying rules makes society safer and fairer for everyone.",
+     "forQuestions": [
+      5
+     ]
+    }
+   ]
+  },
+  "p3-6": {
+   "paragraphs": [
+    "Growing plants has a long tradition in Uzbekistan. Many families who live in private houses have a small vegetable patch where they grow tomatoes, cucumbers, herbs and fruit trees, and even people in apartments often keep potted plants on their balconies. Older generations, many of whom grew up in villages, tend to be especially keen gardeners, whereas young people in cities have less time and space for it.",
+    "The advantages of growing plants at home are considerable. Plants improve air quality, make a home look more welcoming and can be a therapeutic hobby that reduces stress. Growing your own vegetables has additional benefits: it saves money, and you know exactly what goes into your food, without harmful pesticides. It also teaches children where food comes from and encourages patience and responsibility.",
+    "Most people feel a strong sense of achievement when they eat vegetables they have grown themselves, and many claim that home-grown produce simply tastes better. On the downside, gardening requires time, effort and some knowledge, and a poor harvest can be disappointing after weeks of hard work."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Growing plants is popular, especially among older people and families with houses.",
+     "forQuestions": [
+      1,
+      3
+     ]
+    },
+    {
+     "text": "Plants clean the air and reduce stress.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Home-grown vegetables are cheaper, healthier and teach children responsibility.",
+     "forQuestions": [
+      4
+     ]
+    },
+    {
+     "text": "Gardening takes time and effort, and results are not guaranteed.",
+     "forQuestions": [
+      5
+     ]
+    }
+   ]
+  },
+  "p3-7": {
+   "paragraphs": [
+    "Technology has transformed the way people maintain friendships. In the past, people often lost contact with childhood friends after moving to a new city, but today messaging apps like Telegram make it easy to stay in touch for years. Social media lets us share news instantly and reconnect with old classmates, which is a clear advantage.",
+    "However, many argue that online communication lacks depth: a quick 'like' is not the same as a meaningful conversation, and people can feel lonely despite having hundreds of online friends. That is why it seems unlikely that social media will completely replace face-to-face interaction; humans still need physical presence, body language and shared experiences.",
+    "The age of our friends also matters. Older friends can offer wisdom and life advice, while younger friends tend to be more energetic and keep us up to date with new trends. For children, having a few close friends is essential, because friendship helps them develop social skills, empathy and emotional resilience, and gives them someone to turn to when they face problems at school."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Technology makes it easier to keep in touch with old friends.",
+     "forQuestions": [
+      1,
+      3
+     ]
+    },
+    {
+     "text": "Online communication is fast but often lacks depth.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "Social media is unlikely to replace face-to-face contact completely.",
+     "forQuestions": [
+      5
+     ]
+    },
+    {
+     "text": "Older friends give advice; younger friends bring energy; children need close friends to develop social skills.",
+     "forQuestions": [
+      2,
+      6
+     ]
+    }
+   ]
+  },
+  "p3-8": {
+   "paragraphs": [
+    "Attitudes to planning often differ between generations. Older people generally prefer routine and stick to their plans, partly because they value stability and partly because they have more fixed commitments. Young people, by contrast, tend to be more spontaneous and are happy to change plans at the last minute if a better opportunity comes along.",
+    "The most common reasons for changing plans include unexpected work tasks, illness, bad weather, financial problems or family emergencies. When this happens, it is polite to let friends know as early as possible, ideally with a phone call or a personal message and a sincere apology, rather than simply cancelling without explanation.",
+    "Technology has made planning much easier: calendar apps send reminders, group chats help people coordinate, and navigation apps estimate travel time accurately. Even so, many parents still make plans for their children, choosing their schools, courses and sometimes careers. In Uzbekistan, this is often seen as a sign of care and responsibility, although critics argue that young people should be given more freedom to shape their own future."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Older people value stability; young people are more spontaneous.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Plans change because of work, illness, weather or emergencies.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Technology helps people organise and coordinate plans.",
+     "forQuestions": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "Parents still plan for children out of care, but young people need freedom too.",
+     "forQuestions": [
+      6
+     ]
+    }
+   ]
+  },
+  "p3-9": {
+   "paragraphs": [
+    "Special occasions in Uzbekistan are almost unimaginable without plov, which is served at weddings, funerals and family gatherings, along with samsa, shashlik and a wide variety of sweets. When it comes to comparing food today with the past, opinions are divided. On the positive side, modern food is far more varied: supermarkets offer ingredients from all over the world, and people can enjoy Korean, Italian or Turkish dishes without leaving their city. Food is also more hygienic thanks to better storage and refrigeration.",
+    "However, many older people insist that food used to be more natural and nutritious. In the past, families ate mostly seasonal, home-grown products, whereas today much of what we eat is processed and full of preservatives, sugar and salt. Fast food has become extremely popular among the younger generation, which contributes to rising rates of obesity.",
+    "Another difference is how food is eaten: meals were once long family occasions, but now people often eat on the go. So although food has become more convenient, it is debatable whether it is actually better."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Traditional dishes like plov are central to Uzbek celebrations.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Food today is more varied, international and hygienic.",
+     "forQuestions": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "Past food was more natural; modern food is often processed and unhealthy.",
+     "forQuestions": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "Meals used to be long family events; now people often eat on the go.",
+     "forQuestions": [
+      3
+     ]
+    }
+   ]
+  },
+  "p3-10": {
+   "paragraphs": [
+    "Watching sport at home and at a stadium are two very different experiences. At the stadium, fans enjoy an electric atmosphere: the chanting, the excitement of the crowd and the feeling of supporting their team in person are impossible to recreate on a screen. In Uzbekistan, matches of the national football team or Pakhtakor attract thousands of passionate supporters.",
+    "On the other hand, tickets can be expensive, stadiums are crowded, and getting there takes time. Watching at home is more comfortable and cheaper, and television offers replays, close-ups and expert commentary, so viewers often understand the game better. Watching sport online has extra advantages: people can stream matches on their phones anywhere, choose from many competitions and watch highlights whenever they want.",
+    "Nevertheless, not everyone is a fan of major events like the Olympic Games. Some people simply have no interest in sport, while others feel the Olympics are overly commercialised and cost host countries enormous sums of money. Scandals involving doping have also damaged the reputation of the Games for some viewers."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Stadiums offer a unique atmosphere, but are expensive and crowded.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Watching at home is cheaper and gives replays and commentary.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Online streaming lets people watch anywhere, any time.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Some dislike the Olympics due to lack of interest, high costs or doping scandals.",
+     "forQuestions": [
+      3
+     ]
+    }
+   ]
+  },
+  "p3-11": {
+   "paragraphs": [
+    "Careful preparation can make the difference between a relaxing holiday and a stressful one. Before travelling, people usually need to book transport and accommodation, check that their passport is valid and apply for a visa if necessary. It is also sensible to buy travel insurance, exchange some money and research the local customs, weather and safety situation. Packing the right clothes and essential medicines is another basic step that many people forget.",
+    "Some travellers, especially younger ones, prefer a more spontaneous style and like to leave things open, arguing that unplanned adventures are often the most memorable. However, when visiting a completely new place, a certain amount of planning is important, because it helps you avoid scams, save money and make the most of limited time.",
+    "As for destinations, many people in Uzbekistan spend their holidays at mountain resorts like Chimgan or at Issyk-Kul in Kyrgyzstan, while those who can afford it fly to Turkey, the UAE or Georgia. Others simply visit relatives in their home villages, which remains a popular and inexpensive option."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Basic preparation includes documents, bookings, insurance and packing.",
+     "forQuestions": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "text": "Researching customs and safety helps avoid problems in a new place.",
+     "forQuestions": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "Some young travellers prefer spontaneity and unplanned adventures.",
+     "forQuestions": [
+      4
+     ]
+    },
+    {
+     "text": "Uzbeks often holiday in local mountains, nearby countries or with relatives.",
+     "forQuestions": [
+      3
+     ]
+    }
+   ]
+  },
+  "p3-12": {
+   "paragraphs": [
+    "Even children sometimes face important decisions, such as choosing which subjects to focus on or which friends to trust, although adults usually guide them. The real turning point comes after high school, when young people must decide whether to go to university, which major to choose, whether to study abroad or start working. In Uzbekistan, these choices are often made together with parents, who naturally want the best for their children, but teachers, older siblings and career advisers can also offer valuable guidance. People make important decisions in different ways: some carefully weigh up the pros and cons, others seek advice, and some simply trust their gut feeling.",
+    "Our decisions are also shaped by advertising. On the positive side, advertisements inform consumers about new products, create jobs and support free media. However, they can be manipulative, creating artificial needs and encouraging impulse buying, especially among young people who spend hours on social media. Influencer marketing is particularly powerful because it feels personal and trustworthy, so consumers should learn to think critically before they buy."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Children make small decisions, but big choices come after high school.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Parents, teachers and siblings help young people decide.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "People decide by analysing pros and cons, asking advice or following intuition.",
+     "forQuestions": [
+      4
+     ]
+    },
+    {
+     "text": "Advertising informs consumers but can also manipulate them into impulse buying.",
+     "forQuestions": [
+      5,
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  "p3-13": {
+   "paragraphs": [
+    "Whether people prefer teamwork or working alone often depends on their personality and the nature of the job. Teamwork allows people to share ideas, divide responsibilities and solve complex problems more effectively, because different team members bring different strengths. Jobs such as surgery, construction, film-making and software development simply cannot be done by one person.",
+    "However, some people prefer to work independently. Introverts may find constant meetings exhausting, and others dislike depending on colleagues who do not pull their weight. Working alone also gives more control over the pace and quality of work, which suits writers, programmers and freelancers.",
+    "A good team member needs several key qualities: reliability, strong communication skills, respect for other people's opinions and the willingness to compromise. Equally important is the ability to accept criticism without taking it personally. Strong leadership also matters, since a good leader motivates people, resolves conflicts and keeps the team focused on a shared goal. In many modern workplaces, including companies in Tashkent, employers increasingly value collaboration, so even independent workers need basic teamwork skills."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Teams combine different strengths to solve complex problems.",
+     "forQuestions": [
+      1,
+      3
+     ]
+    },
+    {
+     "text": "Some people work alone to avoid unreliable colleagues and keep control.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Good team members are reliable, communicative and willing to compromise.",
+     "forQuestions": [
+      4
+     ]
+    },
+    {
+     "text": "Leadership and collaboration skills are increasingly valued by employers.",
+     "forQuestions": [
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  "p3-14": {
+   "paragraphs": [
+    "Many people dream of running their own business because it offers independence, flexible hours and the chance to earn far more than a fixed salary. Being your own boss also allows you to turn a passion into a career. However, it involves considerable risk: there is no guaranteed income, and entrepreneurs often work much longer hours than employees.",
+    "To start a business, you need a solid business plan, start-up capital, market knowledge and, above all, determination. In some ways, it is easier to set up a company today than in the past. In Uzbekistan, registration can now be done online in a matter of days, and social media allows small firms to reach customers without expensive advertising. On the other hand, competition is fierce, and many small businesses struggle with high rent, taxes, limited access to loans and cash-flow problems.",
+    "As for employment, young graduates often prefer large companies for their stability and career prospects. Ultimately, successful companies tend to share several features: a clear vision, excellent customer service, the ability to innovate and a strong team."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Owning a business gives independence and higher potential income but carries risk.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Online registration and social media make starting a business easier today.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "Small firms face fierce competition, taxes and cash-flow problems.",
+     "forQuestions": [
+      4,
+      6
+     ]
+    },
+    {
+     "text": "Graduates often prefer big companies for stability; successful firms innovate and serve customers well.",
+     "forQuestions": [
+      5,
+      7
+     ]
+    }
+   ]
+  },
+  "p3-15": {
+   "paragraphs": [
+    "In Uzbekistan, visiting someone's home without a gift is almost unthinkable. Guests usually bring sweets, fruit or a freshly baked non, and on bigger occasions they may bring something more valuable, as hospitality is a deeply rooted value in our culture.",
+    "When it comes to housing, preferences vary between generations. Many older people dream of a spacious private house with a courtyard where the whole extended family can live together. Younger couples, however, often prefer modern apartments in new residential complexes, which are easier to maintain and closer to schools, shops and offices.",
+    "The choice between city and countryside involves clear trade-offs. City life offers better job opportunities, higher-quality healthcare and education, and a wide range of entertainment, but it also means traffic, pollution and a high cost of living. The countryside, in contrast, provides fresh air, peace and quiet, and close-knit communities, although job opportunities and public services are more limited. As a result, many people work in the city during their career and then move to the countryside after retirement."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Bringing a gift when visiting is a strong tradition of hospitality.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Older people prefer large houses; young couples choose modern apartments.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Cities offer jobs and services but are polluted and expensive.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "The countryside is peaceful and friendly but has fewer opportunities.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  "p3-16": {
+   "paragraphs": [
+    "Rivers and lakes have always been vital to human settlement. Throughout history, cities grew up along rivers because they provided drinking water, fertile land for agriculture and fish for food. In Uzbekistan, the Amu Darya and Syr Darya are the lifeblood of farming, and the tragic shrinking of the Aral Sea shows how dangerous it is to overuse water resources.",
+    "Today, rivers and lakes also generate hydroelectric power and, in some countries, serve as important transport routes for heavy goods, which is cheaper and more environmentally friendly than road transport. In landlocked Uzbekistan, however, river transport plays only a minor role.",
+    "Water bodies also have a big impact on tourism. A city with a beautiful riverside promenade or a nearby lake, such as Charvak reservoir near Tashkent, attracts visitors who want to relax, swim or try water sports like kayaking, jet skiing and paddleboarding. People enjoy these activities because they combine exercise with fun and a sense of adventure. Nevertheless, tourism must be managed carefully to prevent pollution and protect wildlife."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Rivers provide water, farmland and food, so cities grew around them.",
+     "forQuestions": [
+      1,
+      2,
+      6
+     ]
+    },
+    {
+     "text": "They generate electricity and can be cheap transport routes, though less so in landlocked countries.",
+     "forQuestions": [
+      2,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "Lakes and rivers attract tourists and offer water sports.",
+     "forQuestions": [
+      3,
+      4,
+      5,
+      8
+     ]
+    },
+    {
+     "text": "Water resources must be protected from overuse and pollution, as the Aral Sea shows.",
+     "forQuestions": [
+      1,
+      6
+     ]
+    }
+   ]
+  },
+  "p3-17": {
+   "paragraphs": [
+    "People learn foreign languages for many reasons: to study abroad, to find a better-paid job, to travel, or simply to understand other cultures. In Uzbekistan, English has become a key to international education and careers, and most young people also speak Russian.",
+    "However, learning a language is challenging. Common difficulties include mastering pronunciation and grammar, memorising vocabulary, and overcoming the fear of making mistakes when speaking. Many learners also lack opportunities to practise with native speakers, and progress can feel slow, which affects motivation.",
+    "There is no single best method, but the most effective approach usually combines regular study with real-life use, such as watching films, reading and talking to people. Studying alone allows learners to work at their own pace, while studying in a group provides speaking practice, competition and support. Some people argue that translation apps and AI have made language learning unnecessary. While technology is certainly useful for quick communication, it cannot fully replace the deeper understanding, personal connections and cognitive benefits that come from actually knowing a language."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Languages open doors to education, careers and other cultures.",
+     "forQuestions": [
+      3,
+      4,
+      8
+     ]
+    },
+    {
+     "text": "Pronunciation, vocabulary and fear of mistakes are common difficulties.",
+     "forQuestions": [
+      1,
+      2,
+      8
+     ]
+    },
+    {
+     "text": "Studying alone gives flexibility; group study gives practice and support.",
+     "forQuestions": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "Technology helps, but cannot replace the deeper benefits of knowing a language.",
+     "forQuestions": [
+      4,
+      9
+     ]
+    }
+   ]
+  },
+  "p3-18": {
+   "paragraphs": [
+    "Rules are an essential part of school and working life. In Uzbek schools, students are expected to wear a uniform, arrive on time, respect teachers and avoid using phones during lessons. At work, employees must follow safety regulations, meet deadlines, keep company information confidential and treat colleagues professionally.",
+    "Teachers can encourage students to obey rules by explaining why they exist, involving students in creating classroom rules and rewarding good behaviour, rather than relying only on punishment. Not surprisingly, many children feel that some school rules are unfair or too strict, especially those about appearance. Nevertheless, school rules are important because they create a safe and disciplined environment where everyone can learn.",
+    "Parents also have a role to play in educating children about laws; they can discuss real-life situations, explain the consequences of breaking the law and, most importantly, set a good example. When people break rules in Uzbekistan, the punishment depends on the seriousness of the offence: it ranges from warnings and fines for minor violations to imprisonment for serious crimes. Some argue that rehabilitation is more effective than harsh penalties."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Schools and workplaces have rules on punctuality, uniforms, safety and deadlines.",
+     "forQuestions": [
+      2,
+      7
+     ]
+    },
+    {
+     "text": "Teachers should explain and reward, not just punish.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Children may find rules unfair, but rules create a safe learning environment.",
+     "forQuestions": [
+      5,
+      6
+     ]
+    },
+    {
+     "text": "Punishment depends on the offence; some prefer rehabilitation to harsh penalties.",
+     "forQuestions": [
+      4
+     ]
+    }
+   ]
+  },
+  "p3-19": {
+   "paragraphs": [
+    "Leisure activities often reflect a person's age and lifestyle. Older people in Uzbekistan typically enjoy quieter pastimes, such as gardening, watching television, playing chess in the park or spending time with grandchildren. Young people, by contrast, tend to prefer more active or social activities, like going to the gym, playing football, hanging out in cafés or gaming online.",
+    "Technology has dramatically changed the way people spend their free time. Streaming services, social media and video games provide endless entertainment at home, but they also encourage a sedentary lifestyle and can reduce real-life interaction. Many people now spend hours scrolling without feeling truly rested.",
+    "Despite this, leisure time is important for everyone, because it helps people recharge their batteries, reduce stress and maintain good mental health. It also gives people a chance to develop hobbies and strengthen relationships. It is a misconception that only retired people have time for leisure. While pensioners may have more free hours, working adults and even busy students can find time to relax if they manage their schedules wisely and set clear boundaries between work and rest."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Older people prefer quiet hobbies; young people prefer active, social ones.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Technology offers entertainment but encourages inactivity.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Leisure is essential for mental health and relationships.",
+     "forQuestions": [
+      4
+     ]
+    },
+    {
+     "text": "Everyone, not only retired people, can find leisure time with good time management.",
+     "forQuestions": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  "p3-20": {
+   "paragraphs": [
+    "Being organised is a skill that is best developed in childhood, and parents play a crucial role in this. They can help children by establishing a daily routine, giving them small household responsibilities and teaching them to keep their room and school bag tidy. Simple tools such as checklists, calendars or a family planner on the fridge can make organisation feel like a game rather than a chore.",
+    "Above all, children learn by imitation, so parents who are organised themselves tend to raise organised children. However, it is important not to be too controlling, since children also need to learn from their own mistakes.",
+    "Organising events requires a different set of skills. Whether it is a wedding, a conference or a birthday party, organisers should consider the budget, the venue, the date and the number of guests. In Uzbekistan, where weddings can involve hundreds of people, careful logistics are essential, from catering to transport. Organisers must also have a backup plan in case something goes wrong, such as bad weather or a supplier cancelling at short notice."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Parents can build organisation through routines, chores and checklists.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Children copy their parents, so a good example matters most.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Parents shouldn't be too controlling; children learn from mistakes.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Event organisers must consider budget, venue, guests and a backup plan.",
+     "forQuestions": [
+      2
+     ]
+    }
+   ]
+  },
+  "p3-21": {
+   "paragraphs": [
+    "Traffic congestion has become a serious problem in many growing cities, including Tashkent, where the number of private cars has risen sharply. If stuck in a traffic jam, many people would rather be in a car, because it is more comfortable and private, although on a bus you can at least read or rest instead of concentrating on driving.",
+    "There are several ways to manage traffic. Governments can invest in public transport, introduce dedicated bus lanes, use smart traffic lights and charge drivers for entering city centres. Building more highways may help in the short term, but experts warn that new roads often attract even more cars, so congestion soon returns.",
+    "Improved public transport is probably the most sustainable solution: the expansion of the Tashkent metro, for example, has encouraged some people to leave their cars at home. Even free public transport would not convince everyone, as some people value convenience and status. Still, public transport reduces air pollution and carbon emissions and makes cities more accessible for everyone. To attract more passengers, it needs to become more frequent, punctual, clean and comfortable."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Cars are more comfortable in traffic, but buses let you rest.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Bus lanes, smart lights and congestion charges help manage traffic.",
+     "forQuestions": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "New highways help only briefly because they attract more cars.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Better public transport cuts pollution, but must be frequent, clean and reliable.",
+     "forQuestions": [
+      5,
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  "p3-22": {
+   "paragraphs": [
+    "People set goals because they give direction to their lives and turn vague dreams into concrete plans. A clear target also keeps us motivated when things get difficult, and achieving even a small goal gives a real sense of accomplishment. For teenagers, goal-setting is particularly important, since it helps them make sensible choices about their studies and future careers instead of drifting aimlessly.",
+    "Parents play a key role here: when they encourage children to have ambitions, children learn that effort leads to results and they develop self-discipline early on. However, there is a fine line between support and pressure. If parents impose their own dreams, for example insisting that a child must become a doctor, the child may lose interest or suffer from stress.",
+    "Psychologists suggest that young children start setting simple goals around the age of five or six, such as learning to ride a bike or finishing a puzzle. In Uzbekistan, many teenagers now set ambitious goals like getting a high IELTS score or winning a scholarship abroad, which shows how much the younger generation's priorities have changed."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Goals give direction and motivation, and small achievements build confidence.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Teenagers with goals make better choices about study and careers.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Parents should encourage ambition without imposing their own dreams.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Young people in Uzbekistan now aim for international goals like IELTS and scholarships.",
+     "forQuestions": [
+      2
+     ]
+    }
+   ]
+  },
+  "p3-23": {
+   "paragraphs": [
+    "Success means different things to different people. For some, it is measured by wealth, status and a prestigious job, while for others it simply means being healthy, having a happy family and doing meaningful work. Unfortunately, society often judges people by visible signs such as the car they drive or the size of their house, which can be misleading because true fulfilment is hard to see from the outside.",
+    "Most experts agree that success requires a combination of hard work, persistence and the ability to learn from failure. Talent helps, but without consistent effort it rarely leads anywhere. Some people achieve success faster because they have access to a good education, supportive parents or useful connections, so it would be unfair to say that everything depends on personal effort. Luck and timing also play a part, especially in business. Interestingly, the older generation in Uzbekistan tends to associate success with a stable government job, whereas many young people admire entrepreneurs and bloggers who built their careers from scratch."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Success can mean wealth and status or simply health, family and meaningful work.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Society often judges success by visible signs, which can be misleading.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Hard work and persistence matter, but education, connections and luck also play a part.",
+     "forQuestions": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "Older Uzbeks value stable jobs, while young people admire self-made entrepreneurs.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  "p3-24": {
+   "paragraphs": [
+    "Artificial intelligence has quietly become part of everyday life, often without people realising it. Most of us interact with AI every day, whether it is a voice assistant, a navigation app that predicts traffic, or the recommendation system that decides which videos appear on our screens. More recently, chatbots have become extremely popular among students, who use them to explain difficult topics, check their grammar or brainstorm ideas for essays.",
+    "The main advantage is convenience: AI tools save time and make information instantly accessible. However, there are clear drawbacks. Students who rely too heavily on AI may stop thinking critically, and chatbots sometimes produce confident but inaccurate answers. There are also concerns about privacy, since these systems collect huge amounts of personal data.",
+    "Older people are often more cautious or even suspicious of AI, while young people tend to embrace new technology enthusiastically. In Uzbekistan, AI is increasingly used in banking apps and online services, and many believe it will transform the job market, replacing some routine jobs while creating new ones."
+   ],
+   "keyIdeas": [
+    {
+     "text": "AI is already part of daily life through assistants, maps and recommendations.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Students benefit from chatbots, but over-reliance can weaken critical thinking.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Privacy and inaccurate answers are major concerns.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Young people embrace AI faster than older people, and it will reshape the job market.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  "p3-25": {
+   "paragraphs": [
+    "Whether people are born clever or become clever is a classic nature versus nurture debate. Genes certainly influence our potential, but environment, education and curiosity largely determine how far that potential develops. Children who grow up surrounded by books, conversation and encouragement usually have an advantage over those who lack such support. At school, children become smarter not by memorising facts but by asking questions, solving problems and learning from mistakes.",
+    "It is also worth remembering that intelligence comes in many forms. Some people are gifted at mathematics, while others have strong emotional intelligence, artistic talent or practical skills, and modern society needs all of these to function well. Traditionally, people judged intelligence by exam results or IQ tests, but these measure only a narrow range of abilities.",
+    "As for happiness, highly intelligent people are not necessarily happier; they may overthink situations or feel isolated if others do not share their interests. Some brilliant academics, for instance, struggle with everyday social interaction. In Uzbekistan, schools are gradually moving away from rote learning towards approaches that value creativity and critical thinking."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Intelligence depends on both genes and environment.",
+     "forQuestions": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "There are many types of intelligence, and society needs all of them.",
+     "forQuestions": [
+      4,
+      5,
+      9
+     ]
+    },
+    {
+     "text": "Exams and IQ tests measure only a narrow range of abilities.",
+     "forQuestions": [
+      9,
+      10
+     ]
+    },
+    {
+     "text": "Smart people are not always happier and may struggle socially.",
+     "forQuestions": [
+      6,
+      7,
+      8,
+      11
+     ]
+    }
+   ]
+  },
+  "p3-26": {
+   "paragraphs": [
+    "Children begin to form their own opinions surprisingly early, often around the age of four or five, when they start questioning rules and saying 'why?' about everything. In the early years, parents are the main influence, and children tend to adopt their family's values and beliefs without question. Once they start school, however, teachers and classmates become increasingly important, and many children listen to a respected teacher more than to their parents. Bright children are often influenced by books, online content and older role models, which helps them think independently.",
+    "As teenagers, young people usually hold strong views on issues such as fashion, technology, the environment and fairness, and they may deliberately rebel against their parents' opinions to establish their own identity. Teachers can help by encouraging open discussion, asking open-ended questions and showing that it is acceptable to disagree respectfully.",
+    "Adults also change their opinions, typically when they encounter new evidence, travel or go through a life-changing experience. In Uzbekistan, respect for elders remains strong, so young people sometimes keep their opinions to themselves rather than openly challenging older relatives."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Young children adopt their parents' views, but teachers and peers gain influence at school.",
+     "forQuestions": [
+      2,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "Teenagers hold strong opinions and may rebel to build their own identity.",
+     "forQuestions": [
+      4,
+      6
+     ]
+    },
+    {
+     "text": "Teachers can develop children's ideas through open discussion and open-ended questions.",
+     "forQuestions": [
+      7
+     ]
+    },
+    {
+     "text": "Adults change their minds after new evidence, travel or major life events.",
+     "forQuestions": [
+      8
+     ]
+    }
+   ]
+  },
+  "p3-27": {
+   "paragraphs": [
+    "In the past, letters were the main way to stay in touch with relatives who lived far away, and families often kept them for decades as precious souvenirs. Today, most people prefer emails and messaging apps because they are instant, free and convenient, especially for work and quick everyday communication.",
+    "Nevertheless, traditional letters have not completely disappeared. People still write them on special occasions, such as sending a thank-you note, a wedding invitation or a heartfelt message to a loved one. A handwritten letter shows that the writer has invested time and effort, so it feels far more personal than a text message.",
+    "On the other hand, letters are slow and can get lost, which makes them impractical for urgent matters. The older generation tends to feel nostalgic about letter writing, while many young people have never posted a letter in their lives. Formal letters are also still required in some official situations, for example when applying for a job or contacting a government office. In Uzbekistan, Telegram has largely replaced paper letters for most daily communication."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Emails and messaging apps are instant and free, so they dominate daily communication.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Handwritten letters feel more personal and are used on special occasions.",
+     "forQuestions": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "text": "Letters are slow and impractical for urgent matters.",
+     "forQuestions": [
+      2,
+      4
+     ]
+    },
+    {
+     "text": "Older people feel nostalgic about letters, while many young people have never sent one.",
+     "forQuestions": [
+      2
+     ]
+    }
+   ]
+  },
+  "p3-28": {
+   "paragraphs": [
+    "Advertising plays a major role in modern economies. Its main advantage is that it informs consumers about new products and services and helps businesses, especially small ones, reach potential customers. It also funds a great deal of free content, from television channels to websites.",
+    "However, its influence is not always positive. Adverts often create artificial needs, persuading people to buy things they do not really need, and they can promote unrealistic beauty standards or unhealthy food, particularly among children. Companies frequently use sports stars because they are seen as trustworthy and successful, and fans want to imitate their heroes. Celebrity endorsement can be very effective, but it may also be misleading if the star has never actually used the product.",
+    "Compared with newspaper advertising, online advertising is cheaper, more targeted and measurable, since companies can see exactly how many people clicked on an advert. Yet many users find pop-up ads intrusive and install ad blockers. When creating an advertisement, companies should consider their target audience, cultural values and honesty. In Uzbekistan, Instagram and Telegram influencers have become a popular advertising channel."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Advertising informs consumers and helps small businesses find customers.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "It can create artificial needs and promote unhealthy products to children.",
+     "forQuestions": [
+      2,
+      7
+     ]
+    },
+    {
+     "text": "Sports stars and celebrities are used because people trust and imitate them.",
+     "forQuestions": [
+      3,
+      6
+     ]
+    },
+    {
+     "text": "Online ads are cheaper and more targeted than newspaper ads, but often intrusive.",
+     "forQuestions": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  "p3-29": {
+   "paragraphs": [
+    "Boredom is a common feeling, and people deal with it in different ways. Some turn to their phones, while others take up a hobby, exercise or meet friends.",
+    "Many people believe that young people get bored more quickly than older people because they are used to constant stimulation from social media and games, which shortens their attention span. Older people, by contrast, are often more patient and comfortable with quiet moments. A daily routine can certainly feel monotonous, but it also provides structure and stability, so whether it is boring depends largely on personality. People typically feel bored in situations such as long queues, tedious meetings or repetitive jobs.",
+    "Interestingly, some psychologists argue that boredom can be beneficial, as it gives the mind space to wander and often sparks creativity. When children have nothing to do, they invent games and use their imagination. Although it might seem impossible to be bored in today's world, with endless entertainment at our fingertips, many people actually feel restless and dissatisfied because they consume content passively. In Uzbekistan, older people often fight boredom by visiting relatives or chatting with neighbours."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Young people may get bored faster because of constant stimulation from screens.",
+     "forQuestions": [
+      2,
+      5
+     ]
+    },
+    {
+     "text": "A routine can feel monotonous but also gives structure and stability.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "Boredom can be useful because it sparks creativity and imagination.",
+     "forQuestions": [
+      6
+     ]
+    },
+    {
+     "text": "Endless entertainment does not prevent boredom if people consume it passively.",
+     "forQuestions": [
+      1,
+      7
+     ]
+    }
+   ]
+  },
+  "p3-30": {
+   "paragraphs": [
+    "Videos have become a common teaching tool in many classrooms. In Uzbekistan, teachers increasingly show short clips or documentaries, especially in language and science lessons, because visual material makes abstract ideas easier to understand and keeps students engaged. However, in some schools, a lack of equipment or a reliable internet connection still limits this practice.",
+    "Outside the classroom, young people are often obsessed with short videos on platforms such as TikTok, YouTube Shorts and Instagram Reels. One reason is that these videos offer instant entertainment and require very little effort or concentration. Clever algorithms learn what each user enjoys and keep showing similar content, which makes it hard to stop scrolling. Short videos can also be educational, offering quick tips on cooking, languages or fitness. On the downside, excessive viewing may reduce attention spans and waste valuable time that could be spent studying or socialising. Older generations, who grew up watching full-length films on television, often find this habit difficult to understand. Many experts recommend setting screen-time limits, particularly for children, to keep a healthy balance."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Videos in class make abstract ideas clearer, though some schools lack equipment.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Short videos are addictive because of instant entertainment and smart algorithms.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Short clips can be educational, but too much viewing harms attention spans.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Older generations find the short-video habit hard to understand.",
+     "forQuestions": [
+      2
+     ]
+    }
+   ]
+  },
+  "p3-31": {
+   "paragraphs": [
+    "Animals appear in so many children's stories and films because they are easy to relate to and can teach moral lessons in a simple, entertaining way. A clever fox or a loyal dog allows young audiences to learn about friendship and honesty without feeling lectured.",
+    "Many people keep pets for companionship, and research suggests that pets reduce stress and loneliness, especially among elderly people who live alone. Looking after an animal also teaches children responsibility and empathy. Nevertheless, pet ownership brings problems: animals require time, money and space, and some owners abandon their pets once the novelty wears off.",
+    "In the past, animals were mainly kept for practical purposes, such as guarding the house or catching mice, whereas today many pets are treated almost like family members, with special food and veterinary care. City life can be dangerous for animals because of traffic, pollution and a lack of open space. In Uzbekistan, keeping cats and dogs in apartments is becoming more common in Tashkent, while rural families still keep livestock. Schools should teach children about animals to encourage kindness and respect for nature."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Animals in stories teach children moral lessons in an entertaining way.",
+     "forQuestions": [
+      1,
+      9
+     ]
+    },
+    {
+     "text": "Pets offer companionship and teach responsibility, especially valuable for lonely elderly people.",
+     "forQuestions": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "text": "Pets cost time and money, and some are abandoned once the novelty wears off.",
+     "forQuestions": [
+      7
+     ]
+    },
+    {
+     "text": "In the past animals were kept for practical reasons; today they are like family members.",
+     "forQuestions": [
+      6
+     ]
+    }
+   ]
+  },
+  "p3-32": {
+   "paragraphs": [
+    "Learning first aid is a valuable life skill, because in an emergency the first few minutes can make the difference between life and death. Many people argue that it should be taught at schools and workplaces.",
+    "Doctors and nurses work closely together, but their roles differ: doctors diagnose illnesses and decide on treatment, while nurses provide day-to-day care and often spend more time with patients. Being a doctor is undoubtedly demanding. It requires years of intensive study, long working hours and the ability to make difficult decisions under pressure. Children often dream of becoming doctors because they admire people who save lives, and in many families the profession carries great prestige. In Uzbekistan, for example, parents are often proud to have a doctor in the family.",
+    "Biology can be fascinating for children when it is taught through experiments and real-life examples rather than dry textbooks. As for medical research, most people agree that governments should invest heavily in it, since breakthroughs such as vaccines benefit the whole of society. However, some argue that money should first go to improving basic healthcare, especially in rural areas."
+   ],
+   "keyIdeas": [
+    {
+     "text": "First aid is a vital life skill that should be taught widely.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Doctors diagnose and treat, while nurses provide daily care; both jobs are demanding.",
+     "forQuestions": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "Children admire doctors, and the profession carries prestige in families.",
+     "forQuestions": [
+      4
+     ]
+    },
+    {
+     "text": "Medical research deserves funding, but basic healthcare may need money first.",
+     "forQuestions": [
+      6
+     ]
+    }
+   ]
+  },
+  "p3-33": {
+   "paragraphs": [
+    "Most experts agree that happy workers are essential for a company's success. Employees who feel valued are usually more productive, loyal and creative, and they treat customers better, which directly improves customer satisfaction. By contrast, a stressful working environment leads to high staff turnover, which is expensive for any business.",
+    "Working for a large company has several advantages, including a stable salary, good benefits and clear opportunities for promotion. Big firms often provide professional training and a recognisable name on your CV. On the other hand, employees may feel like a small cog in a big machine, and decision-making can be slow and bureaucratic.",
+    "International companies offer additional benefits, such as the chance to work with colleagues from different cultures, improve your English and sometimes travel abroad. However, cultural misunderstandings can arise, and employees may be expected to work late to communicate with offices in different time zones. Younger people in Uzbekistan are particularly attracted to international firms because of higher salaries and modern management styles, whereas the older generation has traditionally valued job security in state organisations."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Happy, valued employees are more productive and improve customer satisfaction.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Big companies offer stability and promotion, but can feel impersonal and bureaucratic.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "International firms bring cultural exchange, though misunderstandings and time zones cause problems.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Young Uzbeks prefer international firms, while older people value state job security.",
+     "forQuestions": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  "p3-34": {
+   "paragraphs": [
+    "A strong national identity gives people a sense of belonging and helps preserve traditions, language and history for future generations. People usually develop it through family customs, national holidays, literature and learning their country's history. However, some argue that too much national pride can lead to intolerance towards other cultures, so it should be balanced with an open-minded attitude.",
+    "When it comes to news, many people prefer local stories because these directly affect their daily lives, such as changes in transport, prices or local schools. International news, by contrast, can feel distant and less relevant.",
+    "Newspaper sales have dropped sharply in recent years, and in Uzbekistan most people, especially the young, now get their news from Telegram channels, websites and television. Visual media plays a crucial role, since photographs and videos make stories more memorable and emotionally powerful. Social media news is fast and accessible, but it also spreads fake news and rumours quickly, so readers must check their sources carefully. Older people tend to trust television and printed newspapers more than online content."
+   ],
+   "keyIdeas": [
+    {
+     "text": "National identity gives a sense of belonging, but should be balanced with openness.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Local news is popular because it directly affects people's daily lives.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "Young Uzbeks get news from Telegram and websites; older people trust TV and newspapers.",
+     "forQuestions": [
+      5,
+      8
+     ]
+    },
+    {
+     "text": "Images make news powerful, but social media spreads fake news quickly.",
+     "forQuestions": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  "p3-35": {
+   "paragraphs": [
+    "People learn foreign languages for many reasons: to study abroad, find a better job, travel, or simply to understand other cultures. In today's globalised world, speaking a second language, especially English, is arguably more important than ever before, because so much information, business and entertainment is available only in a few major languages. In the past, foreign languages were mainly needed by diplomats and translators, whereas now they are essential for ordinary professionals as well.",
+    "There are many effective ways to learn a language, including taking courses, watching films with subtitles, using mobile apps and speaking with native speakers online. Most teachers agree that the best method is regular practice combined with real communication, rather than simply memorising grammar rules.",
+    "Children generally pick up languages more easily because their brains are more flexible and they are less afraid of making mistakes. Adults, however, have better discipline and can understand grammar more analytically. In Uzbekistan, many people already speak Uzbek and Russian, and learning English has become a top priority for young people hoping to win international scholarships."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Languages open doors to study, work, travel and other cultures.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "Foreign languages matter more now than in the past because of globalisation.",
+     "forQuestions": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "Regular practice and real communication work better than memorising rules.",
+     "forQuestions": [
+      1,
+      2,
+      7
+     ]
+    },
+    {
+     "text": "Children pick up languages easily, while adults learn more analytically.",
+     "forQuestions": [
+      6
+     ]
+    }
+   ]
+  },
+  "p3-36": {
+   "paragraphs": [
+    "Life in the city and in the countryside differs in many ways. Cities offer better job opportunities, universities, hospitals and entertainment, which is why young people are drawn to them. However, urban life can be stressful because of traffic jams, noise, pollution and a high cost of living. The countryside, on the other hand, is peaceful, the air is cleaner and communities are often closer, so people tend to know and help their neighbours.",
+    "For elderly people, big cities have both advantages and drawbacks: they provide easy access to healthcare, but busy streets and crowded transport can be challenging. It is unlikely that the entire population will move to cities, because agriculture still needs workers and remote working allows some people to live in villages while working for urban companies.",
+    "To improve citizens' safety, governments can install more street lighting and CCTV cameras, as well as improve road safety. In Uzbekistan, cities like Tashkent have changed dramatically in recent years, with new metro lines, high-rise buildings and parks, although some residents regret the loss of traditional mahallas and old architecture."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Cities offer jobs and services, but are stressful and expensive.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "The countryside is peaceful with closer communities, though it has fewer opportunities.",
+     "forQuestions": [
+      1,
+      2,
+      7
+     ]
+    },
+    {
+     "text": "Cities suit young people; for the elderly they offer healthcare but can be challenging.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "Rapid urban change in Tashkent brings modern infrastructure but loses traditional mahallas.",
+     "forQuestions": [
+      9,
+      10
+     ]
+    }
+   ]
+  },
+  "p3-37": {
+   "paragraphs": [
+    "Giving gifts is a way of showing love, gratitude and respect, and it helps to strengthen relationships. People usually exchange presents on birthdays, weddings, national holidays and New Year. Choosing a gift can be difficult, however, especially when you do not know the person's tastes well or when they seem to have everything already.",
+    "Many people believe that the thought behind a present matters more than its price. An expensive gift may impress the receiver, but it can also make them feel uncomfortable or obliged to give something equally valuable in return. A thoughtful, personalised gift often creates a stronger emotional impact.",
+    "When parents choose presents for children, they usually consider whether the item is age-appropriate, safe and educational, although children themselves often prefer toys and gadgets. In Uzbekistan, popular gifts include sweets, fabrics, gold jewellery and household items, and at weddings guests commonly give money in envelopes because it is practical for young couples. There are also superstitions: some people believe that giving knives or empty wallets brings bad luck. Today, many younger people prefer gift cards or online vouchers for convenience."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Gifts express love and gratitude and strengthen relationships.",
+     "forQuestions": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "The thought behind a gift matters more than its price; expensive gifts can create pressure.",
+     "forQuestions": [
+      1,
+      2,
+      3,
+      10
+     ]
+    },
+    {
+     "text": "Parents choose gifts that are safe and educational, while children prefer toys and gadgets.",
+     "forQuestions": [
+      8
+     ]
+    },
+    {
+     "text": "In Uzbekistan money is common at weddings, and some gifts are avoided due to superstitions.",
+     "forQuestions": [
+      7,
+      9,
+      11
+     ]
+    }
+   ]
+  },
+  "p3-38": {
+   "paragraphs": [
+    "These days, people make friends in very different ways from their parents' generation. In the past, friendships were usually formed at school, in the neighbourhood or at work, whereas today many young people connect through social media and online communities.",
+    "On the one hand, the internet allows us to find like-minded people who share niche interests, which can be especially valuable for those who are shy or live in small towns. On the other hand, online friendships can be superficial, because it is easy to present an idealised version of yourself behind a screen. Many argue that real friends are people who stand by you in difficult times, and that kind of trust is usually built face to face.",
+    "Another debate is whether friends should be similar to us. Sharing hobbies certainly gives people common ground at the start, but friends with different personalities can broaden our perspective and challenge our opinions. In Uzbekistan, people still make friends at university, weddings and sports clubs, and they are most open to new acquaintances when they move to a new city or start a new job."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Online friendship helps shy people find others with the same interests, but it can be superficial.",
+     "forQuestions": [
+      1,
+      7
+     ]
+    },
+    {
+     "text": "Trust is usually built face to face, especially in difficult times.",
+     "forQuestions": [
+      1,
+      7
+     ]
+    },
+    {
+     "text": "Shared hobbies help at the start, but different personalities broaden our perspective.",
+     "forQuestions": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "text": "People are most open to new friends during life changes, such as moving city or starting a job.",
+     "forQuestions": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  "p3-39": {
+   "paragraphs": [
+    "Many people believe that studying history helps us understand the present, because current events are often the result of decisions made decades or even centuries ago. By learning about past wars, economic crises and social movements, societies can avoid repeating the same mistakes. History also explains why countries have particular traditions, borders and values. For example, the history of the Silk Road helps explain why Uzbekistan has such a rich mixture of cultures and trading traditions.",
+    "On the other hand, some argue that the modern world changes so rapidly that lessons from the past are not always relevant to problems like climate change or artificial intelligence. Even so, the past offers valuable examples of leadership, resilience and cooperation.",
+    "As for memory, some people naturally remember things better than others, partly because of genetics, but lifestyle also matters. Sufficient sleep, a healthy diet and regular mental exercise, such as reading or learning languages, all improve memory. Older people often have excellent long-term memory but find it harder to recall recent events, whereas young people may rely on their smartphones instead of training their own memory."
+   ],
+   "keyIdeas": [
+    {
+     "text": "History explains present-day events and helps societies avoid past mistakes.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Some say the modern world changes too fast for past lessons to always apply.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Memory depends on genetics but also on sleep, diet and mental exercise.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Older people keep long-term memories, while young people rely on smartphones.",
+     "forQuestions": [
+      3
+     ]
+    }
+   ]
+  },
+  "p3-40": {
+   "paragraphs": [
+    "Noise is a normal part of childhood. When children shout, sing and play loudly, they are expressing their emotions, developing social skills and burning off energy, so it would be unreasonable to expect them to stay silent all the time. Many child psychologists believe that free, noisy play is essential for healthy development.",
+    "At the same time, children need to learn that there are appropriate times and places for noise. In hospitals, libraries, during lessons or late at night, being quiet is a matter of respect for others. Parents therefore should set clear boundaries rather than banning noise completely.",
+    "In daily life, adults are surrounded by many kinds of noise, including traffic, construction work, loud music from neighbours and constant phone notifications. Cities are undoubtedly much louder than the countryside, where the main sounds are usually animals and the wind. Long-term exposure to noise pollution can cause stress, poor sleep and even hearing problems. In Uzbekistan, apartment buildings in big cities are often poorly soundproofed, and loud wedding celebrations can sometimes disturb the whole neighbourhood."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Noisy play helps children express emotions and develop social skills.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Children should learn when and where quiet is a matter of respect.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Adults face constant noise from traffic, construction and neighbours.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Cities are far louder than the countryside, and noise pollution harms health.",
+     "forQuestions": [
+      4
+     ]
+    }
+   ]
+  },
+  "p3-41": {
+   "paragraphs": [
+    "Large shopping malls have become extremely popular because they offer everything under one roof: shops, restaurants, cinemas and play areas for children. They are especially attractive in bad weather and are a convenient place for families to spend the weekend. However, malls can be crowded and prices are often higher, and they encourage impulse buying. Small local shops, by contrast, offer personal service and help to keep money within the community, although many struggle to compete with large chains.",
+    "From an economic point of view, consumer spending drives growth, because when people buy more, businesses expand and create jobs. Yet excessive consumerism leads to household debt, waste and environmental damage.",
+    "Online shopping has grown rapidly, offering lower prices, a huge choice and home delivery. Its main drawbacks are that customers cannot try products before buying, and returns can be time-consuming. Many people still prefer shopping in-store for clothes and shoes. In Uzbekistan, platforms such as Uzum Market have changed shopping habits, particularly among young people, while the older generation still enjoys traditional bazaars where bargaining is part of the experience."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Malls offer convenience and entertainment, but encourage impulse buying.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Small shops give personal service and support the local community.",
+     "forQuestions": [
+      5
+     ]
+    },
+    {
+     "text": "Consumer spending drives growth, but excessive consumerism causes debt and waste.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "Online shopping is cheap and convenient, though products cannot be tried first.",
+     "forQuestions": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  "p3-42": {
+   "paragraphs": [
+    "Most people agree that saving money is important, because it provides a financial safety net for emergencies such as illness or losing a job. It also allows people to achieve long-term goals, like buying a house or paying for education.",
+    "Teaching children to save is therefore very useful: when they put coins in a piggy bank or save up for a toy, they learn patience and delayed gratification. Ideally, both parents and schools should play a part. Parents can set an example and give children pocket money to manage, while schools can teach basic financial literacy, such as budgeting and understanding interest.",
+    "Many people find saving hard because of low incomes, rising prices or the temptation to spend on unnecessary things, especially with online shopping and credit cards. The best strategy is often to set aside a fixed amount as soon as you are paid. Not saving can lead to debt and stress. However, saving should not become an obsession, since money is also meant to improve our quality of life. In Uzbekistan, families traditionally save for big events, particularly weddings."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Savings provide a safety net for emergencies and help reach long-term goals.",
+     "forQuestions": [
+      2,
+      8,
+      9
+     ]
+    },
+    {
+     "text": "Children learn patience by saving, and both parents and schools should teach money skills.",
+     "forQuestions": [
+      1,
+      3,
+      7
+     ]
+    },
+    {
+     "text": "Low incomes and the temptation to spend make saving difficult.",
+     "forQuestions": [
+      4
+     ]
+    },
+    {
+     "text": "Saving should not become an obsession, since money should also improve life.",
+     "forQuestions": [
+      9
+     ]
+    }
+   ]
+  },
+  "p3-43": {
+   "paragraphs": [
+    "Children and adults learn in quite different ways. Children are naturally curious and absorb new information quickly, often through play and imitation, but they usually need clear guidance and frequent breaks because their concentration is limited. Adults, on the other hand, tend to learn with a specific purpose in mind, such as getting a promotion or passing an exam, so they are often more motivated and disciplined. However, adults have busy schedules and may find it harder to remember new material or break old habits.",
+    "Another common question is whether it is better to study in a group or alone. Group study allows learners to share ideas, explain concepts to each other and stay motivated, which is particularly helpful for speaking practice. Yet groups can easily become distracting, and weaker students may rely on others to do the work. Studying individually allows people to work at their own pace and concentrate deeply, but it can feel lonely. In Uzbekistan, many students combine both approaches, attending study centres in groups while revising independently at home."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Children learn quickly through play but need guidance and short sessions.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Adults learn with clear purposes and discipline, but have less time and fixed habits.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Group study helps with motivation and speaking, but can be distracting.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Studying alone allows your own pace, and many students combine both methods.",
+     "forQuestions": [
+      2
+     ]
+    }
+   ]
+  },
+  "p3-44": {
+   "paragraphs": [
+    "Crowds are a growing feature of modern life, especially as more people move from villages to big cities in search of work. In Uzbekistan, places such as bazaars, metro stations and wedding halls are often packed, particularly at weekends and before major holidays like Navruz. Some experts predict that cities will expand so rapidly that green spaces will disappear, yet many governments now recognise the value of parks and are investing in urban greenery.",
+    "Crowded places clearly have negative aspects: they can be noisy, stressful and unhygienic, and infectious diseases spread more easily when people are in close contact. Pickpocketing is another common concern.",
+    "People also tend to change their behaviour in a crowd; some become impatient and rude, while others feel anonymous and act in ways they normally would not. On the other hand, a lively atmosphere can be exciting, and busy markets are part of the cultural identity of many cities. Older people generally prefer quieter places, whereas young people often enjoy the energy of concerts and shopping centres. Better urban planning and public transport could ease the pressure on the busiest areas."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Urbanisation threatens green spaces, but many cities now invest in parks.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Crowds bring noise, stress, disease and pickpocketing.",
+     "forQuestions": [
+      4
+     ]
+    },
+    {
+     "text": "People behave differently in crowds: some become rude, others feel anonymous.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Young people enjoy busy places more than older people; better planning can reduce crowding.",
+     "forQuestions": [
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  "p3-45": {
+   "paragraphs": [
+    "Whether people today enjoy a better work-life balance than in the past is debatable. Technology has made many tasks faster, but smartphones also mean that employees are expected to answer messages late at night, so the line between work and home has become blurred. People try to balance their lives by setting clear boundaries, exercising and spending weekends with family.",
+    "A daily routine can be extremely useful: when simple decisions become automatic, the mind is free to focus on more creative thinking. However, an overly rigid schedule may feel boring, and some people deliberately break rules because they value freedom or see certain regulations as pointless.",
+    "Social media undoubtedly adds to the pressures of modern life, since users constantly compare themselves with others who appear more successful. Other sources of pressure include deadlines, exams, financial worries and family expectations, which are especially strong in Uzbekistan, where young people are often expected to marry and build a career early. Interestingly, psychologists argue that a moderate amount of stress can be beneficial, as it keeps us alert and motivated, while chronic stress damages both physical and mental health."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Technology saves time but blurs the line between work and home.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "A routine frees the mind for creative thinking, though too much rigidity is boring.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "Social media, deadlines and family expectations create pressure.",
+     "forQuestions": [
+      6,
+      7
+     ]
+    },
+    {
+     "text": "A little stress motivates us, but chronic stress harms health.",
+     "forQuestions": [
+      8
+     ]
+    }
+   ]
+  },
+  "p3-46": {
+   "paragraphs": [
+    "In Uzbekistan, Hollywood blockbusters, Turkish dramas and Indian films have long been popular, although local comedies and family dramas also attract large audiences, partly because they reflect everyday national life. Watching a film at home and in a cinema are quite different experiences. At home, viewers can pause, choose from countless titles on streaming platforms and relax in comfort without paying for expensive tickets. A cinema, however, offers a big screen, powerful surround sound and a shared atmosphere, which makes action films and special effects far more impressive. For many young couples, going to the cinema is also a popular social outing.",
+    "Tastes in films often depend on age. Children prefer animated films with bright colours and simple storylines, while teenagers are drawn to superheroes, horror and fast-paced action. Adults tend to appreciate thought-provoking dramas and documentaries because they can relate to complex emotions and real-life problems. Older people are often nostalgic and enjoy classic Soviet or Uzbek films that remind them of their youth. Ultimately, people choose films that match their life experience and emotional needs."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Foreign blockbusters and local family films are both popular in Uzbekistan.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Home viewing is cheap and flexible; cinemas offer a big screen and shared atmosphere.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Children like cartoons, teenagers like action, adults prefer thought-provoking dramas.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Older people enjoy classic films for nostalgic reasons.",
+     "forQuestions": [
+      3
+     ]
+    }
+   ]
+  },
+  "p3-47": {
+   "paragraphs": [
+    "People travel for many reasons: to relax, to experience new cultures, to visit relatives or simply to escape their daily routine. Some prefer to explore their own country because it is cheaper, there is no language barrier and they do not need a visa. In Uzbekistan, domestic tourism to Samarkand, Bukhara and the mountains near Tashkent has grown significantly in recent years.",
+    "Others choose to go abroad because it broadens their horizons and gives them a chance to try unfamiliar food and practise foreign languages. Some even decide to live overseas permanently for better job opportunities or education. However, not everyone enjoys international travel; some people suffer from homesickness, fear flying or simply cannot afford it.",
+    "Younger people are usually more adventurous and happy to travel on a tight budget, while older people value comfort and often prefer organised tours. As for trip length, many working people now take short weekend breaks because they cannot leave their jobs for long. Travel also has a daily dimension: when everyone commutes at the same time, rush hour causes traffic jams, overcrowded buses and air pollution."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Domestic travel is cheaper and easier, with no language barrier or visa.",
+     "forQuestions": [
+      1,
+      8
+     ]
+    },
+    {
+     "text": "Going abroad broadens horizons, but homesickness and cost stop some people.",
+     "forQuestions": [
+      3,
+      5,
+      6,
+      8
+     ]
+    },
+    {
+     "text": "Young people travel cheaply and adventurously; older people prefer comfort.",
+     "forQuestions": [
+      7
+     ]
+    },
+    {
+     "text": "Commuting at the same time causes traffic jams and pollution.",
+     "forQuestions": [
+      2
+     ]
+    }
+   ]
+  },
+  "p3-48": {
+   "paragraphs": [
+    "In a rapidly changing world, lifelong learning has become essential, because many skills that were valuable ten years ago are now outdated. It is often said that children learn faster since their brains are more flexible, and adults over fifty may find it harder to master complex technology. However, older learners usually have more patience and discipline, so age is not an absolute barrier.",
+    "Before learning something new, people can watch online tutorials, read reviews or ask experienced friends for advice. Learning works best in both directions between generations. Young people can teach their grandparents how to use smartphones, make video calls or pay bills online, while older people can pass on practical skills such as cooking, gardening and repairing things at home, as well as wisdom about relationships.",
+    "Computer games are controversial, but strategy games may develop problem-solving and teamwork. Practical skills are often learnt through hands-on experience, for example in workshops, volunteering or part-time jobs. As for teachers, parents are trusted, friends make learning relaxed, but professional teachers provide structure and accurate feedback."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Lifelong learning is essential because skills quickly become outdated.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Children learn faster, but older learners have more patience and discipline.",
+     "forQuestions": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "Young people teach technology; older people pass on practical skills and wisdom.",
+     "forQuestions": [
+      5,
+      6
+     ]
+    },
+    {
+     "text": "Skills can be learnt from games, hands-on work, friends, parents or teachers.",
+     "forQuestions": [
+      7,
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  "p3-49": {
+   "paragraphs": [
+    "Older people have a great deal to offer the younger generation. Having lived through economic hardship and social change, they can pass on life experience, traditional values and practical wisdom, such as how to manage money or keep a family together. In return, young people can help their grandparents become more digitally literate, teaching them to make video calls, use banking apps or order taxis online.",
+    "Compared with the past, many elderly people today lead a more active and fulfilling life. Thanks to better healthcare and higher life expectancy, they travel, attend fitness classes and even take up new hobbies after retirement. However, not everyone benefits equally; some feel isolated, especially when their children move abroad for work.",
+    "Although there is often a generation gap in music or fashion, the two age groups can still share interests such as gardening, cooking, chess or watching football. In many Uzbek families, three generations live under one roof, which naturally encourages this kind of exchange and keeps older people at the heart of family life."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Older people pass on life experience and practical wisdom; young people teach digital skills.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Thanks to better healthcare, many elderly people live more active lives than in the past.",
+     "forQuestions": [
+      3,
+      5
+     ]
+    },
+    {
+     "text": "Not all old people benefit: some feel isolated when their children move abroad.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Despite the generation gap, young and old can share hobbies, especially in multi-generation families.",
+     "forQuestions": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  "p3-50": {
+   "paragraphs": [
+    "Artificial intelligence is no longer science fiction; most people interact with it every day, often without realising it. Voice assistants, translation apps, navigation services and the recommendations on YouTube or online shops are all AI-based. Students increasingly use chatbots to explain difficult topics or check their writing, which can save time but may also encourage laziness and copying if it is used without thinking. In Uzbekistan, banks and delivery services are also starting to rely on automated systems.",
+    "Interestingly, the rise of AI has revived the debate about creative subjects in schools. Some argue that art classes are a waste of time compared with maths or programming. Others believe that drawing develops imagination, fine motor skills and the ability to express emotions, qualities that machines cannot easily replace. Not every child will become an artist, so perhaps drawing should not be compulsory throughout school, but a basic introduction can help children discover hidden talents. In the past, artistic ability was seen as a gift, whereas today many people think creativity can be trained, like any other skill."
+   ],
+   "keyIdeas": [
+    {
+     "text": "AI is already part of daily life through apps, assistants and recommendations.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Chatbots help students but can encourage laziness and copying.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Art classes develop imagination and emotions that machines cannot replace.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "Drawing need not be compulsory, but it helps children discover hidden talents.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  "p3-51": {
+   "paragraphs": [
+    "Leisure habits differ greatly between generations. Older people in Uzbekistan often prefer calm activities such as gardening, watching television, visiting relatives or chatting with neighbours over tea, while young people spend much of their free time online, playing sports or hanging out in cafes and shopping malls. Shared meals remain central to social life: a family dinner with plov on Friday or a gathering at a teahouse brings people together.",
+    "Spending time with family and with friends meets different needs. Family provides unconditional support and a sense of belonging, but family events can also involve obligations and traditional expectations. Friends, on the other hand, are chosen freely, so people can be more open and relaxed with them. Teenagers usually prefer their peers because they share interests and want more independence, although many return to family values as they grow older.",
+    "Friendship is important because it reduces loneliness, improves mental health and gives us someone to rely on in difficult times. In a busy modern world, however, keeping in touch with friends requires real effort."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Older people prefer calm leisure; young people go online or out with friends.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Shared meals like Friday plov bring families and communities together.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Family gives unconditional support, while friends allow more openness and freedom.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "Friendship reduces loneliness, but keeping in touch requires effort.",
+     "forQuestions": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  "p3-52": {
+   "paragraphs": [
+    "Most experts agree that physical education should be compulsory at school. Regular exercise not only keeps children fit but also teaches teamwork, discipline and how to cope with losing. Critics, however, argue that PE lessons take time away from academic subjects, and that children who are not sporty may lose confidence.",
+    "When it comes to elite sport, talent is clearly important, yet it is rarely enough on its own. Successful athletes usually combine natural ability with mental toughness, a strong work ethic and years of rigorous training. This partly explains why there are so few top athletes: reaching the highest level requires enormous sacrifices, expert coaching and, often, financial support that many families cannot afford.",
+    "Identifying talent in children is also tricky, because some develop late while others are pushed too hard too early and burn out. In Uzbekistan, football is by far the most popular sport, but wrestling, boxing and judo have produced many Olympic medallists, which has inspired a new generation of young athletes."
+   ],
+   "keyIdeas": [
+    {
+     "text": "PE at school builds fitness, teamwork and discipline, but critics say it takes time from academic subjects.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Talent matters, but top athletes also need mental toughness and hard work.",
+     "forQuestions": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "Few people reach the top because it requires sacrifices, coaching and money.",
+     "forQuestions": [
+      5
+     ]
+    },
+    {
+     "text": "Spotting talent in children is hard: some develop late, others burn out early.",
+     "forQuestions": [
+      4
+     ]
+    }
+   ]
+  },
+  "p3-53": {
+   "paragraphs": [
+    "Popularity can be earned in different ways. At school, students often become popular because they are confident, funny, good at sport or simply attractive, and popular children usually gain self-esteem and social skills.",
+    "Teachers, however, face a dilemma: a teacher who is too eager to be liked may avoid setting strict rules, so good teachers are not always the most popular ones, at least in the short term. The best teachers combine expertise, patience, fairness and the ability to make lessons engaging.",
+    "Nowadays it is arguably easier to become well-known, since anyone can go viral on TikTok or Instagram overnight. Yet fame and success are not the same thing; many influencers gain millions of followers but lack a real skill or long-term plan, so their fame quickly fades. People want to be popular because humans have a deep need for approval and recognition, and popularity can also bring business opportunities. In the workplace, colleagues who are helpful, positive and reliable tend to be well liked, while highly knowledgeable people are respected but not always loved, especially if they seem arrogant."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Confident, funny or sporty students become popular and gain self-esteem.",
+     "forQuestions": [
+      1,
+      10
+     ]
+    },
+    {
+     "text": "Good teachers are not always popular because they set strict rules.",
+     "forQuestions": [
+      2,
+      3
+     ]
+    },
+    {
+     "text": "Social media makes fame easier, but fame without skill quickly fades.",
+     "forQuestions": [
+      5,
+      7
+     ]
+    },
+    {
+     "text": "At work, helpful people are liked more than knowledgeable but arrogant ones.",
+     "forQuestions": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  "p3-54": {
+   "paragraphs": [
+    "The items people lose most frequently are small, everyday objects such as keys, phones, wallets, glasses and umbrellas. It is surprisingly easy to lose things when we are in a hurry, tired or distracted by our phones. Absent-minded people, those who juggle many tasks at once and young children are particularly prone to losing their belongings, although older people may also become forgetful with age.",
+    "Nowadays technology offers some solutions: smart trackers can be attached to keys and bags, and phones can be located through apps. Still, the simplest strategy is to develop good habits, such as always putting things in the same place and checking your pockets before leaving a taxi or cafe. In the past, people owned fewer possessions, so there was less to lose, while today the loss of a smartphone can be stressful because it contains personal data.",
+    "Parents play a key role in teaching children to be organised. They can set a good example, give children their own shelves or boxes and gradually make them responsible for packing their school bags."
+   ],
+   "keyIdeas": [
+    {
+     "text": "People mostly lose small items like keys and phones when rushed or distracted.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Absent-minded people, busy people, children and the elderly lose things most.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Smart trackers help, but simple habits are the best prevention.",
+     "forQuestions": [
+      4
+     ]
+    },
+    {
+     "text": "Parents teach organisation by example and by giving children responsibility.",
+     "forQuestions": [
+      5
+     ]
+    }
+   ]
+  },
+  "p3-55": {
+   "paragraphs": [
+    "Managing time efficiently is increasingly important in a fast-paced society where people combine work, study, family and social life. Some people rely on to-do lists, calendars and setting priorities, while others simply work under pressure and finish tasks at the last minute.",
+    "To spend time more efficiently, experts recommend breaking large tasks into smaller steps, avoiding multitasking and limiting distractions such as social media notifications. People also save time by shopping online, ordering food delivery and paying bills through mobile apps, which is now common in Uzbekistan as well. Technology is a double-edged sword, though: reminder apps and shared calendars help us stay organised, but endless scrolling wastes hours every day.",
+    "Whether success mainly depends on time management is debatable. Good planning certainly helps, but talent, connections, luck and hard work matter too. Finally, although some people seem naturally disciplined, most experts believe time management is a skill that can be developed through practice, often starting with school timetables and parents who teach children to respect deadlines."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Lists, calendars and priorities help people manage busy lives.",
+     "forQuestions": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "Technology saves time but also wastes it through endless scrolling.",
+     "forQuestions": [
+      4,
+      5
+     ]
+    },
+    {
+     "text": "Success depends on time management, but also on talent, luck and connections.",
+     "forQuestions": [
+      6
+     ]
+    },
+    {
+     "text": "Time management is mostly a learnt skill, developed from childhood.",
+     "forQuestions": [
+      7
+     ]
+    }
+   ]
+  },
+  "p3-56": {
+   "paragraphs": [
+    "Young people today talk about a wide range of topics, but some are especially common: social media trends, music, films, video games, sport, fashion and their plans for the future. In Uzbekistan, students also discuss university entrance exams, studying abroad and how to find a well-paid job. Compared with their parents, young people often communicate through memes and short messages rather than long phone calls, and their conversations frequently jump from one subject to another. Older generations, by contrast, tend to discuss family matters, health, politics and the news.",
+    "Recognising when others are not interested in a conversation is an important social skill. Body language usually gives the clearest signals: a listener may avoid eye contact, check their phone, glance at the clock or turn their body away. Short, one-word answers and a lack of follow-up questions are also warning signs. Some people are simply too polite to interrupt, so a good speaker pays attention to these cues and changes the subject or lets the other person speak. Being a good listener is just as important as being an interesting talker."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Young people discuss trends, entertainment, exams and future careers.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Youth communicate in short messages; older people discuss family, health and news.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Body language and short answers show that a listener is not interested.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "A good speaker notices these cues and lets others speak.",
+     "forQuestions": [
+      2
+     ]
+    }
+   ]
+  },
+  "p3-57": {
+   "paragraphs": [
+    "Books and films tell stories in different ways. A book allows readers to use their imagination and understand characters' inner thoughts, while a film is more visual and can be enjoyed in two hours. Many people argue that reading the original novel first is better, because film adaptations often leave out important details.",
+    "Whether people read more nowadays is debatable: they read constantly on screens, from news to social media posts, but fewer people sit down with a full book. For children, reading expands vocabulary, improves concentration and develops empathy, so parents should encourage the habit early, for example through bedtime stories. Research suggests that children who start reading young often perform better at school, although family support and good teachers also play a role.",
+    "Older people may have more free time for reading, whereas young people prefer fantasy, self-help books and comics, and children love fairy tales and picture books. Studies often show that girls read more fiction than boys. Finally, reading can make people happier because it offers an escape from stress and a sense of achievement."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Books develop imagination; films are visual and quicker to enjoy.",
+     "forQuestions": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "text": "People read more on screens but fewer read full books.",
+     "forQuestions": [
+      4
+     ]
+    },
+    {
+     "text": "Early reading builds vocabulary and empathy and helps school success.",
+     "forQuestions": [
+      5,
+      6,
+      12
+     ]
+    },
+    {
+     "text": "Reading tastes differ by age and gender, and reading can reduce stress.",
+     "forQuestions": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    }
+   ]
+  },
+  "p3-58": {
+   "paragraphs": [
+    "Most people agree that children should help their parents with household chores, as long as the tasks suit their age. Young children can tidy their toys, set the table or water plants, while teenagers can wash dishes, do the shopping or look after younger siblings. In Uzbek families, helping parents and respecting elders is traditionally seen as a moral duty, and children are often given responsibilities from an early age.",
+    "Learning to help others builds empathy, teamwork and a sense of responsibility, which are valuable in adult life. However, there is debate about rewards. Small rewards or praise can motivate young children, but if parents always pay them, children may start to help only for money rather than out of genuine kindness.",
+    "Both parents and teachers have a role: parents lead by example at home, while schools can organise charity events and community projects. Advice from parents is also important, because they have more life experience. Nevertheless, teenagers often resist being told what to do, so advice works best when it is given respectfully rather than as an order."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Children should do age-appropriate chores; in Uzbekistan this is a moral duty.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Helping others builds empathy, teamwork and responsibility.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "Praise motivates, but money rewards may replace genuine kindness.",
+     "forQuestions": [
+      4
+     ]
+    },
+    {
+     "text": "Parents and teachers share the role; advice works best when given respectfully.",
+     "forQuestions": [
+      5,
+      6
+     ]
+    }
+   ]
+  },
+  "p3-59": {
+   "paragraphs": [
+    "Happiness means different things to different people. For some, it is a sense of inner peace; for others, it comes from achieving goals or spending time with loved ones.",
+    "Buying new things gives many people an instant boost, but this kind of pleasure tends to be short-lived because we quickly get used to our possessions. Money can certainly reduce stress and provide security, yet beyond a certain point it does not seem to make people much happier. Interestingly, failure and sadness are not always negative; they can make us appreciate good times more and motivate us to change. Having clear goals gives life a sense of purpose, although constantly chasing achievements can leave people feeling unsatisfied.",
+    "Culture also matters. In Uzbekistan, happiness is often expressed openly and collectively, through weddings, family gatherings and generous hospitality, whereas some people hide their joy because they do not want to seem boastful. Finally, many believe that real happiness comes from helping others, since acts of kindness benefit both the giver and the receiver."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Shopping and money bring short-lived pleasure; beyond a certain point they add little happiness.",
+     "forQuestions": [
+      1,
+      7,
+      12
+     ]
+    },
+    {
+     "text": "Failure and sadness can help us appreciate good times and motivate change.",
+     "forQuestions": [
+      5,
+      8,
+      13
+     ]
+    },
+    {
+     "text": "Goals give a sense of purpose, but endless chasing of achievements can leave people unsatisfied.",
+     "forQuestions": [
+      9,
+      10
+     ]
+    },
+    {
+     "text": "Culture shapes how happiness is shown, and many believe helping others brings real happiness.",
+     "forQuestions": [
+      2,
+      3,
+      16
+     ]
+    }
+   ]
+  },
+  "p3-60": {
+   "paragraphs": [
+    "Modern life is full of sources of stress, from heavy workloads and tight deadlines to traffic jams, financial worries and the pressure to be constantly available online. Although people today know more about nutrition than previous generations, many find it hard to lead a healthy lifestyle because of long working hours, sedentary jobs and cheap fast food.",
+    "Parents play a key role here: they can set a good example by cooking balanced meals, limiting screen time and doing sport with their children. Schools also have a responsibility to provide health education, since not every family has the knowledge or time to do so.",
+    "Nowadays health information is everywhere, from doctors and official websites to social media, but much of it online is misleading, so people need to check sources carefully. Some governments use celebrities and athletes to promote healthy habits; this can work well with teenagers, who often imitate their idols, although critics say such campaigns are superficial. Ultimately, the media can raise awareness, but lasting change depends on personal choices."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Workloads, deadlines and constant online pressure make modern life stressful.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Parents and schools share responsibility for children's health awareness.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "Health information is everywhere, but much of it online is misleading.",
+     "forQuestions": [
+      5,
+      7
+     ]
+    },
+    {
+     "text": "Celebrity campaigns can influence teenagers, though critics call them superficial.",
+     "forQuestions": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  "p3-61": {
+   "paragraphs": [
+    "Being organised is not an inborn talent; it is a habit that children usually learn at home. Parents can start by creating a simple daily routine, with fixed times for homework, meals and sleep, so that children know what to expect. Giving each child a specific place for clothes, toys and school supplies also helps, because clutter makes it harder to find things. Many families use visual tools such as checklists, colourful calendars or charts on the fridge, which are especially effective for younger children.",
+    "Another useful approach is to give children age-appropriate responsibilities, such as packing their own bag the night before school. At first parents may need to supervise, but they should gradually step back and allow children to make mistakes and learn from them. Praise is more effective than constant criticism.",
+    "Of course, parents themselves must be role models; a child growing up in a chaotic household is unlikely to value order. In the past, large families in Uzbekistan relied on older siblings to keep younger ones in order, whereas today apps and digital planners can support this process."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Organisation is a learnt habit, built through a clear daily routine.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Fixed places for things and visual checklists help young children.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Children need responsibilities and the freedom to learn from mistakes.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Parents must be role models; older siblings and apps can also help.",
+     "forQuestions": [
+      1
+     ]
+    }
+   ]
+  },
+  "p3-62": {
+   "paragraphs": [
+    "Many people believe that studying history helps us understand the present, because current conflicts, borders and traditions are rooted in past events. By learning from historical mistakes, such as wars and economic crises, societies can avoid repeating them. In Uzbekistan, knowing about the Silk Road and figures like Amir Temur, Ulugbek and Al-Khwarizmi gives young people a sense of national pride and identity. However, some argue that the modern world changes so quickly that the past offers limited practical lessons.",
+    "There are several ways to learn history. Books provide detailed analysis and allow readers to go at their own pace, but they can feel dry for teenagers. Documentaries and online videos are more engaging and visual, though they sometimes oversimplify events or present a one-sided view. Visiting museums and historical sites such as Samarkand makes the past feel real.",
+    "Technology can make the subject even more interesting: virtual reality tours, interactive maps and educational games allow students to experience historical events rather than simply memorise dates. Older people, meanwhile, can share living history through their personal memories."
+   ],
+   "keyIdeas": [
+    {
+     "text": "History explains present-day conflicts and helps avoid past mistakes.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Learning about national heroes builds pride and identity.",
+     "forQuestions": [
+      1,
+      2
+     ]
+    },
+    {
+     "text": "Books are detailed but dry; videos are engaging but may oversimplify.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    },
+    {
+     "text": "Museums, VR and older people's memories make history feel real.",
+     "forQuestions": [
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  "p3-63": {
+   "paragraphs": [
+    "Celebrations play a big role in social life, and in Uzbekistan they are often large and colourful. Weddings, birthdays, circumcision feasts and family gatherings during Navruz or Eid can involve dozens or even hundreds of guests. Families organise these events to strengthen ties between relatives, honour traditions and share their happiness with the community. At birthday parties, children usually play games, eat cake, open presents and dance, while adults tend to chat, eat, make toasts and catch up on family news.",
+    "However, not everyone enjoys parties. Introverts may find loud music and large crowds exhausting, and some people dislike the pressure to dress up or make small talk with strangers. Expensive celebrations can also be a financial burden, especially when families feel they must keep up with social expectations. Young people increasingly prefer smaller, informal gatherings with close friends in cafes.",
+    "As for making friends, parties certainly offer opportunities to meet new people, but these connections often remain superficial unless people stay in touch afterwards. Deep friendships usually develop through shared experiences over time."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Uzbek celebrations are large and strengthen family and community ties.",
+     "forQuestions": [
+      1,
+      4,
+      6,
+      7
+     ]
+    },
+    {
+     "text": "Children play and dance at parties, while adults talk and make toasts.",
+     "forQuestions": [
+      3,
+      5
+     ]
+    },
+    {
+     "text": "Introverts dislike crowds, and expensive parties can be a financial burden.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Parties help people meet others, but deep friendships need time.",
+     "forQuestions": [
+      8
+     ]
+    }
+   ]
+  },
+  "p3-64": {
+   "paragraphs": [
+    "Historic buildings connect a nation with its past, so most people believe they should be preserved. In Uzbekistan, the madrasas of Samarkand and Bukhara attract tourists from all over the world and are a source of national pride. However, protecting them is difficult: ancient materials are fragile, restoration requires skilled craftsmen and is very expensive, and pollution, earthquakes and mass tourism all cause damage. Some argue that old buildings in poor condition should be replaced with modern housing, especially in crowded cities.",
+    "Responsibility is usually shared. Governments should provide most of the funding because heritage belongs to everyone, but international organisations such as UNESCO, private sponsors and ticket revenue can also contribute.",
+    "Housing choices are changing too. Apartments in the city are convenient, close to jobs and easier to maintain, yet they offer little privacy or space. Houses provide gardens and freedom, which is why many families, especially retired people, move to the countryside for cleaner air, lower costs and a slower pace of life. Remote work has made this option realistic for younger people as well."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Historic buildings connect a nation with its past and attract tourists.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Preservation is hard because of cost, fragile materials and mass tourism.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Funding should be shared by government, UNESCO, sponsors and tickets.",
+     "forQuestions": [
+      5,
+      6
+     ]
+    },
+    {
+     "text": "Apartments are convenient, but houses and countryside life offer space and calm.",
+     "forQuestions": [
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  "p3-65": {
+   "paragraphs": [
+    "Photography has become part of everyday life since almost everyone carries a smartphone. People keep photos to preserve memories, because our minds forget details over time, and old pictures can bring back emotions years later. Uzbek families, for instance, often hire professional photographers for weddings and treasure printed albums that are passed down through generations.",
+    "Most people take photos on special occasions such as birthdays, graduations and holidays, as well as at scenic locations and historical sites. Travelling with a camera has advantages and disadvantages. It allows travellers to document their journey and share it with friends, but constantly taking pictures can prevent people from living in the moment, and expensive equipment may be stolen or damaged.",
+    "Young people take far more pictures than older generations, mostly selfies and food photos for social media, where they hope to receive likes. Older people, by contrast, tend to take fewer but more meaningful photos of family members. One drawback of the digital age is that thousands of images are stored on phones but rarely looked at again."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Photos preserve memories and family albums pass between generations.",
+     "forQuestions": [
+      1,
+      3
+     ]
+    },
+    {
+     "text": "People photograph special occasions and beautiful places.",
+     "forQuestions": [
+      4,
+      6
+     ]
+    },
+    {
+     "text": "Cameras document trips but can stop us living in the moment.",
+     "forQuestions": [
+      5
+     ]
+    },
+    {
+     "text": "Young people take many photos for social media; older people take fewer, more meaningful ones.",
+     "forQuestions": [
+      2,
+      7
+     ]
+    }
+   ]
+  },
+  "p3-66": {
+   "paragraphs": [
+    "Natural places attract many different kinds of people, from adventurous hikers and photographers to families looking for fresh air and elderly people who want peace and quiet. Being in nature has clear benefits: it reduces stress, encourages physical activity and offers a break from screens and city noise. Many people feel instantly calmer when they see mountains, lakes or forests. In Uzbekistan, places like Chimgan, Charvak Reservoir and the Zaamin mountains are popular weekend destinations.",
+    "Compared with cities, natural areas are quieter, cleaner and less crowded, but they lack convenient infrastructure such as shops, transport and medical help. Whether scenic spots should charge an entry fee is controversial. A small fee can fund maintenance and limit overcrowding, but high prices may exclude low-income families, who also deserve access to nature.",
+    "Scenic spots are not always the best choice while travelling; some travellers prefer exploring local markets, museums or food. Moreover, parks are not the only way to get closer to nature: people can grow plants at home, go camping or simply walk along a river."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Hikers, families and elderly people all visit nature for different reasons.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Nature reduces stress and offers a break from screens and noise.",
+     "forQuestions": [
+      2,
+      5,
+      6
+     ]
+    },
+    {
+     "text": "Entry fees fund maintenance but may exclude low-income families.",
+     "forQuestions": [
+      3
+     ]
+    },
+    {
+     "text": "People can connect with nature at home, camping or by a river, not only in parks.",
+     "forQuestions": [
+      7
+     ]
+    }
+   ]
+  },
+  "p3-67": {
+   "paragraphs": [
+    "Job interviews remain one of the most common ways for employers to choose staff, because a CV only shows qualifications on paper. During an interview, managers can assess a candidate's communication skills, personality and motivation, and see whether they would fit in with the team. Candidates also benefit, as they can ask questions about the company and salary and decide whether the job really suits them.",
+    "Appearance matters, since first impressions are formed within seconds. In formal sectors such as banking or law, a suit and tie are usually expected, whereas creative industries and IT companies often accept smart casual clothes. The safest approach is to dress slightly more formally than the company's everyday dress code and to make sure clothes are clean and neat.",
+    "Interviews have changed over time. In the past, they were mostly face-to-face, but now many companies, including in Uzbekistan, conduct online interviews via video calls. Some critics argue that interviews favour confident speakers rather than the most capable people, so practical tests or trial periods can be a fairer way to judge applicants."
+   ],
+   "keyIdeas": [
+    {
+     "text": "Interviews show personality and skills that a CV cannot.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Candidates also use interviews to judge the company.",
+     "forQuestions": [
+      2
+     ]
+    },
+    {
+     "text": "Clothing should match the industry and be slightly more formal than usual.",
+     "forQuestions": [
+      1
+     ]
+    },
+    {
+     "text": "Interviews may favour confident speakers, so practical tests can be fairer.",
+     "forQuestions": [
+      2
+     ]
+    }
+   ]
+  }
+ }
+}

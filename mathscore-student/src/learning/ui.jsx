@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { evaluateSpeech } from './api';
+import { createPortal } from 'react-dom';
+import { evaluateSpeech, getReportedKeys, onReportedChange, reportKey, sendReport } from './api';
 
 // ---------------- icons ----------------
 export const Icon = ({ name, className = '' }) => (
@@ -394,7 +395,7 @@ export function SpeakRecorder({ prompt, target, checkPattern, sampleAnswer, minS
 
 // ---------------- exercise runner ----------------
 // Shows one question at a time with immediate feedback. Used by grammar sets and IELTS games.
-export function ExerciseRunner({ exercises, initialAnswers = {}, onAnswer, onFinish, title }) {
+export function ExerciseRunner({ exercises, initialAnswers = {}, onAnswer, onFinish, title, report }) {
   const [idx, setIdx] = useState(() => {
     const firstOpen = exercises.findIndex((e) => !initialAnswers[e.id]);
     return firstOpen === -1 ? 0 : firstOpen;
@@ -456,6 +457,7 @@ export function ExerciseRunner({ exercises, initialAnswers = {}, onAnswer, onFin
             <p className="text-on-surface"><span className="font-bold">To'g'ri javob:</span> {String(ex.answer).replace(/\s*\|\s*/g, ' … ')}</p>
           )}
           {ex.explanationUz && <p className="text-outline">{ex.explanationUz}</p>}
+          {report && report(ex) && <div className="pt-1"><ReportButton {...report(ex)} /></div>}
         </div>
       )}
 
@@ -633,4 +635,142 @@ function QuestionBody({ ex, value, setValue, locked, onSubmit }) {
       {checkBtn(!v.trim(), v)}
     </div>
   );
+}
+
+// ---------------- "Xato haqida xabar berish" ----------------
+export const REPORT_REASONS = ["Tarjima noto'g'ri", "Misol gap xato yoki g'alati", "Ibora noto'g'ri ishlatilgan", 'Imlo yoki grammatika xatosi', 'Boshqa'];
+
+export function useReported(type, id) {
+  const key = reportKey(type, id);
+  const [on, setOn] = useState(() => getReportedKeys().has(key));
+  useEffect(() => {
+    setOn(getReportedKeys().has(key));
+    return onReportedChange(() => setOn(getReportedKeys().has(key)));
+  }, [key]);
+  return on;
+}
+
+// type: phrase | vocab | gameQuestion | tfng | article | keyIdea
+export function ReportButton({ type, id, className = '' }) {
+  const reported = useReported(type, id);
+  const [open, setOpen] = useState(false);
+  if (reported) {
+    return (
+      <span className={`inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 ${className}`}>
+        <Icon name="check" className="text-[14px]" />Xabar yuborildi
+      </span>
+    );
+  }
+  return (
+    <>
+      <button
+        type="button"
+        onClick={(e) => { e.stopPropagation(); setOpen(true); }}
+        title="Xato haqida xabar berish"
+        className={`inline-flex items-center gap-1 text-[10px] font-bold text-outline hover:text-rose-500 rounded-md px-1 py-0.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 ${className}`}
+      >
+        <span aria-hidden="true">🚩</span>Xato haqida xabar berish
+      </button>
+      {open && <ReportModal type={type} id={id} onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
+function ReportModal({ type, id, onClose }) {
+  const [reason, setReason] = useState('');
+  const [comment, setComment] = useState('');
+  const [state, setState] = useState('idle'); // idle | sending | done
+  const [error, setError] = useState('');
+  const firstRef = useRef(null);
+  useEffect(() => {
+    firstRef.current?.focus();
+    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  useEffect(() => {
+    if (state !== 'done') return undefined;
+    const t = setTimeout(onClose, 1600);
+    return () => clearTimeout(t);
+  }, [state, onClose]);
+  const submit = async () => {
+    if (!reason) { setError('Sababni tanlang'); return; }
+    setState('sending');
+    setError('');
+    try {
+      await sendReport({ contentType: type, contentId: id, reason, comment: comment.trim() });
+      setState('done');
+    } catch (e) {
+      setError(e.message);
+      setState('idle');
+    }
+  };
+  const body = (
+    <div className="fixed inset-0 z-[200] flex items-end sm:items-center justify-center p-3 bg-black/60" onClick={onClose} role="presentation">
+      <div role="dialog" aria-modal="true" aria-labelledby="report-title" onClick={(e) => e.stopPropagation()} className="w-full max-w-md rounded-3xl bg-surface border border-outline-variant shadow-2xl p-5 space-y-4 font-sans">
+        {state === 'done' ? (
+          <div className="py-6 text-center space-y-2">
+            <Icon name="check_circle" className="text-emerald-500 text-[40px]" />
+            <p className="font-black text-on-surface">Rahmat! Xabaringiz qabul qilindi.</p>
+          </div>
+        ) : (
+          <>
+            <h2 id="report-title" className="font-outfit font-black text-lg text-on-surface flex items-center gap-2"><span aria-hidden="true">🚩</span>Xato haqida xabar berish</h2>
+            <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Sabab">
+              {REPORT_REASONS.map((r, i) => (
+                <button
+                  key={r}
+                  ref={i === 0 ? firstRef : undefined}
+                  type="button"
+                  role="radio"
+                  aria-checked={reason === r}
+                  onClick={() => setReason(r)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${reason === r ? 'bg-amber-500 text-black border-amber-500' : 'border-outline-variant text-on-surface hover:border-amber-400'}`}
+                >
+                  {r}
+                </button>
+              ))}
+            </div>
+            <label className="block space-y-1">
+              <span className="text-xs font-bold text-outline">Izoh (ixtiyoriy)</span>
+              <textarea
+                value={comment}
+                maxLength={300}
+                rows={3}
+                onChange={(e) => setComment(e.target.value)}
+                placeholder="Qanday xato ekanini qisqacha yozing..."
+                className="w-full px-3 py-2 rounded-xl bg-surface-container/50 border border-outline-variant text-sm text-on-surface focus:outline-none focus:border-amber-400 resize-none"
+              />
+              <span className="block text-right text-[10px] text-outline">{comment.length}/300</span>
+            </label>
+            {error && <p className="text-xs font-bold text-rose-500" role="alert">{error}</p>}
+            <div className="flex justify-end gap-2">
+              <button type="button" onClick={onClose} className="px-4 py-2 rounded-xl border border-outline-variant text-xs font-bold text-on-surface cursor-pointer">Bekor qilish</button>
+              <button type="button" disabled={state === 'sending'} onClick={submit} className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-black cursor-pointer disabled:opacity-50">
+                {state === 'sending' ? 'Yuborilmoqda...' : 'Yuborish'}
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+  return createPortal(body, document.body);
+}
+
+// one-letter typo tolerance (Levenshtein distance <= 1)
+export function withinOneEdit(a, b) {
+  a = normalize(a); b = normalize(b);
+  if (a === b) return true;
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0; let j = 0; let edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i += 1; j += 1; continue; }
+    edits += 1;
+    if (edits > 1) return false;
+    if (a.length > b.length) i += 1;
+    else if (a.length < b.length) j += 1;
+    else { i += 1; j += 1; }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
 }

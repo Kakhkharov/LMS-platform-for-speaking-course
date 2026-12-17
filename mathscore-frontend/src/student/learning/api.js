@@ -189,3 +189,45 @@ export const addDays = (n) => new Date(Date.now() + n * DAY).toISOString();
 export const isDue = (iso) => Boolean(iso) && new Date(iso).getTime() <= Date.now();
 
 export { API_BASE };
+
+// ---------------- content error reports ("Xato haqida xabar berish") ----------------
+const REPORTED_KEY = 'practise_reported_items';
+const REPORT_EVENT = 'practise-reported-change';
+export const reportKey = (type, id) => `${type}:${id}`;
+export function getReportedKeys() {
+  return new Set(readLS(REPORTED_KEY, []));
+}
+function markReported(key) {
+  const s = getReportedKeys();
+  s.add(key);
+  writeLS(REPORTED_KEY, [...s]);
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event(REPORT_EVENT));
+}
+export function onReportedChange(fn) {
+  if (typeof window === 'undefined') return () => {};
+  window.addEventListener(REPORT_EVENT, fn);
+  return () => window.removeEventListener(REPORT_EVENT, fn);
+}
+export async function syncReportedKeys() {
+  if (!token()) return;
+  try {
+    const res = await fetch(`${API_BASE}/api/learning/reports/mine`, { headers: authHeaders() });
+    if (!res.ok) return;
+    const j = await res.json();
+    const merged = new Set([...getReportedKeys(), ...(j.keys || [])]);
+    writeLS(REPORTED_KEY, [...merged]);
+    if (typeof window !== 'undefined') window.dispatchEvent(new Event(REPORT_EVENT));
+  } catch (e) { /* offline */ }
+}
+export async function sendReport({ contentType, contentId, reason, comment }) {
+  if (!token()) throw new Error('Xabar yuborish uchun tizimga kiring');
+  const res = await fetch(`${API_BASE}/api/learning/reports`, {
+    method: 'POST',
+    headers: { ...authHeaders(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ contentType, contentId, reason, comment })
+  });
+  const j = await res.json().catch(() => ({}));
+  if (res.ok || res.status === 409) markReported(reportKey(contentType, contentId));
+  if (!res.ok) throw new Error(j.error || 'Xabar yuborilmadi');
+  return j;
+}
