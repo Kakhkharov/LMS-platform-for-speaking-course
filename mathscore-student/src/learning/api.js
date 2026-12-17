@@ -16,7 +16,8 @@ const API_BASE =
 const token = () => localStorage.getItem('student_token') || '';
 const authHeaders = () => (token() ? { Authorization: `Bearer ${token()}` } : {});
 // v2: eski (versiya raqamiga bog'langan) keshlar bekor qilinadi
-const CONTENT_KEY = (m) => `practise_learning_content_v2_${m}`;
+// v3: drops copies cached while revalidation was broken by CORS
+const CONTENT_KEY = (m) => `practise_learning_content_v3_${m}`;
 const PROGRESS_KEY = 'practise_learning_progress';
 const QUEUE_KEY = 'practise_learning_queue';
 
@@ -33,15 +34,20 @@ const writeLS = (k, v) => {
 };
 
 // ---------------- content ----------------
+try {
+  if (typeof localStorage !== 'undefined') ['grammar', 'ielts'].forEach((m) => { localStorage.removeItem(`practise_learning_content_${m}`); localStorage.removeItem(`practise_learning_content_v2_${m}`); });
+} catch (e) { /* ignore */ }
+
 export function getCachedContent(module) {
   return readLS(CONTENT_KEY(module), null);
 }
 
 export async function fetchContent(module) {
   const cached = getCachedContent(module);
-  const headers = { ...authHeaders() };
-  if (cached?.etag) headers['If-None-Match'] = cached.etag;
-  const res = await fetch(`${API_BASE}/api/learning/content/${module}`, { headers });
+  // The ETag goes in the query string: a custom If-None-Match header triggers a CORS preflight
+  // that the API used to reject, which left students stuck on an old cached copy.
+  const qs = cached?.etag ? `?etag=${encodeURIComponent(cached.etag)}` : '';
+  const res = await fetch(`${API_BASE}/api/learning/content/${module}${qs}`, { headers: authHeaders(), cache: 'no-store' });
   if (res.status === 304 && cached) return cached;
   if (!res.ok) throw new Error('content load failed');
   const data = await res.json();

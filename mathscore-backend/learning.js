@@ -415,7 +415,8 @@ module.exports = function registerLearningRoutes(app, { authenticateToken, requi
       }
       res.setHeader('ETag', cached.etag);
       res.setHeader('Cache-Control', 'no-cache');
-      if (req.headers['if-none-match'] === cached.etag) return res.status(304).end();
+      // the ETag can also come as ?etag= (a plain query parameter needs no CORS preflight)
+      if (req.headers['if-none-match'] === cached.etag || req.query.etag === cached.etag) return res.status(304).end();
       res.type('application/json').send(cached.body);
     } catch (err) {
       console.error('[learning] content error', err);
