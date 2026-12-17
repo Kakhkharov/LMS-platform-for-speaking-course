@@ -39,6 +39,40 @@ const readJsonIfExists = (file, fallback) => {
   return fallback;
 };
 
+// Bump when new seed content ships: on startup the stored content gets the missing
+// seed items added once (admin edits, approvals and deletions of existing items are kept).
+const SEED_VERSION = 2;
+
+// Adds topics / vocab / TFNG / articles that exist in the seed but not in the store.
+function mergeSeed(doc, seed) {
+  let added = 0;
+  ['grammar', 'ielts'].forEach((m) => {
+    if (!doc[m]) doc[m] = seed[m];
+    const have = new Set((doc[m].topics || []).map((t) => String(t.id)));
+    (seed[m].topics || []).forEach((t) => {
+      if (!have.has(String(t.id))) { doc[m].topics.push(t); added += 1; }
+    });
+  });
+  if (!doc.ielts.categories) doc.ielts.categories = {};
+  Object.entries(seed.ielts.categories || {}).forEach(([id, c]) => {
+    const cur = doc.ielts.categories[id];
+    if (!cur) { doc.ielts.categories[id] = c; added += (c.vocab || []).length; return; }
+    cur.vocab = cur.vocab || [];
+    cur.tfng = cur.tfng || [];
+    const vIds = new Set(cur.vocab.map((v) => v.id));
+    (c.vocab || []).forEach((v) => { if (!vIds.has(v.id)) { cur.vocab.push(v); added += 1; } });
+    const tIds = new Set(cur.tfng.map((v) => v.id));
+    (c.tfng || []).forEach((v) => { if (!tIds.has(v.id)) { cur.tfng.push(v); added += 1; } });
+  });
+  (seed.ielts.topics || []).forEach((st) => {
+    const cur = doc.ielts.topics.find((t) => t.id === st.id);
+    if (!cur) return;
+    if (st.vocab && st.vocab.length && !(cur.vocab && cur.vocab.length)) { cur.vocab = st.vocab; added += st.vocab.length; }
+    if (st.article && !cur.article) { cur.article = st.article; added += 1; }
+  });
+  return added;
+}
+
 // ---------------- seed (built from content/*.json) ----------------
 function buildSeed() {
   const grammarTopics = [
@@ -47,9 +81,24 @@ function buildSeed() {
     ...readJsonIfExists(path.join(CONTENT_DIR, 'grammar.advanced.json'), [])
   ];
   const parsed = readJsonIfExists(path.join(CONTENT_DIR, 'ielts.questions.json'), { topics: [] });
-  const extra = readJsonIfExists(path.join(CONTENT_DIR, 'ielts.content.json'), {});
-  const part1Vocab = extra.part1Vocab || {};
-  const articles = extra.part3Articles || {};
+  // ielts.content.json + every content/phase2/*.json (later files add to earlier ones)
+  const extra = { part1Vocab: {}, part2Categories: {}, part3Articles: {} };
+  const phaseDir = path.join(CONTENT_DIR, 'phase2');
+  const extraFiles = [path.join(CONTENT_DIR, 'ielts.content.json')];
+  try {
+    if (fs.existsSync(phaseDir)) fs.readdirSync(phaseDir).filter((f) => f.endsWith('.json')).sort().forEach((f) => extraFiles.push(path.join(phaseDir, f)));
+  } catch (e) { /* ignore */ }
+  extraFiles.forEach((file) => {
+    const part = readJsonIfExists(file, {});
+    Object.assign(extra.part1Vocab, part.part1Vocab || {});
+    Object.assign(extra.part3Articles, part.part3Articles || {});
+    Object.entries(part.part2Categories || {}).forEach(([id, c]) => {
+      const cur = extra.part2Categories[id] || { vocab: [], tfng: [] };
+      extra.part2Categories[id] = { vocab: [...cur.vocab, ...(c.vocab || [])], tfng: [...cur.tfng, ...(c.tfng || [])] };
+    });
+  });
+  const part1Vocab = extra.part1Vocab;
+  const articles = extra.part3Articles;
   const ieltsTopics = (parsed.topics || []).map((t) => {
     const topic = { ...t };
     if (t.part === 1) topic.vocab = part1Vocab[t.id] || [];
@@ -63,6 +112,7 @@ function buildSeed() {
   });
   return {
     version: 1,
+    seedVersion: SEED_VERSION,
     updatedAt: new Date().toISOString(),
     grammar: { tracks: GRAMMAR_TRACKS, levels: GRAMMAR_LEVELS, hiddenLevels: ['C2'], topics: grammarTopics },
     ielts: { topics: ieltsTopics, categories }
@@ -70,7 +120,7 @@ function buildSeed() {
 }
 
 // ---------------- generic JSON document store (S3 or local disk) ----------------
-function createDocStore(s3, name, initFn) {
+function createDocStore(s3, name, initFn, upgradeFn) {
   const key = `${(s3.config && s3.config.prefix) || ''}db/${name}.json`;
   const localFile = path.join(LOCAL_DATA_DIR, `${name}.json`);
   let doc = null;
@@ -101,6 +151,11 @@ function createDocStore(s3, name, initFn) {
           await flush();
         }
         doc = data;
+        if (upgradeFn) {
+          try {
+            if (upgradeFn(doc)) { dirty = true; await flush(); }
+          } catch (err) { console.error(`[learning] ${name} yangilanmadi:`, err.message); }
+        }
         return doc;
       })().catch((err) => {
         loading = null;
@@ -287,7 +342,15 @@ function sanitizeProgressEntry(prev = {}, body = {}) {
 
 // ---------------- routes ----------------
 module.exports = function registerLearningRoutes(app, { authenticateToken, requireRole, s3 }) {
-  const contentStore = createDocStore(s3, 'learning-content', buildSeed);
+  const contentStore = createDocStore(s3, 'learning-content', buildSeed, (doc) => {
+    if ((Number(doc.seedVersion) || 1) >= SEED_VERSION) return false;
+    const added = mergeSeed(doc, buildSeed());
+    doc.seedVersion = SEED_VERSION;
+    doc.version = (Number(doc.version) || 0) + 1;
+    doc.updatedAt = new Date().toISOString();
+    console.log(`[learning] seed v${SEED_VERSION}: ${added} ta yangi element qo'shildi (tekshirilmagan holatda)`);
+    return true;
+  });
   const progressStore = createDocStore(s3, 'learning-progress', () => ({ users: {} }));
 
   const MODULES = ['grammar', 'ielts'];

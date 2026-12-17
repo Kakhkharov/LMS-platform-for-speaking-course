@@ -1,0 +1,724 @@
+{
+  "part1Vocab": {
+    "p1-4": [
+      {
+        "id": "p1-4-v1",
+        "term": "Have a lot of patience",
+        "meaningUz": "Juda sabrli bo'lmoq",
+        "example": "I don't think I could be a teacher, because you need to have a lot of patience with kids.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-4-v2",
+        "term": "Bring the subject to life",
+        "meaningUz": "Fanni qiziqarli va jonli qilib o'rgatmoq",
+        "example": "My favourite teacher was my history teacher, who really brought the subject to life.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-4-v3",
+        "term": "Believe in someone",
+        "meaningUz": "Kimgadir ishonmoq, uning qobiliyatiga ishonch bildirmoq",
+        "example": "She helped me a lot because she always believed in me, even when my marks were low.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-4-v4",
+        "term": "A role model",
+        "meaningUz": "O'rnak, ibrat oladigan inson",
+        "example": "My English teacher was a real role model for me, and she still inspires me today.",
+        "reviewed": false
+      }
+    ],
+    "p1-5": [
+      {
+        "id": "p1-5-v1",
+        "term": "Scroll through my feed",
+        "meaningUz": "Ijtimoiy tarmoqdagi lentani varaqlamoq",
+        "example": "I often scroll through my feed for an hour before bed without even noticing it.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-5-v2",
+        "term": "Waste hours on something",
+        "meaningUz": "Biror narsaga soatlab vaqt sarflamoq (behuda)",
+        "example": "To be honest, I think I waste hours on social media every day.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-5-v3",
+        "term": "Keep in touch with",
+        "meaningUz": "...bilan aloqani uzmaslik",
+        "example": "Most people use social media to keep in touch with friends and relatives abroad.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-5-v4",
+        "term": "Share updates",
+        "meaningUz": "Yangiliklar, hayotidagi voqealar bilan bo'lishmoq",
+        "example": "People mostly share updates about their trips, food and family events.",
+        "reviewed": false
+      }
+    ],
+    "p1-6": [
+      {
+        "id": "p1-6-v1",
+        "term": "A childhood dream",
+        "meaningUz": "Bolalikdagi orzu",
+        "example": "My childhood dream was to become a pilot and fly all over the world.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-6-v2",
+        "term": "Set my sights on",
+        "meaningUz": "Biror maqsadni ko'zlamoq, nishonga olmoq",
+        "example": "Right now I've set my sights on getting a scholarship to study abroad.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-6-v3",
+        "term": "Stick to my goals",
+        "meaningUz": "Maqsadlarimdan chekinmaslik",
+        "example": "I'd say I'm quite determined, so I usually stick to my goals even when it's hard.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-6-v4",
+        "term": "Climb the career ladder",
+        "meaningUz": "Martaba pog'onalaridan ko'tarilmoq",
+        "example": "I'm fairly ambitious, and I'd like to climb the career ladder quickly.",
+        "reviewed": false
+      }
+    ],
+    "p1-7": [
+      {
+        "id": "p1-7-v1",
+        "term": "Check my appearance",
+        "meaningUz": "Tashqi ko'rinishimni tekshirib ko'rmoq",
+        "example": "I use a mirror every morning to check my appearance before I leave home.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-7-v2",
+        "term": "Make a room look bigger",
+        "meaningUz": "Xonani kattaroq qilib ko'rsatmoq",
+        "example": "I'd love a big mirror in my room because it makes a room look bigger.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-7-v3",
+        "term": "A full-length mirror",
+        "meaningUz": "Bo'yga teng (to'liq bo'y) oyna",
+        "example": "I always look in a full-length mirror before buying clothes to see how they fit.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-7-v4",
+        "term": "A compact mirror",
+        "meaningUz": "Kichik cho'ntak oynasi",
+        "example": "I don't usually carry a mirror, but my sister always has a compact mirror in her bag.",
+        "reviewed": false
+      }
+    ],
+    "p1-8": [
+      {
+        "id": "p1-8-v1",
+        "term": "Lift my mood",
+        "meaningUz": "Kayfiyatimni ko'tarmoq",
+        "example": "I prefer happy music because it really lifts my mood in the morning.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-8-v2",
+        "term": "Catchy tunes",
+        "meaningUz": "Tez yodda qoladigan, yoqimli kuylar",
+        "example": "I love songs with catchy tunes that I can sing along to.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-8-v3",
+        "term": "Get me in the mood for",
+        "meaningUz": "Meni biror narsaga tayyorlamoq, kayfiyat bermoq",
+        "example": "Upbeat music gets me in the mood for exercise and makes me feel more energetic.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-8-v4",
+        "term": "Depends on my mood",
+        "meaningUz": "Kayfiyatimga bog'liq",
+        "example": "Whether I listen to sad or happy songs really depends on my mood.",
+        "reviewed": false
+      }
+    ],
+    "p1-9": [
+      {
+        "id": "p1-9-v1",
+        "term": "A neat freak",
+        "meaningUz": "Haddan tashqari ozodaga, tartibparast odam",
+        "example": "I wouldn't call myself a neat freak, but I do like my desk to be organised.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-9-v2",
+        "term": "Put things back in their place",
+        "meaningUz": "Narsalarni joyiga qaytarib qo'ymoq",
+        "example": "I keep things tidy by always putting things back in their place after using them.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-9-v3",
+        "term": "Declutter my room",
+        "meaningUz": "Xonamni keraksiz narsalardan tozalamoq",
+        "example": "Once a month I declutter my room and give away things I no longer need.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-9-v4",
+        "term": "Messy as a child",
+        "meaningUz": "Bolaligimda tartibsiz",
+        "example": "I was really messy as a child, and my mum had to tidy my room for me.",
+        "reviewed": false
+      }
+    ],
+    "p1-10": [
+      {
+        "id": "p1-10-v1",
+        "term": "Online learning platforms",
+        "meaningUz": "Onlayn ta'lim platformalari",
+        "example": "I mostly visit online learning platforms to practise English and maths.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-10-v2",
+        "term": "Easy to navigate",
+        "meaningUz": "Foydalanish (ichida yurish) oson",
+        "example": "My favourite website is YouTube because it's easy to navigate and has everything.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-10-v3",
+        "term": "A user-friendly interface",
+        "meaningUz": "Foydalanuvchiga qulay interfeys",
+        "example": "The site I use has recently got a more user-friendly interface, which I like.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-10-v4",
+        "term": "Pop-up ads",
+        "meaningUz": "Birdaniga chiqib keladigan reklamalar",
+        "example": "One change I don't like is that there are more pop-up ads than before.",
+        "reviewed": false
+      }
+    ],
+    "p1-11": [
+      {
+        "id": "p1-11-v1",
+        "term": "Keep track of time",
+        "meaningUz": "Vaqtni nazorat qilib turmoq",
+        "example": "I wear a watch because it helps me keep track of time during exams.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-11-v2",
+        "term": "A status symbol",
+        "meaningUz": "Maqom (boylik) ramzi",
+        "example": "I think people buy expensive watches because they're a status symbol.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-11-v3",
+        "term": "A family heirloom",
+        "meaningUz": "Avloddan-avlodga o'tib keladigan oilaviy meros buyum",
+        "example": "My grandfather's watch is a family heirloom, so I wear it on special occasions.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-11-v4",
+        "term": "Rely on my phone",
+        "meaningUz": "Telefonimga tayanmoq",
+        "example": "To be honest, I don't wear a watch any more because I rely on my phone for the time.",
+        "reviewed": false
+      }
+    ],
+    "p1-12": [
+      {
+        "id": "p1-12-v1",
+        "term": "Shop around",
+        "meaningUz": "Arzonini topish uchun turli do'konlarni ko'rib chiqmoq",
+        "example": "I always shop around and compare prices before I buy anything expensive.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-12-v2",
+        "term": "Window shopping",
+        "meaningUz": "Sotib olmasdan vitrinalarni tomosha qilish",
+        "example": "I enjoy window shopping with my friends at the weekend, even if I buy nothing.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-12-v3",
+        "term": "Be spoilt for choice",
+        "meaningUz": "Tanlov juda ko'pligidan qiynalmoq",
+        "example": "In big shopping centres I'm often spoilt for choice and can't decide.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-12-v4",
+        "term": "A shopaholic",
+        "meaningUz": "Xarid qilishga ruju qo'ygan odam",
+        "example": "I'm definitely not a shopaholic; I only go shopping when I really need something.",
+        "reviewed": false
+      }
+    ],
+    "p1-13": [
+      {
+        "id": "p1-13-v1",
+        "term": "Fuel-efficient",
+        "meaningUz": "Yoqilg'ini tejaydigan",
+        "example": "I'd like a small, fuel-efficient car because petrol is getting expensive.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-13-v2",
+        "term": "Stuck in traffic",
+        "meaningUz": "Tirbandlikda qolib ketgan",
+        "example": "When I'm stuck in traffic, I usually listen to podcasts to pass the time.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-13-v3",
+        "term": "Rush hour",
+        "meaningUz": "Tig'iz soat (ishga borish-kelish vaqti)",
+        "example": "I try not to drive during rush hour because the roads are packed.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-13-v4",
+        "term": "Behind the wheel",
+        "meaningUz": "Rulda, mashina boshqarayotgan holda",
+        "example": "I prefer to be a passenger, because I get nervous behind the wheel.",
+        "reviewed": false
+      }
+    ],
+    "p1-14": [
+      {
+        "id": "p1-14-v1",
+        "term": "Get some fresh air",
+        "meaningUz": "Toza havodan nafas olmoq",
+        "example": "I go to the park near my house whenever I want to get some fresh air.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-14-v2",
+        "term": "Go for a stroll",
+        "meaningUz": "Sayr qilmoq, piyoda aylanmoq",
+        "example": "Last Sunday I went for a stroll in the park with my family.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-14-v3",
+        "term": "A green space",
+        "meaningUz": "Yashil hudud, ko'kalamzor joy",
+        "example": "People in my city love parks because green spaces are quite rare here.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-14-v4",
+        "term": "Have a picnic",
+        "meaningUz": "Piknik qilmoq, ochiq havoda ovqatlanmoq",
+        "example": "In spring, lots of families have a picnic in the park at weekends.",
+        "reviewed": false
+      }
+    ],
+    "p1-15": [
+      {
+        "id": "p1-15-v1",
+        "term": "Carry out experiments",
+        "meaningUz": "Tajribalar o'tkazmoq",
+        "example": "I loved science at school because we carried out experiments in the lab.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-15-v2",
+        "term": "Grasp the concepts",
+        "meaningUz": "Tushunchalarni anglab yetmoq",
+        "example": "At first I couldn't grasp the concepts in physics, but later I found it fascinating.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-15-v3",
+        "term": "Have a knack for",
+        "meaningUz": "Biror narsaga qobiliyati, uquvi bo'lmoq",
+        "example": "I've always had a knack for chemistry, so it was my favourite subject.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-15-v4",
+        "term": "Explain how things work",
+        "meaningUz": "Narsalar qanday ishlashini tushuntirmoq",
+        "example": "I like science because it explains how things work in everyday life.",
+        "reviewed": false
+      }
+    ],
+    "p1-16": [
+      {
+        "id": "p1-16-v1",
+        "term": "A once-in-a-lifetime opportunity",
+        "meaningUz": "Hayotda bir marta keladigan imkoniyat",
+        "example": "If I had the chance to go to space, it would be a once-in-a-lifetime opportunity.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-16-v2",
+        "term": "Gaze at the stars",
+        "meaningUz": "Yulduzlarga tikilib qaramoq",
+        "example": "In the countryside I love to gaze at the stars on clear summer nights.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-16-v3",
+        "term": "Mind-blowing",
+        "meaningUz": "Hayratlanarli, aqlni shoshiradigan",
+        "example": "I enjoy space films because the special effects are often mind-blowing.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-16-v4",
+        "term": "Unlock the mysteries of the universe",
+        "meaningUz": "Koinot sirlarini ochmoq",
+        "example": "I think studying stars is important because it helps us unlock the mysteries of the universe.",
+        "reviewed": false
+      }
+    ],
+    "p1-17": [
+      {
+        "id": "p1-17-v1",
+        "term": "Block out background noise",
+        "meaningUz": "Atrofdagi shovqinni to'smoq",
+        "example": "I use headphones on the bus to block out background noise.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-17-v2",
+        "term": "Noise-cancelling headphones",
+        "meaningUz": "Shovqinni yo'qotuvchi quloqchinlar",
+        "example": "I use noise-cancelling headphones when I need to concentrate on studying.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-17-v3",
+        "term": "Wireless earbuds",
+        "meaningUz": "Simsiz kichik quloqchinlar",
+        "example": "I usually wear wireless earbuds because they're light and convenient.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-17-v4",
+        "term": "Be considered rude",
+        "meaningUz": "Odobsizlik deb hisoblanmoq",
+        "example": "I never wear headphones at family dinners, because it would be considered rude.",
+        "reviewed": false
+      }
+    ],
+    "p1-18": [
+      {
+        "id": "p1-18-v1",
+        "term": "Release stress",
+        "meaningUz": "Stressdan xalos bo'lmoq, zo'riqishni chiqarmoq",
+        "example": "Yes, I think singing helps people release stress and feel happier.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-18-v2",
+        "term": "Sing my heart out",
+        "meaningUz": "Butun qalbim bilan, baland ovozda kuylamoq",
+        "example": "When I'm alone in the car, I sing my heart out to my favourite songs.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-18-v3",
+        "term": "Bring people together",
+        "meaningUz": "Odamlarni birlashtirmoq",
+        "example": "Singing at weddings brings people together and creates a happy mood.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-18-v4",
+        "term": "Can't sing in tune",
+        "meaningUz": "Ohangga tushib kuylay olmaslik",
+        "example": "I can't sing in tune, but singing still makes me feel good.",
+        "reviewed": false
+      }
+    ],
+    "p1-19": [
+      {
+        "id": "p1-19-v1",
+        "term": "Open to interpretation",
+        "meaningUz": "Turlicha talqin qilinishi mumkin bo'lgan",
+        "example": "I like modern art because it's open to interpretation.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-19-v2",
+        "term": "A timeless beauty",
+        "meaningUz": "Vaqt o'tsa ham so'nmaydigan go'zallik",
+        "example": "I prefer traditional art; old paintings have a timeless beauty.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-19-v3",
+        "term": "Go to an exhibition",
+        "meaningUz": "Ko'rgazmaga bormoq",
+        "example": "Last year I went to an exhibition of Uzbek miniature paintings in Tashkent.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-19-v4",
+        "term": "Have an eye for",
+        "meaningUz": "Biror narsani yaxshi farqlaydigan did (nigoh)ga ega bo'lmoq",
+        "example": "I don't think I could be an artist, because I don't really have an eye for colour.",
+        "reviewed": false
+      }
+    ],
+    "p1-20": [
+      {
+        "id": "p1-20-v1",
+        "term": "Casual wear",
+        "meaningUz": "Kundalik erkin kiyim",
+        "example": "At weekends I usually wear casual wear like T-shirts and jeans.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-20-v2",
+        "term": "A dress code",
+        "meaningUz": "Kiyinish qoidasi",
+        "example": "On weekdays I dress more formally because my university has a dress code.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-20-v3",
+        "term": "Bright colours",
+        "meaningUz": "Yorqin ranglar",
+        "example": "I don't usually wear bright colours; I prefer black, grey and navy.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-20-v4",
+        "term": "Graphic tees",
+        "meaningUz": "Rasm yoki yozuvli futbolkalar",
+        "example": "I like graphic tees with simple prints, but nothing too flashy.",
+        "reviewed": false
+      }
+    ],
+    "p1-21": [
+      {
+        "id": "p1-21-v1",
+        "term": "Crack a joke",
+        "meaningUz": "Hazil qilmoq, latifa aytmoq",
+        "example": "My best friend can crack a joke in any situation and make everyone laugh.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-21-v2",
+        "term": "A good sense of humour",
+        "meaningUz": "Yaxshi hazil tuyg'usi",
+        "example": "I think I have a good sense of humour, but I'm not great at telling jokes.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-21-v3",
+        "term": "Fall flat",
+        "meaningUz": "Kutilgan ta'sirni bermaslik (hazil kuldirmaslik)",
+        "example": "When I try to tell jokes, they usually fall flat.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-21-v4",
+        "term": "Laugh my head off",
+        "meaningUz": "Qotib-qotib kulmoq",
+        "example": "I love comedies; I laughed my head off at the last one I watched.",
+        "reviewed": false
+      }
+    ],
+    "p1-22": [
+      {
+        "id": "p1-22-v1",
+        "term": "An early riser",
+        "meaningUz": "Erta turadigan odam",
+        "example": "I'm an early riser, so I usually get up at six, even at weekends.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-22-v2",
+        "term": "Hit the snooze button",
+        "meaningUz": "Budilnikni kechiktirish tugmasini bosmoq",
+        "example": "On weekdays I often hit the snooze button a couple of times before I get up.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-22-v3",
+        "term": "Grab a quick breakfast",
+        "meaningUz": "Shoshilib nonushta qilib olmoq",
+        "example": "I usually just grab a quick breakfast before rushing to class.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-22-v4",
+        "term": "Have a lie-in",
+        "meaningUz": "Odatdagidan kechroq uxlab turmoq",
+        "example": "At weekends my routine is different because I like to have a lie-in.",
+        "reviewed": false
+      }
+    ],
+    "p1-23": [
+      {
+        "id": "p1-23-v1",
+        "term": "A night owl",
+        "meaningUz": "Kechasi faol bo'ladigan, kech yotadigan odam",
+        "example": "I prefer the evening because I'm a bit of a night owl.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-23-v2",
+        "term": "Wind down",
+        "meaningUz": "Kun oxirida dam olib bo'shashmoq",
+        "example": "In the evening I like to wind down by reading or watching a series.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-23-v3",
+        "term": "Catch up with",
+        "meaningUz": "...bilan suhbatlashib, yangiliklardan xabardor bo'lmoq",
+        "example": "After dinner I usually catch up with my family and talk about our day.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-23-v4",
+        "term": "Unwind after a long day",
+        "meaningUz": "Uzoq kundan keyin charchoqni chiqarmoq",
+        "example": "Taking a walk in the evening helps me unwind after a long day.",
+        "reviewed": false
+      }
+    ],
+    "p1-24": [
+      {
+        "id": "p1-24-v1",
+        "term": "Learn from the past",
+        "meaningUz": "O'tmishdan saboq olmoq",
+        "example": "I think history is important because we can learn from the past and avoid mistakes.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-24-v2",
+        "term": "A history buff",
+        "meaningUz": "Tarixga ishqiboz odam",
+        "example": "I'm a bit of a history buff, especially when it comes to the Silk Road.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-24-v3",
+        "term": "Historical figures",
+        "meaningUz": "Tarixiy shaxslar",
+        "example": "I enjoy reading about historical figures like Amir Temur and Ulugbek.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-24-v4",
+        "term": "A reliable source",
+        "meaningUz": "Ishonchli manba",
+        "example": "The internet is useful for history, but you have to find a reliable source.",
+        "reviewed": false
+      }
+    ],
+    "p1-25": [
+      {
+        "id": "p1-25-v1",
+        "term": "Full of character",
+        "meaningUz": "O'ziga xos jozibaga ega",
+        "example": "I'd prefer to live in an old building because they're full of character.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-25-v2",
+        "term": "Modern amenities",
+        "meaningUz": "Zamonaviy qulayliklar",
+        "example": "To be honest, I'd choose a modern house because it has modern amenities.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-25-v3",
+        "term": "Preserve our heritage",
+        "meaningUz": "Merosimizni saqlab qolmoq",
+        "example": "Old buildings should be preserved because they help us preserve our heritage.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-25-v4",
+        "term": "Be on my bucket list",
+        "meaningUz": "Hayotda albatta qilmoqchi bo'lgan ishlar ro'yxatimda bo'lmoq",
+        "example": "Visiting the old city of Khiva has been on my bucket list for years.",
+        "reviewed": false
+      }
+    ],
+    "p1-26": [
+      {
+        "id": "p1-26-v1",
+        "term": "A gripping plot",
+        "meaningUz": "Diqqatni tortib oladigan syujet",
+        "example": "I like thrillers best because they usually have a gripping plot.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-26-v2",
+        "term": "On the big screen",
+        "meaningUz": "Kinoteatr katta ekranida",
+        "example": "I go to the cinema about once a month because I love watching films on the big screen.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-26-v3",
+        "term": "A box-office hit",
+        "meaningUz": "Kassabop (daromadli) film",
+        "example": "I usually watch box-office hits with my friends at the weekend.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-26-v4",
+        "term": "Dubbed films",
+        "meaningUz": "Dublyaj qilingan filmlar",
+        "example": "I prefer foreign films, but I watch them with subtitles rather than dubbed films.",
+        "reviewed": false
+      }
+    ],
+    "p1-27": [
+      {
+        "id": "p1-27-v1",
+        "term": "A die-hard fan",
+        "meaningUz": "Ashaddiy muxlis",
+        "example": "I'm a die-hard fan of football, so I watch almost every match on TV.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-27-v2",
+        "term": "On the edge of my seat",
+        "meaningUz": "Hayajondan o'tirolmay qolgan holda",
+        "example": "Close matches keep me on the edge of my seat until the final whistle.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-27-v3",
+        "term": "Cheer for my team",
+        "meaningUz": "Jamoam uchun muxlislik qilmoq",
+        "example": "I love watching live games with my friends and cheering for our team together.",
+        "reviewed": false
+      },
+      {
+        "id": "p1-27-v4",
+        "term": "Live coverage",
+        "meaningUz": "Jonli efir (to'g'ridan-to'g'ri translyatsiya)",
+        "example": "I prefer watching the live coverage rather than the highlights afterwards.",
+        "reviewed": false
+      }
+    ]
+  }
+}

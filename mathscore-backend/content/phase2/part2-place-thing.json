@@ -1,0 +1,774 @@
+{
+  "part2Categories": {
+    "place": {
+      "vocab": [
+        {
+          "id": "place-01",
+          "term": "off the beaten track",
+          "pos": "phrase",
+          "meaningUz": "Odamlar kam boradigan, chekka (joy)",
+          "definitionEn": "far away from places that most people visit",
+          "example": "The lake I'd like to visit in my free time is off the beaten track, so it's never crowded.",
+          "synonym": "remote",
+          "reviewed": false
+        },
+        {
+          "id": "place-02",
+          "term": "bustling",
+          "pos": "adj",
+          "meaningUz": "Gavjum, qaynoq hayot qaynayotgan",
+          "definitionEn": "full of busy, noisy activity",
+          "example": "When I went to Chorsu Bazaar, it was bustling with shoppers from early morning.",
+          "synonym": "lively",
+          "reviewed": false
+        },
+        {
+          "id": "place-03",
+          "term": "a hidden gem",
+          "pos": "phrase",
+          "meaningUz": "Kam odam biladigan ajoyib joy (yashirin durdona)",
+          "definitionEn": "an excellent place that few people know about",
+          "example": "The small botanical garden in my city is a hidden gem that even many locals haven't discovered.",
+          "synonym": "an undiscovered treasure",
+          "reviewed": false
+        },
+        {
+          "id": "place-04",
+          "term": "breathtaking views",
+          "pos": "phrase",
+          "meaningUz": "Nafasni rostlab qo'yadigan, hayratlanarli manzaralar",
+          "definitionEn": "extremely beautiful scenery",
+          "example": "The mountain village I'd recommend to others offers breathtaking views of the valley.",
+          "synonym": "stunning scenery",
+          "reviewed": false
+        },
+        {
+          "id": "place-05",
+          "term": "packed to the rafters",
+          "pos": "phrase",
+          "meaningUz": "Odam bilan liq to'la, tirband",
+          "definitionEn": "completely full of people",
+          "example": "The stadium was packed to the rafters when I went to watch the cup final.",
+          "synonym": "extremely crowded",
+          "reviewed": false
+        },
+        {
+          "id": "place-06",
+          "term": "a stone's throw from",
+          "pos": "phrase",
+          "meaningUz": "…dan bir qadam narida, juda yaqin",
+          "definitionEn": "very close to",
+          "example": "The library I enjoy visiting is just a stone's throw from my university.",
+          "synonym": "very close to",
+          "reviewed": false
+        },
+        {
+          "id": "place-07",
+          "term": "picturesque",
+          "pos": "adj",
+          "meaningUz": "Manzarali, rasmdek go'zal",
+          "definitionEn": "pretty enough to be in a painting",
+          "example": "The house I like but wouldn't live in sits in a picturesque village in the mountains.",
+          "synonym": "scenic",
+          "reviewed": false
+        },
+        {
+          "id": "place-08",
+          "term": "tranquil",
+          "pos": "adj",
+          "meaningUz": "Sokin, osoyishta",
+          "definitionEn": "calm and quiet",
+          "example": "I'd like to spend a few days at a tranquil lake where I can read and relax.",
+          "synonym": "peaceful",
+          "reviewed": false
+        },
+        {
+          "id": "place-09",
+          "term": "a tourist trap",
+          "pos": "noun",
+          "meaningUz": "Sayyohlardan ortiqcha pul undiradigan joy",
+          "definitionEn": "a place that charges tourists too much and is not very special",
+          "example": "Some cafés near the main square felt like a tourist trap because the prices were ridiculous.",
+          "synonym": "an overpriced attraction",
+          "reviewed": false
+        },
+        {
+          "id": "place-10",
+          "term": "awe-inspiring",
+          "pos": "adj",
+          "meaningUz": "Hayratga soladigan, ulug'vor",
+          "definitionEn": "so impressive that it makes you feel amazed",
+          "example": "The Registan in Samarkand is truly awe-inspiring, especially when it is lit up at night.",
+          "synonym": "magnificent",
+          "reviewed": false
+        },
+        {
+          "id": "place-11",
+          "term": "sprawling",
+          "pos": "adj",
+          "meaningUz": "Keng yoyilgan, juda katta maydonni egallagan",
+          "definitionEn": "spreading over a very large area",
+          "example": "The shopping mall I visit is a sprawling complex with more than two hundred shops.",
+          "synonym": "extensive",
+          "reviewed": false
+        },
+        {
+          "id": "place-12",
+          "term": "an iconic landmark",
+          "pos": "noun",
+          "meaningUz": "Shaharning ramzi bo'lgan mashhur bino yoki joy",
+          "definitionEn": "a famous building or place that represents a city",
+          "example": "The TV tower is an iconic landmark of Tashkent and the tallest building in my city.",
+          "synonym": "a famous symbol",
+          "reviewed": false
+        },
+        {
+          "id": "place-13",
+          "term": "soak up the atmosphere",
+          "pos": "phrase",
+          "meaningUz": "Muhitdan to'liq bahramand bo'lmoq",
+          "definitionEn": "to enjoy the feeling of a place fully",
+          "example": "In the evenings we walked around the old town just to soak up the atmosphere.",
+          "synonym": "enjoy the ambience",
+          "reviewed": false
+        },
+        {
+          "id": "place-14",
+          "term": "well worth a visit",
+          "pos": "phrase",
+          "meaningUz": "Albatta borib ko'rishga arziydi",
+          "definitionEn": "good enough that people should go there",
+          "example": "I'd say Khiva is well worth a visit, even if you only have one day.",
+          "synonym": "highly recommended",
+          "reviewed": false
+        },
+        {
+          "id": "place-15",
+          "term": "the hustle and bustle",
+          "pos": "phrase",
+          "meaningUz": "Shahar shovqini va g'ala-g'ovuri",
+          "definitionEn": "the noise and busy activity of a place",
+          "example": "The park near my house helps me escape the hustle and bustle of the city centre.",
+          "synonym": "noise and activity",
+          "reviewed": false
+        },
+        {
+          "id": "place-16",
+          "term": "get away from it all",
+          "pos": "phrase",
+          "meaningUz": "Kundalik tashvishlardan uzoqlashmoq, dam olmoq",
+          "definitionEn": "to go somewhere to escape everyday stress",
+          "example": "I'd like to visit Charvak Lake in my free time just to get away from it all.",
+          "synonym": "escape daily life",
+          "reviewed": false
+        },
+        {
+          "id": "place-17",
+          "term": "lush greenery",
+          "pos": "noun",
+          "meaningUz": "Yam-yashil, qalin o'simliklar",
+          "definitionEn": "thick, healthy green plants",
+          "example": "The natural park in my city is full of lush greenery, especially in spring.",
+          "synonym": "abundant vegetation",
+          "reviewed": false
+        },
+        {
+          "id": "place-18",
+          "term": "as dull as ditchwater",
+          "pos": "phrase",
+          "meaningUz": "Juda zerikarli",
+          "definitionEn": "extremely boring",
+          "example": "The industrial museum my class visited was as dull as ditchwater, with nothing interactive at all.",
+          "synonym": "extremely boring",
+          "reviewed": false
+        },
+        {
+          "id": "place-19",
+          "term": "state-of-the-art",
+          "pos": "adj",
+          "meaningUz": "Eng zamonaviy, ilg'or texnologiyali",
+          "definitionEn": "using the newest and most advanced technology",
+          "example": "The new public library has state-of-the-art computers and quiet study rooms.",
+          "synonym": "ultra-modern",
+          "reviewed": false
+        },
+        {
+          "id": "place-20",
+          "term": "towering",
+          "pos": "adj",
+          "meaningUz": "Osmonga bo'y cho'zgan, juda baland",
+          "definitionEn": "extremely tall and impressive",
+          "example": "The building I dislike is a towering glass office block that blocks the sunlight.",
+          "synonym": "very tall",
+          "reviewed": false
+        },
+        {
+          "id": "place-21",
+          "term": "within walking distance",
+          "pos": "phrase",
+          "meaningUz": "Piyoda borsa bo'ladigan masofada",
+          "definitionEn": "close enough to walk to",
+          "example": "The sports hall is within walking distance of my home, so I go there three times a week.",
+          "synonym": "nearby",
+          "reviewed": false
+        },
+        {
+          "id": "place-22",
+          "term": "a change of scenery",
+          "pos": "phrase",
+          "meaningUz": "Muhitni o'zgartirish, boshqa joyga borib dam olish",
+          "definitionEn": "going to a different place for a refreshing break",
+          "example": "After exams I really need a change of scenery, so I'd love to go to the mountains.",
+          "synonym": "a fresh environment",
+          "reviewed": false
+        },
+        {
+          "id": "place-23",
+          "term": "steeped in history",
+          "pos": "phrase",
+          "meaningUz": "Boy tarixga ega, tarix bilan sug'orilgan",
+          "definitionEn": "having a long and interesting history",
+          "example": "Bukhara is a city steeped in history, and I'd love to go back there again.",
+          "synonym": "historically rich",
+          "reviewed": false
+        },
+        {
+          "id": "place-24",
+          "term": "cosy",
+          "pos": "adj",
+          "meaningUz": "Shinam, qulay va iliq",
+          "definitionEn": "warm, comfortable and relaxing",
+          "example": "My friend's country house is very cosy, but it's too far from the city for me to live there.",
+          "synonym": "snug",
+          "reviewed": false
+        },
+        {
+          "id": "place-25",
+          "term": "the lifeline of",
+          "pos": "phrase",
+          "meaningUz": "…ning hayot manbai, eng muhim tayanchi",
+          "definitionEn": "something that a place or people depend on to survive",
+          "example": "The Amu Darya is the lifeline of the whole region because farmers depend on it for water.",
+          "synonym": "the vital source for",
+          "reviewed": false
+        },
+        {
+          "id": "place-26",
+          "term": "an eyesore",
+          "pos": "noun",
+          "meaningUz": "Ko'zni qamashtiradigan xunuk bino/narsa",
+          "definitionEn": "something very ugly that spoils a view",
+          "example": "Honestly, that grey concrete tower is an eyesore in the middle of our beautiful old town.",
+          "synonym": "an ugly structure",
+          "reviewed": false
+        },
+        {
+          "id": "place-27",
+          "term": "vibrant",
+          "pos": "adj",
+          "meaningUz": "Jo'shqin, hayotga to'la",
+          "definitionEn": "full of energy and excitement",
+          "example": "Istanbul is such a vibrant city that I want to visit it again as soon as possible.",
+          "synonym": "energetic",
+          "reviewed": false
+        },
+        {
+          "id": "place-28",
+          "term": "recharge my batteries",
+          "pos": "phrase",
+          "meaningUz": "Kuch to'plamoq, dam olib yangilanmoq",
+          "definitionEn": "to rest and get energy back",
+          "example": "Whenever I feel stressed, I go to the riverside park to recharge my batteries.",
+          "synonym": "regain my energy",
+          "reviewed": false
+        }
+      ],
+      "tfng": [
+        {
+          "id": "place-tf-1",
+          "title": "A natural place in my city",
+          "passage": "The place I'd like to describe is a small botanical garden in my city, which is a hidden gem that even many locals don't know about. It's within walking distance of my flat, so I go there almost every weekend with my younger sister. The garden is incredibly tranquil and full of lush greenery, which is a pleasant contrast to the hustle and bustle of the city centre. Whenever I feel stressed before exams, I go there to recharge my batteries.",
+          "statements": [
+            {
+              "text": "The garden is close to the speaker's home.",
+              "answer": "TRUE",
+              "explanationUz": "\"within walking distance\" uyga yaqinligini bildiradi."
+            },
+            {
+              "text": "The speaker visits the garden only during the summer holidays.",
+              "answer": "FALSE",
+              "explanationUz": "U deyarli har dam olish kuni boradi."
+            },
+            {
+              "text": "Visitors have to pay to enter the garden.",
+              "answer": "NOT GIVEN",
+              "explanationUz": "Kirish narxi haqida matnda gap yo'q."
+            },
+            {
+              "text": "Most people in the city know about the garden.",
+              "answer": "FALSE",
+              "explanationUz": "Ko'p mahalliy aholi u haqda bilmaydi (\"hidden gem\")."
+            },
+            {
+              "text": "The speaker goes to the garden to relax when under pressure.",
+              "answer": "TRUE",
+              "explanationUz": "Imtihon oldidan stressda kuch to'plash uchun boradi."
+            }
+          ],
+          "reviewed": false
+        },
+        {
+          "id": "place-tf-2",
+          "title": "A city I want to visit again",
+          "passage": "One city I'd love to go back to is Samarkand, which I visited with my classmates two years ago. The old town is steeped in history, and the Registan is such an iconic landmark that I was speechless when I first saw it. We spent the evenings strolling around the bustling bazaar, trying to soak up the atmosphere. Although some cafés near the main square felt like a tourist trap, I'd say the city is well worth a visit.",
+          "statements": [
+            {
+              "text": "The speaker travelled to Samarkand with classmates.",
+              "answer": "TRUE",
+              "explanationUz": "Matnda sinfdoshlari bilan borgani aytilgan."
+            },
+            {
+              "text": "The speaker visited Samarkand last month.",
+              "answer": "FALSE",
+              "explanationUz": "U ikki yil oldin borgan."
+            },
+            {
+              "text": "The speaker stayed in a hotel near the Registan.",
+              "answer": "NOT GIVEN",
+              "explanationUz": "Qayerda yashagani haqida ma'lumot yo'q."
+            },
+            {
+              "text": "Some cafés near the main square seemed overpriced.",
+              "answer": "TRUE",
+              "explanationUz": "\"tourist trap\" qimmat joy degani."
+            },
+            {
+              "text": "The speaker would not recommend Samarkand to others.",
+              "answer": "FALSE",
+              "explanationUz": "\"well worth a visit\" - albatta borishga arziydi, deydi."
+            }
+          ],
+          "reviewed": false
+        },
+        {
+          "id": "place-tf-3",
+          "title": "A crowded place I went to",
+          "passage": "Last New Year's Eve I went to the central square in Tashkent with my cousins to watch the fireworks. It was absolutely packed to the rafters, and we could hardly move because thousands of families had the same idea. Luckily, my aunt's flat is just a stone's throw from the square, so we didn't have to worry about getting home. Even though the crowds were exhausting, the vibrant atmosphere and the breathtaking views of the fireworks made it unforgettable.",
+          "statements": [
+            {
+              "text": "The speaker went to the square with cousins.",
+              "answer": "TRUE",
+              "explanationUz": "Matnda amakivachchalari bilan borgani aytilgan."
+            },
+            {
+              "text": "There were only a few people in the square.",
+              "answer": "FALSE",
+              "explanationUz": "Maydon odam bilan liq to'la bo'lgan."
+            },
+            {
+              "text": "The fireworks lasted for about an hour.",
+              "answer": "NOT GIVEN",
+              "explanationUz": "Mushakbozlik davomiyligi aytilmagan."
+            },
+            {
+              "text": "The speaker had a long journey home after the event.",
+              "answer": "FALSE",
+              "explanationUz": "Xolasining uyi maydonga juda yaqin edi."
+            },
+            {
+              "text": "The speaker enjoyed the evening despite the crowds.",
+              "answer": "TRUE",
+              "explanationUz": "Olomon charchatsa ham, kecha unutilmas bo'lgan."
+            }
+          ],
+          "reviewed": false
+        }
+      ]
+    },
+    "thing": {
+      "vocab": [
+        {
+          "id": "thing-01",
+          "term": "a must-have",
+          "pos": "noun",
+          "meaningUz": "Albatta bo'lishi kerak bo'lgan narsa",
+          "definitionEn": "something that everyone needs or wants to own",
+          "example": "For a university student like me, a decent laptop is a must-have.",
+          "synonym": "an essential item",
+          "reviewed": false
+        },
+        {
+          "id": "thing-02",
+          "term": "worth every penny",
+          "pos": "phrase",
+          "meaningUz": "Sarflangan har bir so'mga arziydi",
+          "definitionEn": "good enough to justify the money spent",
+          "example": "The headphones I saved up for were expensive, but they were worth every penny.",
+          "synonym": "great value for money",
+          "reviewed": false
+        },
+        {
+          "id": "thing-03",
+          "term": "user-friendly",
+          "pos": "adj",
+          "meaningUz": "Foydalanish oson, qulay",
+          "definitionEn": "easy to use or understand",
+          "example": "The smartwatch I want to buy for my friend is really user-friendly, even for beginners.",
+          "synonym": "easy to use",
+          "reviewed": false
+        },
+        {
+          "id": "thing-04",
+          "term": "sentimental value",
+          "pos": "noun",
+          "meaningUz": "Ma'naviy qadr, xotira sifatida qimmatli",
+          "definitionEn": "importance because of personal memories, not price",
+          "example": "That birthday cake has huge sentimental value for me because my grandmother baked it.",
+          "synonym": "emotional significance",
+          "reviewed": false
+        },
+        {
+          "id": "thing-05",
+          "term": "cutting-edge",
+          "pos": "adj",
+          "meaningUz": "Eng ilg'or, eng yangi (texnologiya)",
+          "definitionEn": "the newest and most advanced",
+          "example": "The special effects in that film were cutting-edge, but the story was weak.",
+          "synonym": "advanced",
+          "reviewed": false
+        },
+        {
+          "id": "thing-06",
+          "term": "built to last",
+          "pos": "phrase",
+          "meaningUz": "Uzoq yillarga chidaydigan qilib yasalgan",
+          "definitionEn": "made to be strong and durable",
+          "example": "The bike I bought with my savings is built to last, so I won't need a new one for years.",
+          "synonym": "durable",
+          "reviewed": false
+        },
+        {
+          "id": "thing-07",
+          "term": "mouth-watering",
+          "pos": "adj",
+          "meaningUz": "Og'izdan suv keltiradigan, juda mazali ko'rinadigan",
+          "definitionEn": "looking or smelling extremely delicious",
+          "example": "At weddings in Uzbekistan, people serve a mouth-watering plov cooked in huge pots.",
+          "synonym": "delicious",
+          "reviewed": false
+        },
+        {
+          "id": "thing-08",
+          "term": "a page-turner",
+          "pos": "noun",
+          "meaningUz": "Qo'ldan qo'ymay o'qiladigan qiziqarli kitob",
+          "definitionEn": "a book so exciting that you cannot stop reading",
+          "example": "The book that made me happy was a real page-turner, and I finished it in two days.",
+          "synonym": "a gripping read",
+          "reviewed": false
+        },
+        {
+          "id": "thing-09",
+          "term": "thought-provoking",
+          "pos": "adj",
+          "meaningUz": "O'ylantiradigan, mulohazaga chorlaydigan",
+          "definitionEn": "making you think seriously about something",
+          "example": "The video I watched about ocean plastic was really thought-provoking.",
+          "synonym": "stimulating",
+          "reviewed": false
+        },
+        {
+          "id": "thing-10",
+          "term": "save up for",
+          "pos": "verb",
+          "meaningUz": "…uchun pul yig'moq",
+          "definitionEn": "to keep money over time to buy something",
+          "example": "I had to save up for my first phone for almost a year.",
+          "synonym": "put money aside for",
+          "reviewed": false
+        },
+        {
+          "id": "thing-11",
+          "term": "splash out on",
+          "pos": "verb",
+          "meaningUz": "…ga ko'p pul sarflamoq (o'zini erkalab)",
+          "definitionEn": "to spend a lot of money on something enjoyable",
+          "example": "I'd love to splash out on a professional camera for my best friend's birthday.",
+          "synonym": "spend lavishly on",
+          "reviewed": false
+        },
+        {
+          "id": "thing-12",
+          "term": "a thoughtful gesture",
+          "pos": "noun",
+          "meaningUz": "E'tiborli, samimiy harakat",
+          "definitionEn": "a kind action that shows you care about someone",
+          "example": "Choosing a gift that matches my friend's hobby would be a thoughtful gesture.",
+          "synonym": "a considerate act",
+          "reviewed": false
+        },
+        {
+          "id": "thing-13",
+          "term": "go viral",
+          "pos": "verb",
+          "meaningUz": "Internetda tez tarqalib, mashhur bo'lib ketmoq",
+          "definitionEn": "to spread very quickly online",
+          "example": "The interesting video I watched went viral within a few hours.",
+          "synonym": "spread rapidly online",
+          "reviewed": false
+        },
+        {
+          "id": "thing-14",
+          "term": "hit the headlines",
+          "pos": "phrase",
+          "meaningUz": "Asosiy yangiliklarga chiqmoq",
+          "definitionEn": "to become important news",
+          "example": "The story about the new metro line hit the headlines in our local news.",
+          "synonym": "become big news",
+          "reviewed": false
+        },
+        {
+          "id": "thing-15",
+          "term": "a letdown",
+          "pos": "noun",
+          "meaningUz": "Umidni oqlamagan narsa, hafsalani pir qilgan narsa",
+          "definitionEn": "something that is disappointing",
+          "example": "My least favourite movie was a letdown because the ending made no sense.",
+          "synonym": "a disappointment",
+          "reviewed": false
+        },
+        {
+          "id": "thing-16",
+          "term": "overhyped",
+          "pos": "adj",
+          "meaningUz": "Haddan tashqari maqtalgan (aslida unchalik emas)",
+          "definitionEn": "praised much more than it deserves",
+          "example": "Everyone said the film was a masterpiece, but I found it completely overhyped.",
+          "synonym": "overrated",
+          "reviewed": false
+        },
+        {
+          "id": "thing-17",
+          "term": "catchy",
+          "pos": "adj",
+          "meaningUz": "Esda tez qoladigan, yoqimli (shior, qo'shiq)",
+          "definitionEn": "easy to remember and pleasant to hear",
+          "example": "The ad with the famous footballer has a catchy slogan that everyone repeats.",
+          "synonym": "memorable",
+          "reviewed": false
+        },
+        {
+          "id": "thing-18",
+          "term": "heartwarming",
+          "pos": "adj",
+          "meaningUz": "Qalbni isitadigan, ta'sirli",
+          "definitionEn": "making you feel happy and emotional",
+          "example": "The story about the loyal dog and its owner was truly heartwarming.",
+          "synonym": "touching",
+          "reviewed": false
+        },
+        {
+          "id": "thing-19",
+          "term": "a far cry from",
+          "pos": "phrase",
+          "meaningUz": "…dan butunlay farq qiladi, unga umuman o'xshamaydi",
+          "definitionEn": "very different from",
+          "example": "The actual film was a far cry from the exciting trailer I had seen.",
+          "synonym": "very different from",
+          "reviewed": false
+        },
+        {
+          "id": "thing-20",
+          "term": "crack down on",
+          "pos": "verb",
+          "meaningUz": "…ga qarshi qat'iy choralar ko'rmoq",
+          "definitionEn": "to start dealing with something more strictly",
+          "example": "The new law would crack down on factories that pollute our rivers.",
+          "synonym": "take strict action against",
+          "reviewed": false
+        },
+        {
+          "id": "thing-21",
+          "term": "for the greater good",
+          "pos": "phrase",
+          "meaningUz": "Ko'pchilik manfaati uchun",
+          "definitionEn": "for the benefit of most people",
+          "example": "Some people may not like the plastic bag ban, but it's for the greater good.",
+          "synonym": "for everyone's benefit",
+          "reviewed": false
+        },
+        {
+          "id": "thing-22",
+          "term": "long-overdue",
+          "pos": "adj",
+          "meaningUz": "Allaqachon kiritilishi kerak bo'lgan, kechikkan",
+          "definitionEn": "should have happened a long time ago",
+          "example": "In my opinion, a law banning smoking near schools is long-overdue.",
+          "synonym": "badly delayed",
+          "reviewed": false
+        },
+        {
+          "id": "thing-23",
+          "term": "one of a kind",
+          "pos": "phrase",
+          "meaningUz": "Yagona, betakror",
+          "definitionEn": "unique; there is nothing else like it",
+          "example": "The handmade cake my mum ordered was one of a kind, shaped like a guitar.",
+          "synonym": "unique",
+          "reviewed": false
+        },
+        {
+          "id": "thing-24",
+          "term": "a sweet tooth",
+          "pos": "noun",
+          "meaningUz": "Shirinlikka o'chlik",
+          "definitionEn": "a strong liking for sweet food",
+          "example": "Since I have a sweet tooth, I ate three slices of my birthday cake.",
+          "synonym": "a love of sugary food",
+          "reviewed": false
+        },
+        {
+          "id": "thing-25",
+          "term": "eye-catching",
+          "pos": "adj",
+          "meaningUz": "Ko'zni o'ziga tortadigan",
+          "definitionEn": "attracting attention because it is unusual or attractive",
+          "example": "The billboard with the famous singer is so eye-catching that you can't miss it.",
+          "synonym": "striking",
+          "reviewed": false
+        },
+        {
+          "id": "thing-26",
+          "term": "treasure",
+          "pos": "verb",
+          "meaningUz": "Qadrlamoq, avaylab saqlamoq",
+          "definitionEn": "to keep and value something very much",
+          "example": "I still treasure the book my teacher gave me because it changed how I see animals.",
+          "synonym": "cherish",
+          "reviewed": false
+        },
+        {
+          "id": "thing-27",
+          "term": "high-end",
+          "pos": "adj",
+          "meaningUz": "Yuqori toifali, qimmat va sifatli",
+          "definitionEn": "expensive and of very high quality",
+          "example": "It isn't a high-end phone, but it does everything I need.",
+          "synonym": "premium",
+          "reviewed": false
+        },
+        {
+          "id": "thing-28",
+          "term": "a real eye-opener",
+          "pos": "noun",
+          "meaningUz": "Ko'zni ochgan, yangi narsani anglatgan voqea/narsa",
+          "definitionEn": "something that teaches you a surprising truth",
+          "example": "Learning about the environmental law was a real eye-opener for me.",
+          "synonym": "a revelation",
+          "reviewed": false
+        }
+      ],
+      "tfng": [
+        {
+          "id": "thing-tf-1",
+          "title": "Something I saved money to buy",
+          "passage": "The thing I'd like to talk about is a laptop that I had to save up for over about eight months while I was working part-time. It isn't a high-end model, but it's incredibly user-friendly and it seems to be built to last. For a university student like me, a decent laptop is a must-have, because almost all of our assignments are done online. Looking back, it was worth every penny.",
+          "statements": [
+            {
+              "text": "The speaker saved money for more than half a year.",
+              "answer": "TRUE",
+              "explanationUz": "Taxminan sakkiz oy pul yig'gan."
+            },
+            {
+              "text": "The laptop is one of the most expensive models available.",
+              "answer": "FALSE",
+              "explanationUz": "U \"high-end\" model emasligi aytilgan."
+            },
+            {
+              "text": "The speaker's parents helped to pay for the laptop.",
+              "answer": "NOT GIVEN",
+              "explanationUz": "Ota-onasi yordami haqida gap yo'q."
+            },
+            {
+              "text": "The speaker regrets buying the laptop.",
+              "answer": "FALSE",
+              "explanationUz": "\"worth every penny\" - pushaymon emas."
+            },
+            {
+              "text": "Most of the speaker's assignments are done online.",
+              "answer": "TRUE",
+              "explanationUz": "Deyarli barcha topshiriqlar onlayn bajariladi."
+            }
+          ],
+          "reviewed": false
+        },
+        {
+          "id": "thing-tf-2",
+          "title": "A special cake I received",
+          "passage": "The most special cake I've ever received was a homemade honey cake that my grandmother baked for my eighteenth birthday. It wasn't fancy, but it was absolutely mouth-watering, and since I have a sweet tooth, I had three slices that evening. What made it so heartwarming was that she had stayed up late to make it even though her hands hurt. That cake will always have sentimental value for me because it reminds me how much she cares.",
+          "statements": [
+            {
+              "text": "The cake was bought from a bakery.",
+              "answer": "FALSE",
+              "explanationUz": "Uni buvisi uyda pishirgan."
+            },
+            {
+              "text": "The speaker ate more than one piece of the cake.",
+              "answer": "TRUE",
+              "explanationUz": "U uch bo'lak yegan."
+            },
+            {
+              "text": "The grandmother used her own mother's recipe.",
+              "answer": "NOT GIVEN",
+              "explanationUz": "Retsept qayerdan olingani aytilmagan."
+            },
+            {
+              "text": "The grandmother made the cake despite physical discomfort.",
+              "answer": "TRUE",
+              "explanationUz": "Qo'llari og'risa ham pishirgan."
+            },
+            {
+              "text": "The speaker no longer remembers the cake.",
+              "answer": "FALSE",
+              "explanationUz": "Tort u uchun doim qadrli bo'lib qoladi."
+            }
+          ],
+          "reviewed": false
+        },
+        {
+          "id": "thing-tf-3",
+          "title": "My least favourite movie",
+          "passage": "My least favourite film is a science-fiction blockbuster that everyone on social media said was a masterpiece. To be honest, it was completely overhyped, and the plot was a far cry from the exciting trailer I had watched. The special effects were cutting-edge, but the story was so predictable that I nearly fell asleep. Overall, it was a letdown, and I wished I had stayed at home.",
+          "statements": [
+            {
+              "text": "Many people online praised the film.",
+              "answer": "TRUE",
+              "explanationUz": "Ijtimoiy tarmoqlarda uni durdona deyishgan."
+            },
+            {
+              "text": "The speaker found the trailer boring.",
+              "answer": "FALSE",
+              "explanationUz": "Treyler qiziqarli bo'lgan."
+            },
+            {
+              "text": "The speaker watched the film with friends.",
+              "answer": "NOT GIVEN",
+              "explanationUz": "Kim bilan ko'rgani aytilmagan."
+            },
+            {
+              "text": "The visual effects were impressive.",
+              "answer": "TRUE",
+              "explanationUz": "Maxsus effektlar eng zamonaviy bo'lgan."
+            },
+            {
+              "text": "The story was full of surprises.",
+              "answer": "FALSE",
+              "explanationUz": "Syujet juda oldindan bilinadigan bo'lgan."
+            }
+          ],
+          "reviewed": false
+        }
+      ]
+    }
+  }
+}

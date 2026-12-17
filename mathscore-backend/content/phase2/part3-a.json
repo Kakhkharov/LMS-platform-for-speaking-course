@@ -1,0 +1,445 @@
+{
+  "part3Articles": {
+    "p3-1": {
+      "topicId": "p3-1",
+      "bodyEn": "People choose between domestic travel and going abroad for a mix of practical and emotional reasons. Travelling within your own country is usually cheaper, requires no visa and involves no language barrier, so it feels safe and stress-free. In Uzbekistan, for example, many families prefer a trip to Samarkand, Bukhara or the Chimgan mountains because they can explore their own heritage on a modest budget. Some people avoid foreign trips altogether because of the paperwork, fear of flying or simple homesickness, and older people in particular may feel uncomfortable with unfamiliar food and customs. On the other hand, travelling abroad offers something that domestic tourism cannot: genuine culture shock, which broadens the mind and builds independence. Young people often go abroad to study, gain work experience or earn a higher salary, while others are drawn by a better quality of life. In the past, foreign travel was a luxury for a privileged few, but budget airlines and online booking have made it far more accessible, so the choice now depends less on money and more on personal priorities.",
+      "highlights": [
+        { "phrase": "domestic travel", "uz": "ichki (mamlakat ichidagi) sayohat" },
+        { "phrase": "language barrier", "uz": "til to'sig'i" },
+        { "phrase": "on a modest budget", "uz": "kamtarona byudjet bilan, uncha ko'p pul sarflamay" },
+        { "phrase": "homesickness", "uz": "vatanni (uyni) sog'inish" },
+        { "phrase": "culture shock", "uz": "madaniy shok, boshqa madaniyatga moslasha olmaslik" },
+        { "phrase": "broadens the mind", "uz": "dunyoqarashni kengaytiradi" },
+        { "phrase": "a privileged few", "uz": "imtiyozli oz sonli odamlar" },
+        { "phrase": "personal priorities", "uz": "shaxsiy ustuvorliklar" }
+      ],
+      "keyIdeas": [
+        "Domestic travel is cheaper and easier: no visa, no language barrier.",
+        "Some people avoid going abroad because of paperwork, fear or homesickness.",
+        "Travelling or living abroad gives education, career chances and new experiences.",
+        "Cheap flights have made foreign travel accessible to ordinary people, not just the rich."
+      ],
+      "reviewed": false
+    },
+    "p3-2": {
+      "topicId": "p3-2",
+      "bodyEn": "Food plays a central role in celebrations almost everywhere. In Uzbekistan, no wedding or Navruz celebration is complete without plov, sumalak or freshly baked bread, and these dishes are tied to tradition rather than taste alone. In many Western countries, by contrast, special meals are often more individual, such as a birthday cake or a restaurant dinner. People are willing to splash out on food on special days because a lavish table shows hospitality and respect for guests, and in some communities it is also a matter of social status. However, critics argue that this leads to huge waste and puts financial pressure on families. Another issue is how we behave at the table. Using mobile phones during a meal is widely seen as rude, since family meals are one of the few chances to catch up with each other. Meanwhile, more and more people, especially busy young professionals, are unwilling to cook. Long working hours, cheap food delivery apps and ready meals make cooking seem unnecessary, although home-cooked food is usually healthier and cheaper in the long run.",
+      "highlights": [
+        { "phrase": "tied to tradition", "uz": "an'anaga bog'liq" },
+        { "phrase": "splash out on", "uz": "biror narsaga ko'p pul sarflamoq" },
+        { "phrase": "a lavish table", "uz": "to'kin dasturxon" },
+        { "phrase": "social status", "uz": "ijtimoiy mavqe" },
+        { "phrase": "financial pressure", "uz": "moliyaviy bosim" },
+        { "phrase": "catch up with each other", "uz": "bir-birining hol-ahvolini bilmoq, gaplashib olmoq" },
+        { "phrase": "food delivery apps", "uz": "ovqat yetkazib berish ilovalari" },
+        { "phrase": "in the long run", "uz": "uzoq muddatda" }
+      ],
+      "keyIdeas": [
+        "Special-occasion food reflects tradition and hospitality, not just taste.",
+        "Spending a lot shows respect for guests but can cause waste and financial pressure.",
+        "Phones at the table damage family communication.",
+        "Busy lifestyles and delivery apps explain why fewer people cook at home."
+      ],
+      "reviewed": false
+    },
+    "p3-3": {
+      "topicId": "p3-3",
+      "bodyEn": "Tall buildings are becoming a defining feature of modern cities, and Tashkent is a good example, with new high-rise towers appearing every year. The main reason is simple: land in city centres is scarce and expensive, so developers build upwards to fit more people into a limited space. Skyscrapers can also be a symbol of prestige, showing that a city is modern and attracting international investment. However, not everyone wants to live high above the ground. Many families, especially older people, still prefer a bungalow or a traditional house with a courtyard, because it offers privacy, a garden and a sense of community with neighbours. Apartments, on the other hand, are usually more affordable and closer to workplaces, which appeals to young professionals. Looking ahead, buildings of the future are likely to be smarter and greener. We can expect energy-efficient designs, solar panels, vertical gardens and automated systems that control lighting and temperature. Some experts even predict that houses will be 3D-printed, which could make construction faster and cheaper, although it may also make cities look increasingly uniform.",
+      "highlights": [
+        { "phrase": "high-rise towers", "uz": "ko'p qavatli baland binolar" },
+        { "phrase": "land in city centres is scarce", "uz": "shahar markazida yer kam" },
+        { "phrase": "build upwards", "uz": "yuqoriga qarab (balandlikka) qurmoq" },
+        { "phrase": "a symbol of prestige", "uz": "obro'-e'tibor ramzi" },
+        { "phrase": "a sense of community", "uz": "jamoa (mahalla) tuyg'usi" },
+        { "phrase": "energy-efficient designs", "uz": "energiyani tejaydigan loyihalar" },
+        { "phrase": "vertical gardens", "uz": "vertikal (devordagi) bog'lar" },
+        { "phrase": "increasingly uniform", "uz": "tobora bir xil" }
+      ],
+      "keyIdeas": [
+        "Cities build taller because land is scarce and expensive.",
+        "Skyscrapers signal prestige and attract investment.",
+        "Older people often prefer houses with gardens; young people value affordable flats near work.",
+        "Future buildings will be greener and smarter, possibly 3D-printed."
+      ],
+      "reviewed": false
+    },
+    "p3-4": {
+      "topicId": "p3-4",
+      "bodyEn": "People get up early for different reasons. Some have no choice because of work, school or a long commute, while others are natural early birds who feel most productive in the quiet morning hours. In traditional Uzbek families, rising early was once considered a sign of discipline, and many older people still wake up at dawn out of habit. Night owls, by contrast, stay up late because they feel more creative in the evening, or simply because they use that time to relax, study or scroll through social media. Getting up early is not easy for everyone; it depends on a person's body clock and how much sleep they get. Arriving early is generally seen as a sign of respect and reliability, especially for job interviews, exams or flights, where being late could have serious consequences. However, there are situations when turning up too early is not ideal. If you arrive at someone's home before the agreed time, the host may not be ready, which can create an awkward situation. So punctuality, rather than extreme earliness, is usually the best approach.",
+      "highlights": [
+        { "phrase": "a long commute", "uz": "ishga (o'qishga) uzoq yo'l" },
+        { "phrase": "early birds", "uz": "erta turadigan odamlar" },
+        { "phrase": "out of habit", "uz": "odat bo'yicha" },
+        { "phrase": "Night owls", "uz": "kechasi bedor o'tiradiganlar, kech yotuvchilar" },
+        { "phrase": "body clock", "uz": "biologik soat" },
+        { "phrase": "respect and reliability", "uz": "hurmat va ishonchlilik" },
+        { "phrase": "an awkward situation", "uz": "noqulay vaziyat" },
+        { "phrase": "punctuality", "uz": "vaqtga rioya qilish, aniqlik" }
+      ],
+      "keyIdeas": [
+        "People rise early because of work, commuting or a natural preference.",
+        "Older generations see early rising as discipline; young people are often night owls.",
+        "Arriving early shows reliability at interviews, exams and airports.",
+        "Arriving too early at someone's home can be inconvenient for the host."
+      ],
+      "reviewed": false
+    },
+    "p3-5": {
+      "topicId": "p3-5",
+      "bodyEn": "In most societies, the majority of people are law-abiding, although minor offences such as speeding or jaywalking are still common. In Uzbekistan, traffic rules have become much stricter in recent years, and the widespread use of cameras has made drivers more careful. Schools and workplaces also have their own rules: students are expected to wear a uniform and respect teachers, while employees must follow a dress code and arrive on time. Good behaviour is usually defined as being polite, honest and considerate towards others, especially elders. Parents play the most important role in teaching children to obey rules, mainly by setting a good example. If a father ignores red lights, his children will learn that rules are optional. Explaining the reasons behind rules is also more effective than simply punishing children. The benefits of obeying rules are clear: society becomes safer, more predictable and fairer for everyone. Finally, children can certainly learn about the law outside school, for instance through family discussions, television programmes, or even by observing how adults behave in public places.",
+      "highlights": [
+        { "phrase": "law-abiding", "uz": "qonunga bo'ysunuvchi" },
+        { "phrase": "minor offences", "uz": "kichik huquqbuzarliklar" },
+        { "phrase": "dress code", "uz": "kiyinish qoidasi" },
+        { "phrase": "considerate towards others", "uz": "boshqalarga e'tiborli, hurmatli" },
+        { "phrase": "setting a good example", "uz": "yaxshi o'rnak ko'rsatish" },
+        { "phrase": "rules are optional", "uz": "qoidalarga amal qilish majburiy emas" },
+        { "phrase": "the reasons behind rules", "uz": "qoidalarning sabablari" },
+        { "phrase": "predictable", "uz": "oldindan bilib bo'ladigan, barqaror" }
+      ],
+      "keyIdeas": [
+        "Most people obey the law, but small offences like speeding are common.",
+        "Schools and workplaces have rules on uniforms, punctuality and respect.",
+        "Parents teach rules best by example and by explaining the reasons.",
+        "Obeying rules makes society safer and fairer for everyone."
+      ],
+      "reviewed": false
+    },
+    "p3-6": {
+      "topicId": "p3-6",
+      "bodyEn": "Growing plants has a long tradition in Uzbekistan. Many families who live in private houses have a small vegetable patch where they grow tomatoes, cucumbers, herbs and fruit trees, and even people in apartments often keep potted plants on their balconies. Older generations, many of whom grew up in villages, tend to be especially keen gardeners, whereas young people in cities have less time and space for it. The advantages of growing plants at home are considerable. Plants improve air quality, make a home look more welcoming and can be a therapeutic hobby that reduces stress. Growing your own vegetables has additional benefits: it saves money, and you know exactly what goes into your food, without harmful pesticides. It also teaches children where food comes from and encourages patience and responsibility. Most people feel a strong sense of achievement when they eat vegetables they have grown themselves, and many claim that home-grown produce simply tastes better. On the downside, gardening requires time, effort and some knowledge, and a poor harvest can be disappointing after weeks of hard work.",
+      "highlights": [
+        { "phrase": "vegetable patch", "uz": "kichik sabzavot ekiladigan joy, tomorqa" },
+        { "phrase": "potted plants", "uz": "tuvakdagi o'simliklar" },
+        { "phrase": "keen gardeners", "uz": "bog'dorchilikka ishqiboz odamlar" },
+        { "phrase": "therapeutic hobby", "uz": "ruhiy dam beradigan, davolovchi mashg'ulot" },
+        { "phrase": "harmful pesticides", "uz": "zararli pestitsidlar (kimyoviy dorilar)" },
+        { "phrase": "a strong sense of achievement", "uz": "kuchli muvaffaqiyat (yutuq) hissi" },
+        { "phrase": "home-grown produce", "uz": "o'zi yetishtirgan mahsulot" },
+        { "phrase": "a poor harvest", "uz": "yomon (kam) hosil" }
+      ],
+      "keyIdeas": [
+        "Growing plants is popular, especially among older people and families with houses.",
+        "Plants clean the air and reduce stress.",
+        "Home-grown vegetables are cheaper, healthier and teach children responsibility.",
+        "Gardening takes time and effort, and results are not guaranteed."
+      ],
+      "reviewed": false
+    },
+    "p3-7": {
+      "topicId": "p3-7",
+      "bodyEn": "Technology has transformed the way people maintain friendships. In the past, people often lost contact with childhood friends after moving to a new city, but today messaging apps like Telegram make it easy to stay in touch for years. Social media lets us share news instantly and reconnect with old classmates, which is a clear advantage. However, many argue that online communication lacks depth: a quick 'like' is not the same as a meaningful conversation, and people can feel lonely despite having hundreds of online friends. That is why it seems unlikely that social media will completely replace face-to-face interaction; humans still need physical presence, body language and shared experiences. The age of our friends also matters. Older friends can offer wisdom and life advice, while younger friends tend to be more energetic and keep us up to date with new trends. For children, having a few close friends is essential, because friendship helps them develop social skills, empathy and emotional resilience, and gives them someone to turn to when they face problems at school.",
+      "highlights": [
+        { "phrase": "lost contact with", "uz": "aloqani yo'qotmoq" },
+        { "phrase": "stay in touch", "uz": "aloqada bo'lmoq" },
+        { "phrase": "reconnect with", "uz": "qayta aloqa o'rnatmoq" },
+        { "phrase": "lacks depth", "uz": "chuqurlikka ega emas, yuzaki" },
+        { "phrase": "physical presence", "uz": "jismonan yonida bo'lish" },
+        { "phrase": "keep us up to date", "uz": "bizni yangiliklardan xabardor qilib turadi" },
+        { "phrase": "emotional resilience", "uz": "hissiy chidamlilik" },
+        { "phrase": "someone to turn to", "uz": "yordam so'rab murojaat qiladigan odam" }
+      ],
+      "keyIdeas": [
+        "Technology makes it easier to keep in touch with old friends.",
+        "Online communication is fast but often lacks depth.",
+        "Social media is unlikely to replace face-to-face contact completely.",
+        "Older friends give advice; younger friends bring energy; children need close friends to develop social skills."
+      ],
+      "reviewed": false
+    },
+    "p3-8": {
+      "topicId": "p3-8",
+      "bodyEn": "Attitudes to planning often differ between generations. Older people generally prefer routine and stick to their plans, partly because they value stability and partly because they have more fixed commitments. Young people, by contrast, tend to be more spontaneous and are happy to change plans at the last minute if a better opportunity comes along. The most common reasons for changing plans include unexpected work tasks, illness, bad weather, financial problems or family emergencies. When this happens, it is polite to let friends know as early as possible, ideally with a phone call or a personal message and a sincere apology, rather than simply cancelling without explanation. Technology has made planning much easier: calendar apps send reminders, group chats help people coordinate, and navigation apps estimate travel time accurately. Even so, many parents still make plans for their children, choosing their schools, courses and sometimes careers. In Uzbekistan, this is often seen as a sign of care and responsibility, although critics argue that young people should be given more freedom to shape their own future.",
+      "highlights": [
+        { "phrase": "stick to their plans", "uz": "rejalariga qat'iy amal qilmoq" },
+        { "phrase": "fixed commitments", "uz": "o'zgarmas majburiyatlar" },
+        { "phrase": "spontaneous", "uz": "o'ylamay, birdaniga qaror qiladigan" },
+        { "phrase": "at the last minute", "uz": "so'nggi daqiqada" },
+        { "phrase": "family emergencies", "uz": "oilaviy favqulodda holatlar" },
+        { "phrase": "a sincere apology", "uz": "samimiy uzr" },
+        { "phrase": "coordinate", "uz": "kelishib olmoq, muvofiqlashtirmoq" },
+        { "phrase": "shape their own future", "uz": "o'z kelajagini o'zi belgilamoq" }
+      ],
+      "keyIdeas": [
+        "Older people value stability; young people are more spontaneous.",
+        "Plans change because of work, illness, weather or emergencies.",
+        "Technology helps people organise and coordinate plans.",
+        "Parents still plan for children out of care, but young people need freedom too."
+      ],
+      "reviewed": false
+    },
+    "p3-9": {
+      "topicId": "p3-9",
+      "bodyEn": "Special occasions in Uzbekistan are almost unimaginable without plov, which is served at weddings, funerals and family gatherings, along with samsa, shashlik and a wide variety of sweets. When it comes to comparing food today with the past, opinions are divided. On the positive side, modern food is far more varied: supermarkets offer ingredients from all over the world, and people can enjoy Korean, Italian or Turkish dishes without leaving their city. Food is also more hygienic thanks to better storage and refrigeration. However, many older people insist that food used to be more natural and nutritious. In the past, families ate mostly seasonal, home-grown products, whereas today much of what we eat is processed and full of preservatives, sugar and salt. Fast food has become extremely popular among the younger generation, which contributes to rising rates of obesity. Another difference is how food is eaten: meals were once long family occasions, but now people often eat on the go. So although food has become more convenient, it is debatable whether it is actually better.",
+      "highlights": [
+        { "phrase": "family gatherings", "uz": "oilaviy yig'inlar" },
+        { "phrase": "opinions are divided", "uz": "fikrlar turlicha" },
+        { "phrase": "more hygienic", "uz": "gigiyenikroq, tozaroq" },
+        { "phrase": "natural and nutritious", "uz": "tabiiy va to'yimli" },
+        { "phrase": "seasonal", "uz": "mavsumiy" },
+        { "phrase": "processed", "uz": "qayta ishlangan (sanoatda tayyorlangan)" },
+        { "phrase": "rising rates of obesity", "uz": "semizlik darajasining o'sishi" },
+        { "phrase": "on the go", "uz": "yo'l-yo'lakay, shoshib" }
+      ],
+      "keyIdeas": [
+        "Traditional dishes like plov are central to Uzbek celebrations.",
+        "Food today is more varied, international and hygienic.",
+        "Past food was more natural; modern food is often processed and unhealthy.",
+        "Meals used to be long family events; now people often eat on the go."
+      ],
+      "reviewed": false
+    },
+    "p3-10": {
+      "topicId": "p3-10",
+      "bodyEn": "Watching sport at home and at a stadium are two very different experiences. At the stadium, fans enjoy an electric atmosphere: the chanting, the excitement of the crowd and the feeling of supporting their team in person are impossible to recreate on a screen. In Uzbekistan, matches of the national football team or Pakhtakor attract thousands of passionate supporters. On the other hand, tickets can be expensive, stadiums are crowded, and getting there takes time. Watching at home is more comfortable and cheaper, and television offers replays, close-ups and expert commentary, so viewers often understand the game better. Watching sport online has extra advantages: people can stream matches on their phones anywhere, choose from many competitions and watch highlights whenever they want. Nevertheless, not everyone is a fan of major events like the Olympic Games. Some people simply have no interest in sport, while others feel the Olympics are overly commercialised and cost host countries enormous sums of money. Scandals involving doping have also damaged the reputation of the Games for some viewers.",
+      "highlights": [
+        { "phrase": "an electric atmosphere", "uz": "juda hayajonli muhit" },
+        { "phrase": "in person", "uz": "shaxsan, o'zi borib" },
+        { "phrase": "passionate supporters", "uz": "ashaddiy muxlislar" },
+        { "phrase": "expert commentary", "uz": "mutaxassis sharhi" },
+        { "phrase": "stream matches", "uz": "o'yinlarni onlayn tomosha qilmoq" },
+        { "phrase": "overly commercialised", "uz": "haddan tashqari tijoratlashgan" },
+        { "phrase": "enormous sums of money", "uz": "katta miqdordagi pul" },
+        { "phrase": "damaged the reputation", "uz": "obro'siga putur yetkazdi" }
+      ],
+      "keyIdeas": [
+        "Stadiums offer a unique atmosphere, but are expensive and crowded.",
+        "Watching at home is cheaper and gives replays and commentary.",
+        "Online streaming lets people watch anywhere, any time.",
+        "Some dislike the Olympics due to lack of interest, high costs or doping scandals."
+      ],
+      "reviewed": false
+    },
+    "p3-11": {
+      "topicId": "p3-11",
+      "bodyEn": "Careful preparation can make the difference between a relaxing holiday and a stressful one. Before travelling, people usually need to book transport and accommodation, check that their passport is valid and apply for a visa if necessary. It is also sensible to buy travel insurance, exchange some money and research the local customs, weather and safety situation. Packing the right clothes and essential medicines is another basic step that many people forget. Some travellers, especially younger ones, prefer a more spontaneous style and like to leave things open, arguing that unplanned adventures are often the most memorable. However, when visiting a completely new place, a certain amount of planning is important, because it helps you avoid scams, save money and make the most of limited time. As for destinations, many people in Uzbekistan spend their holidays at mountain resorts like Chimgan or at Issyk-Kul in Kyrgyzstan, while those who can afford it fly to Turkey, the UAE or Georgia. Others simply visit relatives in their home villages, which remains a popular and inexpensive option.",
+      "highlights": [
+        { "phrase": "make the difference", "uz": "katta farq yaratmoq, hal qiluvchi bo'lmoq" },
+        { "phrase": "travel insurance", "uz": "sayohat sug'urtasi" },
+        { "phrase": "local customs", "uz": "mahalliy urf-odatlar" },
+        { "phrase": "leave things open", "uz": "hamma narsani oldindan rejalashtirmaslik" },
+        { "phrase": "unplanned adventures", "uz": "rejalashtirilmagan sarguzashtlar" },
+        { "phrase": "avoid scams", "uz": "firibgarlikdan saqlanmoq" },
+        { "phrase": "make the most of", "uz": "imkoniyatdan to'liq foydalanmoq" },
+        { "phrase": "those who can afford it", "uz": "imkoniyati borlar" }
+      ],
+      "keyIdeas": [
+        "Basic preparation includes documents, bookings, insurance and packing.",
+        "Researching customs and safety helps avoid problems in a new place.",
+        "Some young travellers prefer spontaneity and unplanned adventures.",
+        "Uzbeks often holiday in local mountains, nearby countries or with relatives."
+      ],
+      "reviewed": false
+    },
+    "p3-12": {
+      "topicId": "p3-12",
+      "bodyEn": "Even children sometimes face important decisions, such as choosing which subjects to focus on or which friends to trust, although adults usually guide them. The real turning point comes after high school, when young people must decide whether to go to university, which major to choose, whether to study abroad or start working. In Uzbekistan, these choices are often made together with parents, who naturally want the best for their children, but teachers, older siblings and career advisers can also offer valuable guidance. People make important decisions in different ways: some carefully weigh up the pros and cons, others seek advice, and some simply trust their gut feeling. Our decisions are also shaped by advertising. On the positive side, advertisements inform consumers about new products, create jobs and support free media. However, they can be manipulative, creating artificial needs and encouraging impulse buying, especially among young people who spend hours on social media. Influencer marketing is particularly powerful because it feels personal and trustworthy, so consumers should learn to think critically before they buy.",
+      "highlights": [
+        { "phrase": "turning point", "uz": "burilish nuqtasi" },
+        { "phrase": "want the best for", "uz": "eng yaxshisini istamoq" },
+        { "phrase": "valuable guidance", "uz": "qimmatli yo'l-yo'riq" },
+        { "phrase": "weigh up the pros and cons", "uz": "ijobiy va salbiy tomonlarini o'lchab ko'rmoq" },
+        { "phrase": "gut feeling", "uz": "ichki tuyg'u, sezgi" },
+        { "phrase": "manipulative", "uz": "aldab ta'sir qiluvchi, manipulyativ" },
+        { "phrase": "impulse buying", "uz": "o'ylamasdan xarid qilish" },
+        { "phrase": "think critically", "uz": "tanqidiy fikrlamoq" }
+      ],
+      "keyIdeas": [
+        "Children make small decisions, but big choices come after high school.",
+        "Parents, teachers and siblings help young people decide.",
+        "People decide by analysing pros and cons, asking advice or following intuition.",
+        "Advertising informs consumers but can also manipulate them into impulse buying."
+      ],
+      "reviewed": false
+    },
+    "p3-13": {
+      "topicId": "p3-13",
+      "bodyEn": "Whether people prefer teamwork or working alone often depends on their personality and the nature of the job. Teamwork allows people to share ideas, divide responsibilities and solve complex problems more effectively, because different team members bring different strengths. Jobs such as surgery, construction, film-making and software development simply cannot be done by one person. However, some people prefer to work independently. Introverts may find constant meetings exhausting, and others dislike depending on colleagues who do not pull their weight. Working alone also gives more control over the pace and quality of work, which suits writers, programmers and freelancers. A good team member needs several key qualities: reliability, strong communication skills, respect for other people's opinions and the willingness to compromise. Equally important is the ability to accept criticism without taking it personally. Strong leadership also matters, since a good leader motivates people, resolves conflicts and keeps the team focused on a shared goal. In many modern workplaces, including companies in Tashkent, employers increasingly value collaboration, so even independent workers need basic teamwork skills.",
+      "highlights": [
+        { "phrase": "divide responsibilities", "uz": "vazifalarni taqsimlamoq" },
+        { "phrase": "different strengths", "uz": "turli kuchli tomonlar" },
+        { "phrase": "pull their weight", "uz": "o'z ulushini qo'shmoq, zimmasidagi ishni qilmoq" },
+        { "phrase": "the pace and quality of work", "uz": "ish sur'ati va sifati" },
+        { "phrase": "willingness to compromise", "uz": "murosaga tayyorlik" },
+        { "phrase": "taking it personally", "uz": "shaxsiy haqorat deb qabul qilmoq" },
+        { "phrase": "resolves conflicts", "uz": "nizolarni hal qiladi" },
+        { "phrase": "a shared goal", "uz": "umumiy maqsad" }
+      ],
+      "keyIdeas": [
+        "Teams combine different strengths to solve complex problems.",
+        "Some people work alone to avoid unreliable colleagues and keep control.",
+        "Good team members are reliable, communicative and willing to compromise.",
+        "Leadership and collaboration skills are increasingly valued by employers."
+      ],
+      "reviewed": false
+    },
+    "p3-14": {
+      "topicId": "p3-14",
+      "bodyEn": "Many people dream of running their own business because it offers independence, flexible hours and the chance to earn far more than a fixed salary. Being your own boss also allows you to turn a passion into a career. However, it involves considerable risk: there is no guaranteed income, and entrepreneurs often work much longer hours than employees. To start a business, you need a solid business plan, start-up capital, market knowledge and, above all, determination. In some ways, it is easier to set up a company today than in the past. In Uzbekistan, registration can now be done online in a matter of days, and social media allows small firms to reach customers without expensive advertising. On the other hand, competition is fierce, and many small businesses struggle with high rent, taxes, limited access to loans and cash-flow problems. As for employment, young graduates often prefer large companies for their stability and career prospects. Ultimately, successful companies tend to share several features: a clear vision, excellent customer service, the ability to innovate and a strong team.",
+      "highlights": [
+        { "phrase": "a fixed salary", "uz": "belgilangan (o'zgarmas) maosh" },
+        { "phrase": "turn a passion into a career", "uz": "sevimli mashg'ulotni kasbga aylantirmoq" },
+        { "phrase": "start-up capital", "uz": "boshlang'ich kapital" },
+        { "phrase": "in a matter of days", "uz": "bir necha kun ichida" },
+        { "phrase": "competition is fierce", "uz": "raqobat juda kuchli" },
+        { "phrase": "cash-flow problems", "uz": "pul aylanmasi bilan bog'liq muammolar" },
+        { "phrase": "career prospects", "uz": "martaba istiqbollari" },
+        { "phrase": "a clear vision", "uz": "aniq maqsad va yo'nalish" }
+      ],
+      "keyIdeas": [
+        "Owning a business gives independence and higher potential income but carries risk.",
+        "Online registration and social media make starting a business easier today.",
+        "Small firms face fierce competition, taxes and cash-flow problems.",
+        "Graduates often prefer big companies for stability; successful firms innovate and serve customers well."
+      ],
+      "reviewed": false
+    },
+    "p3-15": {
+      "topicId": "p3-15",
+      "bodyEn": "In Uzbekistan, visiting someone's home without a gift is almost unthinkable. Guests usually bring sweets, fruit or a freshly baked non, and on bigger occasions they may bring something more valuable, as hospitality is a deeply rooted value in our culture. When it comes to housing, preferences vary between generations. Many older people dream of a spacious private house with a courtyard where the whole extended family can live together. Younger couples, however, often prefer modern apartments in new residential complexes, which are easier to maintain and closer to schools, shops and offices. The choice between city and countryside involves clear trade-offs. City life offers better job opportunities, higher-quality healthcare and education, and a wide range of entertainment, but it also means traffic, pollution and a high cost of living. The countryside, in contrast, provides fresh air, peace and quiet, and close-knit communities, although job opportunities and public services are more limited. As a result, many people work in the city during their career and then move to the countryside after retirement.",
+      "highlights": [
+        { "phrase": "almost unthinkable", "uz": "deyarli tasavvur qilib bo'lmaydigan" },
+        { "phrase": "deeply rooted", "uz": "chuqur ildiz otgan" },
+        { "phrase": "extended family", "uz": "katta oila (bir necha avlod)" },
+        { "phrase": "residential complexes", "uz": "turar-joy majmualari" },
+        { "phrase": "trade-offs", "uz": "bir narsani boshqasi evaziga qurbon qilish, murosalar" },
+        { "phrase": "a high cost of living", "uz": "yuqori yashash xarajatlari" },
+        { "phrase": "close-knit communities", "uz": "bir-biri bilan yaqin, ahil jamoalar" },
+        { "phrase": "after retirement", "uz": "nafaqaga chiqqandan keyin" }
+      ],
+      "keyIdeas": [
+        "Bringing a gift when visiting is a strong tradition of hospitality.",
+        "Older people prefer large houses; young couples choose modern apartments.",
+        "Cities offer jobs and services but are polluted and expensive.",
+        "The countryside is peaceful and friendly but has fewer opportunities."
+      ],
+      "reviewed": false
+    },
+    "p3-16": {
+      "topicId": "p3-16",
+      "bodyEn": "Rivers and lakes have always been vital to human settlement. Throughout history, cities grew up along rivers because they provided drinking water, fertile land for agriculture and fish for food. In Uzbekistan, the Amu Darya and Syr Darya are the lifeblood of farming, and the tragic shrinking of the Aral Sea shows how dangerous it is to overuse water resources. Today, rivers and lakes also generate hydroelectric power and, in some countries, serve as important transport routes for heavy goods, which is cheaper and more environmentally friendly than road transport. In landlocked Uzbekistan, however, river transport plays only a minor role. Water bodies also have a big impact on tourism. A city with a beautiful riverside promenade or a nearby lake, such as Charvak reservoir near Tashkent, attracts visitors who want to relax, swim or try water sports like kayaking, jet skiing and paddleboarding. People enjoy these activities because they combine exercise with fun and a sense of adventure. Nevertheless, tourism must be managed carefully to prevent pollution and protect wildlife.",
+      "highlights": [
+        { "phrase": "human settlement", "uz": "insonlar joylashuvi, aholi punktlari" },
+        { "phrase": "fertile land", "uz": "unumdor yer" },
+        { "phrase": "the lifeblood of", "uz": "...ning hayot manbai" },
+        { "phrase": "overuse water resources", "uz": "suv resurslaridan haddan tashqari ko'p foydalanmoq" },
+        { "phrase": "hydroelectric power", "uz": "gidroelektr energiyasi" },
+        { "phrase": "landlocked", "uz": "dengizga chiqish yo'li yo'q" },
+        { "phrase": "riverside promenade", "uz": "daryo bo'yidagi sayr qilish yo'lagi" },
+        { "phrase": "protect wildlife", "uz": "yovvoyi tabiatni himoya qilmoq" }
+      ],
+      "keyIdeas": [
+        "Rivers provide water, farmland and food, so cities grew around them.",
+        "They generate electricity and can be cheap transport routes, though less so in landlocked countries.",
+        "Lakes and rivers attract tourists and offer water sports.",
+        "Water resources must be protected from overuse and pollution, as the Aral Sea shows."
+      ],
+      "reviewed": false
+    },
+    "p3-17": {
+      "topicId": "p3-17",
+      "bodyEn": "People learn foreign languages for many reasons: to study abroad, to find a better-paid job, to travel, or simply to understand other cultures. In Uzbekistan, English has become a key to international education and careers, and most young people also speak Russian. However, learning a language is challenging. Common difficulties include mastering pronunciation and grammar, memorising vocabulary, and overcoming the fear of making mistakes when speaking. Many learners also lack opportunities to practise with native speakers, and progress can feel slow, which affects motivation. There is no single best method, but the most effective approach usually combines regular study with real-life use, such as watching films, reading and talking to people. Studying alone allows learners to work at their own pace, while studying in a group provides speaking practice, competition and support. Some people argue that translation apps and AI have made language learning unnecessary. While technology is certainly useful for quick communication, it cannot fully replace the deeper understanding, personal connections and cognitive benefits that come from actually knowing a language.",
+      "highlights": [
+        { "phrase": "a key to", "uz": "...ga kalit (yo'l ochuvchi)" },
+        { "phrase": "mastering pronunciation", "uz": "talaffuzni mukammal o'zlashtirish" },
+        { "phrase": "the fear of making mistakes", "uz": "xato qilishdan qo'rqish" },
+        { "phrase": "native speakers", "uz": "ona tili sifatida gapiruvchilar" },
+        { "phrase": "affects motivation", "uz": "motivatsiyaga ta'sir qiladi" },
+        { "phrase": "at their own pace", "uz": "o'z sur'atida" },
+        { "phrase": "translation apps", "uz": "tarjima ilovalari" },
+        { "phrase": "cognitive benefits", "uz": "aqliy (kognitiv) foydalar" }
+      ],
+      "keyIdeas": [
+        "Languages open doors to education, careers and other cultures.",
+        "Pronunciation, vocabulary and fear of mistakes are common difficulties.",
+        "Studying alone gives flexibility; group study gives practice and support.",
+        "Technology helps, but cannot replace the deeper benefits of knowing a language."
+      ],
+      "reviewed": false
+    },
+    "p3-18": {
+      "topicId": "p3-18",
+      "bodyEn": "Rules are an essential part of school and working life. In Uzbek schools, students are expected to wear a uniform, arrive on time, respect teachers and avoid using phones during lessons. At work, employees must follow safety regulations, meet deadlines, keep company information confidential and treat colleagues professionally. Teachers can encourage students to obey rules by explaining why they exist, involving students in creating classroom rules and rewarding good behaviour, rather than relying only on punishment. Not surprisingly, many children feel that some school rules are unfair or too strict, especially those about appearance. Nevertheless, school rules are important because they create a safe and disciplined environment where everyone can learn. Parents also have a role to play in educating children about laws; they can discuss real-life situations, explain the consequences of breaking the law and, most importantly, set a good example. When people break rules in Uzbekistan, the punishment depends on the seriousness of the offence: it ranges from warnings and fines for minor violations to imprisonment for serious crimes. Some argue that rehabilitation is more effective than harsh penalties.",
+      "highlights": [
+        { "phrase": "safety regulations", "uz": "xavfsizlik qoidalari" },
+        { "phrase": "meet deadlines", "uz": "muddatlarga rioya qilmoq" },
+        { "phrase": "confidential", "uz": "maxfiy" },
+        { "phrase": "rewarding good behaviour", "uz": "yaxshi xulqni rag'batlantirish" },
+        { "phrase": "a safe and disciplined environment", "uz": "xavfsiz va intizomli muhit" },
+        { "phrase": "the seriousness of the offence", "uz": "huquqbuzarlikning og'irligi" },
+        { "phrase": "minor violations", "uz": "kichik qoidabuzarliklar" },
+        { "phrase": "rehabilitation", "uz": "qayta tarbiyalash, reabilitatsiya" }
+      ],
+      "keyIdeas": [
+        "Schools and workplaces have rules on punctuality, uniforms, safety and deadlines.",
+        "Teachers should explain and reward, not just punish.",
+        "Children may find rules unfair, but rules create a safe learning environment.",
+        "Punishment depends on the offence; some prefer rehabilitation to harsh penalties."
+      ],
+      "reviewed": false
+    },
+    "p3-19": {
+      "topicId": "p3-19",
+      "bodyEn": "Leisure activities often reflect a person's age and lifestyle. Older people in Uzbekistan typically enjoy quieter pastimes, such as gardening, watching television, playing chess in the park or spending time with grandchildren. Young people, by contrast, tend to prefer more active or social activities, like going to the gym, playing football, hanging out in cafés or gaming online. Technology has dramatically changed the way people spend their free time. Streaming services, social media and video games provide endless entertainment at home, but they also encourage a sedentary lifestyle and can reduce real-life interaction. Many people now spend hours scrolling without feeling truly rested. Despite this, leisure time is important for everyone, because it helps people recharge their batteries, reduce stress and maintain good mental health. It also gives people a chance to develop hobbies and strengthen relationships. It is a misconception that only retired people have time for leisure. While pensioners may have more free hours, working adults and even busy students can find time to relax if they manage their schedules wisely and set clear boundaries between work and rest.",
+      "highlights": [
+        { "phrase": "quieter pastimes", "uz": "tinchroq mashg'ulotlar" },
+        { "phrase": "hanging out", "uz": "do'stlar bilan vaqt o'tkazish" },
+        { "phrase": "endless entertainment", "uz": "cheksiz ko'ngilochar narsalar" },
+        { "phrase": "a sedentary lifestyle", "uz": "kam harakat turmush tarzi" },
+        { "phrase": "recharge their batteries", "uz": "kuch to'plamoq, dam olib tiklanmoq" },
+        { "phrase": "a misconception", "uz": "noto'g'ri tasavvur" },
+        { "phrase": "manage their schedules wisely", "uz": "vaqt jadvalini oqilona boshqarmoq" },
+        { "phrase": "clear boundaries", "uz": "aniq chegaralar" }
+      ],
+      "keyIdeas": [
+        "Older people prefer quiet hobbies; young people prefer active, social ones.",
+        "Technology offers entertainment but encourages inactivity.",
+        "Leisure is essential for mental health and relationships.",
+        "Everyone, not only retired people, can find leisure time with good time management."
+      ],
+      "reviewed": false
+    },
+    "p3-20": {
+      "topicId": "p3-20",
+      "bodyEn": "Being organised is a skill that is best developed in childhood, and parents play a crucial role in this. They can help children by establishing a daily routine, giving them small household responsibilities and teaching them to keep their room and school bag tidy. Simple tools such as checklists, calendars or a family planner on the fridge can make organisation feel like a game rather than a chore. Above all, children learn by imitation, so parents who are organised themselves tend to raise organised children. However, it is important not to be too controlling, since children also need to learn from their own mistakes. Organising events requires a different set of skills. Whether it is a wedding, a conference or a birthday party, organisers should consider the budget, the venue, the date and the number of guests. In Uzbekistan, where weddings can involve hundreds of people, careful logistics are essential, from catering to transport. Organisers must also have a backup plan in case something goes wrong, such as bad weather or a supplier cancelling at short notice.",
+      "highlights": [
+        { "phrase": "a daily routine", "uz": "kundalik tartib" },
+        { "phrase": "household responsibilities", "uz": "uy-ro'zg'or vazifalari" },
+        { "phrase": "rather than a chore", "uz": "zerikarli majburiyat emas" },
+        { "phrase": "by imitation", "uz": "taqlid qilib" },
+        { "phrase": "too controlling", "uz": "haddan tashqari nazorat qiluvchi" },
+        { "phrase": "careful logistics", "uz": "puxta tashkiliy ishlar (logistika)" },
+        { "phrase": "a backup plan", "uz": "zaxira reja" },
+        { "phrase": "at short notice", "uz": "qisqa muddatda, kutilmaganda" }
+      ],
+      "keyIdeas": [
+        "Parents can build organisation through routines, chores and checklists.",
+        "Children copy their parents, so a good example matters most.",
+        "Parents shouldn't be too controlling; children learn from mistakes.",
+        "Event organisers must consider budget, venue, guests and a backup plan."
+      ],
+      "reviewed": false
+    },
+    "p3-21": {
+      "topicId": "p3-21",
+      "bodyEn": "Traffic congestion has become a serious problem in many growing cities, including Tashkent, where the number of private cars has risen sharply. If stuck in a traffic jam, many people would rather be in a car, because it is more comfortable and private, although on a bus you can at least read or rest instead of concentrating on driving. There are several ways to manage traffic. Governments can invest in public transport, introduce dedicated bus lanes, use smart traffic lights and charge drivers for entering city centres. Building more highways may help in the short term, but experts warn that new roads often attract even more cars, so congestion soon returns. Improved public transport is probably the most sustainable solution: the expansion of the Tashkent metro, for example, has encouraged some people to leave their cars at home. Even free public transport would not convince everyone, as some people value convenience and status. Still, public transport reduces air pollution and carbon emissions and makes cities more accessible for everyone. To attract more passengers, it needs to become more frequent, punctual, clean and comfortable.",
+      "highlights": [
+        { "phrase": "Traffic congestion", "uz": "transport tirbandligi" },
+        { "phrase": "risen sharply", "uz": "keskin oshgan" },
+        { "phrase": "stuck in a traffic jam", "uz": "tirbandlikda qolib ketgan" },
+        { "phrase": "dedicated bus lanes", "uz": "faqat avtobuslar uchun ajratilgan yo'laklar" },
+        { "phrase": "in the short term", "uz": "qisqa muddatda" },
+        { "phrase": "the most sustainable solution", "uz": "eng barqaror yechim" },
+        { "phrase": "carbon emissions", "uz": "uglerod chiqindilari" },
+        { "phrase": "frequent, punctual, clean and comfortable", "uz": "tez-tez qatnaydigan, o'z vaqtida, toza va qulay" }
+      ],
+      "keyIdeas": [
+        "Cars are more comfortable in traffic, but buses let you rest.",
+        "Bus lanes, smart lights and congestion charges help manage traffic.",
+        "New highways help only briefly because they attract more cars.",
+        "Better public transport cuts pollution, but must be frequent, clean and reliable."
+      ],
+      "reviewed": false
+    }
+  }
+}

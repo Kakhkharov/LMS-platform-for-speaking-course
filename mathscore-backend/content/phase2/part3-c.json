@@ -1,0 +1,424 @@
+{
+  "part3Articles": {
+    "p3-44": {
+      "topicId": "p3-44",
+      "bodyEn": "Crowds are a growing feature of modern life, especially as more people move from villages to big cities in search of work. In Uzbekistan, places such as bazaars, metro stations and wedding halls are often packed, particularly at weekends and before major holidays like Navruz. Some experts predict that cities will expand so rapidly that green spaces will disappear, yet many governments now recognise the value of parks and are investing in urban greenery. Crowded places clearly have negative aspects: they can be noisy, stressful and unhygienic, and infectious diseases spread more easily when people are in close contact. Pickpocketing is another common concern. People also tend to change their behaviour in a crowd; some become impatient and rude, while others feel anonymous and act in ways they normally would not. On the other hand, a lively atmosphere can be exciting, and busy markets are part of the cultural identity of many cities. Older people generally prefer quieter places, whereas young people often enjoy the energy of concerts and shopping centres. Better urban planning and public transport could ease the pressure on the busiest areas.",
+      "highlights": [
+        { "phrase": "packed", "uz": "odam bilan to'la, tiqilinch" },
+        { "phrase": "green spaces", "uz": "yashil hududlar" },
+        { "phrase": "urban greenery", "uz": "shahar ko'kalamzorlashtirish" },
+        { "phrase": "close contact", "uz": "yaqin aloqa, bir-biriga juda yaqin turish" },
+        { "phrase": "Pickpocketing", "uz": "cho'ntakkesarlik" },
+        { "phrase": "feel anonymous", "uz": "o'zini noma'lum (ko'rinmas) his qilmoq" },
+        { "phrase": "lively atmosphere", "uz": "jonli, qizg'in muhit" },
+        { "phrase": "urban planning", "uz": "shaharsozlik, shaharni rejalashtirish" }
+      ],
+      "keyIdeas": [
+        "Urbanisation threatens green spaces, but many cities now invest in parks.",
+        "Crowds bring noise, stress, disease and pickpocketing.",
+        "People behave differently in crowds: some become rude, others feel anonymous.",
+        "Young people enjoy busy places more than older people; better planning can reduce crowding."
+      ],
+      "reviewed": false
+    },
+    "p3-45": {
+      "topicId": "p3-45",
+      "bodyEn": "Whether people today enjoy a better work-life balance than in the past is debatable. Technology has made many tasks faster, but smartphones also mean that employees are expected to answer messages late at night, so the line between work and home has become blurred. People try to balance their lives by setting clear boundaries, exercising and spending weekends with family. A daily routine can be extremely useful: when simple decisions become automatic, the mind is free to focus on more creative thinking. However, an overly rigid schedule may feel boring, and some people deliberately break rules because they value freedom or see certain regulations as pointless. Social media undoubtedly adds to the pressures of modern life, since users constantly compare themselves with others who appear more successful. Other sources of pressure include deadlines, exams, financial worries and family expectations, which are especially strong in Uzbekistan, where young people are often expected to marry and build a career early. Interestingly, psychologists argue that a moderate amount of stress can be beneficial, as it keeps us alert and motivated, while chronic stress damages both physical and mental health.",
+      "highlights": [
+        { "phrase": "work-life balance", "uz": "ish va shaxsiy hayot o'rtasidagi muvozanat" },
+        { "phrase": "blurred", "uz": "xiralashgan, aniq bo'lmay qolgan" },
+        { "phrase": "setting clear boundaries", "uz": "aniq chegaralar belgilash" },
+        { "phrase": "overly rigid schedule", "uz": "haddan tashqari qat'iy jadval" },
+        { "phrase": "compare themselves with others", "uz": "o'zini boshqalar bilan solishtirmoq" },
+        { "phrase": "family expectations", "uz": "oilaning kutganlari, oila talablari" },
+        { "phrase": "keeps us alert", "uz": "bizni hushyor tutadi" },
+        { "phrase": "chronic stress", "uz": "surunkali stress" }
+      ],
+      "keyIdeas": [
+        "Technology saves time but blurs the line between work and home.",
+        "A routine frees the mind for creative thinking, though too much rigidity is boring.",
+        "Social media, deadlines and family expectations create pressure.",
+        "A little stress motivates us, but chronic stress harms health."
+      ],
+      "reviewed": false
+    },
+    "p3-46": {
+      "topicId": "p3-46",
+      "bodyEn": "In Uzbekistan, Hollywood blockbusters, Turkish dramas and Indian films have long been popular, although local comedies and family dramas also attract large audiences, partly because they reflect everyday national life. Watching a film at home and in a cinema are quite different experiences. At home, viewers can pause, choose from countless titles on streaming platforms and relax in comfort without paying for expensive tickets. A cinema, however, offers a big screen, powerful surround sound and a shared atmosphere, which makes action films and special effects far more impressive. For many young couples, going to the cinema is also a popular social outing. Tastes in films often depend on age. Children prefer animated films with bright colours and simple storylines, while teenagers are drawn to superheroes, horror and fast-paced action. Adults tend to appreciate thought-provoking dramas and documentaries because they can relate to complex emotions and real-life problems. Older people are often nostalgic and enjoy classic Soviet or Uzbek films that remind them of their youth. Ultimately, people choose films that match their life experience and emotional needs.",
+      "highlights": [
+        { "phrase": "blockbusters", "uz": "katta byudjetli, mashhur filmlar" },
+        { "phrase": "streaming platforms", "uz": "onlayn tomosha platformalari" },
+        { "phrase": "surround sound", "uz": "atrofni qamrab oluvchi ovoz tizimi" },
+        { "phrase": "social outing", "uz": "birgalikda dam olishga chiqish" },
+        { "phrase": "fast-paced action", "uz": "tez sur'atli jangari voqealar" },
+        { "phrase": "thought-provoking", "uz": "o'ylantiradigan, fikrga undovchi" },
+        { "phrase": "relate to", "uz": "o'zini bog'lay olmoq, tushunmoq" },
+        { "phrase": "nostalgic", "uz": "o'tmishni sog'ingan" }
+      ],
+      "keyIdeas": [
+        "Foreign blockbusters and local family films are both popular in Uzbekistan.",
+        "Home viewing is cheap and flexible; cinemas offer a big screen and shared atmosphere.",
+        "Children like cartoons, teenagers like action, adults prefer thought-provoking dramas.",
+        "Older people enjoy classic films for nostalgic reasons."
+      ],
+      "reviewed": false
+    },
+    "p3-47": {
+      "topicId": "p3-47",
+      "bodyEn": "People travel for many reasons: to relax, to experience new cultures, to visit relatives or simply to escape their daily routine. Some prefer to explore their own country because it is cheaper, there is no language barrier and they do not need a visa. In Uzbekistan, domestic tourism to Samarkand, Bukhara and the mountains near Tashkent has grown significantly in recent years. Others choose to go abroad because it broadens their horizons and gives them a chance to try unfamiliar food and practise foreign languages. Some even decide to live overseas permanently for better job opportunities or education. However, not everyone enjoys international travel; some people suffer from homesickness, fear flying or simply cannot afford it. Younger people are usually more adventurous and happy to travel on a tight budget, while older people value comfort and often prefer organised tours. As for trip length, many working people now take short weekend breaks because they cannot leave their jobs for long. Travel also has a daily dimension: when everyone commutes at the same time, rush hour causes traffic jams, overcrowded buses and air pollution.",
+      "highlights": [
+        { "phrase": "language barrier", "uz": "til to'sig'i" },
+        { "phrase": "domestic tourism", "uz": "ichki turizm" },
+        { "phrase": "broadens their horizons", "uz": "dunyoqarashini kengaytiradi" },
+        { "phrase": "homesickness", "uz": "vatan (uy) sog'inchi" },
+        { "phrase": "on a tight budget", "uz": "cheklangan pul bilan, tejab" },
+        { "phrase": "weekend breaks", "uz": "dam olish kunlaridagi qisqa sayohatlar" },
+        { "phrase": "commutes", "uz": "ishga (o'qishga) qatnaydi" },
+        { "phrase": "rush hour", "uz": "tig'iz soat, gavjum vaqt" }
+      ],
+      "keyIdeas": [
+        "Domestic travel is cheaper and easier, with no language barrier or visa.",
+        "Going abroad broadens horizons, but homesickness and cost stop some people.",
+        "Young people travel cheaply and adventurously; older people prefer comfort.",
+        "Commuting at the same time causes traffic jams and pollution."
+      ],
+      "reviewed": false
+    },
+    "p3-48": {
+      "topicId": "p3-48",
+      "bodyEn": "In a rapidly changing world, lifelong learning has become essential, because many skills that were valuable ten years ago are now outdated. It is often said that children learn faster since their brains are more flexible, and adults over fifty may find it harder to master complex technology. However, older learners usually have more patience and discipline, so age is not an absolute barrier. Before learning something new, people can watch online tutorials, read reviews or ask experienced friends for advice. Learning works best in both directions between generations. Young people can teach their grandparents how to use smartphones, make video calls or pay bills online, while older people can pass on practical skills such as cooking, gardening and repairing things at home, as well as wisdom about relationships. Computer games are controversial, but strategy games may develop problem-solving and teamwork. Practical skills are often learnt through hands-on experience, for example in workshops, volunteering or part-time jobs. As for teachers, parents are trusted, friends make learning relaxed, but professional teachers provide structure and accurate feedback.",
+      "highlights": [
+        { "phrase": "lifelong learning", "uz": "umrbod o'qish, butun hayot davomida o'rganish" },
+        { "phrase": "outdated", "uz": "eskirgan" },
+        { "phrase": "absolute barrier", "uz": "mutlaq to'siq" },
+        { "phrase": "online tutorials", "uz": "onlayn darsliklar, video qo'llanmalar" },
+        { "phrase": "pass on", "uz": "o'rgatib (yetkazib) bermoq" },
+        { "phrase": "problem-solving", "uz": "muammolarni hal qilish" },
+        { "phrase": "hands-on experience", "uz": "amaliy tajriba" },
+        { "phrase": "accurate feedback", "uz": "aniq fikr-mulohaza, baho" }
+      ],
+      "keyIdeas": [
+        "Lifelong learning is essential because skills quickly become outdated.",
+        "Children learn faster, but older learners have more patience and discipline.",
+        "Young people teach technology; older people pass on practical skills and wisdom.",
+        "Skills can be learnt from games, hands-on work, friends, parents or teachers."
+      ],
+      "reviewed": false
+    },
+    "p3-50": {
+      "topicId": "p3-50",
+      "bodyEn": "Artificial intelligence is no longer science fiction; most people interact with it every day, often without realising it. Voice assistants, translation apps, navigation services and the recommendations on YouTube or online shops are all AI-based. Students increasingly use chatbots to explain difficult topics or check their writing, which can save time but may also encourage laziness and copying if it is used without thinking. In Uzbekistan, banks and delivery services are also starting to rely on automated systems. Interestingly, the rise of AI has revived the debate about creative subjects in schools. Some argue that art classes are a waste of time compared with maths or programming. Others believe that drawing develops imagination, fine motor skills and the ability to express emotions, qualities that machines cannot easily replace. Not every child will become an artist, so perhaps drawing should not be compulsory throughout school, but a basic introduction can help children discover hidden talents. In the past, artistic ability was seen as a gift, whereas today many people think creativity can be trained, like any other skill.",
+      "highlights": [
+        { "phrase": "without realising it", "uz": "buni sezmagan holda" },
+        { "phrase": "AI-based", "uz": "sun'iy intellektga asoslangan" },
+        { "phrase": "encourage laziness", "uz": "dangasalikka undamoq" },
+        { "phrase": "automated systems", "uz": "avtomatlashtirilgan tizimlar" },
+        { "phrase": "a waste of time", "uz": "vaqtni behuda sarflash" },
+        { "phrase": "fine motor skills", "uz": "mayda motorika (qo'l harakatlari ko'nikmasi)" },
+        { "phrase": "hidden talents", "uz": "yashirin iste'dodlar" },
+        { "phrase": "seen as a gift", "uz": "tug'ma qobiliyat deb qaralgan" }
+      ],
+      "keyIdeas": [
+        "AI is already part of daily life through apps, assistants and recommendations.",
+        "Chatbots help students but can encourage laziness and copying.",
+        "Art classes develop imagination and emotions that machines cannot replace.",
+        "Drawing need not be compulsory, but it helps children discover hidden talents."
+      ],
+      "reviewed": false
+    },
+    "p3-51": {
+      "topicId": "p3-51",
+      "bodyEn": "Leisure habits differ greatly between generations. Older people in Uzbekistan often prefer calm activities such as gardening, watching television, visiting relatives or chatting with neighbours over tea, while young people spend much of their free time online, playing sports or hanging out in cafes and shopping malls. Shared meals remain central to social life: a family dinner with plov on Friday or a gathering at a teahouse brings people together. Spending time with family and with friends meets different needs. Family provides unconditional support and a sense of belonging, but family events can also involve obligations and traditional expectations. Friends, on the other hand, are chosen freely, so people can be more open and relaxed with them. Teenagers usually prefer their peers because they share interests and want more independence, although many return to family values as they grow older. Friendship is important because it reduces loneliness, improves mental health and gives us someone to rely on in difficult times. In a busy modern world, however, keeping in touch with friends requires real effort.",
+      "highlights": [
+        { "phrase": "hanging out", "uz": "vaqt o'tkazish, aylanib yurish" },
+        { "phrase": "Shared meals", "uz": "birgalikdagi ovqatlanish" },
+        { "phrase": "unconditional support", "uz": "shartsiz qo'llab-quvvatlash" },
+        { "phrase": "a sense of belonging", "uz": "biror joyga (guruhga) tegishlilik hissi" },
+        { "phrase": "obligations", "uz": "majburiyatlar" },
+        { "phrase": "their peers", "uz": "tengdoshlari" },
+        { "phrase": "someone to rely on", "uz": "suyanadigan inson" },
+        { "phrase": "keeping in touch", "uz": "aloqani uzmaslik" }
+      ],
+      "keyIdeas": [
+        "Older people prefer calm leisure; young people go online or out with friends.",
+        "Shared meals like Friday plov bring families and communities together.",
+        "Family gives unconditional support, while friends allow more openness and freedom.",
+        "Friendship reduces loneliness, but keeping in touch requires effort."
+      ],
+      "reviewed": false
+    },
+    "p3-53": {
+      "topicId": "p3-53",
+      "bodyEn": "Popularity can be earned in different ways. At school, students often become popular because they are confident, funny, good at sport or simply attractive, and popular children usually gain self-esteem and social skills. Teachers, however, face a dilemma: a teacher who is too eager to be liked may avoid setting strict rules, so good teachers are not always the most popular ones, at least in the short term. The best teachers combine expertise, patience, fairness and the ability to make lessons engaging. Nowadays it is arguably easier to become well-known, since anyone can go viral on TikTok or Instagram overnight. Yet fame and success are not the same thing; many influencers gain millions of followers but lack a real skill or long-term plan, so their fame quickly fades. People want to be popular because humans have a deep need for approval and recognition, and popularity can also bring business opportunities. In the workplace, colleagues who are helpful, positive and reliable tend to be well liked, while highly knowledgeable people are respected but not always loved, especially if they seem arrogant.",
+      "highlights": [
+        { "phrase": "self-esteem", "uz": "o'ziga bo'lgan hurmat, ishonch" },
+        { "phrase": "eager to be liked", "uz": "yoqishga intiluvchi" },
+        { "phrase": "engaging", "uz": "qiziqarli, o'ziga jalb qiluvchi" },
+        { "phrase": "go viral", "uz": "tezda keng tarqalmoq, mashhur bo'lib ketmoq" },
+        { "phrase": "fame quickly fades", "uz": "shuhrat tez so'nadi" },
+        { "phrase": "approval and recognition", "uz": "ma'qullash va e'tirof" },
+        { "phrase": "well liked", "uz": "ko'pchilikka yoqadigan" },
+        { "phrase": "arrogant", "uz": "takabbur, manman" }
+      ],
+      "keyIdeas": [
+        "Confident, funny or sporty students become popular and gain self-esteem.",
+        "Good teachers are not always popular because they set strict rules.",
+        "Social media makes fame easier, but fame without skill quickly fades.",
+        "At work, helpful people are liked more than knowledgeable but arrogant ones."
+      ],
+      "reviewed": false
+    },
+    "p3-54": {
+      "topicId": "p3-54",
+      "bodyEn": "The items people lose most frequently are small, everyday objects such as keys, phones, wallets, glasses and umbrellas. It is surprisingly easy to lose things when we are in a hurry, tired or distracted by our phones. Absent-minded people, those who juggle many tasks at once and young children are particularly prone to losing their belongings, although older people may also become forgetful with age. Nowadays technology offers some solutions: smart trackers can be attached to keys and bags, and phones can be located through apps. Still, the simplest strategy is to develop good habits, such as always putting things in the same place and checking your pockets before leaving a taxi or cafe. In the past, people owned fewer possessions, so there was less to lose, while today the loss of a smartphone can be stressful because it contains personal data. Parents play a key role in teaching children to be organised. They can set a good example, give children their own shelves or boxes and gradually make them responsible for packing their school bags.",
+      "highlights": [
+        { "phrase": "in a hurry", "uz": "shoshib turganda" },
+        { "phrase": "Absent-minded", "uz": "parishonxotir, e'tiborsiz" },
+        { "phrase": "juggle many tasks", "uz": "bir vaqtda ko'p ishni bajarmoq" },
+        { "phrase": "prone to", "uz": "moyil" },
+        { "phrase": "become forgetful", "uz": "unutuvchan bo'lib qolmoq" },
+        { "phrase": "smart trackers", "uz": "aqlli kuzatuv qurilmalari (trekerlar)" },
+        { "phrase": "set a good example", "uz": "yaxshi o'rnak ko'rsatmoq" },
+        { "phrase": "packing their school bags", "uz": "maktab sumkasini yig'ish" }
+      ],
+      "keyIdeas": [
+        "People mostly lose small items like keys and phones when rushed or distracted.",
+        "Absent-minded people, busy people, children and the elderly lose things most.",
+        "Smart trackers help, but simple habits are the best prevention.",
+        "Parents teach organisation by example and by giving children responsibility."
+      ],
+      "reviewed": false
+    },
+    "p3-55": {
+      "topicId": "p3-55",
+      "bodyEn": "Managing time efficiently is increasingly important in a fast-paced society where people combine work, study, family and social life. Some people rely on to-do lists, calendars and setting priorities, while others simply work under pressure and finish tasks at the last minute. To spend time more efficiently, experts recommend breaking large tasks into smaller steps, avoiding multitasking and limiting distractions such as social media notifications. People also save time by shopping online, ordering food delivery and paying bills through mobile apps, which is now common in Uzbekistan as well. Technology is a double-edged sword, though: reminder apps and shared calendars help us stay organised, but endless scrolling wastes hours every day. Whether success mainly depends on time management is debatable. Good planning certainly helps, but talent, connections, luck and hard work matter too. Finally, although some people seem naturally disciplined, most experts believe time management is a skill that can be developed through practice, often starting with school timetables and parents who teach children to respect deadlines.",
+      "highlights": [
+        { "phrase": "setting priorities", "uz": "ustuvor vazifalarni belgilash" },
+        { "phrase": "at the last minute", "uz": "so'nggi daqiqada" },
+        { "phrase": "breaking large tasks", "uz": "katta vazifalarni bo'laklarga bo'lish" },
+        { "phrase": "multitasking", "uz": "bir vaqtda bir nechta ish qilish" },
+        { "phrase": "a double-edged sword", "uz": "ikki tomonlama qilich (foydasi ham, zarari ham bor)" },
+        { "phrase": "endless scrolling", "uz": "cheksiz lenta aylantirish" },
+        { "phrase": "naturally disciplined", "uz": "tabiatan intizomli" },
+        { "phrase": "respect deadlines", "uz": "muddatlarga rioya qilmoq" }
+      ],
+      "keyIdeas": [
+        "Lists, calendars and priorities help people manage busy lives.",
+        "Technology saves time but also wastes it through endless scrolling.",
+        "Success depends on time management, but also on talent, luck and connections.",
+        "Time management is mostly a learnt skill, developed from childhood."
+      ],
+      "reviewed": false
+    },
+    "p3-56": {
+      "topicId": "p3-56",
+      "bodyEn": "Young people today talk about a wide range of topics, but some are especially common: social media trends, music, films, video games, sport, fashion and their plans for the future. In Uzbekistan, students also discuss university entrance exams, studying abroad and how to find a well-paid job. Compared with their parents, young people often communicate through memes and short messages rather than long phone calls, and their conversations frequently jump from one subject to another. Older generations, by contrast, tend to discuss family matters, health, politics and the news. Recognising when others are not interested in a conversation is an important social skill. Body language usually gives the clearest signals: a listener may avoid eye contact, check their phone, glance at the clock or turn their body away. Short, one-word answers and a lack of follow-up questions are also warning signs. Some people are simply too polite to interrupt, so a good speaker pays attention to these cues and changes the subject or lets the other person speak. Being a good listener is just as important as being an interesting talker.",
+      "highlights": [
+        { "phrase": "a wide range of topics", "uz": "turli-tuman mavzular" },
+        { "phrase": "well-paid job", "uz": "yaxshi maoshli ish" },
+        { "phrase": "jump from one subject to another", "uz": "bir mavzudan boshqasiga sakramoq" },
+        { "phrase": "Body language", "uz": "tana tili, imo-ishoralar" },
+        { "phrase": "avoid eye contact", "uz": "ko'zga qaramaslik" },
+        { "phrase": "one-word answers", "uz": "bir so'zli javoblar" },
+        { "phrase": "too polite to interrupt", "uz": "gapni bo'lishga odobi yo'l qo'ymaydi" },
+        { "phrase": "changes the subject", "uz": "mavzuni o'zgartiradi" }
+      ],
+      "keyIdeas": [
+        "Young people discuss trends, entertainment, exams and future careers.",
+        "Youth communicate in short messages; older people discuss family, health and news.",
+        "Body language and short answers show that a listener is not interested.",
+        "A good speaker notices these cues and lets others speak."
+      ],
+      "reviewed": false
+    },
+    "p3-57": {
+      "topicId": "p3-57",
+      "bodyEn": "Books and films tell stories in different ways. A book allows readers to use their imagination and understand characters' inner thoughts, while a film is more visual and can be enjoyed in two hours. Many people argue that reading the original novel first is better, because film adaptations often leave out important details. Whether people read more nowadays is debatable: they read constantly on screens, from news to social media posts, but fewer people sit down with a full book. For children, reading expands vocabulary, improves concentration and develops empathy, so parents should encourage the habit early, for example through bedtime stories. Research suggests that children who start reading young often perform better at school, although family support and good teachers also play a role. Older people may have more free time for reading, whereas young people prefer fantasy, self-help books and comics, and children love fairy tales and picture books. Studies often show that girls read more fiction than boys. Finally, reading can make people happier because it offers an escape from stress and a sense of achievement.",
+      "highlights": [
+        { "phrase": "use their imagination", "uz": "tasavvurini ishga solmoq" },
+        { "phrase": "inner thoughts", "uz": "ichki o'ylar" },
+        { "phrase": "film adaptations", "uz": "ekranlashtirilgan asarlar" },
+        { "phrase": "leave out", "uz": "tushirib qoldirmoq" },
+        { "phrase": "expands vocabulary", "uz": "so'z boyligini oshiradi" },
+        { "phrase": "bedtime stories", "uz": "uxlashdan oldingi ertaklar" },
+        { "phrase": "self-help books", "uz": "shaxsiy rivojlanish kitoblari" },
+        { "phrase": "an escape from stress", "uz": "stressdan qochish yo'li" }
+      ],
+      "keyIdeas": [
+        "Books develop imagination; films are visual and quicker to enjoy.",
+        "People read more on screens but fewer read full books.",
+        "Early reading builds vocabulary and empathy and helps school success.",
+        "Reading tastes differ by age and gender, and reading can reduce stress."
+      ],
+      "reviewed": false
+    },
+    "p3-58": {
+      "topicId": "p3-58",
+      "bodyEn": "Most people agree that children should help their parents with household chores, as long as the tasks suit their age. Young children can tidy their toys, set the table or water plants, while teenagers can wash dishes, do the shopping or look after younger siblings. In Uzbek families, helping parents and respecting elders is traditionally seen as a moral duty, and children are often given responsibilities from an early age. Learning to help others builds empathy, teamwork and a sense of responsibility, which are valuable in adult life. However, there is debate about rewards. Small rewards or praise can motivate young children, but if parents always pay them, children may start to help only for money rather than out of genuine kindness. Both parents and teachers have a role: parents lead by example at home, while schools can organise charity events and community projects. Advice from parents is also important, because they have more life experience. Nevertheless, teenagers often resist being told what to do, so advice works best when it is given respectfully rather than as an order.",
+      "highlights": [
+        { "phrase": "household chores", "uz": "uy yumushlari" },
+        { "phrase": "look after", "uz": "qaramoq, g'amxo'rlik qilmoq" },
+        { "phrase": "respecting elders", "uz": "kattalarni hurmat qilish" },
+        { "phrase": "moral duty", "uz": "axloqiy burch" },
+        { "phrase": "a sense of responsibility", "uz": "mas'uliyat hissi" },
+        { "phrase": "genuine kindness", "uz": "chin dildan mehribonlik" },
+        { "phrase": "lead by example", "uz": "shaxsiy o'rnak bilan yo'l ko'rsatmoq" },
+        { "phrase": "resist being told what to do", "uz": "nima qilishni aytishlariga qarshilik qilmoq" }
+      ],
+      "keyIdeas": [
+        "Children should do age-appropriate chores; in Uzbekistan this is a moral duty.",
+        "Helping others builds empathy, teamwork and responsibility.",
+        "Praise motivates, but money rewards may replace genuine kindness.",
+        "Parents and teachers share the role; advice works best when given respectfully."
+      ],
+      "reviewed": false
+    },
+    "p3-61": {
+      "topicId": "p3-61",
+      "bodyEn": "Being organised is not an inborn talent; it is a habit that children usually learn at home. Parents can start by creating a simple daily routine, with fixed times for homework, meals and sleep, so that children know what to expect. Giving each child a specific place for clothes, toys and school supplies also helps, because clutter makes it harder to find things. Many families use visual tools such as checklists, colourful calendars or charts on the fridge, which are especially effective for younger children. Another useful approach is to give children age-appropriate responsibilities, such as packing their own bag the night before school. At first parents may need to supervise, but they should gradually step back and allow children to make mistakes and learn from them. Praise is more effective than constant criticism. Of course, parents themselves must be role models; a child growing up in a chaotic household is unlikely to value order. In the past, large families in Uzbekistan relied on older siblings to keep younger ones in order, whereas today apps and digital planners can support this process.",
+      "highlights": [
+        { "phrase": "inborn talent", "uz": "tug'ma iste'dod" },
+        { "phrase": "clutter", "uz": "tartibsizlik, narsalar uyumi" },
+        { "phrase": "visual tools", "uz": "ko'rgazmali vositalar" },
+        { "phrase": "age-appropriate responsibilities", "uz": "yoshiga mos vazifalar" },
+        { "phrase": "step back", "uz": "chetga chiqmoq, aralashmaslik" },
+        { "phrase": "constant criticism", "uz": "doimiy tanqid" },
+        { "phrase": "role models", "uz": "ibrat namunasi" },
+        { "phrase": "chaotic household", "uz": "tartibsiz xonadon" }
+      ],
+      "keyIdeas": [
+        "Organisation is a learnt habit, built through a clear daily routine.",
+        "Fixed places for things and visual checklists help young children.",
+        "Children need responsibilities and the freedom to learn from mistakes.",
+        "Parents must be role models; older siblings and apps can also help."
+      ],
+      "reviewed": false
+    },
+    "p3-62": {
+      "topicId": "p3-62",
+      "bodyEn": "Many people believe that studying history helps us understand the present, because current conflicts, borders and traditions are rooted in past events. By learning from historical mistakes, such as wars and economic crises, societies can avoid repeating them. In Uzbekistan, knowing about the Silk Road and figures like Amir Temur, Ulugbek and Al-Khwarizmi gives young people a sense of national pride and identity. However, some argue that the modern world changes so quickly that the past offers limited practical lessons. There are several ways to learn history. Books provide detailed analysis and allow readers to go at their own pace, but they can feel dry for teenagers. Documentaries and online videos are more engaging and visual, though they sometimes oversimplify events or present a one-sided view. Visiting museums and historical sites such as Samarkand makes the past feel real. Technology can make the subject even more interesting: virtual reality tours, interactive maps and educational games allow students to experience historical events rather than simply memorise dates. Older people, meanwhile, can share living history through their personal memories.",
+      "highlights": [
+        { "phrase": "rooted in", "uz": "ildizi ... ga borib taqaladi" },
+        { "phrase": "repeating them", "uz": "ularni takrorlash" },
+        { "phrase": "national pride", "uz": "milliy g'urur" },
+        { "phrase": "at their own pace", "uz": "o'z sur'atida" },
+        { "phrase": "feel dry", "uz": "zerikarli tuyulmoq" },
+        { "phrase": "oversimplify", "uz": "haddan tashqari soddalashtirmoq" },
+        { "phrase": "one-sided view", "uz": "bir tomonlama qarash" },
+        { "phrase": "memorise dates", "uz": "sanalarni yodlamoq" }
+      ],
+      "keyIdeas": [
+        "History explains present-day conflicts and helps avoid past mistakes.",
+        "Learning about national heroes builds pride and identity.",
+        "Books are detailed but dry; videos are engaging but may oversimplify.",
+        "Museums, VR and older people's memories make history feel real."
+      ],
+      "reviewed": false
+    },
+    "p3-63": {
+      "topicId": "p3-63",
+      "bodyEn": "Celebrations play a big role in social life, and in Uzbekistan they are often large and colourful. Weddings, birthdays, circumcision feasts and family gatherings during Navruz or Eid can involve dozens or even hundreds of guests. Families organise these events to strengthen ties between relatives, honour traditions and share their happiness with the community. At birthday parties, children usually play games, eat cake, open presents and dance, while adults tend to chat, eat, make toasts and catch up on family news. However, not everyone enjoys parties. Introverts may find loud music and large crowds exhausting, and some people dislike the pressure to dress up or make small talk with strangers. Expensive celebrations can also be a financial burden, especially when families feel they must keep up with social expectations. Young people increasingly prefer smaller, informal gatherings with close friends in cafes. As for making friends, parties certainly offer opportunities to meet new people, but these connections often remain superficial unless people stay in touch afterwards. Deep friendships usually develop through shared experiences over time.",
+      "highlights": [
+        { "phrase": "strengthen ties", "uz": "aloqalarni mustahkamlamoq" },
+        { "phrase": "make toasts", "uz": "qadah so'zi aytmoq, tabrik so'zlamoq" },
+        { "phrase": "catch up on", "uz": "yangiliklardan xabardor bo'lmoq" },
+        { "phrase": "Introverts", "uz": "introvertlar, kamgap (odamovi) odamlar" },
+        { "phrase": "make small talk", "uz": "yengil suhbat qilmoq" },
+        { "phrase": "a financial burden", "uz": "moliyaviy yuk" },
+        { "phrase": "keep up with", "uz": "ortda qolmaslik, tenglashmoq" },
+        { "phrase": "remain superficial", "uz": "yuzaki bo'lib qolmoq" }
+      ],
+      "keyIdeas": [
+        "Uzbek celebrations are large and strengthen family and community ties.",
+        "Children play and dance at parties, while adults talk and make toasts.",
+        "Introverts dislike crowds, and expensive parties can be a financial burden.",
+        "Parties help people meet others, but deep friendships need time."
+      ],
+      "reviewed": false
+    },
+    "p3-64": {
+      "topicId": "p3-64",
+      "bodyEn": "Historic buildings connect a nation with its past, so most people believe they should be preserved. In Uzbekistan, the madrasas of Samarkand and Bukhara attract tourists from all over the world and are a source of national pride. However, protecting them is difficult: ancient materials are fragile, restoration requires skilled craftsmen and is very expensive, and pollution, earthquakes and mass tourism all cause damage. Some argue that old buildings in poor condition should be replaced with modern housing, especially in crowded cities. Responsibility is usually shared. Governments should provide most of the funding because heritage belongs to everyone, but international organisations such as UNESCO, private sponsors and ticket revenue can also contribute. Housing choices are changing too. Apartments in the city are convenient, close to jobs and easier to maintain, yet they offer little privacy or space. Houses provide gardens and freedom, which is why many families, especially retired people, move to the countryside for cleaner air, lower costs and a slower pace of life. Remote work has made this option realistic for younger people as well.",
+      "highlights": [
+        { "phrase": "source of national pride", "uz": "milliy g'urur manbai" },
+        { "phrase": "fragile", "uz": "mo'rt, nozik" },
+        { "phrase": "skilled craftsmen", "uz": "mohir ustalar" },
+        { "phrase": "mass tourism", "uz": "ommaviy turizm" },
+        { "phrase": "heritage", "uz": "meros" },
+        { "phrase": "ticket revenue", "uz": "chipta sotuvidan tushum" },
+        { "phrase": "slower pace of life", "uz": "sokinroq hayot sur'ati" },
+        { "phrase": "Remote work", "uz": "masofaviy ish" }
+      ],
+      "keyIdeas": [
+        "Historic buildings connect a nation with its past and attract tourists.",
+        "Preservation is hard because of cost, fragile materials and mass tourism.",
+        "Funding should be shared by government, UNESCO, sponsors and tickets.",
+        "Apartments are convenient, but houses and countryside life offer space and calm."
+      ],
+      "reviewed": false
+    },
+    "p3-65": {
+      "topicId": "p3-65",
+      "bodyEn": "Photography has become part of everyday life since almost everyone carries a smartphone. People keep photos to preserve memories, because our minds forget details over time, and old pictures can bring back emotions years later. Uzbek families, for instance, often hire professional photographers for weddings and treasure printed albums that are passed down through generations. Most people take photos on special occasions such as birthdays, graduations and holidays, as well as at scenic locations and historical sites. Travelling with a camera has advantages and disadvantages. It allows travellers to document their journey and share it with friends, but constantly taking pictures can prevent people from living in the moment, and expensive equipment may be stolen or damaged. Young people take far more pictures than older generations, mostly selfies and food photos for social media, where they hope to receive likes. Older people, by contrast, tend to take fewer but more meaningful photos of family members. One drawback of the digital age is that thousands of images are stored on phones but rarely looked at again.",
+      "highlights": [
+        { "phrase": "preserve memories", "uz": "xotiralarni saqlamoq" },
+        { "phrase": "bring back", "uz": "qayta yodga solmoq, qaytarmoq" },
+        { "phrase": "passed down through generations", "uz": "avloddan avlodga o'tadi" },
+        { "phrase": "scenic locations", "uz": "go'zal manzarali joylar" },
+        { "phrase": "document their journey", "uz": "sayohatini hujjatlashtirmoq (suratga tushirib bormoq)" },
+        { "phrase": "living in the moment", "uz": "ayni lahzadan zavqlanib yashash" },
+        { "phrase": "receive likes", "uz": "layk olmoq" },
+        { "phrase": "rarely looked at", "uz": "kamdan-kam ko'riladi" }
+      ],
+      "keyIdeas": [
+        "Photos preserve memories and family albums pass between generations.",
+        "People photograph special occasions and beautiful places.",
+        "Cameras document trips but can stop us living in the moment.",
+        "Young people take many photos for social media; older people take fewer, more meaningful ones."
+      ],
+      "reviewed": false
+    },
+    "p3-66": {
+      "topicId": "p3-66",
+      "bodyEn": "Natural places attract many different kinds of people, from adventurous hikers and photographers to families looking for fresh air and elderly people who want peace and quiet. Being in nature has clear benefits: it reduces stress, encourages physical activity and offers a break from screens and city noise. Many people feel instantly calmer when they see mountains, lakes or forests. In Uzbekistan, places like Chimgan, Charvak Reservoir and the Zaamin mountains are popular weekend destinations. Compared with cities, natural areas are quieter, cleaner and less crowded, but they lack convenient infrastructure such as shops, transport and medical help. Whether scenic spots should charge an entry fee is controversial. A small fee can fund maintenance and limit overcrowding, but high prices may exclude low-income families, who also deserve access to nature. Scenic spots are not always the best choice while travelling; some travellers prefer exploring local markets, museums or food. Moreover, parks are not the only way to get closer to nature: people can grow plants at home, go camping or simply walk along a river.",
+      "highlights": [
+        { "phrase": "peace and quiet", "uz": "tinchlik va osoyishtalik" },
+        { "phrase": "a break from screens", "uz": "ekranlardan tanaffus" },
+        { "phrase": "instantly calmer", "uz": "darhol tinchlanadi" },
+        { "phrase": "weekend destinations", "uz": "dam olish kunlari boriladigan joylar" },
+        { "phrase": "infrastructure", "uz": "infratuzilma" },
+        { "phrase": "entry fee", "uz": "kirish to'lovi" },
+        { "phrase": "limit overcrowding", "uz": "odam gavjumligini cheklamoq" },
+        { "phrase": "low-income families", "uz": "kam ta'minlangan oilalar" }
+      ],
+      "keyIdeas": [
+        "Hikers, families and elderly people all visit nature for different reasons.",
+        "Nature reduces stress and offers a break from screens and noise.",
+        "Entry fees fund maintenance but may exclude low-income families.",
+        "People can connect with nature at home, camping or by a river, not only in parks."
+      ],
+      "reviewed": false
+    },
+    "p3-67": {
+      "topicId": "p3-67",
+      "bodyEn": "Job interviews remain one of the most common ways for employers to choose staff, because a CV only shows qualifications on paper. During an interview, managers can assess a candidate's communication skills, personality and motivation, and see whether they would fit in with the team. Candidates also benefit, as they can ask questions about the company and salary and decide whether the job really suits them. Appearance matters, since first impressions are formed within seconds. In formal sectors such as banking or law, a suit and tie are usually expected, whereas creative industries and IT companies often accept smart casual clothes. The safest approach is to dress slightly more formally than the company's everyday dress code and to make sure clothes are clean and neat. Interviews have changed over time. In the past, they were mostly face-to-face, but now many companies, including in Uzbekistan, conduct online interviews via video calls. Some critics argue that interviews favour confident speakers rather than the most capable people, so practical tests or trial periods can be a fairer way to judge applicants.",
+      "highlights": [
+        { "phrase": "on paper", "uz": "qog'ozda, rasman" },
+        { "phrase": "fit in with", "uz": "moslashib ketmoq, mos kelmoq" },
+        { "phrase": "first impressions", "uz": "birinchi taassurotlar" },
+        { "phrase": "smart casual", "uz": "erkin, lekin ozoda kiyim uslubi" },
+        { "phrase": "dress code", "uz": "kiyinish qoidasi" },
+        { "phrase": "neat", "uz": "ozoda, tartibli" },
+        { "phrase": "favour confident speakers", "uz": "o'ziga ishongan so'zlovchilarga ustunlik beradi" },
+        { "phrase": "trial periods", "uz": "sinov muddatlari" }
+      ],
+      "keyIdeas": [
+        "Interviews show personality and skills that a CV cannot.",
+        "Candidates also use interviews to judge the company.",
+        "Clothing should match the industry and be slightly more formal than usual.",
+        "Interviews may favour confident speakers, so practical tests can be fairer."
+      ],
+      "reviewed": false
+    }
+  }
+}

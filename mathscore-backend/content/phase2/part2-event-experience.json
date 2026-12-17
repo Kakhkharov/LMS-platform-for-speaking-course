@@ -1,0 +1,150 @@
+{
+  "part2Categories": {
+    "event": {
+      "vocab": [
+        { "id": "event-01", "term": "once-in-a-lifetime", "pos": "adj", "meaningUz": "Hayotda bir marta bo'ladigan, juda noyob", "definitionEn": "very special and unlikely to happen again", "example": "Watching the final live in the stadium was a once-in-a-lifetime experience for me.", "synonym": "unique", "reviewed": false },
+        { "id": "event-02", "term": "go off without a hitch", "pos": "phrase", "meaningUz": "Hech qanday muammosiz o'tmoq", "definitionEn": "to happen exactly as planned, with no problems", "example": "I was nervous about organising my sister's birthday party, but in the end it went off without a hitch.", "synonym": "run smoothly", "reviewed": false },
+        { "id": "event-03", "term": "the atmosphere was electric", "pos": "phrase", "meaningUz": "Muhit juda hayajonli, jo'shqin edi", "definitionEn": "everyone was extremely excited", "example": "When our team scored in the last minute, the atmosphere was electric and the whole stadium jumped up.", "synonym": "the mood was thrilling", "reviewed": false },
+        { "id": "event-04", "term": "at the crack of dawn", "pos": "phrase", "meaningUz": "Tong saharda, juda erta", "definitionEn": "very early in the morning, when the sun rises", "example": "I had to get up at the crack of dawn to catch the first train to Samarkand.", "synonym": "at daybreak", "reviewed": false },
+        { "id": "event-05", "term": "last-minute change of plan", "pos": "phrase", "meaningUz": "So'nggi daqiqada rejaning o'zgarishi", "definitionEn": "a change to a plan made just before it was supposed to happen", "example": "Because of the storm, we had a last-minute change of plan and stayed in the city instead.", "synonym": "sudden rearrangement", "reviewed": false },
+        { "id": "event-06", "term": "bumper-to-bumper", "pos": "adj", "meaningUz": "Mashinalar bir-biriga tiqilib turgan (tirbandlik)", "definitionEn": "with cars so close together that traffic hardly moves", "example": "On the way to the airport the traffic was bumper-to-bumper for almost an hour.", "synonym": "gridlocked", "reviewed": false },
+        { "id": "event-07", "term": "on the edge of my seat", "pos": "phrase", "meaningUz": "Hayajondan o'tirolmay qolgan, juda qiziqib kuzatgan", "definitionEn": "very excited and nervous because I wanted to know what would happen", "example": "The match was so close that I was on the edge of my seat until the final whistle.", "synonym": "in suspense", "reviewed": false },
+        { "id": "event-08", "term": "nail-biting", "pos": "adj", "meaningUz": "Asabni taranglashtiradigan, juda hayajonli", "definitionEn": "extremely exciting because the result is uncertain", "example": "It was a nail-biting game that was only decided by penalties.", "synonym": "tense", "reviewed": false },
+        { "id": "event-09", "term": "bleary-eyed", "pos": "adj", "meaningUz": "Uyqusiragan, ko'zlari yumilib turgan", "definitionEn": "tired and unable to see clearly, usually after little sleep", "example": "I was completely bleary-eyed when I woke up at four in the morning for my flight.", "synonym": "half-asleep", "reviewed": false },
+        { "id": "event-10", "term": "jam-packed", "pos": "adj", "meaningUz": "Odam bilan liq to'la", "definitionEn": "completely full of people or things", "example": "The wedding hall was jam-packed with more than three hundred guests.", "synonym": "overcrowded", "reviewed": false },
+        { "id": "event-11", "term": "etched in my memory", "pos": "phrase", "meaningUz": "Xotiramga muhrlanib qolgan", "definitionEn": "impossible to forget", "example": "That evening with my friends by the lake is still etched in my memory.", "synonym": "unforgettable", "reviewed": false },
+        { "id": "event-12", "term": "call off", "pos": "verb", "meaningUz": "Bekor qilmoq", "definitionEn": "to cancel something that was planned", "example": "We had to call off our trip to the mountains because my father fell ill.", "synonym": "cancel", "reviewed": false },
+        { "id": "event-13", "term": "put a damper on", "pos": "phrase", "meaningUz": "Kayfiyatni buzmoq, xursandchilikka soya solmoq", "definitionEn": "to make an event less enjoyable", "example": "The heavy rain put a damper on our day out, but we still had fun in a cafe.", "synonym": "spoil", "reviewed": false },
+        { "id": "event-14", "term": "go all out", "pos": "phrase", "meaningUz": "Bor kuchini sarflamoq, hech narsani ayamaslik", "definitionEn": "to make a very big effort to do something well", "example": "My parents went all out for their anniversary party and decorated the whole garden.", "synonym": "pull out all the stops", "reviewed": false },
+        { "id": "event-15", "term": "let my hair down", "pos": "phrase", "meaningUz": "Bemalol dam olmoq, ko'ngilxushlik qilmoq", "definitionEn": "to relax and enjoy myself without worrying", "example": "After exams, that party was the perfect chance to let my hair down with my classmates.", "synonym": "unwind", "reviewed": false },
+        { "id": "event-16", "term": "a blessing in disguise", "pos": "phrase", "meaningUz": "Avvaliga yomon tuyulgan, lekin foydali bo'lib chiqqan narsa", "definitionEn": "something that seems bad at first but turns out to be good", "example": "Losing my phone was a blessing in disguise because I spent the whole weekend talking to my family.", "synonym": "a hidden advantage", "reviewed": false },
+        { "id": "event-17", "term": "out of the blue", "pos": "phrase", "meaningUz": "Kutilmaganda, birdaniga", "definitionEn": "suddenly and unexpectedly", "example": "Out of the blue, my friend replied to my email after three months of silence.", "synonym": "unexpectedly", "reviewed": false },
+        { "id": "event-18", "term": "the highlight of", "pos": "phrase", "meaningUz": "...ning eng yaxshi, eng esda qolarli qismi", "definitionEn": "the best or most exciting part of something", "example": "The fireworks were definitely the highlight of the whole party.", "synonym": "the best part of", "reviewed": false },
+        { "id": "event-19", "term": "crawl along", "pos": "verb", "meaningUz": "Juda sekin sudralib yurmoq (mashina)", "definitionEn": "to move forward extremely slowly", "example": "Our bus had to crawl along the ring road because of an accident ahead.", "synonym": "inch forward", "reviewed": false },
+        { "id": "event-20", "term": "get the ball rolling", "pos": "phrase", "meaningUz": "Ishni boshlab yubormoq", "definitionEn": "to start an activity or process", "example": "To get the ball rolling, I created a group chat and invited everyone to the celebration.", "synonym": "kick things off", "reviewed": false },
+        { "id": "event-21", "term": "festive", "pos": "adj", "meaningUz": "Bayramona", "definitionEn": "happy and suitable for a celebration", "example": "The whole street had a festive feel during the Navruz celebrations.", "synonym": "celebratory", "reviewed": false },
+        { "id": "event-22", "term": "on the spur of the moment", "pos": "phrase", "meaningUz": "Oldindan rejalashtirmay, to'satdan", "definitionEn": "suddenly, without planning", "example": "On the spur of the moment, we decided to take a cheap bus to Chorvoq for the day.", "synonym": "spontaneously", "reviewed": false },
+        { "id": "event-23", "term": "lose track of time", "pos": "phrase", "meaningUz": "Vaqt qanday o'tganini sezmay qolmoq", "definitionEn": "to forget what time it is because you are busy or enjoying yourself", "example": "We were chatting and laughing so much that we managed to lose track of time completely.", "synonym": "forget the time", "reviewed": false },
+        { "id": "event-24", "term": "behind schedule", "pos": "phrase", "meaningUz": "Belgilangan vaqtdan kechikib", "definitionEn": "later than planned", "example": "Because of the traffic jam, we arrived at the ceremony an hour behind schedule.", "synonym": "running late", "reviewed": false },
+        { "id": "event-25", "term": "get-together", "pos": "noun", "meaningUz": "Do'stona yig'ilish, uchrashuv", "definitionEn": "an informal meeting or party", "example": "Every summer we have a small get-together with my old classmates.", "synonym": "gathering", "reviewed": false },
+        { "id": "event-26", "term": "cheer on", "pos": "verb", "meaningUz": "Qo'llab-quvvatlab olqishlamoq", "definitionEn": "to shout to encourage a team or player", "example": "Thousands of fans came to cheer on the national team in the qualifying match.", "synonym": "root for", "reviewed": false },
+        { "id": "event-27", "term": "mark the occasion", "pos": "phrase", "meaningUz": "Muhim voqeani nishonlamoq", "definitionEn": "to celebrate an important event in a special way", "example": "To mark the occasion of my grandfather's 80th birthday, the whole family gathered in Bukhara.", "synonym": "commemorate", "reviewed": false },
+        { "id": "event-28", "term": "make the most of", "pos": "phrase", "meaningUz": "...dan imkon qadar unumli foydalanmoq", "definitionEn": "to use a situation in the best possible way", "example": "We didn't have much money, so we tried to make the most of the free museums in the city.", "synonym": "take full advantage of", "reviewed": false }
+      ],
+      "tfng": [
+        {
+          "id": "event-tf-1",
+          "title": "An early morning flight",
+          "passage": "I'd like to talk about the day I got up at the crack of dawn to catch a six o'clock flight to Istanbul with my older brother. I was completely bleary-eyed when the taxi arrived, and to my surprise the roads were already jam-packed even at that hour. Still, it was a once-in-a-lifetime trip, so I didn't mind losing a few hours of sleep.",
+          "statements": [
+            { "text": "The speaker travelled with a family member.", "answer": "TRUE", "explanationUz": "U akasi bilan birga uchgan." },
+            { "text": "The flight left in the afternoon.", "answer": "FALSE", "explanationUz": "Reys ertalab soat oltida bo'lgan." },
+            { "text": "The roads were empty early in the morning.", "answer": "FALSE", "explanationUz": "Yo'llar o'sha paytda ham tirband (jam-packed) bo'lgan." },
+            { "text": "It was the speaker's first trip abroad.", "answer": "NOT GIVEN", "explanationUz": "Avval chet elga borgan-bormagani aytilmagan." },
+            { "text": "The speaker felt very sleepy when the taxi came.", "answer": "TRUE", "explanationUz": "\"bleary-eyed\" uyqusiragan degani." }
+          ],
+          "reviewed": false
+        },
+        {
+          "id": "event-tf-2",
+          "title": "A football match I watched live",
+          "passage": "The live sports event I want to describe is a football match between Pakhtakor and Nasaf at Milliy Stadium last spring. I went with three friends to cheer on Pakhtakor, and from the first whistle the atmosphere was electric. It was a nail-biting game, and Pakhtakor scored the winning goal in the last minute, so I was on the edge of my seat the whole time. That night is still etched in my memory.",
+          "statements": [
+            { "text": "The match took place in spring.", "answer": "TRUE", "explanationUz": "Matnda \"last spring\" deyilgan." },
+            { "text": "The speaker went to the match alone.", "answer": "FALSE", "explanationUz": "U uchta do'sti bilan borgan." },
+            { "text": "Pakhtakor scored the winning goal early in the game.", "answer": "FALSE", "explanationUz": "G'alaba goli so'nggi daqiqada urilgan." },
+            { "text": "The tickets for the match were expensive.", "answer": "NOT GIVEN", "explanationUz": "Chipta narxi haqida hech narsa aytilmagan." },
+            { "text": "The speaker still remembers the evening clearly.", "answer": "TRUE", "explanationUz": "\"etched in my memory\" esdan chiqmagan degani." }
+          ],
+          "reviewed": false
+        },
+        {
+          "id": "event-tf-3",
+          "title": "A graduation plan that changed",
+          "passage": "Last summer my friends and I planned a picnic in the mountains to mark the occasion of our graduation, but heavy rain forced us to call off the trip. We made a last-minute change of plan and held a small get-together at my flat instead. In the end, it turned out to be a blessing in disguise, because we talked and laughed until after midnight.",
+          "statements": [
+            { "text": "The picnic was planned to celebrate their graduation.", "answer": "TRUE", "explanationUz": "Piknik bitiruvni nishonlash uchun rejalashtirilgan." },
+            { "text": "The trip was cancelled because of a car problem.", "answer": "FALSE", "explanationUz": "Sabab kuchli yomg'ir bo'lgan." },
+            { "text": "The get-together took place in a restaurant.", "answer": "FALSE", "explanationUz": "Uchrashuv so'zlovchining kvartirasida bo'lgan." },
+            { "text": "Ten people came to the get-together.", "answer": "NOT GIVEN", "explanationUz": "Necha kishi kelgani aytilmagan." },
+            { "text": "The speaker was happy with how the evening went.", "answer": "TRUE", "explanationUz": "\"blessing in disguise\" oxir-oqibat yaxshi bo'ldi degani." }
+          ],
+          "reviewed": false
+        }
+      ]
+    },
+    "experience": {
+      "vocab": [
+        { "id": "experience-01", "term": "steep learning curve", "pos": "noun", "meaningUz": "Qisqa vaqtda ko'p narsa o'rganishga to'g'ri keladigan qiyin jarayon", "definitionEn": "a situation where you have to learn a lot very quickly", "example": "Learning Korean from zero was a steep learning curve, especially the writing system.", "synonym": "a demanding learning process", "reviewed": false },
+        { "id": "experience-02", "term": "step out of my comfort zone", "pos": "phrase", "meaningUz": "O'zimga odatiy, qulay holatdan chiqmoq", "definitionEn": "to do something new or difficult that makes me feel uneasy", "example": "Joining the debate team forced me to step out of my comfort zone and speak in public.", "synonym": "challenge myself", "reviewed": false },
+        { "id": "experience-03", "term": "turning point", "pos": "noun", "meaningUz": "Burilish nuqtasi", "definitionEn": "a moment when an important change happens", "example": "Deciding to study IT instead of law was a real turning point in my life.", "synonym": "watershed moment", "reviewed": false },
+        { "id": "experience-04", "term": "weigh up the pros and cons", "pos": "phrase", "meaningUz": "Ijobiy va salbiy tomonlarini taroziga solmoq", "definitionEn": "to think carefully about the advantages and disadvantages", "example": "Before choosing a university, I sat down with my parents to weigh up the pros and cons.", "synonym": "consider both sides", "reviewed": false },
+        { "id": "experience-05", "term": "eye-opener", "pos": "noun", "meaningUz": "Ko'zni ochgan, yangi narsani anglatgan tajriba", "definitionEn": "an experience that teaches you something surprising", "example": "Volunteering at the children's hospital was a real eye-opener for me.", "synonym": "revelation", "reviewed": false },
+        { "id": "experience-06", "term": "trial and error", "pos": "noun", "meaningUz": "Sinab ko'rish va xatolar orqali o'rganish", "definitionEn": "trying different methods until you find one that works", "example": "I fixed the Wi-Fi problem through trial and error because there was no one to ask.", "synonym": "experimentation", "reviewed": false },
+        { "id": "experience-07", "term": "sense of achievement", "pos": "noun", "meaningUz": "Yutuqqa erishganlik hissi", "definitionEn": "a feeling of pride after doing something difficult", "example": "Finishing the online course gave me a huge sense of achievement.", "synonym": "feeling of accomplishment", "reviewed": false },
+        { "id": "experience-08", "term": "sleep on it", "pos": "phrase", "meaningUz": "Shoshilmay, ertasigacha o'ylab ko'rmoq", "definitionEn": "to wait until the next day before making a decision", "example": "When I got the job offer, my father told me to sleep on it before saying yes.", "synonym": "think it over", "reviewed": false },
+        { "id": "experience-09", "term": "take the plunge", "pos": "phrase", "meaningUz": "Jur'at qilib qaror qabul qilmoq", "definitionEn": "to finally do something risky or important after thinking about it", "example": "After months of hesitation, I took the plunge and moved to Tashkent to study.", "synonym": "go for it", "reviewed": false },
+        { "id": "experience-10", "term": "pull together", "pos": "verb", "meaningUz": "Birgalikda harakat qilmoq, jipslashmoq", "definitionEn": "to work together as a group to achieve something", "example": "Our project was nearly late, but the whole team pulled together and finished it on time.", "synonym": "join forces", "reviewed": false },
+        { "id": "experience-11", "term": "pull my weight", "pos": "phrase", "meaningUz": "O'z zimmamdagi ishni to'liq bajarmoq", "definitionEn": "to do my fair share of the work in a group", "example": "In our group project, I made sure I pulled my weight by doing all the research.", "synonym": "do my share", "reviewed": false },
+        { "id": "experience-12", "term": "on the same page", "pos": "phrase", "meaningUz": "Bir fikrda, bir xil tushunchada", "definitionEn": "agreeing and understanding things in the same way", "example": "We held a short meeting every morning so that everyone in the team was on the same page.", "synonym": "in agreement", "reviewed": false },
+        { "id": "experience-13", "term": "troubleshoot", "pos": "verb", "meaningUz": "Nosozlik sababini topib tuzatmoq", "definitionEn": "to find and fix the cause of a technical problem", "example": "I spent the whole evening trying to troubleshoot my laptop when it kept freezing.", "synonym": "diagnose and fix", "reviewed": false },
+        { "id": "experience-14", "term": "tear my hair out", "pos": "phrase", "meaningUz": "Asabim chiqib, nima qilishni bilmay qolmoq", "definitionEn": "to be extremely frustrated or worried", "example": "When my essay file disappeared the night before the deadline, I was tearing my hair out.", "synonym": "be frantic", "reviewed": false },
+        { "id": "experience-15", "term": "at my wits' end", "pos": "phrase", "meaningUz": "Boshim qotib, iloji qolmagan holda", "definitionEn": "so worried or confused that I don't know what to do", "example": "My phone wouldn't turn on and I was at my wits' end because all my notes were on it.", "synonym": "desperate", "reviewed": false },
+        { "id": "experience-16", "term": "from a different perspective", "pos": "phrase", "meaningUz": "Boshqa nuqtai nazardan", "definitionEn": "from another point of view", "example": "Talking to my grandmother helped me see online shopping from a different perspective.", "synonym": "from another angle", "reviewed": false },
+        { "id": "experience-17", "term": "change of heart", "pos": "noun", "meaningUz": "Fikrni o'zgartirish", "definitionEn": "a change in your opinion or feelings about something", "example": "I used to think video games were useless, but I had a change of heart after seeing how they improved my brother's English.", "synonym": "U-turn", "reviewed": false },
+        { "id": "experience-18", "term": "lend a hand", "pos": "phrase", "meaningUz": "Yordam qo'lini cho'zmoq", "definitionEn": "to help someone", "example": "When I saw my neighbour carrying heavy bags, I offered to lend a hand.", "synonym": "help out", "reviewed": false },
+        { "id": "experience-19", "term": "go out of my way", "pos": "phrase", "meaningUz": "Alohida kuch sarflab (biror ishni qilmoq)", "definitionEn": "to make a special effort to do something", "example": "The shop assistant went out of her way to find the right size for me.", "synonym": "make a special effort", "reviewed": false },
+        { "id": "experience-20", "term": "procrastinate", "pos": "verb", "meaningUz": "Ishni keyinga surib yurmoq", "definitionEn": "to delay doing something you should do", "example": "I tend to procrastinate by scrolling through Instagram instead of studying.", "synonym": "put things off", "reviewed": false },
+        { "id": "experience-21", "term": "fritter away", "pos": "verb", "meaningUz": "Behuda sovurmoq (vaqt, pul)", "definitionEn": "to waste time or money on unimportant things", "example": "I often fritter away my evenings watching short videos that I forget the next day.", "synonym": "squander", "reviewed": false },
+        { "id": "experience-22", "term": "time sink", "pos": "noun", "meaningUz": "Ko'p vaqtni yutib yuboradigan narsa", "definitionEn": "an activity that uses up a lot of time", "example": "Social media is a huge time sink for me, especially late at night.", "synonym": "time-waster", "reviewed": false },
+        { "id": "experience-23", "term": "get the hang of", "pos": "phrase", "meaningUz": "...ni o'rganib olmoq, ko'nikmoq", "definitionEn": "to learn how to do something after some practice", "example": "It took me a few weeks to get the hang of English phrasal verbs.", "synonym": "master", "reviewed": false },
+        { "id": "experience-24", "term": "immerse myself in", "pos": "phrase", "meaningUz": "...ga to'liq sho'ng'imoq, berilmoq", "definitionEn": "to become completely involved in something", "example": "To improve my English, I tried to immerse myself in the language by watching films without subtitles.", "synonym": "surround myself with", "reviewed": false },
+        { "id": "experience-25", "term": "rewarding", "pos": "adj", "meaningUz": "Qoniqish beradigan, foydali", "definitionEn": "giving satisfaction because it is useful or important", "example": "Helping my younger cousin prepare for his exams was really rewarding.", "synonym": "fulfilling", "reviewed": false },
+        { "id": "experience-26", "term": "broaden my horizons", "pos": "phrase", "meaningUz": "Dunyoqarashimni kengaytirmoq", "definitionEn": "to increase my knowledge and experience of the world", "example": "That design course really helped to broaden my horizons.", "synonym": "expand my outlook", "reviewed": false },
+        { "id": "experience-27", "term": "in hindsight", "pos": "phrase", "meaningUz": "Ortga nazar tashlaganda, endi o'ylasam", "definitionEn": "when you think about a past event later", "example": "In hindsight, choosing a smaller university was the best decision I could have made.", "synonym": "looking back", "reviewed": false },
+        { "id": "experience-28", "term": "gut feeling", "pos": "noun", "meaningUz": "Ichki tuyg'u, sezgi", "definitionEn": "a strong belief that you cannot fully explain", "example": "I had a gut feeling that this course was right for me, so I signed up immediately.", "synonym": "instinct", "reviewed": false }
+      ],
+      "tfng": [
+        {
+          "id": "experience-tf-1",
+          "title": "Learning Korean",
+          "passage": "A few years ago I decided to learn Korean, and I have to admit it was a steep learning curve at first. To immerse myself in the language, I watched Korean dramas without subtitles and joined an online speaking club, which really made me step out of my comfort zone. After about six months I finally began to get the hang of the grammar, and that gave me a real sense of achievement.",
+          "statements": [
+            { "text": "The speaker found Korean easy at the beginning.", "answer": "FALSE", "explanationUz": "Boshida \"steep learning curve\", ya'ni qiyin bo'lgan." },
+            { "text": "The speaker watched Korean dramas without subtitles.", "answer": "TRUE", "explanationUz": "Matnda aynan shunday deyilgan." },
+            { "text": "The speaking club met in a classroom in Tashkent.", "answer": "FALSE", "explanationUz": "Klub onlayn bo'lgan." },
+            { "text": "The speaker has visited South Korea.", "answer": "NOT GIVEN", "explanationUz": "Koreyaga borgani haqida hech narsa aytilmagan." },
+            { "text": "It took the speaker about half a year to start understanding the grammar.", "answer": "TRUE", "explanationUz": "Taxminan olti oydan keyin grammatikani o'zlashtira boshlagan." }
+          ],
+          "reviewed": false
+        },
+        {
+          "id": "experience-tf-2",
+          "title": "Choosing what to study",
+          "passage": "The most important decision I've made was choosing to study economics abroad instead of medicine at home. I spent weeks trying to weigh up the pros and cons, and my parents advised me to sleep on it before giving a final answer. Eventually I decided to take the plunge, and in hindsight it was a real turning point in my life.",
+          "statements": [
+            { "text": "The speaker chose to study medicine in the end.", "answer": "FALSE", "explanationUz": "U tibbiyot o'rniga iqtisodni tanlagan." },
+            { "text": "The speaker made the decision very quickly.", "answer": "FALSE", "explanationUz": "U bir necha hafta o'ylagan." },
+            { "text": "The speaker's parents suggested waiting before deciding.", "answer": "TRUE", "explanationUz": "\"sleep on it\" shoshilmay o'ylab ko'r degani." },
+            { "text": "The speaker received a scholarship to study abroad.", "answer": "NOT GIVEN", "explanationUz": "Grant haqida matnda ma'lumot yo'q." },
+            { "text": "The speaker now thinks the decision changed their life significantly.", "answer": "TRUE", "explanationUz": "\"turning point\" hayotdagi burilish nuqtasi degani." }
+          ],
+          "reviewed": false
+        },
+        {
+          "id": "experience-tf-3",
+          "title": "A laptop crash before a deadline",
+          "passage": "Last year my laptop crashed the night before our group presentation was due, and I was at my wits' end. I spent hours trying to troubleshoot it through trial and error, but nothing worked. Fortunately, my teammates were happy to lend a hand, and we managed to pull together and rebuild the slides by morning.",
+          "statements": [
+            { "text": "The problem happened the night before a deadline.", "answer": "TRUE", "explanationUz": "Taqdimotdan oldingi kechada sodir bo'lgan." },
+            { "text": "The speaker fixed the laptop in a few minutes.", "answer": "FALSE", "explanationUz": "Soatlab urinib ham tuzata olmagan." },
+            { "text": "The speaker's teammates refused to help.", "answer": "FALSE", "explanationUz": "Jamoadoshlari xursandchilik bilan yordam berishgan." },
+            { "text": "The group got the highest mark for the presentation.", "answer": "NOT GIVEN", "explanationUz": "Baho haqida hech narsa aytilmagan." },
+            { "text": "The slides were ready by the next morning.", "answer": "TRUE", "explanationUz": "Ular slaydlarni ertalabgacha qayta tayyorlashgan." }
+          ],
+          "reviewed": false
+        }
+      ]
+    }
+  }
+}

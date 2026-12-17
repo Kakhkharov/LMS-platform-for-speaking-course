@@ -1,0 +1,444 @@
+{
+  "part3Articles": {
+    "p3-22": {
+      "topicId": "p3-22",
+      "bodyEn": "People set goals because they give direction to their lives and turn vague dreams into concrete plans. A clear target also keeps us motivated when things get difficult, and achieving even a small goal gives a real sense of accomplishment. For teenagers, goal-setting is particularly important, since it helps them make sensible choices about their studies and future careers instead of drifting aimlessly. Parents play a key role here: when they encourage children to have ambitions, children learn that effort leads to results and they develop self-discipline early on. However, there is a fine line between support and pressure. If parents impose their own dreams, for example insisting that a child must become a doctor, the child may lose interest or suffer from stress. Psychologists suggest that young children start setting simple goals around the age of five or six, such as learning to ride a bike or finishing a puzzle. In Uzbekistan, many teenagers now set ambitious goals like getting a high IELTS score or winning a scholarship abroad, which shows how much the younger generation's priorities have changed.",
+      "highlights": [
+        { "phrase": "give direction to their lives", "uz": "hayotiga yo'nalish bermoq" },
+        { "phrase": "sense of accomplishment", "uz": "biror narsaga erishganlik hissi" },
+        { "phrase": "drifting aimlessly", "uz": "maqsadsiz yashamoq, oqim bo'ylab ketmoq" },
+        { "phrase": "self-discipline", "uz": "o'z-o'zini tartibga solish, intizom" },
+        { "phrase": "a fine line", "uz": "nozik chegara" },
+        { "phrase": "impose their own dreams", "uz": "o'z orzularini majburan tiqishtirmoq" },
+        { "phrase": "ambitious goals", "uz": "katta (shijoatli) maqsadlar" }
+      ],
+      "keyIdeas": [
+        "Goals give direction and motivation, and small achievements build confidence.",
+        "Teenagers with goals make better choices about study and careers.",
+        "Parents should encourage ambition without imposing their own dreams.",
+        "Young people in Uzbekistan now aim for international goals like IELTS and scholarships."
+      ],
+      "reviewed": false
+    },
+    "p3-23": {
+      "topicId": "p3-23",
+      "bodyEn": "Success means different things to different people. For some, it is measured by wealth, status and a prestigious job, while for others it simply means being healthy, having a happy family and doing meaningful work. Unfortunately, society often judges people by visible signs such as the car they drive or the size of their house, which can be misleading because true fulfilment is hard to see from the outside. Most experts agree that success requires a combination of hard work, persistence and the ability to learn from failure. Talent helps, but without consistent effort it rarely leads anywhere. Some people achieve success faster because they have access to a good education, supportive parents or useful connections, so it would be unfair to say that everything depends on personal effort. Luck and timing also play a part, especially in business. Interestingly, the older generation in Uzbekistan tends to associate success with a stable government job, whereas many young people admire entrepreneurs and bloggers who built their careers from scratch.",
+      "highlights": [
+        { "phrase": "prestigious job", "uz": "nufuzli ish" },
+        { "phrase": "visible signs", "uz": "ko'zga ko'rinadigan belgilar" },
+        { "phrase": "true fulfilment", "uz": "haqiqiy qoniqish, ichki mamnunlik" },
+        { "phrase": "persistence", "uz": "qat'iyat, sabot" },
+        { "phrase": "learn from failure", "uz": "muvaffaqiyatsizlikdan saboq olmoq" },
+        { "phrase": "useful connections", "uz": "foydali tanish-bilishlar" },
+        { "phrase": "Luck and timing", "uz": "omad va vaqtning to'g'ri kelishi" },
+        { "phrase": "from scratch", "uz": "noldan, boshidan" }
+      ],
+      "keyIdeas": [
+        "Success can mean wealth and status or simply health, family and meaningful work.",
+        "Society often judges success by visible signs, which can be misleading.",
+        "Hard work and persistence matter, but education, connections and luck also play a part.",
+        "Older Uzbeks value stable jobs, while young people admire self-made entrepreneurs."
+      ],
+      "reviewed": false
+    },
+    "p3-24": {
+      "topicId": "p3-24",
+      "bodyEn": "Artificial intelligence has quietly become part of everyday life, often without people realising it. Most of us interact with AI every day, whether it is a voice assistant, a navigation app that predicts traffic, or the recommendation system that decides which videos appear on our screens. More recently, chatbots have become extremely popular among students, who use them to explain difficult topics, check their grammar or brainstorm ideas for essays. The main advantage is convenience: AI tools save time and make information instantly accessible. However, there are clear drawbacks. Students who rely too heavily on AI may stop thinking critically, and chatbots sometimes produce confident but inaccurate answers. There are also concerns about privacy, since these systems collect huge amounts of personal data. Older people are often more cautious or even suspicious of AI, while young people tend to embrace new technology enthusiastically. In Uzbekistan, AI is increasingly used in banking apps and online services, and many believe it will transform the job market, replacing some routine jobs while creating new ones.",
+      "highlights": [
+        { "phrase": "without people realising it", "uz": "odamlar sezmagan holda" },
+        { "phrase": "recommendation system", "uz": "tavsiya tizimi" },
+        { "phrase": "brainstorm ideas", "uz": "g'oyalar o'ylab topmoq" },
+        { "phrase": "instantly accessible", "uz": "bir zumda mavjud, darhol topiladigan" },
+        { "phrase": "rely too heavily on", "uz": "haddan tashqari tayanmoq" },
+        { "phrase": "stop thinking critically", "uz": "tanqidiy fikrlashni to'xtatmoq" },
+        { "phrase": "embrace new technology", "uz": "yangi texnologiyani ishtiyoq bilan qabul qilmoq" },
+        { "phrase": "routine jobs", "uz": "bir xil, takroriy ishlar" }
+      ],
+      "keyIdeas": [
+        "AI is already part of daily life through assistants, maps and recommendations.",
+        "Students benefit from chatbots, but over-reliance can weaken critical thinking.",
+        "Privacy and inaccurate answers are major concerns.",
+        "Young people embrace AI faster than older people, and it will reshape the job market."
+      ],
+      "reviewed": false
+    },
+    "p3-25": {
+      "topicId": "p3-25",
+      "bodyEn": "Whether people are born clever or become clever is a classic nature versus nurture debate. Genes certainly influence our potential, but environment, education and curiosity largely determine how far that potential develops. Children who grow up surrounded by books, conversation and encouragement usually have an advantage over those who lack such support. At school, children become smarter not by memorising facts but by asking questions, solving problems and learning from mistakes. It is also worth remembering that intelligence comes in many forms. Some people are gifted at mathematics, while others have strong emotional intelligence, artistic talent or practical skills, and modern society needs all of these to function well. Traditionally, people judged intelligence by exam results or IQ tests, but these measure only a narrow range of abilities. As for happiness, highly intelligent people are not necessarily happier; they may overthink situations or feel isolated if others do not share their interests. Some brilliant academics, for instance, struggle with everyday social interaction. In Uzbekistan, schools are gradually moving away from rote learning towards approaches that value creativity and critical thinking.",
+      "highlights": [
+        { "phrase": "nature versus nurture", "uz": "tug'ma xususiyat va tarbiya (muhit) bahsi" },
+        { "phrase": "surrounded by books", "uz": "kitoblar qurshovida" },
+        { "phrase": "learning from mistakes", "uz": "xatolardan o'rganish" },
+        { "phrase": "comes in many forms", "uz": "ko'p shakllarda namoyon bo'ladi" },
+        { "phrase": "emotional intelligence", "uz": "hissiy intellekt" },
+        { "phrase": "a narrow range of abilities", "uz": "qobiliyatlarning tor doirasi" },
+        { "phrase": "overthink situations", "uz": "vaziyatlar haqida haddan ortiq o'ylamoq" },
+        { "phrase": "rote learning", "uz": "yodlab o'rganish, quruq yodlash" }
+      ],
+      "keyIdeas": [
+        "Intelligence depends on both genes and environment.",
+        "There are many types of intelligence, and society needs all of them.",
+        "Exams and IQ tests measure only a narrow range of abilities.",
+        "Smart people are not always happier and may struggle socially."
+      ],
+      "reviewed": false
+    },
+    "p3-26": {
+      "topicId": "p3-26",
+      "bodyEn": "Children begin to form their own opinions surprisingly early, often around the age of four or five, when they start questioning rules and saying 'why?' about everything. In the early years, parents are the main influence, and children tend to adopt their family's values and beliefs without question. Once they start school, however, teachers and classmates become increasingly important, and many children listen to a respected teacher more than to their parents. Bright children are often influenced by books, online content and older role models, which helps them think independently. As teenagers, young people usually hold strong views on issues such as fashion, technology, the environment and fairness, and they may deliberately rebel against their parents' opinions to establish their own identity. Teachers can help by encouraging open discussion, asking open-ended questions and showing that it is acceptable to disagree respectfully. Adults also change their opinions, typically when they encounter new evidence, travel or go through a life-changing experience. In Uzbekistan, respect for elders remains strong, so young people sometimes keep their opinions to themselves rather than openly challenging older relatives.",
+      "highlights": [
+        { "phrase": "without question", "uz": "so'roqsiz, shubhalanmasdan" },
+        { "phrase": "role models", "uz": "ibrat namunalari" },
+        { "phrase": "think independently", "uz": "mustaqil fikrlamoq" },
+        { "phrase": "hold strong views", "uz": "qat'iy fikrga ega bo'lmoq" },
+        { "phrase": "rebel against", "uz": "qarshi chiqmoq, isyon qilmoq" },
+        { "phrase": "open-ended questions", "uz": "ochiq (javobi erkin) savollar" },
+        { "phrase": "disagree respectfully", "uz": "hurmat bilan rozi bo'lmaslik" },
+        { "phrase": "life-changing experience", "uz": "hayotni o'zgartiruvchi voqea" }
+      ],
+      "keyIdeas": [
+        "Young children adopt their parents' views, but teachers and peers gain influence at school.",
+        "Teenagers hold strong opinions and may rebel to build their own identity.",
+        "Teachers can develop children's ideas through open discussion and open-ended questions.",
+        "Adults change their minds after new evidence, travel or major life events."
+      ],
+      "reviewed": false
+    },
+    "p3-27": {
+      "topicId": "p3-27",
+      "bodyEn": "In the past, letters were the main way to stay in touch with relatives who lived far away, and families often kept them for decades as precious souvenirs. Today, most people prefer emails and messaging apps because they are instant, free and convenient, especially for work and quick everyday communication. Nevertheless, traditional letters have not completely disappeared. People still write them on special occasions, such as sending a thank-you note, a wedding invitation or a heartfelt message to a loved one. A handwritten letter shows that the writer has invested time and effort, so it feels far more personal than a text message. On the other hand, letters are slow and can get lost, which makes them impractical for urgent matters. The older generation tends to feel nostalgic about letter writing, while many young people have never posted a letter in their lives. Formal letters are also still required in some official situations, for example when applying for a job or contacting a government office. In Uzbekistan, Telegram has largely replaced paper letters for most daily communication.",
+      "highlights": [
+        { "phrase": "stay in touch", "uz": "aloqani uzmaslik" },
+        { "phrase": "precious souvenirs", "uz": "qimmatli esdaliklar" },
+        { "phrase": "heartfelt message", "uz": "samimiy, chin dildan yozilgan xabar" },
+        { "phrase": "invested time and effort", "uz": "vaqt va kuch sarflagan" },
+        { "phrase": "far more personal", "uz": "ancha shaxsiyroq, samimiyroq" },
+        { "phrase": "impractical for urgent matters", "uz": "shoshilinch ishlar uchun noqulay" },
+        { "phrase": "feel nostalgic", "uz": "o'tmishni sog'inmoq" },
+        { "phrase": "largely replaced", "uz": "asosan o'rnini egallagan" }
+      ],
+      "keyIdeas": [
+        "Emails and messaging apps are instant and free, so they dominate daily communication.",
+        "Handwritten letters feel more personal and are used on special occasions.",
+        "Letters are slow and impractical for urgent matters.",
+        "Older people feel nostalgic about letters, while many young people have never sent one."
+      ],
+      "reviewed": false
+    },
+    "p3-28": {
+      "topicId": "p3-28",
+      "bodyEn": "Advertising plays a major role in modern economies. Its main advantage is that it informs consumers about new products and services and helps businesses, especially small ones, reach potential customers. It also funds a great deal of free content, from television channels to websites. However, its influence is not always positive. Adverts often create artificial needs, persuading people to buy things they do not really need, and they can promote unrealistic beauty standards or unhealthy food, particularly among children. Companies frequently use sports stars because they are seen as trustworthy and successful, and fans want to imitate their heroes. Celebrity endorsement can be very effective, but it may also be misleading if the star has never actually used the product. Compared with newspaper advertising, online advertising is cheaper, more targeted and measurable, since companies can see exactly how many people clicked on an advert. Yet many users find pop-up ads intrusive and install ad blockers. When creating an advertisement, companies should consider their target audience, cultural values and honesty. In Uzbekistan, Instagram and Telegram influencers have become a popular advertising channel.",
+      "highlights": [
+        { "phrase": "reach potential customers", "uz": "potentsial mijozlarga yetib bormoq" },
+        { "phrase": "artificial needs", "uz": "sun'iy ehtiyojlar" },
+        { "phrase": "unrealistic beauty standards", "uz": "real bo'lmagan go'zallik me'yorlari" },
+        { "phrase": "imitate their heroes", "uz": "qahramonlariga taqlid qilmoq" },
+        { "phrase": "Celebrity endorsement", "uz": "mashhur shaxslar tomonidan reklama qilish" },
+        { "phrase": "more targeted and measurable", "uz": "aniq auditoriyaga yo'naltirilgan va o'lchanadigan" },
+        { "phrase": "intrusive", "uz": "bezovta qiluvchi, suqilib kiruvchi" },
+        { "phrase": "target audience", "uz": "maqsadli auditoriya" }
+      ],
+      "keyIdeas": [
+        "Advertising informs consumers and helps small businesses find customers.",
+        "It can create artificial needs and promote unhealthy products to children.",
+        "Sports stars and celebrities are used because people trust and imitate them.",
+        "Online ads are cheaper and more targeted than newspaper ads, but often intrusive."
+      ],
+      "reviewed": false
+    },
+    "p3-29": {
+      "topicId": "p3-29",
+      "bodyEn": "Boredom is a common feeling, and people deal with it in different ways. Some turn to their phones, while others take up a hobby, exercise or meet friends. Many people believe that young people get bored more quickly than older people because they are used to constant stimulation from social media and games, which shortens their attention span. Older people, by contrast, are often more patient and comfortable with quiet moments. A daily routine can certainly feel monotonous, but it also provides structure and stability, so whether it is boring depends largely on personality. People typically feel bored in situations such as long queues, tedious meetings or repetitive jobs. Interestingly, some psychologists argue that boredom can be beneficial, as it gives the mind space to wander and often sparks creativity. When children have nothing to do, they invent games and use their imagination. Although it might seem impossible to be bored in today's world, with endless entertainment at our fingertips, many people actually feel restless and dissatisfied because they consume content passively. In Uzbekistan, older people often fight boredom by visiting relatives or chatting with neighbours.",
+      "highlights": [
+        { "phrase": "constant stimulation", "uz": "doimiy qo'zg'atuvchi omillar (taassurotlar)" },
+        { "phrase": "attention span", "uz": "diqqatni jamlash davomiyligi" },
+        { "phrase": "monotonous", "uz": "bir xil, zerikarli" },
+        { "phrase": "tedious meetings", "uz": "zerikarli, cho'zilib ketgan yig'ilishlar" },
+        { "phrase": "sparks creativity", "uz": "ijodkorlikni uyg'otadi" },
+        { "phrase": "at our fingertips", "uz": "qo'l ostimizda, bir bosishda" },
+        { "phrase": "restless", "uz": "bezovta, tinchi yo'q" },
+        { "phrase": "consume content passively", "uz": "kontentni passiv iste'mol qilmoq" }
+      ],
+      "keyIdeas": [
+        "Young people may get bored faster because of constant stimulation from screens.",
+        "A routine can feel monotonous but also gives structure and stability.",
+        "Boredom can be useful because it sparks creativity and imagination.",
+        "Endless entertainment does not prevent boredom if people consume it passively."
+      ],
+      "reviewed": false
+    },
+    "p3-30": {
+      "topicId": "p3-30",
+      "bodyEn": "Videos have become a common teaching tool in many classrooms. In Uzbekistan, teachers increasingly show short clips or documentaries, especially in language and science lessons, because visual material makes abstract ideas easier to understand and keeps students engaged. However, in some schools, a lack of equipment or a reliable internet connection still limits this practice. Outside the classroom, young people are often obsessed with short videos on platforms such as TikTok, YouTube Shorts and Instagram Reels. One reason is that these videos offer instant entertainment and require very little effort or concentration. Clever algorithms learn what each user enjoys and keep showing similar content, which makes it hard to stop scrolling. Short videos can also be educational, offering quick tips on cooking, languages or fitness. On the downside, excessive viewing may reduce attention spans and waste valuable time that could be spent studying or socialising. Older generations, who grew up watching full-length films on television, often find this habit difficult to understand. Many experts recommend setting screen-time limits, particularly for children, to keep a healthy balance.",
+      "highlights": [
+        { "phrase": "teaching tool", "uz": "o'qitish vositasi" },
+        { "phrase": "abstract ideas", "uz": "mavhum g'oyalar" },
+        { "phrase": "keeps students engaged", "uz": "o'quvchilarning qiziqishini saqlaydi" },
+        { "phrase": "instant entertainment", "uz": "tezkor ko'ngilochar" },
+        { "phrase": "Clever algorithms", "uz": "aqlli algoritmlar" },
+        { "phrase": "stop scrolling", "uz": "lentani aylantirishni to'xtatmoq" },
+        { "phrase": "excessive viewing", "uz": "haddan tashqari ko'p tomosha qilish" },
+        { "phrase": "screen-time limits", "uz": "ekran oldida o'tkaziladigan vaqt cheklovlari" }
+      ],
+      "keyIdeas": [
+        "Videos in class make abstract ideas clearer, though some schools lack equipment.",
+        "Short videos are addictive because of instant entertainment and smart algorithms.",
+        "Short clips can be educational, but too much viewing harms attention spans.",
+        "Older generations find the short-video habit hard to understand."
+      ],
+      "reviewed": false
+    },
+    "p3-31": {
+      "topicId": "p3-31",
+      "bodyEn": "Animals appear in so many children's stories and films because they are easy to relate to and can teach moral lessons in a simple, entertaining way. A clever fox or a loyal dog allows young audiences to learn about friendship and honesty without feeling lectured. Many people keep pets for companionship, and research suggests that pets reduce stress and loneliness, especially among elderly people who live alone. Looking after an animal also teaches children responsibility and empathy. Nevertheless, pet ownership brings problems: animals require time, money and space, and some owners abandon their pets once the novelty wears off. In the past, animals were mainly kept for practical purposes, such as guarding the house or catching mice, whereas today many pets are treated almost like family members, with special food and veterinary care. City life can be dangerous for animals because of traffic, pollution and a lack of open space. In Uzbekistan, keeping cats and dogs in apartments is becoming more common in Tashkent, while rural families still keep livestock. Schools should teach children about animals to encourage kindness and respect for nature.",
+      "highlights": [
+        { "phrase": "relate to", "uz": "o'zini qiyoslamoq, yaqin his qilmoq" },
+        { "phrase": "moral lessons", "uz": "axloqiy saboqlar" },
+        { "phrase": "feeling lectured", "uz": "nasihat eshitayotgandek his qilmoq" },
+        { "phrase": "companionship", "uz": "hamrohlik, yolg'iz qolmaslik" },
+        { "phrase": "responsibility and empathy", "uz": "mas'uliyat va hamdardlik" },
+        { "phrase": "once the novelty wears off", "uz": "yangilik zavqi o'tib ketgach" },
+        { "phrase": "practical purposes", "uz": "amaliy maqsadlar" },
+        { "phrase": "livestock", "uz": "chorva mollari" }
+      ],
+      "keyIdeas": [
+        "Animals in stories teach children moral lessons in an entertaining way.",
+        "Pets offer companionship and teach responsibility, especially valuable for lonely elderly people.",
+        "Pets cost time and money, and some are abandoned once the novelty wears off.",
+        "In the past animals were kept for practical reasons; today they are like family members."
+      ],
+      "reviewed": false
+    },
+    "p3-32": {
+      "topicId": "p3-32",
+      "bodyEn": "Learning first aid is a valuable life skill, because in an emergency the first few minutes can make the difference between life and death. Many people argue that it should be taught at schools and workplaces. Doctors and nurses work closely together, but their roles differ: doctors diagnose illnesses and decide on treatment, while nurses provide day-to-day care and often spend more time with patients. Being a doctor is undoubtedly demanding. It requires years of intensive study, long working hours and the ability to make difficult decisions under pressure. Children often dream of becoming doctors because they admire people who save lives, and in many families the profession carries great prestige. In Uzbekistan, for example, parents are often proud to have a doctor in the family. Biology can be fascinating for children when it is taught through experiments and real-life examples rather than dry textbooks. As for medical research, most people agree that governments should invest heavily in it, since breakthroughs such as vaccines benefit the whole of society. However, some argue that money should first go to improving basic healthcare, especially in rural areas.",
+      "highlights": [
+        { "phrase": "life skill", "uz": "hayotiy ko'nikma" },
+        { "phrase": "the difference between life and death", "uz": "hayot va o'lim o'rtasidagi farq" },
+        { "phrase": "diagnose illnesses", "uz": "kasalliklarga tashxis qo'ymoq" },
+        { "phrase": "demanding", "uz": "og'ir, katta talab qiladigan" },
+        { "phrase": "under pressure", "uz": "bosim ostida" },
+        { "phrase": "carries great prestige", "uz": "katta obro'ga ega" },
+        { "phrase": "dry textbooks", "uz": "quruq, zerikarli darsliklar" },
+        { "phrase": "breakthroughs", "uz": "katta kashfiyotlar, yutuqlar" }
+      ],
+      "keyIdeas": [
+        "First aid is a vital life skill that should be taught widely.",
+        "Doctors diagnose and treat, while nurses provide daily care; both jobs are demanding.",
+        "Children admire doctors, and the profession carries prestige in families.",
+        "Medical research deserves funding, but basic healthcare may need money first."
+      ],
+      "reviewed": false
+    },
+    "p3-33": {
+      "topicId": "p3-33",
+      "bodyEn": "Most experts agree that happy workers are essential for a company's success. Employees who feel valued are usually more productive, loyal and creative, and they treat customers better, which directly improves customer satisfaction. By contrast, a stressful working environment leads to high staff turnover, which is expensive for any business. Working for a large company has several advantages, including a stable salary, good benefits and clear opportunities for promotion. Big firms often provide professional training and a recognisable name on your CV. On the other hand, employees may feel like a small cog in a big machine, and decision-making can be slow and bureaucratic. International companies offer additional benefits, such as the chance to work with colleagues from different cultures, improve your English and sometimes travel abroad. However, cultural misunderstandings can arise, and employees may be expected to work late to communicate with offices in different time zones. Younger people in Uzbekistan are particularly attracted to international firms because of higher salaries and modern management styles, whereas the older generation has traditionally valued job security in state organisations.",
+      "highlights": [
+        { "phrase": "feel valued", "uz": "qadrlanayotganini his qilmoq" },
+        { "phrase": "staff turnover", "uz": "xodimlar almashinuvi (ketib-kelishi)" },
+        { "phrase": "opportunities for promotion", "uz": "lavozimda ko'tarilish imkoniyatlari" },
+        { "phrase": "a small cog in a big machine", "uz": "katta mashinaning kichik bir murvati (ahamiyatsiz bo'lak)" },
+        { "phrase": "bureaucratic", "uz": "byurokratik, qog'ozbozlikka to'la" },
+        { "phrase": "cultural misunderstandings", "uz": "madaniy tushunmovchiliklar" },
+        { "phrase": "time zones", "uz": "vaqt mintaqalari" },
+        { "phrase": "job security", "uz": "ish o'rnining barqarorligi" }
+      ],
+      "keyIdeas": [
+        "Happy, valued employees are more productive and improve customer satisfaction.",
+        "Big companies offer stability and promotion, but can feel impersonal and bureaucratic.",
+        "International firms bring cultural exchange, though misunderstandings and time zones cause problems.",
+        "Young Uzbeks prefer international firms, while older people value state job security."
+      ],
+      "reviewed": false
+    },
+    "p3-34": {
+      "topicId": "p3-34",
+      "bodyEn": "A strong national identity gives people a sense of belonging and helps preserve traditions, language and history for future generations. People usually develop it through family customs, national holidays, literature and learning their country's history. However, some argue that too much national pride can lead to intolerance towards other cultures, so it should be balanced with an open-minded attitude. When it comes to news, many people prefer local stories because these directly affect their daily lives, such as changes in transport, prices or local schools. International news, by contrast, can feel distant and less relevant. Newspaper sales have dropped sharply in recent years, and in Uzbekistan most people, especially the young, now get their news from Telegram channels, websites and television. Visual media plays a crucial role, since photographs and videos make stories more memorable and emotionally powerful. Social media news is fast and accessible, but it also spreads fake news and rumours quickly, so readers must check their sources carefully. Older people tend to trust television and printed newspapers more than online content.",
+      "highlights": [
+        { "phrase": "sense of belonging", "uz": "biror joyga (xalqqa) mansublik hissi" },
+        { "phrase": "preserve traditions", "uz": "an'analarni saqlamoq" },
+        { "phrase": "national pride", "uz": "milliy g'urur" },
+        { "phrase": "open-minded attitude", "uz": "ochiq fikrli munosabat" },
+        { "phrase": "feel distant", "uz": "uzoq, begona tuyulmoq" },
+        { "phrase": "dropped sharply", "uz": "keskin kamaygan" },
+        { "phrase": "emotionally powerful", "uz": "hissiy jihatdan ta'sirli" },
+        { "phrase": "fake news", "uz": "yolg'on xabarlar" }
+      ],
+      "keyIdeas": [
+        "National identity gives a sense of belonging, but should be balanced with openness.",
+        "Local news is popular because it directly affects people's daily lives.",
+        "Young Uzbeks get news from Telegram and websites; older people trust TV and newspapers.",
+        "Images make news powerful, but social media spreads fake news quickly."
+      ],
+      "reviewed": false
+    },
+    "p3-35": {
+      "topicId": "p3-35",
+      "bodyEn": "People learn foreign languages for many reasons: to study abroad, find a better job, travel, or simply to understand other cultures. In today's globalised world, speaking a second language, especially English, is arguably more important than ever before, because so much information, business and entertainment is available only in a few major languages. In the past, foreign languages were mainly needed by diplomats and translators, whereas now they are essential for ordinary professionals as well. There are many effective ways to learn a language, including taking courses, watching films with subtitles, using mobile apps and speaking with native speakers online. Most teachers agree that the best method is regular practice combined with real communication, rather than simply memorising grammar rules. Children generally pick up languages more easily because their brains are more flexible and they are less afraid of making mistakes. Adults, however, have better discipline and can understand grammar more analytically. In Uzbekistan, many people already speak Uzbek and Russian, and learning English has become a top priority for young people hoping to win international scholarships.",
+      "highlights": [
+        { "phrase": "globalised world", "uz": "globallashgan dunyo" },
+        { "phrase": "arguably", "uz": "aytish mumkinki, ehtimol" },
+        { "phrase": "native speakers", "uz": "ona tili sohiblari" },
+        { "phrase": "regular practice", "uz": "muntazam mashq" },
+        { "phrase": "memorising grammar rules", "uz": "grammatika qoidalarini yodlash" },
+        { "phrase": "pick up languages", "uz": "tillarni oson o'zlashtirmoq" },
+        { "phrase": "less afraid of making mistakes", "uz": "xato qilishdan kamroq qo'rqadi" },
+        { "phrase": "top priority", "uz": "eng muhim vazifa, birinchi o'rindagi ustuvorlik" }
+      ],
+      "keyIdeas": [
+        "Languages open doors to study, work, travel and other cultures.",
+        "Foreign languages matter more now than in the past because of globalisation.",
+        "Regular practice and real communication work better than memorising rules.",
+        "Children pick up languages easily, while adults learn more analytically."
+      ],
+      "reviewed": false
+    },
+    "p3-36": {
+      "topicId": "p3-36",
+      "bodyEn": "Life in the city and in the countryside differs in many ways. Cities offer better job opportunities, universities, hospitals and entertainment, which is why young people are drawn to them. However, urban life can be stressful because of traffic jams, noise, pollution and a high cost of living. The countryside, on the other hand, is peaceful, the air is cleaner and communities are often closer, so people tend to know and help their neighbours. For elderly people, big cities have both advantages and drawbacks: they provide easy access to healthcare, but busy streets and crowded transport can be challenging. It is unlikely that the entire population will move to cities, because agriculture still needs workers and remote working allows some people to live in villages while working for urban companies. To improve citizens' safety, governments can install more street lighting and CCTV cameras, as well as improve road safety. In Uzbekistan, cities like Tashkent have changed dramatically in recent years, with new metro lines, high-rise buildings and parks, although some residents regret the loss of traditional mahallas and old architecture.",
+      "highlights": [
+        { "phrase": "drawn to them", "uz": "ularga intiladi, jalb qilinadi" },
+        { "phrase": "high cost of living", "uz": "yashash narxining yuqoriligi" },
+        { "phrase": "communities are often closer", "uz": "jamoalar odatda ahilroq bo'ladi" },
+        { "phrase": "easy access to healthcare", "uz": "tibbiy xizmatdan oson foydalanish" },
+        { "phrase": "remote working", "uz": "masofaviy ishlash" },
+        { "phrase": "street lighting", "uz": "ko'cha yoritgichlari" },
+        { "phrase": "changed dramatically", "uz": "keskin o'zgargan" },
+        { "phrase": "high-rise buildings", "uz": "ko'p qavatli baland binolar" }
+      ],
+      "keyIdeas": [
+        "Cities offer jobs and services, but are stressful and expensive.",
+        "The countryside is peaceful with closer communities, though it has fewer opportunities.",
+        "Cities suit young people; for the elderly they offer healthcare but can be challenging.",
+        "Rapid urban change in Tashkent brings modern infrastructure but loses traditional mahallas."
+      ],
+      "reviewed": false
+    },
+    "p3-37": {
+      "topicId": "p3-37",
+      "bodyEn": "Giving gifts is a way of showing love, gratitude and respect, and it helps to strengthen relationships. People usually exchange presents on birthdays, weddings, national holidays and New Year. Choosing a gift can be difficult, however, especially when you do not know the person's tastes well or when they seem to have everything already. Many people believe that the thought behind a present matters more than its price. An expensive gift may impress the receiver, but it can also make them feel uncomfortable or obliged to give something equally valuable in return. A thoughtful, personalised gift often creates a stronger emotional impact. When parents choose presents for children, they usually consider whether the item is age-appropriate, safe and educational, although children themselves often prefer toys and gadgets. In Uzbekistan, popular gifts include sweets, fabrics, gold jewellery and household items, and at weddings guests commonly give money in envelopes because it is practical for young couples. There are also superstitions: some people believe that giving knives or empty wallets brings bad luck. Today, many younger people prefer gift cards or online vouchers for convenience.",
+      "highlights": [
+        { "phrase": "strengthen relationships", "uz": "munosabatlarni mustahkamlamoq" },
+        { "phrase": "the thought behind a present", "uz": "sovg'a ortidagi e'tibor (niyat)" },
+        { "phrase": "obliged to give", "uz": "berishga majbur" },
+        { "phrase": "thoughtful, personalised gift", "uz": "o'ylab tanlangan, shaxsga moslangan sovg'a" },
+        { "phrase": "emotional impact", "uz": "hissiy ta'sir" },
+        { "phrase": "age-appropriate", "uz": "yoshga mos" },
+        { "phrase": "superstitions", "uz": "irimlar, xurofotlar" },
+        { "phrase": "bad luck", "uz": "omadsizlik, baxtsizlik" }
+      ],
+      "keyIdeas": [
+        "Gifts express love and gratitude and strengthen relationships.",
+        "The thought behind a gift matters more than its price; expensive gifts can create pressure.",
+        "Parents choose gifts that are safe and educational, while children prefer toys and gadgets.",
+        "In Uzbekistan money is common at weddings, and some gifts are avoided due to superstitions."
+      ],
+      "reviewed": false
+    },
+    "p3-39": {
+      "topicId": "p3-39",
+      "bodyEn": "Many people believe that studying history helps us understand the present, because current events are often the result of decisions made decades or even centuries ago. By learning about past wars, economic crises and social movements, societies can avoid repeating the same mistakes. History also explains why countries have particular traditions, borders and values. For example, the history of the Silk Road helps explain why Uzbekistan has such a rich mixture of cultures and trading traditions. On the other hand, some argue that the modern world changes so rapidly that lessons from the past are not always relevant to problems like climate change or artificial intelligence. Even so, the past offers valuable examples of leadership, resilience and cooperation. As for memory, some people naturally remember things better than others, partly because of genetics, but lifestyle also matters. Sufficient sleep, a healthy diet and regular mental exercise, such as reading or learning languages, all improve memory. Older people often have excellent long-term memory but find it harder to recall recent events, whereas young people may rely on their smartphones instead of training their own memory.",
+      "highlights": [
+        { "phrase": "avoid repeating the same mistakes", "uz": "xuddi shu xatolarni takrorlamaslik" },
+        { "phrase": "rich mixture of cultures", "uz": "madaniyatlarning boy aralashmasi" },
+        { "phrase": "changes so rapidly", "uz": "juda tez o'zgaradi" },
+        { "phrase": "resilience", "uz": "chidamlilik, qiyinchilikdan tez tiklanish" },
+        { "phrase": "mental exercise", "uz": "aqliy mashq" },
+        { "phrase": "long-term memory", "uz": "uzoq muddatli xotira" },
+        { "phrase": "recall recent events", "uz": "yaqinda bo'lgan voqealarni eslamoq" },
+        { "phrase": "rely on their smartphones", "uz": "smartfonlariga tayanmoq" }
+      ],
+      "keyIdeas": [
+        "History explains present-day events and helps societies avoid past mistakes.",
+        "Some say the modern world changes too fast for past lessons to always apply.",
+        "Memory depends on genetics but also on sleep, diet and mental exercise.",
+        "Older people keep long-term memories, while young people rely on smartphones."
+      ],
+      "reviewed": false
+    },
+    "p3-40": {
+      "topicId": "p3-40",
+      "bodyEn": "Noise is a normal part of childhood. When children shout, sing and play loudly, they are expressing their emotions, developing social skills and burning off energy, so it would be unreasonable to expect them to stay silent all the time. Many child psychologists believe that free, noisy play is essential for healthy development. At the same time, children need to learn that there are appropriate times and places for noise. In hospitals, libraries, during lessons or late at night, being quiet is a matter of respect for others. Parents therefore should set clear boundaries rather than banning noise completely. In daily life, adults are surrounded by many kinds of noise, including traffic, construction work, loud music from neighbours and constant phone notifications. Cities are undoubtedly much louder than the countryside, where the main sounds are usually animals and the wind. Long-term exposure to noise pollution can cause stress, poor sleep and even hearing problems. In Uzbekistan, apartment buildings in big cities are often poorly soundproofed, and loud wedding celebrations can sometimes disturb the whole neighbourhood.",
+      "highlights": [
+        { "phrase": "burning off energy", "uz": "ortiqcha energiyani sarflamoq" },
+        { "phrase": "unreasonable", "uz": "asossiz, adolatsiz" },
+        { "phrase": "appropriate times and places", "uz": "munosib vaqt va joylar" },
+        { "phrase": "a matter of respect", "uz": "hurmat masalasi" },
+        { "phrase": "set clear boundaries", "uz": "aniq chegaralar belgilamoq" },
+        { "phrase": "construction work", "uz": "qurilish ishlari" },
+        { "phrase": "noise pollution", "uz": "shovqin ifloslanishi" },
+        { "phrase": "poorly soundproofed", "uz": "ovoz o'tkazmaslik darajasi past" }
+      ],
+      "keyIdeas": [
+        "Noisy play helps children express emotions and develop social skills.",
+        "Children should learn when and where quiet is a matter of respect.",
+        "Adults face constant noise from traffic, construction and neighbours.",
+        "Cities are far louder than the countryside, and noise pollution harms health."
+      ],
+      "reviewed": false
+    },
+    "p3-41": {
+      "topicId": "p3-41",
+      "bodyEn": "Large shopping malls have become extremely popular because they offer everything under one roof: shops, restaurants, cinemas and play areas for children. They are especially attractive in bad weather and are a convenient place for families to spend the weekend. However, malls can be crowded and prices are often higher, and they encourage impulse buying. Small local shops, by contrast, offer personal service and help to keep money within the community, although many struggle to compete with large chains. From an economic point of view, consumer spending drives growth, because when people buy more, businesses expand and create jobs. Yet excessive consumerism leads to household debt, waste and environmental damage. Online shopping has grown rapidly, offering lower prices, a huge choice and home delivery. Its main drawbacks are that customers cannot try products before buying, and returns can be time-consuming. Many people still prefer shopping in-store for clothes and shoes. In Uzbekistan, platforms such as Uzum Market have changed shopping habits, particularly among young people, while the older generation still enjoys traditional bazaars where bargaining is part of the experience.",
+      "highlights": [
+        { "phrase": "under one roof", "uz": "bir tom ostida, bir joyda" },
+        { "phrase": "impulse buying", "uz": "o'ylamasdan, to'satdan xarid qilish" },
+        { "phrase": "keep money within the community", "uz": "pulni mahalliy jamoa ichida saqlamoq" },
+        { "phrase": "compete with large chains", "uz": "yirik tarmoq do'konlari bilan raqobatlashmoq" },
+        { "phrase": "consumer spending drives growth", "uz": "iste'mol xarajatlari iqtisodiy o'sishni harakatlantiradi" },
+        { "phrase": "household debt", "uz": "oilaviy qarzlar" },
+        { "phrase": "time-consuming", "uz": "ko'p vaqt oladigan" },
+        { "phrase": "bargaining", "uz": "savdolashish" }
+      ],
+      "keyIdeas": [
+        "Malls offer convenience and entertainment, but encourage impulse buying.",
+        "Small shops give personal service and support the local community.",
+        "Consumer spending drives growth, but excessive consumerism causes debt and waste.",
+        "Online shopping is cheap and convenient, though products cannot be tried first."
+      ],
+      "reviewed": false
+    },
+    "p3-42": {
+      "topicId": "p3-42",
+      "bodyEn": "Most people agree that saving money is important, because it provides a financial safety net for emergencies such as illness or losing a job. It also allows people to achieve long-term goals, like buying a house or paying for education. Teaching children to save is therefore very useful: when they put coins in a piggy bank or save up for a toy, they learn patience and delayed gratification. Ideally, both parents and schools should play a part. Parents can set an example and give children pocket money to manage, while schools can teach basic financial literacy, such as budgeting and understanding interest. Many people find saving hard because of low incomes, rising prices or the temptation to spend on unnecessary things, especially with online shopping and credit cards. The best strategy is often to set aside a fixed amount as soon as you are paid. Not saving can lead to debt and stress. However, saving should not become an obsession, since money is also meant to improve our quality of life. In Uzbekistan, families traditionally save for big events, particularly weddings.",
+      "highlights": [
+        { "phrase": "financial safety net", "uz": "moliyaviy xavfsizlik yostig'i (zaxira)" },
+        { "phrase": "piggy bank", "uz": "cho'chqa shaklidagi pul yig'gich, kopilka" },
+        { "phrase": "delayed gratification", "uz": "zavqni keyinga qoldira olish (sabr)" },
+        { "phrase": "set an example", "uz": "o'rnak ko'rsatmoq" },
+        { "phrase": "financial literacy", "uz": "moliyaviy savodxonlik" },
+        { "phrase": "the temptation to spend", "uz": "pul sarflash vasvasasi" },
+        { "phrase": "set aside", "uz": "chetga olib qo'ymoq, jamg'armoq" },
+        { "phrase": "quality of life", "uz": "hayot sifati" }
+      ],
+      "keyIdeas": [
+        "Savings provide a safety net for emergencies and help reach long-term goals.",
+        "Children learn patience by saving, and both parents and schools should teach money skills.",
+        "Low incomes and the temptation to spend make saving difficult.",
+        "Saving should not become an obsession, since money should also improve life."
+      ],
+      "reviewed": false
+    },
+    "p3-43": {
+      "topicId": "p3-43",
+      "bodyEn": "Children and adults learn in quite different ways. Children are naturally curious and absorb new information quickly, often through play and imitation, but they usually need clear guidance and frequent breaks because their concentration is limited. Adults, on the other hand, tend to learn with a specific purpose in mind, such as getting a promotion or passing an exam, so they are often more motivated and disciplined. However, adults have busy schedules and may find it harder to remember new material or break old habits. Another common question is whether it is better to study in a group or alone. Group study allows learners to share ideas, explain concepts to each other and stay motivated, which is particularly helpful for speaking practice. Yet groups can easily become distracting, and weaker students may rely on others to do the work. Studying individually allows people to work at their own pace and concentrate deeply, but it can feel lonely. In Uzbekistan, many students combine both approaches, attending study centres in groups while revising independently at home.",
+      "highlights": [
+        { "phrase": "absorb new information", "uz": "yangi ma'lumotni tez o'zlashtirmoq" },
+        { "phrase": "play and imitation", "uz": "o'yin va taqlid" },
+        { "phrase": "with a specific purpose in mind", "uz": "aniq maqsadni ko'zlab" },
+        { "phrase": "break old habits", "uz": "eski odatlardan voz kechmoq" },
+        { "phrase": "share ideas", "uz": "fikr almashmoq" },
+        { "phrase": "stay motivated", "uz": "motivatsiyani saqlab qolmoq" },
+        { "phrase": "at their own pace", "uz": "o'z sur'atida" },
+        { "phrase": "revising independently", "uz": "mustaqil ravishda takrorlash" }
+      ],
+      "keyIdeas": [
+        "Children learn quickly through play but need guidance and short sessions.",
+        "Adults learn with clear purposes and discipline, but have less time and fixed habits.",
+        "Group study helps with motivation and speaking, but can be distracting.",
+        "Studying alone allows your own pace, and many students combine both methods."
+      ],
+      "reviewed": false
+    }
+  }
+}
