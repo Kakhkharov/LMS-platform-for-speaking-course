@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import FocusPractice from './learning/FocusPractice';
 
 const API_BASE =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL !== undefined && import.meta.env?.VITE_API_URL !== '')
@@ -212,7 +213,7 @@ const speakSpeakingQuestion = (text, onEnd) => {
   }
 };
 
-export function PractiseView({ onStatsUpdate, refreshKey = 0 }) {
+export function PractiseView({ onStatsUpdate, refreshKey = 0, focusTopic = null, onClearFocus }) {
   const [questions, setQuestions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -460,6 +461,8 @@ export function PractiseView({ onStatsUpdate, refreshKey = 0 }) {
           )}
         </div>
       </div>
+
+      {focusTopic && <FocusPractice topic={focusTopic} onClose={() => onClearFocus?.()} />}
 
       {/* Question Selector Pills */}
       {questions.length > 1 && (

@@ -1,0 +1,1988 @@
+[
+  {
+    "id": "core-a2-past-simple-vs-continuous",
+    "trackId": "core",
+    "level": "A2",
+    "title": "Past Simple vs Past Continuous",
+    "descriptionUz": "O'tmishdagi tugallangan harakat va o'sha paytda davom etayotgan harakatni farqlash.",
+    "formula": "was / were + V-ing  vs  V2",
+    "icon": "hourglass_top",
+    "order": 1,
+    "xpReward": 10,
+    "status": "published",
+    "reviewed": false,
+    "lesson": {
+      "ruleUz": "Past Continuous o'tmishdagi davom etayotgan fon harakatni, Past Simple esa uni bo'lgan qisqa, tugallangan harakatni bildiradi.",
+      "ruleEn": "Use the Past Continuous for a longer background action that was in progress and the Past Simple for a short, finished action that interrupted it.",
+      "formulaLines": [
+        "(+) I was cooking when she called.",
+        "(-) They weren't listening when the teacher explained it.",
+        "(?) What were you doing at 8 p.m. yesterday?"
+      ],
+      "whenToUse": [
+        "O'tmishdagi aniq bir paytda davom etayotgan harakat: at 8 p.m. yesterday",
+        "Davom etayotgan harakatni qisqa harakat bo'lsa: ... when + Past Simple",
+        "Ketma-ket tugallangan harakatlar uchun faqat Past Simple"
+      ],
+      "examples": [
+        {
+          "en": "I was walking to university when it started to rain.",
+          "uz": "Yomg'ir yog'a boshlaganda men universitetga piyoda ketayotgan edim.",
+          "highlight": [
+            "was walking",
+            "started"
+          ]
+        },
+        {
+          "en": "While my dad was driving, I was checking the map on my phone.",
+          "uz": "Dadam mashina haydayotganida men telefonimdan xaritani tekshirayotgan edim.",
+          "highlight": [
+            "was driving",
+            "was checking"
+          ]
+        },
+        {
+          "en": "My laptop crashed while I was writing my essay.",
+          "uz": "Insho yozayotganimda noutbukim ishdan chiqib qoldi.",
+          "highlight": [
+            "crashed",
+            "was writing"
+          ]
+        },
+        {
+          "en": "We met in Samarkand when we were travelling around Uzbekistan.",
+          "uz": "Biz O'zbekiston bo'ylab sayohat qilayotganimizda Samarqandda tanishdik.",
+          "highlight": [
+            "met",
+            "were travelling"
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "When I was arriving home, my mum cooked dinner.",
+          "right": "When I arrived home, my mum was cooking dinner.",
+          "noteUz": "Qisqa harakat (arrive) Past Simple'da, uzoq fon harakat (cook) Past Continuous'da bo'ladi."
+        },
+        {
+          "wrong": "I was knowing the answer.",
+          "right": "I knew the answer.",
+          "noteUz": "know, like, want kabi holat fe'llari odatda Continuous shaklda ishlatilmaydi."
+        },
+        {
+          "wrong": "They was playing football.",
+          "right": "They were playing football.",
+          "noteUz": "they, we, you bilan was emas, were ishlatiladi."
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "core-a2-past-simple-vs-continuous-s1-1",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "I ___ a shower when the phone rang.",
+        "options": [
+          "had",
+          "was having",
+          "have",
+          "am having"
+        ],
+        "answer": "was having",
+        "explanationUz": "Uzoq fon harakat (dush qabul qilish) Past Continuous'da bo'ladi."
+      },
+      {
+        "id": "core-a2-past-simple-vs-continuous-s1-2",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "While we ___ (wait) for the bus, we saw an accident.",
+        "answer": "were waiting",
+        "explanationUz": "while + davom etayotgan harakat: we + were + V-ing."
+      },
+      {
+        "id": "core-a2-past-simple-vs-continuous-s1-3",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "She ___ her keys while she was running to work.",
+        "options": [
+          "lost",
+          "was losing",
+          "loses"
+        ],
+        "answer": "lost",
+        "explanationUz": "Kalitni yo'qotish qisqa, bir martalik harakat, shuning uchun Past Simple."
+      },
+      {
+        "id": "core-a2-past-simple-vs-continuous-s1-4",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "What ___ you ___ (do) at 9 o'clock last night?",
+        "answer": "were | doing",
+        "explanationUz": "O'tmishdagi aniq paytdagi davomli harakat haqidagi savol: were + you + V-ing."
+      },
+      {
+        "id": "core-a2-past-simple-vs-continuous-s1-5",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "I ___ (call) you three times yesterday, but you didn't answer.",
+        "answer": "called",
+        "explanationUz": "Uch marta qo'ng'iroq qilish tugallangan harakatlar, shuning uchun Past Simple."
+      },
+      {
+        "id": "core-a2-past-simple-vs-continuous-s2-1",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "I was seeing an old friend while I was shopping yesterday.",
+        "answer": "I saw an old friend while I was shopping yesterday.",
+        "explanationUz": "Do'stni ko'rib qolish qisqa harakat, u Past Simple'da bo'lishi kerak."
+      },
+      {
+        "id": "core-a2-past-simple-vs-continuous-s2-2",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "We was watching a film when the lights went out.",
+        "answer": "We were watching a film when the lights went out.",
+        "explanationUz": "we bilan were ishlatiladi."
+      },
+      {
+        "id": "core-a2-past-simple-vs-continuous-s2-3",
+        "set": 2,
+        "type": "transform",
+        "prompt": "I was cooking. My brother came home. (when)",
+        "answer": "I was cooking when my brother came home.",
+        "accept": [
+          "When my brother came home, I was cooking."
+        ],
+        "explanationUz": "Fon harakat Past Continuous'da qoladi, when'dan keyin qisqa harakat Past Simple'da."
+      },
+      {
+        "id": "core-a2-past-simple-vs-continuous-s2-4",
+        "set": 2,
+        "type": "transform",
+        "prompt": "She was reading. She fell asleep. (while)",
+        "answer": "She fell asleep while she was reading.",
+        "accept": [
+          "While she was reading, she fell asleep."
+        ],
+        "explanationUz": "while'dan keyin davom etayotgan harakat (was reading) keladi."
+      },
+      {
+        "id": "core-a2-past-simple-vs-continuous-s2-5",
+        "set": 2,
+        "type": "reorder",
+        "prompt": "So'zlarni to'g'ri tartibga soling",
+        "words": [
+          "was",
+          "raining",
+          "when",
+          "It",
+          "we",
+          "left",
+          "the",
+          "house."
+        ],
+        "answer": "It was raining when we left the house.",
+        "explanationUz": "Fon harakat (was raining) birinchi, when'dan keyin qisqa harakat (left)."
+      },
+      {
+        "id": "core-a2-past-simple-vs-continuous-s3-1",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Describe a time when something unexpected happened while you were travelling.",
+        "promptUz": "Javobingizda Past Continuous va Past Simple'ni birga ishlating (was/were + -ing ... when ...).",
+        "target": "Past Continuous + Past Simple",
+        "checkPattern": "\\b(was|were)\\s+(not\\s+)?\\w+ing\\b",
+        "sampleAnswer": "I was waiting for my train in Bukhara when a stranger offered me a cup of tea. While we were talking, I realised he was my teacher's brother.",
+        "answer": "",
+        "explanationUz": "O'qituvchi was/were + V-ing fon harakatini va when/while bilan Past Simple'ni to'g'ri qo'llashini tekshiradi."
+      },
+      {
+        "id": "core-a2-past-simple-vs-continuous-s3-2",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "What were you doing this time last year?",
+        "promptUz": "O'tgan yilning shu paytida nima bilan band bo'lganingizni Past Continuous bilan aytib bering.",
+        "target": "Past Continuous",
+        "checkPattern": "\\b(was|were)\\s+(not\\s+)?(still\\s+|always\\s+|just\\s+)?\\w+ing\\b",
+        "sampleAnswer": "This time last year I was preparing for my university exams. I was studying almost every evening, and I finally passed in June.",
+        "answer": "",
+        "explanationUz": "O'qituvchi was/were + V-ing shaklini va tugallangan natija uchun Past Simple'ni tekshiradi."
+      }
+    ]
+  },
+  {
+    "id": "core-a2-comparatives-superlatives",
+    "trackId": "core",
+    "level": "A2",
+    "title": "Comparatives & Superlatives",
+    "descriptionUz": "Odamlar, joylar va narsalarni -er / more va -est / the most yordamida solishtirish.",
+    "formula": "-er / more ... than  ·  the -est / the most",
+    "icon": "leaderboard",
+    "order": 2,
+    "xpReward": 10,
+    "status": "published",
+    "reviewed": false,
+    "lesson": {
+      "ruleUz": "Ikki narsani solishtirishda -er than yoki more ... than, guruhdagi eng yuqori darajani bildirishda the -est yoki the most ishlatiladi.",
+      "ruleEn": "Use -er than or more ... than to compare two things, and the -est or the most to show the highest degree in a group.",
+      "formulaLines": [
+        "Short: cheap → cheaper than → the cheapest",
+        "Long: expensive → more expensive than → the most expensive",
+        "Irregular: good → better → the best; bad → worse → the worst"
+      ],
+      "whenToUse": [
+        "Ikki narsa yoki odamni solishtirish: ... than ...",
+        "Guruhdagi eng ... ni aytish: the + -est / the most",
+        "Bir bo'g'inli sifatlarga -er/-est, uzun sifatlarga more/most qo'shiladi"
+      ],
+      "examples": [
+        {
+          "en": "Tashkent is much bigger than my hometown.",
+          "uz": "Toshkent mening tug'ilgan shahrimdan ancha katta.",
+          "highlight": [
+            "bigger than"
+          ]
+        },
+        {
+          "en": "For me, online lessons are more convenient than classes at a learning centre.",
+          "uz": "Men uchun onlayn darslar o'quv markazidagi darslardan qulayroq.",
+          "highlight": [
+            "more convenient than"
+          ]
+        },
+        {
+          "en": "My grandmother makes the best plov in our family.",
+          "uz": "Oilamizda eng mazali palovni buvim pishiradi.",
+          "highlight": [
+            "the best"
+          ]
+        },
+        {
+          "en": "That was the most difficult exam I've ever taken.",
+          "uz": "Bu men topshirgan eng qiyin imtihon edi.",
+          "highlight": [
+            "the most difficult"
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "She is more taller than her sister.",
+          "right": "She is taller than her sister.",
+          "noteUz": "Qisqa sifatga -er qo'shilsa, more kerak emas."
+        },
+        {
+          "wrong": "This is the most cheapest phone.",
+          "right": "This is the cheapest phone.",
+          "noteUz": "-est va most birga ishlatilmaydi."
+        },
+        {
+          "wrong": "My English is more good now.",
+          "right": "My English is better now.",
+          "noteUz": "good noto'g'ri sifat: good → better → the best."
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "core-a2-comparatives-superlatives-s1-1",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "Samarkand is ___ than Bukhara.",
+        "options": [
+          "big",
+          "bigger",
+          "biggest",
+          "more big"
+        ],
+        "answer": "bigger",
+        "explanationUz": "Ikki shahar solishtirilyapti va big qisqa sifat: bigger than."
+      },
+      {
+        "id": "core-a2-comparatives-superlatives-s1-2",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "Mount Everest is the ___ (high) mountain in the world.",
+        "answer": "highest",
+        "explanationUz": "Dunyodagi eng baland: the + high + -est."
+      },
+      {
+        "id": "core-a2-comparatives-superlatives-s1-3",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "This laptop is ___ than my old one.",
+        "options": [
+          "more fast",
+          "faster",
+          "the fastest",
+          "fastest"
+        ],
+        "answer": "faster",
+        "explanationUz": "fast qisqa sifat, ikki narsa solishtirilyapti: faster than."
+      },
+      {
+        "id": "core-a2-comparatives-superlatives-s1-4",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "For many students, IELTS Writing is ___ (difficult) than Listening.",
+        "answer": "more difficult",
+        "explanationUz": "difficult uzun sifat, shuning uchun more difficult than."
+      },
+      {
+        "id": "core-a2-comparatives-superlatives-s1-5",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "Yesterday was the ___ day of my life!",
+        "options": [
+          "worse",
+          "baddest",
+          "worst",
+          "most bad"
+        ],
+        "answer": "worst",
+        "explanationUz": "bad noto'g'ri sifat: bad → worse → the worst."
+      },
+      {
+        "id": "core-a2-comparatives-superlatives-s2-1",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "My brother is more younger than me.",
+        "answer": "My brother is younger than me.",
+        "accept": [
+          "My brother is younger than I am."
+        ],
+        "explanationUz": "young qisqa sifat, more ortiqcha."
+      },
+      {
+        "id": "core-a2-comparatives-superlatives-s2-2",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "This is the more interesting book I have read.",
+        "answer": "This is the most interesting book I have read.",
+        "accept": [
+          "This is the most interesting book I've read."
+        ],
+        "explanationUz": "Eng yuqori daraja uchun the most ishlatiladi."
+      },
+      {
+        "id": "core-a2-comparatives-superlatives-s2-3",
+        "set": 2,
+        "type": "transform",
+        "prompt": "My phone is not as expensive as yours. (cheaper)",
+        "answer": "My phone is cheaper than yours.",
+        "explanationUz": "not as expensive as = cheaper than."
+      },
+      {
+        "id": "core-a2-comparatives-superlatives-s2-4",
+        "set": 2,
+        "type": "transform",
+        "prompt": "No other city in Uzbekistan is as big as Tashkent. (the biggest)",
+        "answer": "Tashkent is the biggest city in Uzbekistan.",
+        "accept": [
+          "Tashkent is the biggest city in Uzbekistan"
+        ],
+        "explanationUz": "Guruhdagi eng katta shahar: the biggest."
+      },
+      {
+        "id": "core-a2-comparatives-superlatives-s2-5",
+        "set": 2,
+        "type": "reorder",
+        "prompt": "So'zlarni to'g'ri tartibga soling",
+        "words": [
+          "the",
+          "is",
+          "friendliest",
+          "person",
+          "My",
+          "in",
+          "our",
+          "group.",
+          "sister"
+        ],
+        "answer": "My sister is the friendliest person in our group.",
+        "explanationUz": "the + friendliest + ot, guruh esa in our group bilan beriladi."
+      },
+      {
+        "id": "core-a2-comparatives-superlatives-s3-1",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Compare living in a big city with living in a small town.",
+        "promptUz": "Kamida ikkita qiyosiy shakl ishlating (-er than / more ... than).",
+        "target": "Comparatives",
+        "checkPattern": "\\b(\\w+er|more\\s+\\w+|less\\s+\\w+|better|worse)\\s+than\\b",
+        "sampleAnswer": "Life in a big city is busier and more exciting than in a small town. However, small towns are usually quieter and cheaper than big cities.",
+        "answer": "",
+        "explanationUz": "O'qituvchi -er than va more ... than shakllari to'g'ri tanlanganini tekshiradi."
+      },
+      {
+        "id": "core-a2-comparatives-superlatives-s3-2",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "What is the best place you have ever visited? Why?",
+        "promptUz": "Javobingizda orttirma daraja (the best, the most ..., the -est) ishlating.",
+        "target": "Superlatives",
+        "checkPattern": "\\bthe\\s+(most\\s+\\w+|least\\s+\\w+|best|worst|\\w+est)\\b",
+        "sampleAnswer": "The best place I've ever visited is Khiva. It has the most beautiful old buildings I've seen in Uzbekistan.",
+        "answer": "",
+        "explanationUz": "O'qituvchi the + -est / the most shakllari va the artiklini tekshiradi."
+      }
+    ]
+  },
+  {
+    "id": "core-a2-going-to-vs-will",
+    "trackId": "core",
+    "level": "A2",
+    "title": "Going to vs Will",
+    "descriptionUz": "Kelajakdagi rejalar va bashoratlar uchun be going to va will'ni to'g'ri tanlash.",
+    "formula": "be going to + V1  ·  will + V1",
+    "icon": "event_upcoming",
+    "order": 3,
+    "xpReward": 10,
+    "status": "published",
+    "reviewed": false,
+    "lesson": {
+      "ruleUz": "Oldindan tuzilgan reja va ko'rinib turgan dalilga asoslangan bashorat uchun be going to, shu zahoti qilingan qaror, va'da va shaxsiy fikrga asoslangan bashorat uchun will ishlatiladi.",
+      "ruleEn": "Use be going to for plans you have already made and predictions based on evidence, and will for decisions made while speaking, promises and opinion-based predictions.",
+      "formulaLines": [
+        "(+) I'm going to study medicine. / I'll help you.",
+        "(-) She isn't going to move. / I won't tell anyone.",
+        "(?) Are you going to apply? / Will you come?"
+      ],
+      "whenToUse": [
+        "Oldindan qilingan reja: I'm going to...",
+        "Ko'rinib turgan dalilga asoslangan bashorat: It's going to rain.",
+        "Shu zahoti qabul qilingan qaror, va'da yoki taklif: I'll..."
+      ],
+      "examples": [
+        {
+          "en": "I'm going to take the IELTS exam in March — I've already registered.",
+          "uz": "Men mart oyida IELTS imtihonini topshiraman — allaqachon ro'yxatdan o'tganman.",
+          "highlight": [
+            "'m going to take"
+          ]
+        },
+        {
+          "en": "Look at those dark clouds. It's going to rain.",
+          "uz": "Anavi qora bulutlarga qarang. Yomg'ir yog'adi.",
+          "highlight": [
+            "'s going to rain"
+          ]
+        },
+        {
+          "en": "The phone's ringing. — Don't worry, I'll get it.",
+          "uz": "Telefon jiringlayapti. — Xavotir olmang, men olaman.",
+          "highlight": [
+            "I'll get"
+          ]
+        },
+        {
+          "en": "I think robots will do most factory jobs in the future.",
+          "uz": "Menimcha, kelajakda zavod ishlarining ko'pini robotlar bajaradi.",
+          "highlight": [
+            "will do"
+          ]
+        },
+        {
+          "en": "I promise I won't be late again.",
+          "uz": "Va'da beraman, boshqa kechikmayman.",
+          "highlight": [
+            "won't be"
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "I will visit my grandparents this weekend — I bought the tickets yesterday.",
+          "right": "I'm going to visit my grandparents this weekend — I bought the tickets yesterday.",
+          "noteUz": "Reja oldindan tuzilgan (chipta olingan), shuning uchun going to."
+        },
+        {
+          "wrong": "A: I'm thirsty. B: I'm going to get you some water.",
+          "right": "A: I'm thirsty. B: I'll get you some water.",
+          "noteUz": "Qaror gapirish paytida qabul qilindi, shuning uchun will."
+        },
+        {
+          "wrong": "She is going to studying abroad.",
+          "right": "She is going to study abroad.",
+          "noteUz": "going to'dan keyin fe'lning birinchi shakli keladi."
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "core-a2-going-to-vs-will-s1-1",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "A: We've run out of milk. B: Really? Then I ___ buy some on my way home.",
+        "options": [
+          "will",
+          "am going to",
+          "going to"
+        ],
+        "answer": "will",
+        "explanationUz": "Qaror shu zahoti qabul qilinyapti (Really? Then...), shuning uchun will."
+      },
+      {
+        "id": "core-a2-going-to-vs-will-s1-2",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "Look at the score! Our team ___ (win) the match.",
+        "answer": "is going to win",
+        "explanationUz": "Ko'rinib turgan dalil (hisob) asosidagi bashorat: is going to."
+      },
+      {
+        "id": "core-a2-going-to-vs-will-s1-3",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "I've already decided — I ___ study computer science at university.",
+        "options": [
+          "will",
+          "am going to",
+          "going"
+        ],
+        "answer": "am going to",
+        "explanationUz": "Qaror oldindan qabul qilingan (already decided) reja, shuning uchun am going to."
+      },
+      {
+        "id": "core-a2-going-to-vs-will-s1-4",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "I promise I ___ (not / tell) anyone your secret.",
+        "answer": "won't tell",
+        "accept": [
+          "will not tell"
+        ],
+        "explanationUz": "Va'da uchun will ishlatiladi, inkori won't."
+      },
+      {
+        "id": "core-a2-going-to-vs-will-s1-5",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "In my opinion, people ___ travel to Mars in the next 50 years.",
+        "options": [
+          "will",
+          "are going",
+          "going to"
+        ],
+        "answer": "will",
+        "explanationUz": "Shaxsiy fikrga asoslangan bashorat (In my opinion) uchun will."
+      },
+      {
+        "id": "core-a2-going-to-vs-will-s2-1",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "She is going to visiting Samarkand next month.",
+        "answer": "She is going to visit Samarkand next month.",
+        "accept": [
+          "She's going to visit Samarkand next month."
+        ],
+        "explanationUz": "going to'dan keyin V1 (visit) keladi."
+      },
+      {
+        "id": "core-a2-going-to-vs-will-s2-2",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "Look at that car! It will crash into the wall!",
+        "answer": "Look at that car! It's going to crash into the wall!",
+        "accept": [
+          "Look at that car! It is going to crash into the wall!"
+        ],
+        "explanationUz": "Ko'z oldidagi dalilga asoslangan bashorat uchun going to."
+      },
+      {
+        "id": "core-a2-going-to-vs-will-s2-3",
+        "set": 2,
+        "type": "transform",
+        "prompt": "My plan is to buy a new laptop next month. (going to)",
+        "answer": "I'm going to buy a new laptop next month.",
+        "accept": [
+          "I am going to buy a new laptop next month."
+        ],
+        "explanationUz": "Oldindan tuzilgan reja: I'm going to + V1."
+      },
+      {
+        "id": "core-a2-going-to-vs-will-s2-4",
+        "set": 2,
+        "type": "transform",
+        "prompt": "I promise to call you tonight. (will)",
+        "answer": "I will call you tonight.",
+        "accept": [
+          "I'll call you tonight.",
+          "I promise I will call you tonight.",
+          "I promise I'll call you tonight."
+        ],
+        "explanationUz": "Va'da will bilan aytiladi."
+      },
+      {
+        "id": "core-a2-going-to-vs-will-s2-5",
+        "set": 2,
+        "type": "reorder",
+        "prompt": "So'zlarni to'g'ri tartibga soling",
+        "words": [
+          "going",
+          "are",
+          "to",
+          "What",
+          "you",
+          "do",
+          "this",
+          "summer?"
+        ],
+        "answer": "What are you going to do this summer?",
+        "explanationUz": "Savolda: What + are + you + going to + V1."
+      },
+      {
+        "id": "core-a2-going-to-vs-will-s3-1",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "What are your plans for the next year?",
+        "promptUz": "Rejalaringiz haqida be going to bilan gapiring.",
+        "target": "be going to",
+        "checkPattern": "\\b(am|is|are|'m|'s|'re)\\s+(not\\s+|also\\s+|definitely\\s+)?going\\s+to\\s+\\w+",
+        "sampleAnswer": "Next year I'm going to apply to a university in Tashkent. I'm also going to take the IELTS exam in the spring.",
+        "answer": "",
+        "explanationUz": "O'qituvchi am/is/are + going to + V1 shaklini va uning reja ma'nosida ishlatilishini tekshiradi."
+      },
+      {
+        "id": "core-a2-going-to-vs-will-s3-2",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "How do you think technology will change education in the future?",
+        "promptUz": "Kelajak haqidagi fikringizni will / won't bilan bildiring.",
+        "target": "will for predictions",
+        "checkPattern": "\\b(will|won't|'ll)\\s+(not\\s+|probably\\s+|definitely\\s+)?\\w+",
+        "sampleAnswer": "I think students will study more with AI tutors. Teachers won't disappear, but they will become more like mentors.",
+        "answer": "",
+        "explanationUz": "O'qituvchi fikrga asoslangan bashoratlarda will + V1 ishlatilganini tekshiradi."
+      }
+    ]
+  },
+  {
+    "id": "core-b1-present-perfect",
+    "trackId": "core",
+    "level": "B1",
+    "title": "Present Perfect",
+    "descriptionUz": "O'tmishdagi tajriba va hozirgacha davom etayotgan holatlarni have / has + V3 bilan ifodalash.",
+    "formula": "have / has + V3",
+    "icon": "history",
+    "order": 1,
+    "xpReward": 15,
+    "status": "published",
+    "reviewed": false,
+    "lesson": {
+      "ruleUz": "Present Perfect o'tmishdagi harakatni hozirgi payt bilan bog'laydi: tajriba, natija yoki hozirgacha davom etayotgan holat haqida gapirganda, aniq o'tgan vaqt aytilmasa ishlatiladi.",
+      "ruleEn": "Use the Present Perfect to connect a past action to now (an experience, a result or a situation that continues) when the exact past time is not mentioned.",
+      "formulaLines": [
+        "(+) I have finished my project. / She has lived here since 2019.",
+        "(-) He hasn't called me yet.",
+        "(?) Have you ever been to Samarkand?"
+      ],
+      "whenToUse": [
+        "Hayotiy tajriba, vaqti muhim emas: ever, never, before",
+        "Hozirgacha davom etayotgan holat: for (muddat), since (boshlanish nuqtasi)",
+        "Natijasi hozir ko'rinib turgan yangi harakat: just, already, yet"
+      ],
+      "examples": [
+        {
+          "en": "I've lived in Tashkent since 2019.",
+          "uz": "Men 2019-yildan beri Toshkentda yashayman.",
+          "highlight": [
+            "'ve lived",
+            "since"
+          ]
+        },
+        {
+          "en": "Have you ever tried to learn a language on your own?",
+          "uz": "Hech qachon tilni mustaqil o'rganib ko'rganmisiz?",
+          "highlight": [
+            "Have you ever tried"
+          ]
+        },
+        {
+          "en": "My sister has just got her IELTS results — she's so happy!",
+          "uz": "Opam hozirgina IELTS natijalarini oldi — u juda xursand!",
+          "highlight": [
+            "has just got"
+          ]
+        },
+        {
+          "en": "We haven't decided where to travel this summer yet.",
+          "uz": "Bu yoz qayerga sayohat qilishimizni hali hal qilmadik.",
+          "highlight": [
+            "haven't decided",
+            "yet"
+          ]
+        },
+        {
+          "en": "I've worked at this IT company for three years, and I still enjoy it.",
+          "uz": "Men bu IT kompaniyada uch yildan beri ishlayman va bu menga hali ham yoqadi.",
+          "highlight": [
+            "'ve worked",
+            "for three years"
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "I have seen him yesterday.",
+          "right": "I saw him yesterday.",
+          "noteUz": "Aniq o'tgan vaqt (yesterday) aytilsa, Past Simple ishlatiladi."
+        },
+        {
+          "wrong": "I live here since 2019.",
+          "right": "I've lived here since 2019.",
+          "noteUz": "since/for bilan hozirgacha davom etayotgan holat Present Perfect'da aytiladi."
+        },
+        {
+          "wrong": "She have finished her homework.",
+          "right": "She has finished her homework.",
+          "noteUz": "he, she, it bilan have emas, has ishlatiladi."
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "core-b1-present-perfect-s1-1",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "I have never ___ sushi.",
+        "options": [
+          "eat",
+          "ate",
+          "eaten",
+          "eating"
+        ],
+        "answer": "eaten",
+        "explanationUz": "have'dan keyin fe'lning uchinchi shakli (V3) keladi: eat → eaten."
+      },
+      {
+        "id": "core-b1-present-perfect-s1-2",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "She ___ (live) in Bukhara since 2015.",
+        "answer": "has lived",
+        "accept": [
+          "'s lived",
+          "has been living"
+        ],
+        "explanationUz": "she bilan has + V3; since hozirgacha davom etishini bildiradi."
+      },
+      {
+        "id": "core-b1-present-perfect-s1-3",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "We have known each other ___ ten years.",
+        "options": [
+          "since",
+          "for",
+          "ago",
+          "during"
+        ],
+        "answer": "for",
+        "explanationUz": "Muddat (ten years) oldidan for, boshlanish nuqtasi oldidan since keladi."
+      },
+      {
+        "id": "core-b1-present-perfect-s1-4",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "___ you ever ___ (be) to Khiva?",
+        "answer": "Have | been",
+        "explanationUz": "Tajriba haqidagi savol: Have + you + ever + V3 (been)."
+      },
+      {
+        "id": "core-b1-present-perfect-s1-5",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "I'm not hungry — I've just ___ lunch.",
+        "options": [
+          "have",
+          "had",
+          "having",
+          "has"
+        ],
+        "answer": "had",
+        "explanationUz": "'ve just'dan keyin V3 keladi: have → had."
+      },
+      {
+        "id": "core-b1-present-perfect-s2-1",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "I have visited London last summer.",
+        "answer": "I visited London last summer.",
+        "explanationUz": "last summer aniq o'tgan vaqt, shuning uchun Past Simple."
+      },
+      {
+        "id": "core-b1-present-perfect-s2-2",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "He has worked here since five years.",
+        "answer": "He has worked here for five years.",
+        "accept": [
+          "He's worked here for five years.",
+          "He has been working here for five years."
+        ],
+        "explanationUz": "Muddat (five years) bilan since emas, for ishlatiladi."
+      },
+      {
+        "id": "core-b1-present-perfect-s2-3",
+        "set": 2,
+        "type": "transform",
+        "prompt": "I started working here in 2020. (since)",
+        "answer": "I have worked here since 2020.",
+        "accept": [
+          "I've worked here since 2020.",
+          "I have been working here since 2020.",
+          "I've been working here since 2020."
+        ],
+        "explanationUz": "Boshlangan va hali davom etayotgan ish: have + V3 + since."
+      },
+      {
+        "id": "core-b1-present-perfect-s2-4",
+        "set": 2,
+        "type": "transform",
+        "prompt": "This is my first time in Samarkand. (never ... before)",
+        "answer": "I have never been to Samarkand before.",
+        "accept": [
+          "I've never been to Samarkand before.",
+          "I have never visited Samarkand before.",
+          "I've never visited Samarkand before."
+        ],
+        "explanationUz": "Birinchi marta = ilgari hech qachon bo'lmagan: have never been ... before."
+      },
+      {
+        "id": "core-b1-present-perfect-s2-5",
+        "set": 2,
+        "type": "reorder",
+        "prompt": "So'zlarni to'g'ri tartibga soling",
+        "words": [
+          "already",
+          "has",
+          "My",
+          "brother",
+          "his",
+          "finished",
+          "homework."
+        ],
+        "answer": "My brother has already finished his homework.",
+        "accept": [
+          "My brother has finished his homework already."
+        ],
+        "explanationUz": "already has va V3 orasida turadi."
+      },
+      {
+        "id": "core-b1-present-perfect-s3-1",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Have you ever travelled to another city or country? Tell me about it.",
+        "promptUz": "Tajribangiz haqida Present Perfect (have/has + V3) bilan gapiring.",
+        "target": "Present Perfect (experience)",
+        "checkPattern": "\\b(have|has|'ve|'s)\\s+(never\\s+|ever\\s+|just\\s+|already\\s+)?\\w+(ed|en|wn|ne|t)\\b",
+        "sampleAnswer": "I've never been abroad, but I've travelled to Samarkand and Bukhara many times. I've visited the Registan three times, and I still love it.",
+        "answer": "",
+        "explanationUz": "O'qituvchi have/has + V3 shaklini, ever/never'ning o'rnini va aniq vaqt aytilganda Past Simple'ga o'tilishini tekshiradi."
+      },
+      {
+        "id": "core-b1-present-perfect-s3-2",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "How long have you lived in your hometown?",
+        "promptUz": "for yoki since bilan Present Perfect ishlatib javob bering.",
+        "target": "Present Perfect + for / since",
+        "checkPattern": "\\b(have|has|'ve|'s)\\s+(always\\s+|never\\s+|just\\s+|already\\s+|been\\s+)?\\w+(ed|en|wn|ne|t|ing)\\b.*\\b(for|since)\\b",
+        "sampleAnswer": "I've lived in Namangan since I was born, so for about twenty years. My family has owned the same house for a long time.",
+        "answer": "",
+        "explanationUz": "O'qituvchi have/has + V3 bilan for (muddat) va since (boshlanish nuqtasi) to'g'ri farqlanganini tekshiradi."
+      }
+    ]
+  },
+  {
+    "id": "core-b1-used-to-would",
+    "trackId": "core",
+    "level": "B1",
+    "title": "Used to / Would for Past Habits",
+    "descriptionUz": "Hozir davom etmaydigan o'tmishdagi odatlar va holatlar haqida used to va would bilan gapirish.",
+    "formula": "used to / would + V1",
+    "icon": "replay",
+    "order": 2,
+    "xpReward": 15,
+    "status": "published",
+    "reviewed": false,
+    "lesson": {
+      "ruleUz": "O'tmishdagi, hozir davom etmaydigan odatlar va holatlar uchun used to, faqat takrorlangan harakatlar (holatlar emas) uchun would ham ishlatiladi.",
+      "ruleEn": "Use used to for past habits and states that are no longer true, and would only for repeated past actions, not for states.",
+      "formulaLines": [
+        "(+) I used to play football every day.",
+        "(-) She didn't use to like coffee.",
+        "(?) Did you use to walk to school?",
+        "(+) On Sundays we would visit my grandparents."
+      ],
+      "whenToUse": [
+        "Hozir yo'q bo'lgan o'tmishdagi odat: I used to...",
+        "O'tmishdagi holat (live, have, like, be) uchun faqat used to",
+        "Xotira va hikoyalarda takroriy harakatlar uchun would"
+      ],
+      "examples": [
+        {
+          "en": "I used to live in a small village near Fergana.",
+          "uz": "Men ilgari Farg'ona yaqinidagi kichik qishloqda yashardim.",
+          "highlight": [
+            "used to live"
+          ]
+        },
+        {
+          "en": "When I was a kid, I didn't use to like vegetables at all.",
+          "uz": "Bolaligimda sabzavotlarni umuman yoqtirmasdim.",
+          "highlight": [
+            "didn't use to like"
+          ]
+        },
+        {
+          "en": "Every summer my grandfather would take us to the mountains.",
+          "uz": "Har yozda bobom bizni tog'larga olib borardi.",
+          "highlight": [
+            "would take"
+          ]
+        },
+        {
+          "en": "Did you use to spend hours playing computer games?",
+          "uz": "Siz ham kompyuter o'yinlari o'ynab soatlab vaqt o'tkazarmidingiz?",
+          "highlight": [
+            "Did you use to spend"
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "I would have long hair when I was at school.",
+          "right": "I used to have long hair when I was at school.",
+          "noteUz": "have, live, like kabi holatlar uchun would emas, used to ishlatiladi."
+        },
+        {
+          "wrong": "I didn't used to eat meat.",
+          "right": "I didn't use to eat meat.",
+          "noteUz": "did/didn't'dan keyin use to (d harfisiz) yoziladi."
+        },
+        {
+          "wrong": "I use to go to the gym when I was a student.",
+          "right": "I used to go to the gym when I was a student.",
+          "noteUz": "Tasdiq gapda used to (d harfi bilan) yoziladi."
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "core-b1-used-to-would-s1-1",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "When I was a child, I ___ afraid of dogs.",
+        "options": [
+          "would be",
+          "used to be",
+          "use to be",
+          "was used to be"
+        ],
+        "answer": "used to be",
+        "explanationUz": "be holat fe'li, shuning uchun would emas, used to."
+      },
+      {
+        "id": "core-b1-used-to-would-s1-2",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "My dad ___ (smoke), but he stopped five years ago.",
+        "answer": "used to smoke",
+        "explanationUz": "Hozir davom etmaydigan o'tmishdagi odat: used to + V1."
+      },
+      {
+        "id": "core-b1-used-to-would-s1-3",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "Did you ___ wear a uniform at school?",
+        "answer": "use to",
+        "explanationUz": "Did bilan savolda use to (d harfisiz) ishlatiladi."
+      },
+      {
+        "id": "core-b1-used-to-would-s1-4",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "We didn't ___ have the internet at home.",
+        "options": [
+          "used to",
+          "use to",
+          "would",
+          "using to"
+        ],
+        "answer": "use to",
+        "explanationUz": "didn't'dan keyin use to keladi."
+      },
+      {
+        "id": "core-b1-used-to-would-s1-5",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "Which sentence is correct?",
+        "options": [
+          "I would live in Andijan as a child.",
+          "I used to live in Andijan as a child.",
+          "I use to live in Andijan as a child."
+        ],
+        "answer": "I used to live in Andijan as a child.",
+        "explanationUz": "live holat fe'li, shuning uchun faqat used to to'g'ri."
+      },
+      {
+        "id": "core-b1-used-to-would-s2-1",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "I would have a bike when I was ten.",
+        "answer": "I used to have a bike when I was ten.",
+        "explanationUz": "have (egalik) holat bo'lgani uchun would emas, used to."
+      },
+      {
+        "id": "core-b1-used-to-would-s2-2",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "She didn't used to drink tea.",
+        "answer": "She didn't use to drink tea.",
+        "explanationUz": "didn't'dan keyin use to yoziladi."
+      },
+      {
+        "id": "core-b1-used-to-would-s2-3",
+        "set": 2,
+        "type": "transform",
+        "prompt": "I played chess a lot as a teenager, but I don't now. (used to)",
+        "answer": "I used to play chess a lot as a teenager.",
+        "accept": [
+          "I used to play chess a lot when I was a teenager."
+        ],
+        "explanationUz": "Hozir davom etmaydigan odat: used to + V1."
+      },
+      {
+        "id": "core-b1-used-to-would-s2-4",
+        "set": 2,
+        "type": "transform",
+        "prompt": "Every evening my mum read stories to us. (would)",
+        "answer": "Every evening my mum would read stories to us.",
+        "accept": [
+          "My mum would read stories to us every evening."
+        ],
+        "explanationUz": "Takroriy harakat bo'lgani uchun would + V1 ishlatsa bo'ladi."
+      },
+      {
+        "id": "core-b1-used-to-would-s2-5",
+        "set": 2,
+        "type": "reorder",
+        "prompt": "So'zlarni to'g'ri tartibga soling",
+        "words": [
+          "use",
+          "Did",
+          "to",
+          "you",
+          "in",
+          "live",
+          "Samarkand?"
+        ],
+        "answer": "Did you use to live in Samarkand?",
+        "explanationUz": "Savol: Did + ega + use to + V1."
+      },
+      {
+        "id": "core-b1-used-to-would-s3-1",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "How is your life different now from when you were a child?",
+        "promptUz": "Bolaligingizdagi odatlar haqida used to / didn't use to bilan gapiring.",
+        "target": "used to",
+        "checkPattern": "\\b(used|use)\\s+to\\s+\\w+",
+        "sampleAnswer": "I used to live in a village, but now I live in Tashkent. I didn't use to like reading, but now I read every evening.",
+        "answer": "",
+        "explanationUz": "O'qituvchi used to / didn't use to shakllarini va o'tmish bilan hozirni solishtirishni tekshiradi."
+      },
+      {
+        "id": "core-b1-used-to-would-s3-2",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Describe a family tradition you remember from your childhood.",
+        "promptUz": "Takroriy harakatlar uchun would yoki used to ishlating.",
+        "target": "would / used to for past habits",
+        "checkPattern": "\\b(would|'d|used\\s+to)\\s+\\w+",
+        "sampleAnswer": "Every Navruz, my grandmother would cook sumalak all night with our neighbours. We used to sit around the fire and tell stories until morning.",
+        "answer": "",
+        "explanationUz": "O'qituvchi would faqat takroriy harakatlar uchun, holatlar uchun esa used to ishlatilganini tekshiradi."
+      }
+    ]
+  },
+  {
+    "id": "core-b1-first-second-conditionals",
+    "trackId": "core",
+    "level": "B1",
+    "title": "First & Second Conditionals",
+    "descriptionUz": "Real va xayoliy shart gaplar: If + Present, will hamda If + Past, would.",
+    "formula": "If + V1, will  ·  If + V2, would",
+    "icon": "call_split",
+    "order": 3,
+    "xpReward": 15,
+    "status": "published",
+    "reviewed": false,
+    "lesson": {
+      "ruleUz": "Real, bo'lishi mumkin bo'lgan kelajak holat uchun First Conditional (If + Present, will), xayoliy yoki ehtimoli past holat uchun Second Conditional (If + Past, would) ishlatiladi.",
+      "ruleEn": "Use the First Conditional (if + present, will) for real, possible future situations and the Second Conditional (if + past, would) for imaginary or unlikely ones.",
+      "formulaLines": [
+        "1st: If it rains, we'll stay at home.",
+        "2nd: If I had more time, I would learn Japanese.",
+        "2nd: If I were you, I'd apply for that job."
+      ],
+      "whenToUse": [
+        "Real imkoniyat, reja yoki ogohlantirish: First Conditional",
+        "Xayoliy yoki hozirgi haqiqatga zid holat: Second Conditional",
+        "Maslahat berish: If I were you, I'd..."
+      ],
+      "examples": [
+        {
+          "en": "If I get a 7.0 in IELTS, I'll apply to a university in the UK.",
+          "uz": "Agar IELTS'dan 7.0 olsam, Buyuk Britaniyadagi universitetga hujjat topshiraman.",
+          "highlight": [
+            "If I get",
+            "I'll apply"
+          ]
+        },
+        {
+          "en": "If you don't leave now, you'll miss the last metro.",
+          "uz": "Hozir chiqmasangiz, oxirgi metroga ulgurmaysiz.",
+          "highlight": [
+            "don't leave",
+            "you'll miss"
+          ]
+        },
+        {
+          "en": "If I had a million dollars, I would build a school in my village.",
+          "uz": "Agar menda million dollar bo'lganida, qishlog'imda maktab qurardim.",
+          "highlight": [
+            "If I had",
+            "would build"
+          ]
+        },
+        {
+          "en": "If I were you, I'd talk to your manager about it.",
+          "uz": "Men sizning o'rningizda bo'lganimda, bu haqda menejeringiz bilan gaplashardim.",
+          "highlight": [
+            "If I were you",
+            "I'd talk"
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "If it will rain tomorrow, we'll cancel the trip.",
+          "right": "If it rains tomorrow, we'll cancel the trip.",
+          "noteUz": "If qismida will ishlatilmaydi, Present Simple keladi."
+        },
+        {
+          "wrong": "If I would have more money, I would travel.",
+          "right": "If I had more money, I would travel.",
+          "noteUz": "Second Conditional'da if qismida would emas, Past Simple keladi."
+        },
+        {
+          "wrong": "If I were you, I will study harder.",
+          "right": "If I were you, I would study harder.",
+          "noteUz": "Xayoliy shartning natija qismida will emas, would ishlatiladi."
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "core-b1-first-second-conditionals-s1-1",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "If she studies hard, she ___ the exam.",
+        "options": [
+          "passes",
+          "will pass",
+          "would pass",
+          "passed"
+        ],
+        "answer": "will pass",
+        "explanationUz": "Real shart (studies) — natija qismida will + V1."
+      },
+      {
+        "id": "core-b1-first-second-conditionals-s1-2",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "If I ___ (have) a car, I would drive to work.",
+        "answer": "had",
+        "explanationUz": "Xayoliy shart: if + Past Simple, natijada would."
+      },
+      {
+        "id": "core-b1-first-second-conditionals-s1-3",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "If I ___ you, I would take that job offer.",
+        "options": [
+          "am",
+          "was being",
+          "were",
+          "will be"
+        ],
+        "answer": "were",
+        "explanationUz": "Maslahat beruvchi qolip: If I were you."
+      },
+      {
+        "id": "core-b1-first-second-conditionals-s1-4",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "If we ___ (not / hurry), we'll be late for the lesson.",
+        "answer": "don't hurry",
+        "accept": [
+          "do not hurry"
+        ],
+        "explanationUz": "First Conditional'ning if qismida Present Simple: don't + V1."
+      },
+      {
+        "id": "core-b1-first-second-conditionals-s1-5",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "If I won the lottery, I ___ (buy) a house for my parents.",
+        "answer": "would buy",
+        "accept": [
+          "'d buy"
+        ],
+        "explanationUz": "if + Past (won) — natija qismida would + V1."
+      },
+      {
+        "id": "core-b1-first-second-conditionals-s2-1",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "If it will be sunny tomorrow, we will go to the park.",
+        "answer": "If it is sunny tomorrow, we will go to the park.",
+        "accept": [
+          "If it's sunny tomorrow, we will go to the park.",
+          "If it is sunny tomorrow, we'll go to the park.",
+          "If it's sunny tomorrow, we'll go to the park."
+        ],
+        "explanationUz": "If qismida will emas, Present Simple ishlatiladi."
+      },
+      {
+        "id": "core-b1-first-second-conditionals-s2-2",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "If I knew her number, I will call her.",
+        "answer": "If I knew her number, I would call her.",
+        "accept": [
+          "If I knew her number, I'd call her."
+        ],
+        "explanationUz": "if + Past bo'lsa, natija qismida would keladi."
+      },
+      {
+        "id": "core-b1-first-second-conditionals-s2-3",
+        "set": 2,
+        "type": "transform",
+        "prompt": "I don't have time, so I can't help you. (If I ...)",
+        "answer": "If I had time, I would help you.",
+        "accept": [
+          "If I had time, I'd help you.",
+          "If I had time, I could help you.",
+          "If I had the time, I would help you.",
+          "If I had more time, I would help you."
+        ],
+        "explanationUz": "Hozirgi haqiqatga zid holat: If + Past, would + V1."
+      },
+      {
+        "id": "core-b1-first-second-conditionals-s2-4",
+        "set": 2,
+        "type": "transform",
+        "prompt": "Study harder or you won't pass the exam. (If you don't ...)",
+        "answer": "If you don't study harder, you won't pass the exam.",
+        "accept": [
+          "If you do not study harder, you will not pass the exam.",
+          "If you don't study harder, you will not pass the exam."
+        ],
+        "explanationUz": "Real ogohlantirish: If + Present, won't + V1."
+      },
+      {
+        "id": "core-b1-first-second-conditionals-s2-5",
+        "set": 2,
+        "type": "reorder",
+        "prompt": "So'zlarni to'g'ri tartibga soling",
+        "words": [
+          "I",
+          "If",
+          "lived",
+          "the",
+          "by",
+          "sea,",
+          "would",
+          "I",
+          "swim",
+          "every",
+          "day."
+        ],
+        "answer": "If I lived by the sea, I would swim every day.",
+        "explanationUz": "If + Past Simple, vergul, so'ng would + V1."
+      },
+      {
+        "id": "core-b1-first-second-conditionals-s3-1",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "What will you do if you get a high IELTS score?",
+        "promptUz": "First Conditional ishlating: If + Present, will + V1.",
+        "target": "First Conditional",
+        "checkPattern": "\\bif\\b.*\\b(will|won't|'ll)\\b|\\b(will|won't|'ll)\\b.*\\bif\\b",
+        "sampleAnswer": "If I get a high score, I'll apply for a master's programme abroad. If I don't get the score I need, I'll take the test again in three months.",
+        "answer": "",
+        "explanationUz": "O'qituvchi if qismida will ishlatilmaganini va natijada will + V1 kelganini tekshiradi."
+      },
+      {
+        "id": "core-b1-first-second-conditionals-s3-2",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "If you could live in any city in the world, which one would you choose?",
+        "promptUz": "Second Conditional ishlating: If + Past, would + V1.",
+        "target": "Second Conditional",
+        "checkPattern": "\\bif\\b.*\\b(would|wouldn't|'d)\\b|\\b(would|wouldn't|'d)\\b.*\\bif\\b",
+        "sampleAnswer": "If I could live anywhere, I would choose Seoul. If I lived there, I'd study technology and try Korean food every day.",
+        "answer": "",
+        "explanationUz": "O'qituvchi if qismida Past Simple, natija qismida would + V1 ishlatilganini tekshiradi."
+      }
+    ]
+  },
+  {
+    "id": "core-b2-passive-voice",
+    "trackId": "core",
+    "level": "B2",
+    "title": "Passive Voice (All Tenses)",
+    "descriptionUz": "Barcha zamonlarda majhul nisbat: harakatni bajaruvchi emas, harakatning o'zi muhim bo'lganda.",
+    "formula": "be (any tense) + V3",
+    "icon": "sync_alt",
+    "order": 1,
+    "xpReward": 20,
+    "status": "published",
+    "reviewed": false,
+    "lesson": {
+      "ruleUz": "Harakatni kim bajargani emas, harakatning o'zi yoki uning ob'ekti muhim bo'lganda passiv ishlatiladi: be fe'li kerakli zamonda + V3.",
+      "ruleEn": "Use the passive when the action or the thing affected matters more than who did it: be in the right tense + past participle.",
+      "formulaLines": [
+        "Present: English is spoken here. / A bridge is being built.",
+        "Past: The bridge was built in 1990. / It was being repaired.",
+        "Perfect: The results have been published. / had been sent",
+        "Future & modals: will be announced / must be done"
+      ],
+      "whenToUse": [
+        "Harakat bajaruvchisi noma'lum yoki muhim emas",
+        "Rasmiy matnlar, yangiliklar va IELTS Writing Task 1 jarayon diagrammalari",
+        "Bajaruvchini ko'rsatish kerak bo'lsa: by + shaxs"
+      ],
+      "examples": [
+        {
+          "en": "The Registan was built between the 15th and 17th centuries.",
+          "uz": "Registon XV–XVII asrlar oralig'ida qurilgan.",
+          "highlight": [
+            "was built"
+          ]
+        },
+        {
+          "en": "A new metro line is being built in our district right now.",
+          "uz": "Hozir tumanimizda yangi metro liniyasi qurilmoqda.",
+          "highlight": [
+            "is being built"
+          ]
+        },
+        {
+          "en": "The exam results have already been published online.",
+          "uz": "Imtihon natijalari allaqachon internetda e'lon qilingan.",
+          "highlight": [
+            "have already been published"
+          ]
+        },
+        {
+          "en": "Applications must be submitted before 1 May.",
+          "uz": "Arizalar 1-maydan oldin topshirilishi shart.",
+          "highlight": [
+            "must be submitted"
+          ]
+        },
+        {
+          "en": "When I arrived, the decision had already been made.",
+          "uz": "Men yetib kelganimda, qaror allaqachon qabul qilingan edi.",
+          "highlight": [
+            "had already been made"
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "The letter was wrote yesterday.",
+          "right": "The letter was written yesterday.",
+          "noteUz": "Passivda fe'lning uchinchi shakli (V3) ishlatiladi."
+        },
+        {
+          "wrong": "The road is repairing now.",
+          "right": "The road is being repaired now.",
+          "noteUz": "Present Continuous passivi: is/are being + V3."
+        },
+        {
+          "wrong": "This house built in 1950.",
+          "right": "This house was built in 1950.",
+          "noteUz": "Passivda be fe'li tushib qolmasligi kerak."
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "core-b2-passive-voice-s1-1",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "Plov ___ with rice, carrots and meat.",
+        "options": [
+          "makes",
+          "is made",
+          "is making",
+          "made"
+        ],
+        "answer": "is made",
+        "explanationUz": "Palov o'zi tayyorlamaydi, uni tayyorlashadi: is + V3."
+      },
+      {
+        "id": "core-b2-passive-voice-s1-2",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "The Eiffel Tower ___ (build) in 1889.",
+        "answer": "was built",
+        "explanationUz": "O'tgan zamon passivi: was + V3."
+      },
+      {
+        "id": "core-b2-passive-voice-s1-3",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "Our classroom ___ at the moment, so we're studying in the library.",
+        "options": [
+          "is painted",
+          "is being painted",
+          "has painted",
+          "was painting"
+        ],
+        "answer": "is being painted",
+        "explanationUz": "Hozir davom etayotgan jarayon (at the moment): is being + V3."
+      },
+      {
+        "id": "core-b2-passive-voice-s1-4",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "The winners ___ (announce) tomorrow at 10 a.m.",
+        "answer": "will be announced",
+        "accept": [
+          "are going to be announced"
+        ],
+        "explanationUz": "Kelajak passivi: will be + V3."
+      },
+      {
+        "id": "core-b2-passive-voice-s1-5",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "Three new schools ___ (open) in our city since January.",
+        "answer": "have been opened",
+        "explanationUz": "since hozirgacha bo'lgan davrni bildiradi: have been + V3."
+      },
+      {
+        "id": "core-b2-passive-voice-s2-1",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "The report was wrote by the manager.",
+        "answer": "The report was written by the manager.",
+        "explanationUz": "Passivda V3 kerak: write → written."
+      },
+      {
+        "id": "core-b2-passive-voice-s2-2",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "The new hospital will built next year.",
+        "answer": "The new hospital will be built next year.",
+        "explanationUz": "Kelajak passivida be tushib qolmaydi: will be + V3."
+      },
+      {
+        "id": "core-b2-passive-voice-s2-3",
+        "set": 2,
+        "type": "transform",
+        "prompt": "Someone stole my bike last night. (passive)",
+        "answer": "My bike was stolen last night.",
+        "explanationUz": "Bajaruvchi noma'lum (someone), shuning uchun by kerak emas: was + V3."
+      },
+      {
+        "id": "core-b2-passive-voice-s2-4",
+        "set": 2,
+        "type": "transform",
+        "prompt": "They are repairing the road near my house. (passive)",
+        "answer": "The road near my house is being repaired.",
+        "explanationUz": "Present Continuous passivi: is being + V3."
+      },
+      {
+        "id": "core-b2-passive-voice-s2-5",
+        "set": 2,
+        "type": "transform",
+        "prompt": "People speak English all over the world. (passive)",
+        "answer": "English is spoken all over the world.",
+        "explanationUz": "Umumiy bajaruvchi (people) tushiriladi: is + V3."
+      },
+      {
+        "id": "core-b2-passive-voice-s3-1",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Describe how a traditional dish from your country is made.",
+        "promptUz": "Jarayonni Present Simple passiv (is/are + V3) bilan tasvirlang.",
+        "target": "Present Simple Passive",
+        "checkPattern": "\\b(is|are|isn't|aren't)\\s+(usually\\s+|often\\s+|then\\s+|first\\s+|always\\s+|traditionally\\s+)?\\w+(ed|en|wn|ne|t)\\b",
+        "sampleAnswer": "Plov is cooked in a big pot called a kazan. First the meat is fried, then carrots and rice are added.",
+        "answer": "",
+        "explanationUz": "O'qituvchi is/are + V3 shaklini va jarayon bosqichlarining ketma-ketligini tekshiradi."
+      },
+      {
+        "id": "core-b2-passive-voice-s3-2",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "What changes have been made in your hometown in recent years?",
+        "promptUz": "Present Perfect passiv (has/have been + V3) ishlating.",
+        "target": "Present Perfect Passive",
+        "checkPattern": "\\b(has|have|hasn't|haven't|'s|'ve)\\s+(\\w+\\s+)?been\\s+\\w+(ed|en|wn|ne|t)\\b",
+        "sampleAnswer": "Many new roads have been built in my hometown recently. The old market has also been renovated, and a new park has been opened.",
+        "answer": "",
+        "explanationUz": "O'qituvchi has/have been + V3 shaklini va bajaruvchi muhim bo'lmaganda by ishlatilmasligini tekshiradi."
+      }
+    ]
+  },
+  {
+    "id": "core-b2-relative-clauses",
+    "trackId": "core",
+    "level": "B2",
+    "title": "Relative Clauses (Defining & Non-defining)",
+    "descriptionUz": "who, which, that, whose, where yordamida odam va narsalar haqida aniqlovchi yoki qo'shimcha ma'lumot berish.",
+    "formula": "who / which / that / whose / where",
+    "icon": "link",
+    "order": 2,
+    "xpReward": 20,
+    "status": "published",
+    "reviewed": false,
+    "lesson": {
+      "ruleUz": "Aniqlovchi (defining) ergash gap qaysi odam yoki narsa nazarda tutilganini aniqlaydi va vergulsiz yoziladi; aniqlamaydigan (non-defining) ergash gap qo'shimcha ma'lumot beradi, vergul bilan ajratiladi va unda that ishlatilmaydi.",
+      "ruleEn": "Defining relative clauses identify which person or thing we mean and take no commas; non-defining clauses add extra information, take commas and never use that.",
+      "formulaLines": [
+        "Defining: The teacher who helped me was amazing.",
+        "Non-defining: My brother, who lives in Seoul, is an engineer.",
+        "whose = egalik · where = joy · which / that = narsa"
+      ],
+      "whenToUse": [
+        "Odam uchun who, narsa uchun which yoki that",
+        "Egalik uchun whose, joy uchun where",
+        "Qo'shimcha ma'lumot vergul bilan beriladi va u yerda that ishlatilmaydi"
+      ],
+      "examples": [
+        {
+          "en": "The teacher who prepared me for IELTS is now my friend.",
+          "uz": "Meni IELTS'ga tayyorlagan o'qituvchi hozir mening do'stim.",
+          "highlight": [
+            "who prepared me for IELTS"
+          ]
+        },
+        {
+          "en": "This is the app that I use to learn new words.",
+          "uz": "Bu men yangi so'zlarni o'rganish uchun foydalanadigan ilova.",
+          "highlight": [
+            "that I use"
+          ]
+        },
+        {
+          "en": "My hometown, which is famous for its silk, is about 300 km from Tashkent.",
+          "uz": "Ipagi bilan mashhur bo'lgan tug'ilgan shahrim Toshkentdan taxminan 300 km uzoqlikda joylashgan.",
+          "highlight": [
+            "which is famous for its silk"
+          ]
+        },
+        {
+          "en": "I have a friend whose father works at the airport.",
+          "uz": "Otasi aeroportda ishlaydigan bir do'stim bor.",
+          "highlight": [
+            "whose father"
+          ]
+        },
+        {
+          "en": "That's the café where we usually study after classes.",
+          "uz": "Bu biz odatda darslardan keyin shug'ullanadigan kafe.",
+          "highlight": [
+            "where we usually study"
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "My mother, that is a doctor, works in Tashkent.",
+          "right": "My mother, who is a doctor, works in Tashkent.",
+          "noteUz": "Vergulli (non-defining) ergash gapda that ishlatilmaydi."
+        },
+        {
+          "wrong": "The man which lives next door is a pilot.",
+          "right": "The man who lives next door is a pilot.",
+          "noteUz": "Odamlar uchun which emas, who ishlatiladi."
+        },
+        {
+          "wrong": "This is the book that I bought it yesterday.",
+          "right": "This is the book that I bought yesterday.",
+          "noteUz": "Ergash gapda ob'ektni (it) qayta takrorlash kerak emas."
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "core-b2-relative-clauses-s1-1",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "The woman ___ lives next door is a dentist.",
+        "options": [
+          "which",
+          "who",
+          "whose",
+          "where"
+        ],
+        "answer": "who",
+        "explanationUz": "Odam haqida gap ketyapti, shuning uchun who."
+      },
+      {
+        "id": "core-b2-relative-clauses-s1-2",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "This is the university ___ my father studied.",
+        "options": [
+          "which",
+          "who",
+          "where",
+          "whose"
+        ],
+        "answer": "where",
+        "explanationUz": "Joy haqida (u yerda o'qigan) — where."
+      },
+      {
+        "id": "core-b2-relative-clauses-s1-3",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "I met a girl ___ brother plays for the national football team.",
+        "answer": "whose",
+        "explanationUz": "Egalik ma'nosi (uning akasi) — whose."
+      },
+      {
+        "id": "core-b2-relative-clauses-s1-4",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "Samarkand, ___ is one of the oldest cities in the world, attracts many tourists.",
+        "answer": "which",
+        "explanationUz": "Vergulli ergash gapda narsa/joy uchun which; that ishlatilmaydi."
+      },
+      {
+        "id": "core-b2-relative-clauses-s1-5",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "The laptop ___ I bought last month has already broken.",
+        "options": [
+          "who",
+          "where",
+          "that",
+          "whose"
+        ],
+        "answer": "that",
+        "explanationUz": "Narsa (laptop) uchun defining ergash gapda that ishlatiladi."
+      },
+      {
+        "id": "core-b2-relative-clauses-s2-1",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "My best friend, that lives in Andijan, is getting married.",
+        "answer": "My best friend, who lives in Andijan, is getting married.",
+        "explanationUz": "Vergulli ergash gapda that emas, who ishlatiladi."
+      },
+      {
+        "id": "core-b2-relative-clauses-s2-2",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "The city which I was born is very small.",
+        "answer": "The city where I was born is very small.",
+        "accept": [
+          "The city in which I was born is very small.",
+          "The city that I was born in is very small.",
+          "The city which I was born in is very small.",
+          "The city I was born in is very small."
+        ],
+        "explanationUz": "Joy uchun where kerak (yoki which ... in)."
+      },
+      {
+        "id": "core-b2-relative-clauses-s2-3",
+        "set": 2,
+        "type": "transform",
+        "prompt": "I have a colleague. His wife is a famous singer. (whose)",
+        "answer": "I have a colleague whose wife is a famous singer.",
+        "explanationUz": "His o'rniga whose qo'yilib, ikki gap birlashadi."
+      },
+      {
+        "id": "core-b2-relative-clauses-s2-4",
+        "set": 2,
+        "type": "transform",
+        "prompt": "Tashkent is the capital of Uzbekistan. It has a population of over three million. (which)",
+        "answer": "Tashkent, which is the capital of Uzbekistan, has a population of over three million.",
+        "accept": [
+          "Tashkent, which has a population of over three million, is the capital of Uzbekistan."
+        ],
+        "explanationUz": "Qo'shimcha ma'lumot vergul va which bilan beriladi."
+      },
+      {
+        "id": "core-b2-relative-clauses-s2-5",
+        "set": 2,
+        "type": "reorder",
+        "prompt": "So'zlarni to'g'ri tartibga soling",
+        "words": [
+          "who",
+          "The",
+          "student",
+          "won",
+          "the",
+          "prize",
+          "is",
+          "from",
+          "Nukus."
+        ],
+        "answer": "The student who won the prize is from Nukus.",
+        "explanationUz": "who ergash gapi o'zi aniqlaydigan ot (student)dan keyin darhol keladi."
+      },
+      {
+        "id": "core-b2-relative-clauses-s3-1",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Describe a person who has had a big influence on your life.",
+        "promptUz": "Javobingizda who / that bilan aniqlovchi ergash gap ishlating.",
+        "target": "Defining relative clause",
+        "checkPattern": "\\b\\w+\\s+(who|that|whose)\\s+\\w+",
+        "sampleAnswer": "The person who influenced me most is my English teacher. She is someone who never gives up on her students.",
+        "answer": "",
+        "explanationUz": "O'qituvchi who/that to'g'ri tanlanganini va ergash gap otdan keyin darhol kelganini tekshiradi."
+      },
+      {
+        "id": "core-b2-relative-clauses-s3-2",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Tell me about your hometown.",
+        "promptUz": "Qo'shimcha ma'lumot berish uchun which / where / who bilan non-defining ergash gap ishlating.",
+        "target": "Non-defining relative clause",
+        "checkPattern": "\\b(who|which|where|whose)\\b",
+        "sampleAnswer": "I'm from Fergana, which is a green city in the east of Uzbekistan. It's famous for its silk factories, where many of my relatives work.",
+        "answer": "",
+        "explanationUz": "O'qituvchi qo'shimcha ma'lumot which/who/where bilan berilganini va that ishlatilmaganini tekshiradi."
+      }
+    ]
+  },
+  {
+    "id": "core-b2-modals-of-deduction",
+    "trackId": "core",
+    "level": "B2",
+    "title": "Modal Verbs of Deduction (Present & Past)",
+    "descriptionUz": "must, might, can't yordamida hozirgi va o'tmishdagi holatlar haqida mantiqiy xulosa chiqarish.",
+    "formula": "must / might / can't + V1  ·  + have + V3",
+    "icon": "psychology",
+    "order": 3,
+    "xpReward": 20,
+    "status": "published",
+    "reviewed": false,
+    "lesson": {
+      "ruleUz": "Dalilga asoslanib xulosa chiqarishda must (ishonch), might / may / could (ehtimol) va can't (imkonsiz) ishlatiladi; o'tmish haqida modal + have + V3 qo'llaniladi.",
+      "ruleEn": "To make deductions from evidence, use must (sure it's true), might/may/could (possible) and can't (sure it's not true); for the past, use modal + have + past participle.",
+      "formulaLines": [
+        "Present: She must be tired. / He might be at work. / It can't be true.",
+        "Past: They must have left. / She might have forgotten. / He can't have seen it.",
+        "Continuous: He must be working late."
+      ],
+      "whenToUse": [
+        "Deyarli ishonch: must (ha) / can't (yo'q)",
+        "Taxminan 50% ehtimol: might, may, could",
+        "O'tmish haqidagi taxmin: modal + have + V3"
+      ],
+      "examples": [
+        {
+          "en": "Aziz isn't answering his phone. He must be in a meeting.",
+          "uz": "Aziz telefonini ko'tarmayapti. U majlisda bo'lsa kerak.",
+          "highlight": [
+            "must be"
+          ]
+        },
+        {
+          "en": "You've been studying all day — you must be exhausted!",
+          "uz": "Kun bo'yi o'qiyapsiz — juda charchagan bo'lsangiz kerak!",
+          "highlight": [
+            "must be exhausted"
+          ]
+        },
+        {
+          "en": "That can't be our teacher — she's on holiday in Turkey.",
+          "uz": "Bu bizning o'qituvchimiz bo'lishi mumkin emas — u Turkiyada ta'tilda.",
+          "highlight": [
+            "can't be"
+          ]
+        },
+        {
+          "en": "The streets are wet. It must have rained last night.",
+          "uz": "Ko'chalar ho'l. Kecha tunda yomg'ir yoqqan bo'lsa kerak.",
+          "highlight": [
+            "must have rained"
+          ]
+        },
+        {
+          "en": "She might have missed the bus — that's why she's late.",
+          "uz": "U avtobusga ulgurmagan bo'lishi mumkin — shuning uchun kechikyapti.",
+          "highlight": [
+            "might have missed"
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "He mustn't be at home — the lights are off.",
+          "right": "He can't be at home — the lights are off.",
+          "noteUz": "Salbiy xulosa uchun mustn't emas, can't ishlatiladi."
+        },
+        {
+          "wrong": "She must forgot her keys.",
+          "right": "She must have forgotten her keys.",
+          "noteUz": "O'tmish haqidagi xulosa: must + have + V3."
+        },
+        {
+          "wrong": "They might have went home.",
+          "right": "They might have gone home.",
+          "noteUz": "have'dan keyin V3 (gone) keladi."
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "core-b2-modals-of-deduction-s1-1",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "Dilnoza has three jobs. She ___ be very busy.",
+        "options": [
+          "can't",
+          "must",
+          "mustn't",
+          "couldn't"
+        ],
+        "answer": "must",
+        "explanationUz": "Dalil kuchli (uchta ish), xulosa ijobiy: must."
+      },
+      {
+        "id": "core-b2-modals-of-deduction-s1-2",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "That ___ be Javlon at the door — he's in London this week.",
+        "options": [
+          "must",
+          "might",
+          "can't",
+          "may"
+        ],
+        "answer": "can't",
+        "explanationUz": "U Londonda, demak bu imkonsiz: can't."
+      },
+      {
+        "id": "core-b2-modals-of-deduction-s1-3",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "I'm not sure where Sardor is. He ___ be at the gym, or maybe at home.",
+        "answer": "might",
+        "accept": [
+          "may",
+          "could"
+        ],
+        "explanationUz": "Ishonch yo'q (not sure, or maybe): might."
+      },
+      {
+        "id": "core-b2-modals-of-deduction-s1-4",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "The ground is wet. It must ___ ___ (rain) during the night.",
+        "answer": "have | rained",
+        "explanationUz": "O'tmish haqidagi xulosa: must + have + V3."
+      },
+      {
+        "id": "core-b2-modals-of-deduction-s1-5",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "I can't find my wallet. I ___ have left it in the taxi.",
+        "options": [
+          "can't",
+          "mustn't",
+          "might",
+          "needn't"
+        ],
+        "answer": "might",
+        "explanationUz": "Bu faqat taxmin (ehtimol): might have + V3."
+      },
+      {
+        "id": "core-b2-modals-of-deduction-s2-1",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "You mustn't be serious! That's impossible.",
+        "answer": "You can't be serious! That's impossible.",
+        "explanationUz": "Imkonsizlik haqidagi xulosa uchun can't ishlatiladi."
+      },
+      {
+        "id": "core-b2-modals-of-deduction-s2-2",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "He must have forget about the meeting.",
+        "answer": "He must have forgotten about the meeting.",
+        "explanationUz": "have'dan keyin V3 keladi: forget → forgotten."
+      },
+      {
+        "id": "core-b2-modals-of-deduction-s2-3",
+        "set": 2,
+        "type": "transform",
+        "prompt": "I'm sure she passed the exam — she's smiling. (must)",
+        "answer": "She must have passed the exam — she's smiling.",
+        "accept": [
+          "She must have passed the exam.",
+          "She must have passed the exam - she's smiling."
+        ],
+        "explanationUz": "O'tmish haqidagi ishonchli xulosa: must have + V3."
+      },
+      {
+        "id": "core-b2-modals-of-deduction-s2-4",
+        "set": 2,
+        "type": "transform",
+        "prompt": "Perhaps they are stuck in traffic. (might)",
+        "answer": "They might be stuck in traffic.",
+        "explanationUz": "Hozirgi holat haqidagi taxmin: might + be."
+      },
+      {
+        "id": "core-b2-modals-of-deduction-s2-5",
+        "set": 2,
+        "type": "transform",
+        "prompt": "I'm sure he didn't write this essay himself. (can't)",
+        "answer": "He can't have written this essay himself.",
+        "accept": [
+          "He couldn't have written this essay himself."
+        ],
+        "explanationUz": "O'tmish haqidagi salbiy xulosa: can't have + V3."
+      },
+      {
+        "id": "core-b2-modals-of-deduction-s3-1",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Your friend didn't come to class today and isn't answering messages. What might have happened?",
+        "promptUz": "O'tmish haqida modal + have + V3 bilan taxmin qiling.",
+        "target": "Modals of deduction (past)",
+        "checkPattern": "\\b(must|might|may|could|can't|couldn't)\\s+(not\\s+)?have\\s+\\w+",
+        "sampleAnswer": "She might have overslept, or she may have got sick. She can't have forgotten about the class, because we talked about it yesterday.",
+        "answer": "",
+        "explanationUz": "O'qituvchi must/might/can't + have + V3 shaklini va ishonch darajasi to'g'ri tanlanganini tekshiradi."
+      },
+      {
+        "id": "core-b2-modals-of-deduction-s3-2",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Imagine you see a man in a suit running to the station. What do you think is happening?",
+        "promptUz": "Hozirgi holat haqida must / might / can't + be bilan taxmin qiling.",
+        "target": "Modals of deduction (present)",
+        "checkPattern": "\\b(must|might|may|could|can't|couldn't)\\s+(not\\s+)?be\\b",
+        "sampleAnswer": "He must be late for work, because he's running very fast. He might be going to an important meeting.",
+        "answer": "",
+        "explanationUz": "O'qituvchi must/might/can't + be (+ -ing) shaklini va xulosa dalilga asoslanganini tekshiradi."
+      }
+    ]
+  }
+]

@@ -1,0 +1,1314 @@
+[
+  {
+    "id": "speaking-subject-verb-agreement",
+    "trackId": "speaking",
+    "level": "B1",
+    "title": "Subject-Verb Agreement in Speech",
+    "descriptionUz": "Og'zaki nutqda birlik va ko'plik otlarning fe'llar bilan tabiiy moslashuvi.",
+    "formula": "he / she / it + V-s  ·  they + V",
+    "icon": "rule",
+    "order": 1,
+    "xpReward": 15,
+    "status": "published",
+    "reviewed": false,
+    "lesson": {
+      "ruleUz": "Ega birlikda bo'lsa fe'l ham birlikda (is, has, -s), ko'plikda bo'lsa ko'plikda (are, have, -s siz) bo'ladi, hatto ega va fe'l orasida boshqa so'zlar bo'lsa ham.",
+      "ruleEn": "A singular subject takes a singular verb and a plural subject takes a plural verb, even when other words come between them.",
+      "formulaLines": [
+        "My brother works in a bank.",
+        "My parents work in a hospital.",
+        "One of my friends lives in Seoul.",
+        "Everyone in my family loves plov."
+      ],
+      "whenToUse": [
+        "he/she/it va birlik otlardan keyin Present Simple'da fe'lga -s qo'shing",
+        "One of / each / everyone bilan birlik fe'l ishlating",
+        "Ega va fe'l orasidagi so'zlarga chalg'imang: The price of these phones is..."
+      ],
+      "examples": [
+        {
+          "en": "My father works as an engineer, and my mother teaches maths.",
+          "uz": "Otam muhandis bo'lib ishlaydi, onam esa matematikadan dars beradi.",
+          "highlight": [
+            "works",
+            "teaches"
+          ]
+        },
+        {
+          "en": "One of my best friends lives in South Korea now.",
+          "uz": "Eng yaqin do'stlarimdan biri hozir Janubiy Koreyada yashaydi.",
+          "highlight": [
+            "One of my best friends lives"
+          ]
+        },
+        {
+          "en": "Everybody in my family loves watching football.",
+          "uz": "Oilamizda hamma futbol ko'rishni yaxshi ko'radi.",
+          "highlight": [
+            "Everybody in my family loves"
+          ]
+        },
+        {
+          "en": "The people in my neighbourhood are really friendly.",
+          "uz": "Mahallamdagi odamlar juda samimiy.",
+          "highlight": [
+            "people in my neighbourhood are"
+          ]
+        },
+        {
+          "en": "There are a lot of parks in my city, but there isn't a big lake.",
+          "uz": "Shahrimda ko'plab bog'lar bor, lekin katta ko'l yo'q.",
+          "highlight": [
+            "There are",
+            "there isn't"
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "My sister work in a bank.",
+          "right": "My sister works in a bank.",
+          "noteUz": "he/she/it uchun Present Simple'da fe'lga -s qo'shiladi."
+        },
+        {
+          "wrong": "One of my friends are a doctor.",
+          "right": "One of my friends is a doctor.",
+          "noteUz": "Ega — one (bitta), shuning uchun is."
+        },
+        {
+          "wrong": "There is many people in Tashkent.",
+          "right": "There are many people in Tashkent.",
+          "noteUz": "Ko'plik ot (people) bilan there are ishlatiladi."
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "speaking-subject-verb-agreement-s1-1",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "My brother ___ in a bank.",
+        "options": [
+          "work",
+          "works",
+          "working",
+          "are work"
+        ],
+        "answer": "works",
+        "explanationUz": "Ega birlikda (my brother), shuning uchun fe'lga -s qo'shiladi."
+      },
+      {
+        "id": "speaking-subject-verb-agreement-s1-2",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "The people in my city ___ (be) very hospitable.",
+        "answer": "are",
+        "explanationUz": "people ko'plik ot, shuning uchun are."
+      },
+      {
+        "id": "speaking-subject-verb-agreement-s1-3",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "Each student ___ a laptop.",
+        "options": [
+          "have",
+          "has",
+          "are having",
+          "having"
+        ],
+        "answer": "has",
+        "explanationUz": "each birlik ma'nosida, shuning uchun has."
+      },
+      {
+        "id": "speaking-subject-verb-agreement-s1-4",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "One of my cousins ___ (study) medicine in Tashkent.",
+        "answer": "studies",
+        "explanationUz": "Ega — one (bitta), fe'l birlikda: study → studies."
+      },
+      {
+        "id": "speaking-subject-verb-agreement-s1-5",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "There ___ a lot of traffic in the city centre every morning.",
+        "options": [
+          "is",
+          "are",
+          "be",
+          "were being"
+        ],
+        "answer": "is",
+        "explanationUz": "traffic sanalmaydigan ot, shuning uchun there is."
+      },
+      {
+        "id": "speaking-subject-verb-agreement-s2-1",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "My parents lives in Namangan.",
+        "answer": "My parents live in Namangan.",
+        "explanationUz": "parents ko'plik, fe'lga -s qo'shilmaydi."
+      },
+      {
+        "id": "speaking-subject-verb-agreement-s2-2",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "Everyone in my class speak English well.",
+        "answer": "Everyone in my class speaks English well.",
+        "explanationUz": "everyone birlik fe'l oladi: speaks."
+      },
+      {
+        "id": "speaking-subject-verb-agreement-s2-3",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "The price of these phones are too high.",
+        "answer": "The price of these phones is too high.",
+        "explanationUz": "Asl ega — price (birlik), phones emas."
+      },
+      {
+        "id": "speaking-subject-verb-agreement-s2-4",
+        "set": 2,
+        "type": "transform",
+        "prompt": "My friends play football on Sundays. (My best friend ...)",
+        "answer": "My best friend plays football on Sundays.",
+        "explanationUz": "Ega birlikka o'zgardi, fe'lga -s qo'shiladi."
+      },
+      {
+        "id": "speaking-subject-verb-agreement-s2-5",
+        "set": 2,
+        "type": "reorder",
+        "prompt": "So'zlarni to'g'ri tartibga soling",
+        "words": [
+          "of",
+          "One",
+          "my",
+          "teachers",
+          "from",
+          "is",
+          "Bukhara."
+        ],
+        "answer": "One of my teachers is from Bukhara.",
+        "explanationUz": "One of + ko'plik ot, lekin fe'l birlikda: is."
+      },
+      {
+        "id": "speaking-subject-verb-agreement-s3-1",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Tell me about your family. What do your family members do?",
+        "promptUz": "Oila a'zolaringiz haqida he/she + V-s shaklida gapiring.",
+        "target": "Subject-verb agreement (3rd person -s)",
+        "checkPattern": "\\b(he|she|my\\s+\\w+)\\s+(\\w+s|is|has|does)\\b",
+        "sampleAnswer": "My father works as a driver, and my mother teaches at a school. My younger brother studies in the ninth grade and plays football every day.",
+        "answer": "",
+        "explanationUz": "O'qituvchi birlik egadan keyin fe'lga -s qo'shilganini va ko'plik egada qo'shilmaganini tekshiradi."
+      },
+      {
+        "id": "speaking-subject-verb-agreement-s3-2",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "What are the people like in your hometown?",
+        "promptUz": "Ko'plik ega (people, they) bilan ko'plik fe'l ishlating.",
+        "target": "Plural subject + plural verb",
+        "checkPattern": "\\b(people|they|neighbours|neighbors|families)\\s+(are|have|were|do|don't|aren't|love|like|help|live|work|usually|always|often)\\b",
+        "sampleAnswer": "People in my hometown are very friendly and generous. They always invite guests for tea, and families help each other a lot.",
+        "answer": "",
+        "explanationUz": "O'qituvchi people/they bilan are/have va -s siz fe'llar ishlatilganini tekshiradi."
+      }
+    ]
+  },
+  {
+    "id": "speaking-tense-consistency",
+    "trackId": "speaking",
+    "level": "B2",
+    "title": "Verb Tenses & Consistency in Conversation",
+    "descriptionUz": "Present Perfect, Past Simple va zamonlar izchilligini erkin qo'llash.",
+    "formula": "experience → Present Perfect · details → Past Simple",
+    "icon": "schedule",
+    "order": 2,
+    "xpReward": 20,
+    "status": "published",
+    "reviewed": false,
+    "lesson": {
+      "ruleUz": "Hikoya qilganda bitta zamon doirasida qoling: tugallangan voqealar Past Simple'da, hozir bilan bog'liq tajriba Present Perfect'da aytiladi va zamon faqat vaqt o'zgarganda almashadi.",
+      "ruleEn": "Stay in one time frame when you tell a story: use the Past Simple for finished events and the Present Perfect for experiences connected to now, and change tense only when the time really changes.",
+      "formulaLines": [
+        "Past story: I went to Khiva last year and stayed in an old madrasa.",
+        "Experience → details: I've been to Khiva twice. The first time, I went with my class.",
+        "Then vs now: I used to hate exams, but now I enjoy them."
+      ],
+      "whenToUse": [
+        "Bitta o'tmishdagi voqeani aytayotganda fe'llarni hozirgi zamonga aralashtirmang",
+        "Umumiy tajriba Present Perfect'da, aniq tafsilotlar Past Simple'da",
+        "Zamonni faqat vaqt o'zgarganda almashtiring: then → now"
+      ],
+      "examples": [
+        {
+          "en": "I've been to Khiva twice. The first time, I went there with my school class.",
+          "uz": "Men Xivada ikki marta bo'lganman. Birinchi safar u yerga sinfim bilan borganman.",
+          "highlight": [
+            "'ve been",
+            "went"
+          ]
+        },
+        {
+          "en": "Last summer I worked in a café, and I learned a lot about customer service.",
+          "uz": "O'tgan yozda kafeda ishladim va mijozlarga xizmat ko'rsatish haqida ko'p narsa o'rgandim.",
+          "highlight": [
+            "worked",
+            "learned"
+          ]
+        },
+        {
+          "en": "When I started university, I didn't know anyone, but now I have lots of friends.",
+          "uz": "Universitetga kirganimda hech kimni tanimasdim, lekin hozir do'stlarim ko'p.",
+          "highlight": [
+            "started",
+            "didn't know",
+            "now I have"
+          ]
+        },
+        {
+          "en": "I've lived in Tashkent for five years, but I grew up in Termez.",
+          "uz": "Men besh yildan beri Toshkentda yashayman, lekin Termizda o'sganman.",
+          "highlight": [
+            "'ve lived",
+            "grew up"
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Yesterday I go to the market and bought some fruit.",
+          "right": "Yesterday I went to the market and bought some fruit.",
+          "noteUz": "Bitta o'tmishdagi hikoyada barcha fe'llar o'tgan zamonda bo'ladi."
+        },
+        {
+          "wrong": "I have visited Samarkand in 2021.",
+          "right": "I visited Samarkand in 2021.",
+          "noteUz": "Aniq yil aytilganda Present Perfect emas, Past Simple ishlatiladi."
+        },
+        {
+          "wrong": "When I was a child, I live in a village.",
+          "right": "When I was a child, I lived in a village.",
+          "noteUz": "when I was a child o'tmishni bildiradi, asosiy fe'l ham o'tgan zamonda bo'ladi."
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "speaking-tense-consistency-s1-1",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "Last weekend we ___ to the mountains and had a picnic.",
+        "options": [
+          "go",
+          "went",
+          "have gone",
+          "are going"
+        ],
+        "answer": "went",
+        "explanationUz": "Last weekend aniq o'tgan vaqt, ikkinchi fe'l (had) ham o'tgan zamonda."
+      },
+      {
+        "id": "speaking-tense-consistency-s1-2",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "I ___ (never / try) skydiving, but I'd love to.",
+        "answer": "have never tried",
+        "accept": [
+          "'ve never tried"
+        ],
+        "explanationUz": "Hayotiy tajriba (never): have + never + V3."
+      },
+      {
+        "id": "speaking-tense-consistency-s1-3",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "I've visited Bukhara three times. The last time, I ___ there with my cousins.",
+        "options": [
+          "have gone",
+          "go",
+          "went",
+          "am going"
+        ],
+        "answer": "went",
+        "explanationUz": "Aniq bir safar (the last time) tafsiloti Past Simple'da aytiladi."
+      },
+      {
+        "id": "speaking-tense-consistency-s1-4",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "When I was at school, I ___ (play) basketball every day, but now I don't have time.",
+        "answer": "played",
+        "accept": [
+          "used to play"
+        ],
+        "explanationUz": "O'tmishdagi odat: Past Simple (yoki used to)."
+      },
+      {
+        "id": "speaking-tense-consistency-s1-5",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "I ___ in this company since 2022.",
+        "options": [
+          "work",
+          "worked",
+          "have worked",
+          "am working"
+        ],
+        "answer": "have worked",
+        "explanationUz": "since + hozirgacha davom etayotgan holat: Present Perfect."
+      },
+      {
+        "id": "speaking-tense-consistency-s2-1",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "Yesterday I wake up late and missed the bus.",
+        "answer": "Yesterday I woke up late and missed the bus.",
+        "explanationUz": "Hikoya o'tmishda, shuning uchun wake ham o'tgan zamonda: woke."
+      },
+      {
+        "id": "speaking-tense-consistency-s2-2",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "I have finished school in 2020.",
+        "answer": "I finished school in 2020.",
+        "explanationUz": "Aniq yil (in 2020) bilan Past Simple ishlatiladi."
+      },
+      {
+        "id": "speaking-tense-consistency-s2-3",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "When we arrived at the hotel, the receptionist tells us there were no rooms.",
+        "answer": "When we arrived at the hotel, the receptionist told us there were no rooms.",
+        "explanationUz": "Hikoyadagi zamon izchil bo'lishi kerak: tells → told."
+      },
+      {
+        "id": "speaking-tense-consistency-s2-4",
+        "set": 2,
+        "type": "transform",
+        "prompt": "I came to Tashkent in 2021, and I still live here. (since)",
+        "answer": "I have lived in Tashkent since 2021.",
+        "accept": [
+          "I've lived in Tashkent since 2021.",
+          "I have been living in Tashkent since 2021.",
+          "I've been living in Tashkent since 2021."
+        ],
+        "explanationUz": "Boshlangan va davom etayotgan holat: have + V3 + since."
+      },
+      {
+        "id": "speaking-tense-consistency-s2-5",
+        "set": 2,
+        "type": "reorder",
+        "prompt": "So'zlarni to'g'ri tartibga soling",
+        "words": [
+          "ever",
+          "you",
+          "Have",
+          "been",
+          "to",
+          "Khiva?"
+        ],
+        "answer": "Have you ever been to Khiva?",
+        "explanationUz": "Tajriba savoli: Have + ega + ever + V3."
+      },
+      {
+        "id": "speaking-tense-consistency-s3-1",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Describe a memorable trip you have taken.",
+        "promptUz": "Safar tafsilotlarini izchil ravishda Past Simple'da aytib bering.",
+        "target": "Past Simple narrative",
+        "checkPattern": "\\b(went|visited|travelled|traveled|stayed|saw|took|walked|had|was|were)\\b",
+        "sampleAnswer": "Two years ago I went to Khiva with my family. We stayed in a small guesthouse and walked around the old city every evening.",
+        "answer": "",
+        "explanationUz": "O'qituvchi hikoya davomida zamon hozirgi zamonga sakrab ketmaganini tekshiradi."
+      },
+      {
+        "id": "speaking-tense-consistency-s3-2",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Have you ever learned a new skill? How did you learn it?",
+        "promptUz": "Tajribani Present Perfect bilan boshlang, tafsilotlarni Past Simple'da bering.",
+        "target": "Present Perfect + Past Simple",
+        "checkPattern": "\\b(have|has|'ve)\\s+(never\\s+|ever\\s+|just\\s+|already\\s+|recently\\s+)?\\w+(ed|en|wn|ne|t)\\b",
+        "sampleAnswer": "Yes, I've learned to cook plov. My mother taught me last year, and I practised every weekend.",
+        "answer": "",
+        "explanationUz": "O'qituvchi umumiy tajriba uchun Present Perfect, aniq vaqt va tafsilot uchun Past Simple ishlatilganini tekshiradi."
+      }
+    ]
+  },
+  {
+    "id": "speaking-pronoun-antecedent",
+    "trackId": "speaking",
+    "level": "B1",
+    "title": "Pronoun Antecedent Agreement",
+    "descriptionUz": "Olmoshlarning o'zidan oldingi so'zlarga to'g'ri va aniq bog'lanishi.",
+    "formula": "noun → he / she / it / they",
+    "icon": "person",
+    "order": 3,
+    "xpReward": 15,
+    "status": "published",
+    "reviewed": false,
+    "lesson": {
+      "ruleUz": "Olmosh o'zi almashtirgan otga son va jins jihatidan mos kelishi va kimga ishora qilayotgani aniq bo'lishi kerak.",
+      "ruleEn": "A pronoun must match the noun it replaces in number and gender, and it must be clear who or what it refers to.",
+      "formulaLines": [
+        "My sister → she / her",
+        "My parents → they / their",
+        "The museum → it / its",
+        "Someone / a student → they / their"
+      ],
+      "whenToUse": [
+        "Ot birlikda bo'lsa he/she/it, ko'plikda bo'lsa they ishlatiladi",
+        "Jinsi noma'lum odam uchun they / their ishlatish mumkin",
+        "Ikki odam haqida gapirganda ismni takrorlang, aks holda he/she noaniq bo'ladi"
+      ],
+      "examples": [
+        {
+          "en": "My grandmother lives with us. She cooks the best manti in the world.",
+          "uz": "Buvim biz bilan yashaydi. U dunyodagi eng mazali mantini pishiradi.",
+          "highlight": [
+            "My grandmother",
+            "She"
+          ]
+        },
+        {
+          "en": "My parents run a small shop, and they open it every day at 8.",
+          "uz": "Ota-onam kichik do'kon yuritishadi va uni har kuni soat 8 da ochishadi.",
+          "highlight": [
+            "My parents",
+            "they",
+            "it"
+          ]
+        },
+        {
+          "en": "If a student needs help, they can talk to the teacher after class.",
+          "uz": "Agar talabaga yordam kerak bo'lsa, u darsdan keyin o'qituvchi bilan gaplashishi mumkin.",
+          "highlight": [
+            "a student",
+            "they"
+          ]
+        },
+        {
+          "en": "The Amir Timur Museum is famous for its blue dome.",
+          "uz": "Amir Temur muzeyi o'zining moviy gumbazi bilan mashhur.",
+          "highlight": [
+            "The Amir Timur Museum",
+            "its"
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "My brother is a doctor. She works in a hospital.",
+          "right": "My brother is a doctor. He works in a hospital.",
+          "noteUz": "brother erkak, shuning uchun he."
+        },
+        {
+          "wrong": "My friends invited me to his party.",
+          "right": "My friends invited me to their party.",
+          "noteUz": "friends ko'plik, shuning uchun their."
+        },
+        {
+          "wrong": "My sister and my mum went shopping, and she bought a dress.",
+          "right": "My sister and my mum went shopping, and my sister bought a dress.",
+          "noteUz": "she kimga ishora qilayotgani noaniq, shuning uchun ismni takrorlang."
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "speaking-pronoun-antecedent-s1-1",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "My sister loves books. ___ reads every night.",
+        "options": [
+          "He",
+          "She",
+          "They",
+          "It"
+        ],
+        "answer": "She",
+        "explanationUz": "sister ayol va birlik, shuning uchun she."
+      },
+      {
+        "id": "speaking-pronoun-antecedent-s1-2",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "My parents bought a new car. ___ car is white.",
+        "answer": "Their",
+        "explanationUz": "parents ko'plik, egalik olmoshi their."
+      },
+      {
+        "id": "speaking-pronoun-antecedent-s1-3",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "Tashkent is famous for ___ wide streets and parks.",
+        "options": [
+          "their",
+          "his",
+          "its",
+          "it's"
+        ],
+        "answer": "its",
+        "explanationUz": "Shahar (it) uchun egalik olmoshi its; it's = it is."
+      },
+      {
+        "id": "speaking-pronoun-antecedent-s1-4",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "My brother and I share a room. ___ room is quite small.",
+        "answer": "Our",
+        "explanationUz": "my brother and I = we, egalik olmoshi our."
+      },
+      {
+        "id": "speaking-pronoun-antecedent-s1-5",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "If someone calls, please ask ___ to leave a message.",
+        "options": [
+          "them",
+          "it",
+          "us",
+          "their"
+        ],
+        "answer": "them",
+        "explanationUz": "Jinsi noma'lum odam (someone) uchun ob'ekt shakli them."
+      },
+      {
+        "id": "speaking-pronoun-antecedent-s2-1",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "My father is a teacher. She works at a school in Jizzakh.",
+        "answer": "My father is a teacher. He works at a school in Jizzakh.",
+        "explanationUz": "father erkak, shuning uchun he."
+      },
+      {
+        "id": "speaking-pronoun-antecedent-s2-2",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "The students forgot his homework.",
+        "answer": "The students forgot their homework.",
+        "explanationUz": "students ko'plik, shuning uchun their."
+      },
+      {
+        "id": "speaking-pronoun-antecedent-s2-3",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "The museum is famous for it's old manuscripts.",
+        "answer": "The museum is famous for its old manuscripts.",
+        "explanationUz": "Egalik olmoshi its (apostrofsiz); it's = it is."
+      },
+      {
+        "id": "speaking-pronoun-antecedent-s2-4",
+        "set": 2,
+        "type": "transform",
+        "prompt": "Madina and Laylo are my classmates. Madina and Laylo help me with English. (pronoun)",
+        "answer": "Madina and Laylo are my classmates. They help me with English.",
+        "explanationUz": "Ikki ismni takrorlamaslik uchun they ishlatiladi."
+      },
+      {
+        "id": "speaking-pronoun-antecedent-s2-5",
+        "set": 2,
+        "type": "reorder",
+        "prompt": "So'zlarni to'g'ri tartibga soling",
+        "words": [
+          "My",
+          "friends",
+          "their",
+          "celebrated",
+          "graduation",
+          "together."
+        ],
+        "answer": "My friends celebrated their graduation together.",
+        "explanationUz": "friends ko'plik, egalik olmoshi their."
+      },
+      {
+        "id": "speaking-pronoun-antecedent-s3-1",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Describe a friend you have known for a long time.",
+        "promptUz": "Do'stingiz haqida he/she olmoshlarini to'g'ri va aniq ishlating.",
+        "target": "Clear pronoun reference",
+        "checkPattern": "\\b(he|she|they)\\s+(is|are|was|were|has|have|always|never|often|\\w+s|\\w+ed)\\b",
+        "sampleAnswer": "My best friend is called Kamola. She lives near my house, and she always helps me when I have problems.",
+        "answer": "",
+        "explanationUz": "O'qituvchi olmosh oldingi otga son va jins bo'yicha mos kelganini va noaniqlik yo'qligini tekshiradi."
+      },
+      {
+        "id": "speaking-pronoun-antecedent-s3-2",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Talk about a company or brand that you like.",
+        "promptUz": "Kompaniya yoki brend haqida it / its olmoshlarini ishlating.",
+        "target": "it / its for things and organisations",
+        "checkPattern": "\\b(it|its|it's)\\b",
+        "sampleAnswer": "I really like Uzum, an online shopping company in Uzbekistan. It delivers very fast, and its app is easy to use.",
+        "answer": "",
+        "explanationUz": "O'qituvchi it / its to'g'ri ishlatilganini va its bilan it's chalkashtirilmaganini tekshiradi."
+      }
+    ]
+  },
+  {
+    "id": "speaking-connectors-fillers",
+    "trackId": "speaking",
+    "level": "B1",
+    "title": "Sentence Connectors & Fillers",
+    "descriptionUz": "Nutqni to'xtovsiz va ravon qilish uchun bog'lovchi so'zlar va frazalar.",
+    "formula": "however · so · because · well · actually",
+    "icon": "swap_horiz",
+    "order": 4,
+    "xpReward": 15,
+    "status": "published",
+    "reviewed": false,
+    "lesson": {
+      "ruleUz": "Bog'lovchi so'zlar fikrlarni mantiqiy bog'laydi, to'ldiruvchi iboralar (well, actually, let me think) esa o'ylash uchun vaqt berib, nutqni to'xtovsiz qiladi.",
+      "ruleEn": "Connectors link your ideas logically, and natural fillers like well, actually or let me think give you time to think without stopping.",
+      "formulaLines": [
+        "Adding: also, besides, on top of that",
+        "Contrast: but, however, on the other hand",
+        "Reason / result: because, so, that's why",
+        "Fillers: Well..., Actually..., Let me think..., To be honest..."
+      ],
+      "whenToUse": [
+        "Javobni boshlashda o'ylab olish uchun: Well, let me think...",
+        "Qarama-qarshi fikr uchun: however, on the other hand",
+        "Sabab va natija uchun: because, so, that's why"
+      ],
+      "examples": [
+        {
+          "en": "Well, that's an interesting question. I've never really thought about it.",
+          "uz": "Xo'sh, bu qiziq savol. Bu haqda hech qachon jiddiy o'ylab ko'rmaganman.",
+          "highlight": [
+            "Well, that's an interesting question."
+          ]
+        },
+        {
+          "en": "I love living in Tashkent. However, the traffic can be terrible in the mornings.",
+          "uz": "Toshkentda yashash menga juda yoqadi. Biroq ertalablari tirbandlik dahshatli bo'lishi mumkin.",
+          "highlight": [
+            "However"
+          ]
+        },
+        {
+          "en": "To be honest, I prefer studying at home because it's quieter.",
+          "uz": "Rostini aytsam, uyda o'qishni afzal ko'raman, chunki u yer tinchroq.",
+          "highlight": [
+            "To be honest",
+            "because"
+          ]
+        },
+        {
+          "en": "My job is well paid. On top of that, my colleagues are really friendly.",
+          "uz": "Ishimning maoshi yaxshi. Bundan tashqari, hamkasblarim juda samimiy.",
+          "highlight": [
+            "On top of that"
+          ]
+        },
+        {
+          "en": "I missed the bus, so I took a taxi.",
+          "uz": "Avtobusga ulgurmadim, shuning uchun taksiga o'tirdim.",
+          "highlight": [
+            "so I took"
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Although it was raining, but we went out.",
+          "right": "Although it was raining, we went out.",
+          "noteUz": "although va but bitta gapda birga ishlatilmaydi."
+        },
+        {
+          "wrong": "I like my city. But however it is too crowded.",
+          "right": "I like my city. However, it is too crowded.",
+          "noteUz": "but va however bir xil ma'noli, faqat bittasini ishlating."
+        },
+        {
+          "wrong": "Ehm... ehm... ehm... I like sport.",
+          "right": "Well, let me think... I really like sport.",
+          "noteUz": "Uzoq ehm o'rniga tabiiy to'ldiruvchi iboralardan foydalaning."
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "speaking-connectors-fillers-s1-1",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "I wanted to go to the concert. ___, the tickets were sold out.",
+        "options": [
+          "However",
+          "Because",
+          "So",
+          "Also"
+        ],
+        "answer": "However",
+        "explanationUz": "Ikkinchi gap kutilganga zid, shuning uchun however."
+      },
+      {
+        "id": "speaking-connectors-fillers-s1-2",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "It was very hot, ___ we stayed at home.",
+        "options": [
+          "because",
+          "so",
+          "although",
+          "however"
+        ],
+        "answer": "so",
+        "explanationUz": "Ikkinchi qism natija, shuning uchun so."
+      },
+      {
+        "id": "speaking-connectors-fillers-s1-3",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "I'm learning English ___ I want to study abroad.",
+        "answer": "because",
+        "explanationUz": "Ikkinchi qism sababni bildiradi: because."
+      },
+      {
+        "id": "speaking-connectors-fillers-s1-4",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "Which phrase is a natural way to start an answer when you need a moment to think?",
+        "options": [
+          "Well, let me think...",
+          "However,",
+          "Therefore,",
+          "In conclusion,"
+        ],
+        "answer": "Well, let me think...",
+        "explanationUz": "Well, let me think... o'ylash uchun vaqt beradigan tabiiy ibora."
+      },
+      {
+        "id": "speaking-connectors-fillers-s1-5",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "Online courses are cheap. On the other ___, it's hard to stay motivated.",
+        "answer": "hand",
+        "explanationUz": "Qarama-qarshi fikr iborasi: on the other hand."
+      },
+      {
+        "id": "speaking-connectors-fillers-s2-1",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "Although I was tired, but I finished my homework.",
+        "answer": "Although I was tired, I finished my homework.",
+        "accept": [
+          "I was tired, but I finished my homework.",
+          "Even though I was tired, I finished my homework."
+        ],
+        "explanationUz": "although bilan but birga ishlatilmaydi."
+      },
+      {
+        "id": "speaking-connectors-fillers-s2-2",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "Despite it was cold, we went swimming.",
+        "answer": "Although it was cold, we went swimming.",
+        "accept": [
+          "Even though it was cold, we went swimming.",
+          "Despite the cold, we went swimming.",
+          "Despite the fact that it was cold, we went swimming."
+        ],
+        "explanationUz": "despite'dan keyin to'liq gap emas, ot keladi; gap uchun although."
+      },
+      {
+        "id": "speaking-connectors-fillers-s2-3",
+        "set": 2,
+        "type": "transform",
+        "prompt": "The flat is small. It is very cheap. (however)",
+        "answer": "The flat is small. However, it is very cheap.",
+        "accept": [
+          "The flat is small; however, it is very cheap.",
+          "The flat is small. However, it's very cheap."
+        ],
+        "explanationUz": "Zid fikr however va verguldan keyin beriladi."
+      },
+      {
+        "id": "speaking-connectors-fillers-s2-4",
+        "set": 2,
+        "type": "transform",
+        "prompt": "I didn't sleep well. I feel tired today. (so)",
+        "answer": "I didn't sleep well, so I feel tired today.",
+        "accept": [
+          "I didn't sleep well so I feel tired today."
+        ],
+        "explanationUz": "Natija so bilan bog'lanadi, oldidan vergul qo'yiladi."
+      },
+      {
+        "id": "speaking-connectors-fillers-s2-5",
+        "set": 2,
+        "type": "reorder",
+        "prompt": "So'zlarni to'g'ri tartibga soling",
+        "words": [
+          "be",
+          "To",
+          "honest,",
+          "I",
+          "prefer",
+          "tea",
+          "to",
+          "coffee."
+        ],
+        "answer": "To be honest, I prefer tea to coffee.",
+        "explanationUz": "To be honest gap boshida keladi va vergul bilan ajratiladi."
+      },
+      {
+        "id": "speaking-connectors-fillers-s3-1",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Do you prefer living in a city or in the countryside? Why?",
+        "promptUz": "Javobingizda kamida ikkita bog'lovchi ishlating (because, however, so...).",
+        "target": "Connectors",
+        "checkPattern": "\\b(however|on the other hand|because|so|that's why|although|besides|also)\\b",
+        "sampleAnswer": "Well, I'd say I prefer the city because there are more opportunities. However, the countryside is much quieter, so I like going there at weekends.",
+        "answer": "",
+        "explanationUz": "O'qituvchi bog'lovchilar ma'noga mos tanlanganini va nutq uzilmasdan davom etganini tekshiradi."
+      },
+      {
+        "id": "speaking-connectors-fillers-s3-2",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "What do you usually do to relax?",
+        "promptUz": "Javobni tabiiy to'ldiruvchi ibora bilan boshlang (Well, Actually, To be honest...).",
+        "target": "Natural fillers + connectors",
+        "checkPattern": "\\b(well|actually|to be honest|let me think|I mean|you know)\\b",
+        "sampleAnswer": "Well, to be honest, I usually just listen to music. Actually, I've also started going for walks in the park after work.",
+        "answer": "",
+        "explanationUz": "O'qituvchi ehm o'rniga tabiiy to'ldiruvchi iboralar ishlatilganini va ular haddan tashqari ko'p emasligini tekshiradi."
+      }
+    ]
+  },
+  {
+    "id": "speaking-parallel-structure",
+    "trackId": "speaking",
+    "level": "B2",
+    "title": "Parallel Structure & Conjunctions",
+    "descriptionUz": "Not only... but also, either... or kabi murakkab gap qurilmalarini nutqda qo'llash.",
+    "formula": "not only A but also B · either A or B",
+    "icon": "format_align_left",
+    "order": 5,
+    "xpReward": 20,
+    "status": "published",
+    "reviewed": false,
+    "lesson": {
+      "ruleUz": "Juft bog'lovchilar yoki ro'yxat bilan bog'langan qismlar bir xil grammatik shaklda bo'lishi kerak: ot + ot, fe'l + fe'l, -ing + -ing.",
+      "ruleEn": "Parts joined by paired conjunctions or in a list must have the same grammatical form: noun + noun, verb + verb, -ing + -ing.",
+      "formulaLines": [
+        "both A and B: She speaks both Uzbek and Russian.",
+        "either A or B: We can either take the metro or walk.",
+        "neither A nor B: He neither smokes nor drinks.",
+        "not only A but also B: The job is not only interesting but also well paid."
+      ],
+      "whenToUse": [
+        "Ikki fikrni kuchli bog'lash uchun: not only... but also",
+        "Tanlov uchun either... or, ikkalasini inkor qilish uchun neither... nor",
+        "Ro'yxatdagi barcha elementlar bir xil shaklda: reading, swimming and cooking"
+      ],
+      "examples": [
+        {
+          "en": "My hometown is not only beautiful but also very safe.",
+          "uz": "Tug'ilgan shahrim nafaqat chiroyli, balki juda xavfsiz hamdir.",
+          "highlight": [
+            "not only beautiful but also very safe"
+          ]
+        },
+        {
+          "en": "After school I can either get a job or go to university.",
+          "uz": "Maktabdan keyin men yo ishga kirishim, yoki universitetga o'qishga borishim mumkin.",
+          "highlight": [
+            "either get a job or go to university"
+          ]
+        },
+        {
+          "en": "Neither my brother nor my sister likes spicy food.",
+          "uz": "Na akam, na singlim achchiq taomni yoqtiradi.",
+          "highlight": [
+            "Neither my brother nor my sister likes"
+          ]
+        },
+        {
+          "en": "In my free time I enjoy reading, cycling and cooking.",
+          "uz": "Bo'sh vaqtimda kitob o'qish, velosiped haydash va ovqat pishirishni yoqtiraman.",
+          "highlight": [
+            "reading, cycling and cooking"
+          ]
+        },
+        {
+          "en": "Both my parents and my teachers supported my decision.",
+          "uz": "Ota-onam ham, o'qituvchilarim ham qarorimni qo'llab-quvvatlashdi.",
+          "highlight": [
+            "Both my parents and my teachers"
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "I like reading, to swim and cooking.",
+          "right": "I like reading, swimming and cooking.",
+          "noteUz": "Ro'yxatdagi barcha elementlar bir xil shaklda (-ing) bo'lishi kerak."
+        },
+        {
+          "wrong": "She is not only smart but also she works hard.",
+          "right": "She is not only smart but also hard-working.",
+          "noteUz": "not only va but also'dan keyin bir xil turdagi so'z (sifat + sifat) keladi."
+        },
+        {
+          "wrong": "Neither Ali nor Vali don't eat meat.",
+          "right": "Neither Ali nor Vali eats meat.",
+          "noteUz": "neither... nor'ning o'zi inkor ma'nosida, don't qo'shilmaydi."
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "speaking-parallel-structure-s1-1",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "She is not only clever ___ very kind.",
+        "options": [
+          "and also",
+          "but also",
+          "or",
+          "nor"
+        ],
+        "answer": "but also",
+        "explanationUz": "not only har doim but also bilan juftlashadi."
+      },
+      {
+        "id": "speaking-parallel-structure-s1-2",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "You can ___ call me or send me a message.",
+        "answer": "either",
+        "explanationUz": "Tanlov ma'nosi: either... or."
+      },
+      {
+        "id": "speaking-parallel-structure-s1-3",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "___ my father nor my mother speaks English.",
+        "options": [
+          "Either",
+          "Both",
+          "Neither",
+          "Not only"
+        ],
+        "answer": "Neither",
+        "explanationUz": "nor bilan juftlashadigan so'z — neither."
+      },
+      {
+        "id": "speaking-parallel-structure-s1-4",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "I enjoy hiking, swimming and ___ (cook).",
+        "answer": "cooking",
+        "explanationUz": "Ro'yxatdagi boshqa elementlar -ing shaklida, shuning uchun cooking."
+      },
+      {
+        "id": "speaking-parallel-structure-s1-5",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "___ Samarkand and Bukhara are UNESCO World Heritage sites.",
+        "answer": "Both",
+        "explanationUz": "and bilan ikkalasini birga ta'kidlash: both... and."
+      },
+      {
+        "id": "speaking-parallel-structure-s2-1",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "I like dancing, singing and to paint.",
+        "answer": "I like dancing, singing and painting.",
+        "explanationUz": "Ro'yxat parallel bo'lishi kerak: -ing + -ing + -ing."
+      },
+      {
+        "id": "speaking-parallel-structure-s2-2",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "He neither called me nor he sent a message.",
+        "answer": "He neither called me nor sent a message.",
+        "explanationUz": "neither va nor'dan keyin bir xil tuzilma (fe'l + ob'ekt) keladi."
+      },
+      {
+        "id": "speaking-parallel-structure-s2-3",
+        "set": 2,
+        "type": "transform",
+        "prompt": "The course is cheap. It is also very useful. (not only ... but also)",
+        "answer": "The course is not only cheap but also very useful.",
+        "explanationUz": "Ikki sifat not only... but also bilan parallel bog'lanadi."
+      },
+      {
+        "id": "speaking-parallel-structure-s2-4",
+        "set": 2,
+        "type": "transform",
+        "prompt": "Aziz doesn't eat meat. Sardor doesn't eat meat either. (neither ... nor)",
+        "answer": "Neither Aziz nor Sardor eats meat.",
+        "explanationUz": "neither... nor inkor ma'nosini beradi; yaqin ega birlikda, shuning uchun eats."
+      },
+      {
+        "id": "speaking-parallel-structure-s2-5",
+        "set": 2,
+        "type": "reorder",
+        "prompt": "So'zlarni to'g'ri tartibga soling",
+        "words": [
+          "either",
+          "We",
+          "can",
+          "take",
+          "a",
+          "taxi",
+          "or",
+          "walk."
+        ],
+        "answer": "We can either take a taxi or walk.",
+        "explanationUz": "either va or'dan keyin bir xil shakl (fe'l + fe'l) keladi."
+      },
+      {
+        "id": "speaking-parallel-structure-s3-1",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "What are the advantages of learning English?",
+        "promptUz": "Javobingizda not only... but also qurilmasini ishlating.",
+        "target": "not only... but also",
+        "checkPattern": "\\bnot\\s+only\\b.*\\bbut\\b",
+        "sampleAnswer": "Learning English is not only useful for work but also important for travel. It helps you not only find a better job but also make friends from other countries.",
+        "answer": "",
+        "explanationUz": "O'qituvchi not only va but also'dan keyin bir xil grammatik shakl kelganini tekshiradi."
+      },
+      {
+        "id": "speaking-parallel-structure-s3-2",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "What do you usually do at the weekend?",
+        "promptUz": "either... or yoki both... and qurilmasini ishlating.",
+        "target": "either... or / both... and",
+        "checkPattern": "\\b(either\\b.*\\bor|both\\b.*\\band|neither\\b.*\\bnor)\\b",
+        "sampleAnswer": "At the weekend I either visit my grandparents or meet my friends in the city. Both my family and my friends are very important to me.",
+        "answer": "",
+        "explanationUz": "O'qituvchi juft bog'lovchilar to'g'ri juftlanganini va qismlar parallel ekanini tekshiradi."
+      }
+    ]
+  },
+  {
+    "id": "speaking-phrasal-verbs",
+    "trackId": "speaking",
+    "level": "B1",
+    "title": "Phrasal Verbs in Everyday English",
+    "descriptionUz": "Jonli suhbatlarda eng ko'p ishlatiladigan fe'lli iboralar.",
+    "formula": "verb + particle (up / out / off / on)",
+    "icon": "horizontal_rule",
+    "order": 6,
+    "xpReward": 15,
+    "status": "published",
+    "reviewed": false,
+    "lesson": {
+      "ruleUz": "Fe'lli ibora fe'l va kichik so'zdan (up, out, off, on) iborat bo'lib, ko'pincha yangi ma'no beradi; ob'ekt olmosh bo'lsa, u fe'l va yuklama orasiga qo'yiladi (pick it up).",
+      "ruleEn": "A phrasal verb is a verb plus a particle (up, out, off, on) that often has a new meaning; with separable verbs a pronoun object goes in the middle (pick it up).",
+      "formulaLines": [
+        "get up, wake up, grow up",
+        "look for, look after, look forward to",
+        "turn on / off, pick up, give up, find out",
+        "Separable: turn the TV off → turn it off (NOT turn off it)"
+      ],
+      "whenToUse": [
+        "Kundalik suhbatda rasmiy fe'llar o'rniga: find out (discover), give up (quit)",
+        "IELTS Speaking'da tabiiy va ravon eshitilish uchun",
+        "Olmosh ob'ekt bo'lsa: fe'l + it/them + yuklama"
+      ],
+      "examples": [
+        {
+          "en": "I usually get up at 6:30 and check my messages.",
+          "uz": "Odatda soat 6:30 da turaman va xabarlarimni tekshiraman.",
+          "highlight": [
+            "get up"
+          ]
+        },
+        {
+          "en": "I grew up in a small town near Samarkand.",
+          "uz": "Men Samarqand yaqinidagi kichik shaharchada o'sganman.",
+          "highlight": [
+            "grew up"
+          ]
+        },
+        {
+          "en": "My grandmother looks after my little brother while my parents are at work.",
+          "uz": "Ota-onam ishda bo'lganida ukamga buvim qaraydi.",
+          "highlight": [
+            "looks after"
+          ]
+        },
+        {
+          "en": "I gave up sugar last year, and I feel much better.",
+          "uz": "O'tgan yili shakarni tashladim va o'zimni ancha yaxshi his qilyapman.",
+          "highlight": [
+            "gave up"
+          ]
+        },
+        {
+          "en": "I'm really looking forward to my holiday in Turkey.",
+          "uz": "Turkiyadagi ta'tilimni intiqlik bilan kutyapman.",
+          "highlight": [
+            "looking forward to"
+          ]
+        }
+      ],
+      "commonMistakes": [
+        {
+          "wrong": "Please turn off it.",
+          "right": "Please turn it off.",
+          "noteUz": "Olmosh (it) fe'l va yuklama orasiga qo'yiladi."
+        },
+        {
+          "wrong": "I'm looking forward to see you.",
+          "right": "I'm looking forward to seeing you.",
+          "noteUz": "look forward to'dan keyin fe'lning -ing shakli keladi."
+        },
+        {
+          "wrong": "I am searching my keys.",
+          "right": "I am looking for my keys.",
+          "noteUz": "search'dan keyin for kerak; kundalik nutqda look for tabiiyroq."
+        }
+      ]
+    },
+    "exercises": [
+      {
+        "id": "speaking-phrasal-verbs-s1-1",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "Can you ___ my cat while I'm on holiday?",
+        "options": [
+          "look after",
+          "look up",
+          "look for",
+          "look out"
+        ],
+        "answer": "look after",
+        "explanationUz": "look after = g'amxo'rlik qilmoq, qarab turmoq."
+      },
+      {
+        "id": "speaking-phrasal-verbs-s1-2",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "I need to ___ up smoking — it's bad for my health.",
+        "answer": "give",
+        "explanationUz": "give up = biror odatni tashlamoq."
+      },
+      {
+        "id": "speaking-phrasal-verbs-s1-3",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "Please ___ the lights when you leave the room.",
+        "options": [
+          "turn off",
+          "turn up",
+          "turn into",
+          "turn over"
+        ],
+        "answer": "turn off",
+        "explanationUz": "turn off = o'chirmoq."
+      },
+      {
+        "id": "speaking-phrasal-verbs-s1-4",
+        "set": 1,
+        "type": "gapfill",
+        "prompt": "I'm looking forward ___ meeting you.",
+        "answer": "to",
+        "explanationUz": "look forward to + -ing: intiqlik bilan kutmoq."
+      },
+      {
+        "id": "speaking-phrasal-verbs-s1-5",
+        "set": 1,
+        "type": "mcq",
+        "prompt": "Where did you ___? — In a village near Andijan.",
+        "options": [
+          "grow up",
+          "grow on",
+          "bring up",
+          "get up"
+        ],
+        "answer": "grow up",
+        "explanationUz": "grow up = o'smoq, katta bo'lmoq."
+      },
+      {
+        "id": "speaking-phrasal-verbs-s2-1",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "The music is too loud. Please turn down it.",
+        "answer": "The music is too loud. Please turn it down.",
+        "explanationUz": "Olmosh fe'l va yuklama orasida turadi: turn it down."
+      },
+      {
+        "id": "speaking-phrasal-verbs-s2-2",
+        "set": 2,
+        "type": "errorcorrection",
+        "prompt": "I'm looking forward to hear from you.",
+        "answer": "I'm looking forward to hearing from you.",
+        "explanationUz": "look forward to'dan keyin -ing shakli keladi."
+      },
+      {
+        "id": "speaking-phrasal-verbs-s2-3",
+        "set": 2,
+        "type": "transform",
+        "prompt": "I want to discover the truth. (find out)",
+        "answer": "I want to find out the truth.",
+        "accept": [
+          "I want to find the truth out."
+        ],
+        "explanationUz": "discover o'rniga kundalik find out."
+      },
+      {
+        "id": "speaking-phrasal-verbs-s2-4",
+        "set": 2,
+        "type": "transform",
+        "prompt": "Please collect me from the airport at 6. (pick up)",
+        "answer": "Please pick me up from the airport at 6.",
+        "explanationUz": "Olmosh (me) pick va up orasiga qo'yiladi."
+      },
+      {
+        "id": "speaking-phrasal-verbs-s2-5",
+        "set": 2,
+        "type": "reorder",
+        "prompt": "So'zlarni to'g'ri tartibga soling",
+        "words": [
+          "early",
+          "I",
+          "to",
+          "up",
+          "get",
+          "have",
+          "tomorrow."
+        ],
+        "answer": "I have to get up early tomorrow.",
+        "explanationUz": "have to + get up, so'ng early va tomorrow."
+      },
+      {
+        "id": "speaking-phrasal-verbs-s3-1",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Describe your typical morning routine.",
+        "promptUz": "Kundalik fe'lli iboralardan foydalaning (wake up, get up, put on...).",
+        "target": "Everyday phrasal verbs",
+        "checkPattern": "\\b(get|gets|got|getting|wake|wakes|woke|waking|put|puts|turn|turns|turned|pick|picks|picked|head|heads|headed)\\s+(it\\s+|them\\s+)?(up|on|off|out)\\b",
+        "sampleAnswer": "I wake up at seven and get up straight away. Then I put on my clothes, have breakfast and head off to university.",
+        "answer": "",
+        "explanationUz": "O'qituvchi fe'lli iboralar ma'noga mos ishlatilganini va olmosh to'g'ri joylashganini tekshiradi."
+      },
+      {
+        "id": "speaking-phrasal-verbs-s3-2",
+        "set": 3,
+        "type": "speaking",
+        "prompt": "Tell me about a habit you have given up or would like to give up.",
+        "promptUz": "give up yoki cut down on kabi iboralarni ishlating.",
+        "target": "give up / cut down on",
+        "checkPattern": "\\b(give|gives|gave|given|giving|cut|cutting)\\s+(it\\s+|them\\s+)?(up|down)\\b",
+        "sampleAnswer": "Last year I gave up fizzy drinks because they were bad for my teeth. Now I'm trying to cut down on fast food too.",
+        "answer": "",
+        "explanationUz": "O'qituvchi give up / cut down on to'g'ri shaklda va ma'noda ishlatilganini tekshiradi."
+      }
+    ]
+  }
+]

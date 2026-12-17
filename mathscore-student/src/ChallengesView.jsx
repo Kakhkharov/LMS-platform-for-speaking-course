@@ -227,7 +227,7 @@ export default function ChallengesView({ currentUser, darkMode, onStatsUpdate, o
       const data = await res.json().catch(() => ({}));
       if (res.status === 403 && data?.code === 'PREMIUM_REQUIRED') {
         onPremiumRequired?.('Challenges');
-        setCompleteError(data.error || "Bu bo'limdan foydalanish uchun Premium kursga qo'shilishingiz kerak.");
+        setCompleteError(data.error || "Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak.");
         return;
       }
       if (!res.ok) {

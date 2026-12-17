@@ -1,0 +1,535 @@
+// Learning content module: Grammar (3 tracks) + IELTS Speaking (Part 1/2/3).
+//
+// Storage: two JSON documents kept apart from db.json so that frequent progress writes
+// don't rewrite the big main store:
+//   <S3_PREFIX>db/learning-content.json   — content (topics, lessons, vocab, articles)
+//   <S3_PREFIX>db/learning-progress.json  — per-student progress
+// Without S3 (local development) they live in mathscore-backend/data/.
+//
+// Content rule: anything with reviewed=false (AI drafts) is never sent to students.
+// Topics with status !== 'published' are hidden as well.
+
+const fs = require('fs');
+const path = require('path');
+
+const CONTENT_DIR = path.join(__dirname, 'content');
+const LOCAL_DATA_DIR = path.join(__dirname, 'data');
+
+const GRAMMAR_TRACKS = [
+  { id: 'core', name: 'Core Grammar', nameUz: 'Asosiy grammatika', order: 1 },
+  { id: 'speaking', name: 'Grammar for Speaking', nameUz: "Nutq uchun grammatika", order: 2 },
+  { id: 'advanced', name: 'Advanced Grammar Structures', nameUz: 'IELTS Speaking Part 2-3 · Band 7-9', order: 3 }
+];
+const GRAMMAR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+
+const IELTS_CATEGORIES = [
+  { id: 'person', title: 'Describe a person', icon: 'person', order: 1 },
+  { id: 'place', title: 'Describe a place', icon: 'location_on', order: 2 },
+  { id: 'thing', title: 'Describe a thing', icon: 'category', order: 3 },
+  { id: 'event', title: 'Describe a time or event', icon: 'event', order: 4 },
+  { id: 'experience', title: 'Describe an experience', icon: 'hiking', order: 5 }
+];
+
+const readJsonIfExists = (file, fallback) => {
+  try {
+    if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch (e) {
+    console.error('[learning] JSON o\'qilmadi:', file, e.message);
+  }
+  return fallback;
+};
+
+// ---------------- seed (built from content/*.json) ----------------
+function buildSeed() {
+  const grammarTopics = [
+    ...readJsonIfExists(path.join(CONTENT_DIR, 'grammar.core.json'), []),
+    ...readJsonIfExists(path.join(CONTENT_DIR, 'grammar.speaking.json'), []),
+    ...readJsonIfExists(path.join(CONTENT_DIR, 'grammar.advanced.json'), [])
+  ];
+  const parsed = readJsonIfExists(path.join(CONTENT_DIR, 'ielts.questions.json'), { topics: [] });
+  const extra = readJsonIfExists(path.join(CONTENT_DIR, 'ielts.content.json'), {});
+  const part1Vocab = extra.part1Vocab || {};
+  const articles = extra.part3Articles || {};
+  const ieltsTopics = (parsed.topics || []).map((t) => {
+    const topic = { ...t };
+    if (t.part === 1) topic.vocab = part1Vocab[t.id] || [];
+    if (t.part === 3 && articles[t.id]) topic.article = articles[t.id];
+    return topic;
+  });
+  const categories = {};
+  IELTS_CATEGORIES.forEach((c) => {
+    const src = (extra.part2Categories || {})[c.id] || {};
+    categories[c.id] = { ...c, vocab: src.vocab || [], tfng: src.tfng || [] };
+  });
+  return {
+    version: 1,
+    updatedAt: new Date().toISOString(),
+    grammar: { tracks: GRAMMAR_TRACKS, levels: GRAMMAR_LEVELS, hiddenLevels: ['C2'], topics: grammarTopics },
+    ielts: { topics: ieltsTopics, categories }
+  };
+}
+
+// ---------------- generic JSON document store (S3 or local disk) ----------------
+function createDocStore(s3, name, initFn) {
+  const key = `${(s3.config && s3.config.prefix) || ''}db/${name}.json`;
+  const localFile = path.join(LOCAL_DATA_DIR, `${name}.json`);
+  let doc = null;
+  let loading = null;
+  let dirty = false;
+  let timer = null;
+  let writing = Promise.resolve();
+
+  async function load() {
+    if (doc) return doc;
+    if (!loading) {
+      loading = (async () => {
+        let data = null;
+        if (s3.enabled) {
+          const obj = await s3.getObject(key);
+          if (obj) {
+            const chunks = [];
+            for await (const c of obj.Body) chunks.push(Buffer.from(c));
+            data = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+          }
+        } else {
+          data = readJsonIfExists(localFile, null);
+        }
+        if (!data) {
+          data = initFn();
+          doc = data;
+          dirty = true;
+          await flush();
+        }
+        doc = data;
+        return doc;
+      })().catch((err) => {
+        loading = null;
+        throw err;
+      });
+    }
+    return loading;
+  }
+
+  async function flush() {
+    if (!dirty || !doc) return writing;
+    dirty = false;
+    const json = JSON.stringify(doc);
+    writing = writing.then(async () => {
+      try {
+        if (s3.enabled) {
+          await s3.putObject(key, json, 'application/json; charset=utf-8');
+        } else {
+          fs.mkdirSync(LOCAL_DATA_DIR, { recursive: true });
+          fs.writeFileSync(localFile, json);
+        }
+      } catch (err) {
+        console.error(`[learning] ${name} saqlanmadi, qayta urinamiz:`, err.message);
+        dirty = true;
+        setTimeout(() => schedule(0), 3000);
+      }
+    });
+    return writing;
+  }
+
+  function schedule(delay = 1500) {
+    dirty = true;
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(() => { timer = null; flush(); }, delay);
+  }
+
+  async function backup(tag) {
+    if (!doc || !s3.enabled) return;
+    const bkey = `${(s3.config && s3.config.prefix) || ''}db/backups/${name}-${new Date().toISOString().replace(/[:.]/g, '-')}-${tag}.json`;
+    await s3.putObject(bkey, JSON.stringify(doc), 'application/json; charset=utf-8');
+  }
+
+  return { load, schedule, flush, backup, get: () => doc, set: (d) => { doc = d; } };
+}
+
+// ---------------- helpers ----------------
+const isPublished = (t) => t && (t.status || 'published') === 'published';
+const onlyReviewed = (arr) => (Array.isArray(arr) ? arr.filter((x) => x && x.reviewed !== false) : []);
+
+function publicGrammar(g) {
+  const topics = (g.topics || [])
+    .filter((t) => isPublished(t) && t.reviewed !== false)
+    .map((t) => ({ ...t, exercises: (t.exercises || []).filter((e) => e.reviewed !== false) }));
+  return { tracks: g.tracks || GRAMMAR_TRACKS, levels: g.levels || GRAMMAR_LEVELS, hiddenLevels: g.hiddenLevels || ['C2'], topics };
+}
+
+function publicIelts(data) {
+  const topics = (data.topics || []).filter((t) => isPublished(t) && t.reviewed !== false).map((t) => {
+    const out = { ...t };
+    delete out.needsReview;
+    if (Array.isArray(t.vocab)) out.vocab = onlyReviewed(t.vocab);
+    if (t.article) {
+      if (t.article.reviewed === false) delete out.article;
+    }
+    return out;
+  });
+  const categories = {};
+  Object.entries(data.categories || {}).forEach(([id, c]) => {
+    categories[id] = { ...c, vocab: onlyReviewed(c.vocab), tfng: onlyReviewed(c.tfng) };
+  });
+  return { topics, categories };
+}
+
+const clampText = (s, n) => String(s == null ? '' : s).slice(0, n);
+
+function heuristicSpeechCheck({ transcript, checkPattern }) {
+  const text = String(transcript || '').trim();
+  const words = text ? text.split(/\s+/).length : 0;
+  let used = false;
+  if (checkPattern) {
+    try { used = new RegExp(checkPattern, 'i').test(text); } catch (e) { used = false; }
+  }
+  let score = 0;
+  if (words >= 4) score += 30;
+  if (words >= 12) score += 20;
+  if (used) score += 50;
+  const feedbackUz = !text
+    ? "Ovoz matnga aylantirilmadi. Iltimos, aniqroq va balandroq gapirib qayta urinib ko'ring."
+    : used
+      ? (words >= 12
+        ? "Ajoyib! Strukturadan to'g'ri foydalandingiz va javobingiz yetarlicha batafsil."
+        : "Strukturani ishlatdingiz. Endi javobni 1-2 gap bilan kengaytirib ko'ring.")
+      : "Javobingizda o'rganilgan struktura topilmadi. Formulaga qarab, uni bir marta aniq ishlatib ko'ring.";
+  return { used, score, feedbackUz, words, engine: 'rule' };
+}
+
+async function aiSpeechCheck({ transcript, target, prompt, checkPattern }) {
+  const base = heuristicSpeechCheck({ transcript, checkPattern });
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey || !String(transcript || '').trim() || apiKey.startsWith('gen-lang-client')) return base;
+  const model = process.env.GEMINI_MODEL || 'gemini-1.5-flash';
+  try {
+    const controller = new AbortController();
+    const to = setTimeout(() => controller.abort(), 12000);
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${apiKey}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal,
+      body: JSON.stringify({
+        contents: [{
+          role: 'user',
+          parts: [{
+            text:
+              `Speaking task: ${clampText(prompt, 400)}\nTarget grammar/vocabulary: ${clampText(target, 200)}\n` +
+              `Student transcript (speech-to-text, may contain recognition errors): """${clampText(transcript, 2000)}"""\n` +
+              'Return JSON: {"used": boolean (target used correctly at least once), "score": 0-100, ' +
+              '"feedbackUz": "2 short sentences of feedback in Uzbek (Latin script)", "correctedSentence": "one improved English sentence using the target"}'
+          }]
+        }],
+        systemInstruction: { parts: [{ text: 'You are a supportive IELTS speaking teacher for Uzbek learners. Be concise and fair. Ignore small speech-recognition errors.' }] },
+        generationConfig: { temperature: 0.2, responseMimeType: 'application/json' }
+      })
+    });
+    clearTimeout(to);
+    if (!res.ok) return base;
+    const data = await res.json();
+    const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    const parsed = JSON.parse(raw.replace(/^```json\s*/i, '').replace(/```\s*$/i, ''));
+    return {
+      used: Boolean(parsed.used),
+      score: Math.max(0, Math.min(100, Math.round(Number(parsed.score) || 0))),
+      feedbackUz: clampText(parsed.feedbackUz || base.feedbackUz, 600),
+      correctedSentence: clampText(parsed.correctedSentence || '', 400),
+      words: base.words,
+      engine: 'ai'
+    };
+  } catch (e) {
+    return base;
+  }
+}
+
+function sanitizeProgressEntry(prev = {}, body = {}) {
+  const next = { ...prev };
+  const num = (v, max = 100) => Math.max(0, Math.min(max, Math.round(Number(v) || 0)));
+  if (body.setScores && typeof body.setScores === 'object') {
+    next.setScores = { ...(prev.setScores || {}) };
+    Object.entries(body.setScores).slice(0, 10).forEach(([k, v]) => { next.setScores[clampText(k, 20)] = num(v); });
+  }
+  if (body.answers && typeof body.answers === 'object') {
+    // resume support: last answers per exercise id (bounded)
+    next.answers = { ...(prev.answers || {}) };
+    Object.entries(body.answers).slice(0, 80).forEach(([k, v]) => {
+      next.answers[clampText(k, 80)] = { value: clampText(v?.value, 300), correct: Boolean(v?.correct) };
+    });
+  }
+  if (body.step !== undefined) next.step = clampText(body.step, 30);
+  if (body.percent !== undefined) next.percent = num(body.percent);
+  if (body.mastered !== undefined) next.mastered = Boolean(body.mastered) || Boolean(prev.mastered);
+  if (body.masteredAt && !prev.masteredAt) next.masteredAt = clampText(body.masteredAt, 40);
+  if (body.viewed !== undefined) next.viewed = Boolean(body.viewed) || Boolean(prev.viewed);
+  if (body.nextReviewDate !== undefined) next.nextReviewDate = body.nextReviewDate ? clampText(body.nextReviewDate, 40) : null;
+  if (body.reviewStage !== undefined) next.reviewStage = num(body.reviewStage, 10);
+  if (body.mistakes && Array.isArray(body.mistakes)) next.mistakes = body.mistakes.slice(0, 40).map((m) => clampText(m, 80));
+  if (body.vocabState && typeof body.vocabState === 'object') {
+    next.vocabState = { ...(prev.vocabState || {}) };
+    Object.entries(body.vocabState).slice(0, 400).forEach(([id, st]) => {
+      next.vocabState[clampText(id, 80)] = {
+        state: ['new', 'learning', 'mastered'].includes(st?.state) ? st.state : 'learning',
+        stage: num(st?.stage, 10),
+        nextReviewDate: st?.nextReviewDate ? clampText(st.nextReviewDate, 40) : null
+      };
+    });
+  }
+  if (body.gameScores && typeof body.gameScores === 'object') {
+    next.gameScores = { ...(prev.gameScores || {}) };
+    Object.entries(body.gameScores).slice(0, 20).forEach(([g, v]) => {
+      const best = Math.max(num(v), num(prev.gameScores?.[g]));
+      next.gameScores[clampText(g, 30)] = best;
+    });
+  }
+  next.lastActivity = new Date().toISOString();
+  return next;
+}
+
+// ---------------- routes ----------------
+module.exports = function registerLearningRoutes(app, { authenticateToken, requireRole, s3 }) {
+  const contentStore = createDocStore(s3, 'learning-content', buildSeed);
+  const progressStore = createDocStore(s3, 'learning-progress', () => ({ users: {} }));
+
+  const MODULES = ['grammar', 'ielts'];
+  const guardModule = (req, res) => {
+    if (!MODULES.includes(req.params.module)) {
+      res.status(404).json({ error: "Noma'lum bo'lim" });
+      return false;
+    }
+    return true;
+  };
+  const touch = (doc) => { doc.version = (Number(doc.version) || 0) + 1; doc.updatedAt = new Date().toISOString(); };
+
+  // ---- student: content ----
+  app.get('/api/learning/content/:module', async (req, res) => {
+    if (!guardModule(req, res)) return;
+    try {
+      const doc = await contentStore.load();
+      const etag = `W/"lc-${req.params.module}-${doc.version}"`;
+      res.setHeader('ETag', etag);
+      res.setHeader('Cache-Control', 'no-cache');
+      if (req.headers['if-none-match'] === etag) return res.status(304).end();
+      const payload = req.params.module === 'grammar' ? publicGrammar(doc.grammar || {}) : publicIelts(doc.ielts || {});
+      res.json({ version: doc.version, updatedAt: doc.updatedAt, ...payload });
+    } catch (err) {
+      console.error('[learning] content error', err);
+      res.status(500).json({ error: "Kontentni yuklab bo'lmadi" });
+    }
+  });
+
+  // ---- student: progress ----
+  app.get('/api/learning/progress', authenticateToken, async (req, res) => {
+    try {
+      const doc = await progressStore.load();
+      res.json(doc.users[String(req.user.id)] || { grammar: {}, ielts: {} });
+    } catch (err) {
+      res.status(500).json({ error: "Progressni yuklab bo'lmadi" });
+    }
+  });
+
+  app.put('/api/learning/progress/:module/:topicId', authenticateToken, async (req, res) => {
+    if (!guardModule(req, res)) return;
+    try {
+      const doc = await progressStore.load();
+      const uid = String(req.user.id);
+      if (!doc.users[uid]) doc.users[uid] = { grammar: {}, ielts: {} };
+      const bucket = doc.users[uid][req.params.module] || (doc.users[uid][req.params.module] = {});
+      const tid = clampText(req.params.topicId, 80);
+      bucket[tid] = sanitizeProgressEntry(bucket[tid], req.body || {});
+      progressStore.schedule();
+      res.json({ success: true, progress: bucket[tid] });
+    } catch (err) {
+      console.error('[learning] progress save error', err);
+      res.status(500).json({ error: "Progress saqlanmadi" });
+    }
+  });
+
+  // ---- student: speaking evaluation ("Say it" / "Use it") ----
+  app.post('/api/learning/evaluate-speech', authenticateToken, async (req, res) => {
+    const { transcript = '', target = '', prompt = '', checkPattern = '' } = req.body || {};
+    const result = await aiSpeechCheck({
+      transcript: clampText(transcript, 3000),
+      target: clampText(target, 300),
+      prompt: clampText(prompt, 500),
+      checkPattern: clampText(checkPattern, 400)
+    });
+    res.json(result);
+  });
+
+  // ---- admin ----
+  const admin = [authenticateToken, requireRole('admin')];
+
+  app.get('/api/admin/learning/:module', ...admin, async (req, res) => {
+    if (!guardModule(req, res)) return;
+    const doc = await contentStore.load();
+    res.json({ version: doc.version, updatedAt: doc.updatedAt, ...(doc[req.params.module] || {}) });
+  });
+
+  const findTopic = (doc, module, id) => (doc[module].topics || []).findIndex((t) => String(t.id) === String(id));
+
+  app.post('/api/admin/learning/:module/topics', ...admin, async (req, res) => {
+    if (!guardModule(req, res)) return;
+    const doc = await contentStore.load();
+    const topic = req.body || {};
+    if (!topic.id || !topic.title) return res.status(400).json({ error: 'id va title majburiy' });
+    if (findTopic(doc, req.params.module, topic.id) !== -1) return res.status(409).json({ error: 'Bu id band' });
+    doc[req.params.module].topics.push(topic);
+    touch(doc);
+    contentStore.schedule(200);
+    res.json({ success: true, topic });
+  });
+
+  app.put('/api/admin/learning/:module/topics/:id', ...admin, async (req, res) => {
+    if (!guardModule(req, res)) return;
+    const doc = await contentStore.load();
+    const idx = findTopic(doc, req.params.module, req.params.id);
+    if (idx === -1) return res.status(404).json({ error: 'Mavzu topilmadi' });
+    const topic = { ...(req.body || {}), id: doc[req.params.module].topics[idx].id };
+    doc[req.params.module].topics[idx] = topic;
+    touch(doc);
+    contentStore.schedule(200);
+    res.json({ success: true, topic });
+  });
+
+  app.patch('/api/admin/learning/:module/topics/:id', ...admin, async (req, res) => {
+    if (!guardModule(req, res)) return;
+    const doc = await contentStore.load();
+    const idx = findTopic(doc, req.params.module, req.params.id);
+    if (idx === -1) return res.status(404).json({ error: 'Mavzu topilmadi' });
+    const allowed = ['badge', 'period', 'category', 'status', 'reviewed', 'title', 'level', 'order', 'trackId', 'needsReview', 'linkedTopicId'];
+    const t = doc[req.params.module].topics[idx];
+    allowed.forEach((k) => { if (req.body && req.body[k] !== undefined) t[k] = req.body[k]; });
+    if (req.body && req.body.reviewedAll) {
+      // approve everything inside the topic (vocab, article, exercises)
+      t.reviewed = true;
+      (t.vocab || []).forEach((v) => { v.reviewed = true; });
+      (t.exercises || []).forEach((e) => { e.reviewed = true; });
+      if (t.article) t.article.reviewed = true;
+    }
+    touch(doc);
+    contentStore.schedule(200);
+    res.json({ success: true, topic: t });
+  });
+
+  app.delete('/api/admin/learning/:module/topics/:id', ...admin, async (req, res) => {
+    if (!guardModule(req, res)) return;
+    const doc = await contentStore.load();
+    const idx = findTopic(doc, req.params.module, req.params.id);
+    if (idx === -1) return res.status(404).json({ error: 'Mavzu topilmadi' });
+    await contentStore.backup('before-delete').catch(() => {});
+    const [removed] = doc[req.params.module].topics.splice(idx, 1);
+    touch(doc);
+    contentStore.schedule(200);
+    res.json({ success: true, removed: removed.id });
+  });
+
+  app.put('/api/admin/learning/ielts/categories/:cat', ...admin, async (req, res) => {
+    const doc = await contentStore.load();
+    const cat = doc.ielts.categories[req.params.cat];
+    if (!cat) return res.status(404).json({ error: 'Kategoriya topilmadi' });
+    const { vocab, tfng, title, icon } = req.body || {};
+    if (Array.isArray(vocab)) cat.vocab = vocab;
+    if (Array.isArray(tfng)) cat.tfng = tfng;
+    if (title) cat.title = clampText(title, 80);
+    if (icon) cat.icon = clampText(icon, 40);
+    touch(doc);
+    contentStore.schedule(200);
+    res.json({ success: true, category: cat });
+  });
+
+  // Bulk import (JSON body; CSV is converted to the same JSON in the admin UI)
+  app.post('/api/admin/learning/:module/import', ...admin, async (req, res) => {
+    if (!guardModule(req, res)) return;
+    const doc = await contentStore.load();
+    const { topics = [], categories = null, mode = 'merge' } = req.body || {};
+    if (!Array.isArray(topics)) return res.status(400).json({ error: 'topics massiv bo\'lishi kerak' });
+    await contentStore.backup('before-import').catch(() => {});
+    const list = doc[req.params.module].topics;
+    let added = 0;
+    let updated = 0;
+    if (mode === 'replace') {
+      doc[req.params.module].topics = topics;
+      added = topics.length;
+    } else {
+      topics.forEach((t) => {
+        if (!t || !t.id) return;
+        const i = list.findIndex((x) => String(x.id) === String(t.id));
+        if (i === -1) { list.push(t); added += 1; } else { list[i] = { ...list[i], ...t }; updated += 1; }
+      });
+    }
+    if (req.params.module === 'ielts' && categories && typeof categories === 'object') {
+      Object.entries(categories).forEach(([id, c]) => {
+        if (!doc.ielts.categories[id]) doc.ielts.categories[id] = { id, title: id, icon: 'category', order: 9, vocab: [], tfng: [] };
+        if (Array.isArray(c.vocab)) doc.ielts.categories[id].vocab = c.vocab;
+        if (Array.isArray(c.tfng)) doc.ielts.categories[id].tfng = c.tfng;
+      });
+    }
+    touch(doc);
+    contentStore.schedule(200);
+    res.json({ success: true, added, updated });
+  });
+
+  // Approve (reviewed=true) every item in a module, optionally limited to topic ids / categories
+  app.post('/api/admin/learning/:module/approve', ...admin, async (req, res) => {
+    if (!guardModule(req, res)) return;
+    const doc = await contentStore.load();
+    const ids = Array.isArray(req.body?.topicIds) ? req.body.topicIds.map(String) : null;
+    const cats = Array.isArray(req.body?.categories) ? req.body.categories.map(String) : null;
+    let count = 0;
+    (doc[req.params.module].topics || []).forEach((t) => {
+      if (ids && !ids.includes(String(t.id))) return;
+      if (t.reviewed === false) { t.reviewed = true; count += 1; }
+      (t.exercises || []).forEach((e) => { if (e.reviewed === false) { e.reviewed = true; count += 1; } });
+      (t.vocab || []).forEach((v) => { if (v.reviewed === false) { v.reviewed = true; count += 1; } });
+      if (t.article && t.article.reviewed === false) { t.article.reviewed = true; count += 1; }
+    });
+    if (req.params.module === 'ielts' && (cats || !ids)) {
+      Object.entries(doc.ielts.categories || {}).forEach(([id, c]) => {
+        if (cats && !cats.includes(id)) return;
+        (c.vocab || []).forEach((v) => { if (v.reviewed === false) { v.reviewed = true; count += 1; } });
+        (c.tfng || []).forEach((v) => { if (v.reviewed === false) { v.reviewed = true; count += 1; } });
+      });
+    }
+    touch(doc);
+    contentStore.schedule(200);
+    res.json({ success: true, approved: count });
+  });
+
+  // Add topics that exist in the bundled seed but not in the store (keeps admin edits)
+  app.post('/api/admin/learning/reseed', ...admin, async (req, res) => {
+    const doc = await contentStore.load();
+    const seed = buildSeed();
+    let added = 0;
+    ['grammar', 'ielts'].forEach((m) => {
+      const have = new Set((doc[m].topics || []).map((t) => String(t.id)));
+      (seed[m].topics || []).forEach((t) => {
+        if (!have.has(String(t.id))) { doc[m].topics.push(t); added += 1; }
+      });
+    });
+    Object.entries(seed.ielts.categories).forEach(([id, c]) => {
+      const cur = doc.ielts.categories[id];
+      if (!cur) { doc.ielts.categories[id] = c; return; }
+      const vIds = new Set((cur.vocab || []).map((v) => v.id));
+      (c.vocab || []).forEach((v) => { if (!vIds.has(v.id)) { cur.vocab.push(v); added += 1; } });
+      const tIds = new Set((cur.tfng || []).map((v) => v.id));
+      (c.tfng || []).forEach((v) => { if (!tIds.has(v.id)) { cur.tfng.push(v); added += 1; } });
+    });
+    // Part 1 vocab / Part 3 articles for topics that have none yet
+    (seed.ielts.topics || []).forEach((st) => {
+      const cur = doc.ielts.topics.find((t) => t.id === st.id);
+      if (!cur) return;
+      if (st.vocab && st.vocab.length && !(cur.vocab && cur.vocab.length)) { cur.vocab = st.vocab; added += st.vocab.length; }
+      if (st.article && !cur.article) { cur.article = st.article; added += 1; }
+    });
+    touch(doc);
+    contentStore.schedule(200);
+    res.json({ success: true, added });
+  });
+
+  // server.js calls flushAll() from its SIGTERM/SIGINT handler
+  const flushAll = () => Promise.all([contentStore.flush(), progressStore.flush()]);
+  return { flushAll, buildSeed };
+};
+
+module.exports.buildSeed = buildSeed;
+module.exports.heuristicSpeechCheck = heuristicSpeechCheck;

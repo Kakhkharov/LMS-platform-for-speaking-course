@@ -506,7 +506,7 @@ export default function CourseAssignments({
         if (onPremiumRequired) {
           onPremiumRequired('Topshiriqlar');
         } else {
-          alert(subData.error || "Bu bo'limdan foydalanish uchun Premium kursga qo'shilishingiz kerak.");
+          alert(subData.error || "Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak.");
         }
         return;
       }
@@ -687,7 +687,7 @@ export default function CourseAssignments({
                       <h3 className="font-black text-xl sm:text-2xl text-on-surface tracking-tight break-words">
                         {task.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-outline mt-1.5 leading-relaxed max-w-3xl">
+                      <p className="text-xs sm:text-sm text-outline mt-1.5 leading-relaxed max-w-3xl whitespace-pre-line break-words">
                         {task.description || "Solve the given algebra problems and upload your answers. Show all steps where necessary."}
                       </p>
                     </div>

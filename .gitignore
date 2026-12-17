@@ -40,3 +40,9 @@ mathscore-backend/resend_execution_results.json
 
 # Railway backups (student data, never commit)
 backup-railway-*/
+
+# Local learning store (dev only; production uses S3)
+mathscore-backend/data/learning-*.json
+# Teacher's own workbook content: kept out of the public repo, stored only in private S3
+mathscore-backend/content/grammar.advanced.json
+mathscore-backend/content/scripts/advanced-grammar-book.txt

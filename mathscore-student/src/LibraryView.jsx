@@ -57,7 +57,7 @@ export default function LibraryView({ darkMode, onPremiumRequired = null }) {
         </div>
         <h3 className="font-outfit text-lg font-black text-on-surface">Bu bo'lim faqat Premium (VIP) talabalar uchun</h3>
         <p className="text-xs text-outline max-w-md mx-auto">
-          Bu bo'limdan foydalanish uchun Premium kursga qo'shilishingiz kerak. Sizni kutamiz va siz maqsad qilgan natijaga olib chiqamiz!
+          Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak. Sizni kutamiz va siz maqsad qilgan natijaga olib chiqamiz!
         </p>
         <a
           href="https://t.me/azizbekbro"
@@ -65,7 +65,7 @@ export default function LibraryView({ darkMode, onPremiumRequired = null }) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-black shadow-sm hover:opacity-95"
         >
-          Premium kursga qo'shilish (@azizbekbro)
+          Speaking kursga qo'shilish (@azizbekbro)
         </a>
       </div>
     );

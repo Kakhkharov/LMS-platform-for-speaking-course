@@ -131,7 +131,7 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
       const data = await res.json().catch(() => ({}));
       if (res.status === 403 && data?.code === 'PREMIUM_REQUIRED') {
         onPremiumRequiredRef.current?.('My Progress');
-        setError(data.error || "Bu bo'limdan foydalanish uchun Premium kursga qo'shilishingiz kerak.");
+        setError(data.error || "Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak.");
         return;
       }
       if (!res.ok) {

@@ -14,7 +14,16 @@ import LibraryView from './LibraryView';
 import SpeakingPartnerView from './SpeakingPartnerView';
 import ChallengesView from './ChallengesView';
 import StudentProgress from './StudentProgress';
-import { GrammarView, PractiseView, GamesView, BattleView, LeaderboardView, VocabularyView } from './OtherViews';
+import { PractiseView, GamesView, BattleView, LeaderboardView, VocabularyView } from './OtherViews';
+import { IELTS_SPEAKING_GROUP, IELTS_PAGES } from './learning/navConfig';
+
+const GrammarHub = React.lazy(() => import('./learning/GrammarHub'));
+const IeltsSpeaking = React.lazy(() => import('./learning/IeltsSpeaking'));
+const LearningFallback = () => (
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {[0, 1, 2].map((i) => <div key={i} className="h-52 rounded-3xl bg-surface-container animate-pulse" />)}
+  </div>
+);
 import AudioWaveformPlayer from './AudioWaveformPlayer';
 import Cropper from 'react-easy-crop';
 import { getCroppedImg } from './cropImage';
@@ -588,6 +597,8 @@ function StudentAppInner() {
   const [mustChangePassword, setMustChangePassword] = useState(false);
   const [otpModalData, setOtpModalData] = useState({ newPassword: '', confirmPassword: '', saving: false, error: '', show: false });
   const [practiseRefreshKey, setPractiseRefreshKey] = useState(0);
+  const [practiseFocus, setPractiseFocus] = useState(null); // { title, questions } from IELTS Speaking
+  const [navGroupsOpen, setNavGroupsOpen] = useState({});
 
   const [leaderboardPeriod, setLeaderboardPeriod] = useState('all'); // 'daily' | 'weekly' | 'monthly' | 'all'
   const [leaderboardRows, setLeaderboardRows] = useState([]);
@@ -662,6 +673,14 @@ function StudentAppInner() {
         return <svg {...props}><rect x="8" y="2" width="8" height="4" rx="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M9 12h6M9 16h4" /></svg>;
       case 'spellcheck':
         return <svg {...props}><path d="m6 16 6-12 6 12" /><path d="M8 12h8" /><path d="m16 20 2 2 4-4" /></svg>;
+      case 'ielts':
+        return <svg {...props}><path d="M22 10 12 5 2 10l10 5 10-5Z" /><path d="M6 12v5c3 2 9 2 12 0v-5" /><path d="M22 10v6" /></svg>;
+      case 'chat':
+        return <svg {...props}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>;
+      case 'style':
+        return <svg {...props}><rect x="3" y="4" width="14" height="16" rx="2" /><path d="M7 9h6M7 13h6" /><path d="M20 7v12a2 2 0 0 1-2 2" /></svg>;
+      case 'forum':
+        return <svg {...props}><path d="M14 9a2 2 0 0 1-2 2H6l-3 3V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2z" /><path d="M18 9h1a2 2 0 0 1 2 2v11l-3-3h-6a2 2 0 0 1-2-2v-1" /></svg>;
       case 'record_voice_over':
         return <svg {...props}><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="22" /></svg>;
       case 'emoji_events':
@@ -3299,6 +3318,7 @@ function StudentAppInner() {
         { name: 'Vocabulary', icon: 'translate', page: 'vocabulary' }
       ]
     },
+    IELTS_SPEAKING_GROUP,
     { name: 'My Progress', icon: 'monitoring', page: 'my-progress' },
     { name: 'Leaderboard', icon: 'leaderboard', page: 'leaderboard' },
     { name: 'Settings', icon: 'settings', page: 'profile' }
@@ -4337,12 +4357,22 @@ function StudentAppInner() {
                     <nav className="flex flex-col gap-1">
                       {sidebarNavItems.map((item) => {
                         if (item.hasSubmenu) {
-                          const isSubActive = item.subItems.some(s => s.page === currentPage);
+                          const isSubActive = item.subItems.some(s => s.page === currentPage) || (item.page && item.page === currentPage);
+                          const groupOpen = item.key ? Boolean(navGroupsOpen[item.key] ?? isSubActive) : myTasksOpen;
                           return (
                             <div key={item.name} className="flex flex-col gap-0.5">
                               <button
                                 type="button"
-                                onClick={() => setMyTasksOpen(!myTasksOpen)}
+                                aria-expanded={groupOpen}
+                                onClick={() => {
+                                  if (item.key) {
+                                    setNavGroupsOpen(prev => ({ ...prev, [item.key]: !groupOpen }));
+                                    // Opening the group also shows its landing page (sidebar stays open on mobile)
+                                    if (!groupOpen && item.page && !item.subItems.some(s => s.page === currentPage)) setCurrentPage(item.page);
+                                  } else {
+                                    setMyTasksOpen(!myTasksOpen);
+                                  }
+                                }}
                                 className={`w-full flex items-center justify-between px-3 py-2 rounded-xl font-bold text-xs transition-colors cursor-pointer ${
                                   isSubActive
                                     ? 'bg-primary/10 text-primary font-bold'
@@ -4353,10 +4383,10 @@ function StudentAppInner() {
                                   {renderSidebarIcon(item.icon)}
                                   <span className="truncate">{item.name}</span>
                                 </div>
-                                {renderSidebarIcon(myTasksOpen ? 'expand_less' : 'expand_more', 'w-4 h-4')}
+                                {renderSidebarIcon(groupOpen ? 'expand_less' : 'expand_more', 'w-4 h-4')}
                               </button>
 
-                              {myTasksOpen && (
+                              {groupOpen && (
                                 <div className="ml-3 pl-2.5 py-0.5 flex flex-col gap-0.5 border-l border-primary/25 animate-fade-in">
                                   {item.subItems.map((sub) => {
                                     const isActive = currentPage === sub.page;
@@ -4379,7 +4409,7 @@ function StudentAppInner() {
                                         {locked && (
                                           <span
                                             data-testid={`lock-icon-${sub.page}`}
-                                            title="Premium (VIP) kurs talabalari uchun"
+                                            title="Speaking kurs talabalari uchun"
                                             className="text-amber-500 shrink-0"
                                           >
                                             {renderSidebarIcon('lock', 'w-3.5 h-3.5')}
@@ -4414,7 +4444,7 @@ function StudentAppInner() {
                             {locked && (
                               <span
                                 data-testid={`lock-icon-${item.page}`}
-                                title="Premium (VIP) kurs talabalari uchun"
+                                title="Speaking kurs talabalari uchun"
                                 className="text-amber-500 shrink-0"
                               >
                                 {renderSidebarIcon('lock', 'w-3.5 h-3.5')}
@@ -5745,7 +5775,7 @@ function StudentAppInner() {
                         Topshiriqlar bo'limi yopiq (FREE tarif)
                       </h3>
                       <p className="text-sm text-outline leading-relaxed">
-                        Bu bo'limdan foydalanish uchun Premium kursga qo'shilishingiz kerak. Sizni kutamiz va siz maqsad qilgan natijaga olib chiqamiz!
+                        Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak. Sizni kutamiz va siz maqsad qilgan natijaga olib chiqamiz!
                       </p>
                       <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                         <a
@@ -5754,7 +5784,7 @@ function StudentAppInner() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-black shadow-md hover:opacity-95"
                         >
-                          <span>Premium kursga qo'shilish (@azizbekbro)</span>
+                          <span>Speaking kursga qo'shilish (@azizbekbro)</span>
                         </a>
                         <button
                           type="button"
@@ -5791,7 +5821,7 @@ function StudentAppInner() {
                         Library bo'limi yopiq (FREE tarif)
                       </h3>
                       <p className="text-sm text-outline leading-relaxed">
-                        Bu bo'limdan foydalanish uchun Premium kursga qo'shilishingiz kerak. Sizni kutamiz va siz maqsad qilgan natijaga olib chiqamiz!
+                        Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak. Sizni kutamiz va siz maqsad qilgan natijaga olib chiqamiz!
                       </p>
                       <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                         <a
@@ -5800,7 +5830,7 @@ function StudentAppInner() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-black shadow-md hover:opacity-95"
                         >
-                          <span>Premium kursga qo'shilish (@azizbekbro)</span>
+                          <span>Speaking kursga qo'shilish (@azizbekbro)</span>
                         </a>
                         <button
                           type="button"
@@ -5837,7 +5867,7 @@ function StudentAppInner() {
                         Challenges bo'limi yopiq (FREE tarif)
                       </h3>
                       <p className="text-sm text-outline leading-relaxed">
-                        Bu bo'limdan foydalanish uchun Premium kursga qo'shilishingiz kerak. Sizni kutamiz va siz maqsad qilgan natijaga olib chiqamiz!
+                        Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak. Sizni kutamiz va siz maqsad qilgan natijaga olib chiqamiz!
                       </p>
                       <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                         <a
@@ -5846,7 +5876,7 @@ function StudentAppInner() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-black shadow-md hover:opacity-95"
                         >
-                          <span>Premium kursga qo'shilish (@azizbekbro)</span>
+                          <span>Speaking kursga qo'shilish (@azizbekbro)</span>
                         </a>
                         <button
                           type="button"
@@ -5869,12 +5899,31 @@ function StudentAppInner() {
 
                 {/* -------------------- GRAMMAR VIEW -------------------- */}
                 {currentPage === 'grammar' && (
-                  <GrammarView onBack={() => setCurrentPage('dashboard')} onStatsUpdate={applyUserStats} />
+                  <React.Suspense fallback={<LearningFallback />}>
+                    <GrammarHub onStatsUpdate={applyUserStats} />
+                  </React.Suspense>
+                )}
+
+                {/* -------------------- IELTS SPEAKING (landing + Part 1/2/3) -------------------- */}
+                {IELTS_PAGES.includes(currentPage) && (
+                  <React.Suspense fallback={<LearningFallback />}>
+                    <IeltsSpeaking
+                      page={currentPage}
+                      onNavigate={(p) => { setCurrentPage(p); setNavGroupsOpen(prev => ({ ...prev, [IELTS_SPEAKING_GROUP.key]: true })); }}
+                      onStatsUpdate={applyUserStats}
+                      onPractise={(title, questions) => { setPractiseFocus({ title, questions }); setCurrentPage('practise'); }}
+                    />
+                  </React.Suspense>
                 )}
 
                 {/* -------------------- PRACTISE VIEW -------------------- */}
                 {currentPage === 'practise' && (
-                  <PractiseView onStatsUpdate={applyUserStats} refreshKey={practiseRefreshKey} />
+                  <PractiseView
+                    onStatsUpdate={applyUserStats}
+                    refreshKey={practiseRefreshKey}
+                    focusTopic={practiseFocus}
+                    onClearFocus={() => setPractiseFocus(null)}
+                  />
                 )}
 
                 {/* -------------------- GAMES VIEW -------------------- */}
@@ -5913,7 +5962,7 @@ function StudentAppInner() {
                         My Progress bo'limi yopiq (FREE tarif)
                       </h3>
                       <p className="text-sm text-outline leading-relaxed">
-                        Bu bo'limdan foydalanish uchun Premium kursga qo'shilishingiz kerak. Azizbek bilan bog'lanish uchun quyidagi havola orqali murojaat qiling! Sizni kutamiz va siz maqsad qilgan natijaga olib chiqamiz!
+                        Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak. Azizbek bilan bog'lanish uchun quyidagi havola orqali murojaat qiling! Sizni kutamiz va siz maqsad qilgan natijaga olib chiqamiz!
                       </p>
                       <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                         <a
@@ -5922,7 +5971,7 @@ function StudentAppInner() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-on-primary text-xs font-black shadow-md hover:opacity-95"
                         >
-                          <span>Premium kursga qo'shilish (@azizbekbro)</span>
+                          <span>Speaking kursga qo'shilish (@azizbekbro)</span>
                         </a>
                         <button
                           type="button"
@@ -7582,13 +7631,13 @@ function StudentAppInner() {
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[11px] font-black">
               <span>{premiumLockModal.sectionName}</span>
               <span>•</span>
-              <span>VIP Kurs</span>
+              <span>Speaking Kurs</span>
             </div>
             <h3 className="font-outfit text-xl font-black text-on-surface leading-snug">
-              Premium kursga qo'shiling!
+              Speaking Kursga qo'shiling!
             </h3>
             <p className="text-xs sm:text-sm text-outline leading-relaxed font-medium">
-              Bu bo'limdan foydalanish uchun Premium kursga qo'shilishingiz kerak. Azizbek bilan bog'lanish uchun quyidagi havola orqali murojaat qiling! Sizni kutamiz va siz maqsad qilgan natijaga olib chiqamiz!
+              Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak. Azizbek bilan bog'lanish uchun quyidagi havola orqali murojaat qiling! Sizni kutamiz va siz maqsad qilgan natijaga olib chiqamiz!
             </p>
             <div className="flex flex-col gap-2.5 pt-2">
               <a
@@ -7601,7 +7650,7 @@ function StudentAppInner() {
                 <svg className="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
                   <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.31-.346-.11l-6.4 4.03-2.76-.86c-.6-.188-.61-.6.126-.89l10.81-4.17c.5-.188.943.114.75 1.485z" />
                 </svg>
-                <span>Premium kursga qo'shilish (@azizbekbro)</span>
+                <span>Speaking kursga qo'shilish (@azizbekbro)</span>
               </a>
               <button
                 type="button"

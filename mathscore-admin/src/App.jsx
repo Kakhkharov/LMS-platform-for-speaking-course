@@ -23,6 +23,7 @@ import AdminChallenges from './AdminChallenges';
 import AdminLeaderboard from './AdminLeaderboard';
 import AdminDesign from './AdminDesign';
 import AdminPractise from './AdminPractise';
+import AdminLearning from './AdminLearning';
 import MathDiagramStudio from './MathDiagramStudio';
 import SupportAdminsView from './SupportAdminsView';
 import AdminChatsView from './AdminChatsView';
@@ -3009,6 +3010,7 @@ function App() {
                       { id: 'library', icon: 'menu_book', label: 'Library' },
                       { id: 'live-classes', icon: 'videocam', label: 'Live Classes' },
                       { id: 'practise', icon: 'record_voice_over', label: 'Speaking Practise' },
+                      { id: 'learning', icon: 'school', label: 'Grammar & IELTS' },
                       { id: 'leaderboard', icon: 'leaderboard', label: 'Leaderboard' },
                       { id: 'chats', icon: 'forum', label: 'Chatlar', badge: totalUnreadChats },
                       { id: 'categories', icon: 'category', label: 'Kategoriyalar' },
@@ -3097,6 +3099,7 @@ function App() {
                 { id: 'live-classes', icon: 'videocam', label: 'Live Classes' },
                 { id: 'challenges', icon: 'military_tech', label: '30 day Challenge' },
                 { id: 'practise', icon: 'record_voice_over', label: 'Speaking Practise' },
+                      { id: 'learning', icon: 'school', label: 'Grammar & IELTS' },
                 { id: 'leaderboard', icon: 'leaderboard', label: 'Leaderboard' },
                 { id: 'design', icon: 'palette', label: 'Design' },
                 { id: 'settings', icon: 'settings', label: 'Sozlamalar' },
@@ -4027,6 +4030,7 @@ function App() {
                 )}
 
                 {/* VIEW 9.1d2: SPEAKING PRACTISE MANAGEMENT */}
+                {currentPage === 'learning' && <AdminLearning />}
                 {currentPage === 'practise' && (
                   <AdminPractise />
                 )}

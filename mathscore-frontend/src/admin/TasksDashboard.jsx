@@ -347,7 +347,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
       formData.append('coins', formCoins);
       formData.append('xp', formXp);
       formData.append('title', formTitle.trim());
-      formData.append('description', formDesc.trim().slice(0, 256));
+      formData.append('description', formDesc.trim().slice(0, 1024));
       formData.append('deadline', deadlineIso);
       formData.append('linkUrl', formLink.trim());
       if (formFile) {
@@ -520,7 +520,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           title: editTitle.trim(),
-          description: editDesc.trim().slice(0, 256),
+          description: editDesc.trim().slice(0, 1024),
           deadline: editDeadline
         })
       });
@@ -1142,12 +1142,13 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
                   Qisqacha izoh (Description)
                 </label>
                 <textarea
-                  rows={2}
-                  maxLength={256}
+                  rows={5}
+                  maxLength={1024}
                   value={editDesc}
                   onChange={(e) => setEditDesc(e.target.value)}
-                  className="w-full p-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-white focus:border-blue-500 focus:outline-hidden resize-none"
+                  className="w-full p-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-white focus:border-blue-500 focus:outline-hidden resize-y min-h-[110px]"
                 />
+                <div className="text-right text-[10px] font-mono text-slate-400 mt-0.5">{editDesc.length}/1024</div>
               </div>
 
               {/* a) Berilgan deadlineni uzaytirishi mumkin: 1 kunga; 3 kunga; 1 haftaga */}
@@ -1414,19 +1415,19 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
               <div>
                 <div className="flex items-center gap-1.5 text-xs font-bold text-slate-800 dark:text-slate-200 mb-1.5">
                   <span className="material-symbols-outlined text-blue-500 text-[16px]">description</span>
-                  <span>Description (max 256 characters) <span className="text-rose-500">*</span></span>
+                  <span>Description (max 1024 characters) <span className="text-rose-500">*</span></span>
                 </div>
                 <div className="relative">
                   <textarea
                     value={formDesc}
                     onChange={(e) => setFormDesc(e.target.value)}
-                    maxLength={256}
-                    rows={3}
+                    maxLength={1024}
+                    rows={7}
                     placeholder="Enter task description..."
-                    className="w-full p-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-white font-medium resize-none focus:border-blue-500 focus:outline-hidden"
+                    className="w-full p-3 pb-7 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs text-slate-800 dark:text-white font-medium resize-y min-h-[150px] focus:border-blue-500 focus:outline-hidden"
                   />
-                  <div className="absolute right-3 bottom-2.5 text-[10px] font-mono text-slate-400">
-                    {formDesc.length}/256
+                  <div className="absolute right-3 bottom-2.5 text-[10px] font-mono text-slate-400 bg-white/80 dark:bg-slate-800/80 px-1 rounded">
+                    {formDesc.length}/1024
                   </div>
                 </div>
               </div>

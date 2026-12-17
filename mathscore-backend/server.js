@@ -3366,6 +3366,9 @@ function writeLandingDB(data) {
 }
 
 
+// ==================== LEARNING (Grammar + IELTS Speaking) ====================
+const learningModule = require('./learning')(app, { authenticateToken, requireRole, s3 });
+
 // ==================== TASKS & ASSIGNMENTS API ====================
 app.get('/api/tasks', (req, res) => {
   const dbData = readLandingDB();
@@ -3430,7 +3433,7 @@ app.post('/api/tasks', upload.single('file'), async (req, res) => {
       courseTitle: finalCourseTitle,
       courses: parsedCourses,
       title: title.trim(),
-      description: (description || '').slice(0, 256),
+      description: (description || '').slice(0, 1024),
       deadline: deadline || new Date(Date.now() + 3 * 24 * 3600 * 1000).toISOString(),
       linkUrl: linkUrl || '',
       fileUrl: fileUrl,
@@ -3497,7 +3500,7 @@ app.patch('/api/tasks/:id', (req, res) => {
 
     const { title, description, deadline } = req.body;
     if (title) task.title = title.trim();
-    if (description !== undefined) task.description = description.trim().slice(0, 256);
+    if (description !== undefined) task.description = description.trim().slice(0, 1024);
     if (deadline) task.deadline = deadline;
     task.updatedAt = new Date().toISOString();
 
@@ -3720,7 +3723,7 @@ app.post('/api/tasks/:id/submit', upload.single('file'), async (req, res) => {
       if (actingUser?.role === 'student' && getStudentTariff(actingUser.id) === 'FREE') {
         try { if (req.file?.path && fs.existsSync(req.file.path)) fs.unlinkSync(req.file.path); } catch (e) {}
         return res.status(403).json({
-          error: "Bu bo'limdan foydalanish uchun Premium kursga qo'shilishingiz kerak.",
+          error: "Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak.",
           code: 'PREMIUM_REQUIRED'
         });
       }
@@ -3965,7 +3968,7 @@ app.get('/api/live-classes', (req, res) => {
   const authUser = getOptionalAuthUser(req);
   if (authUser && authUser.role === 'student' && getStudentTariff(authUser.id) === 'FREE') {
     return res.status(403).json({
-      error: "Bu bo'limdan foydalanish uchun Premium kursga qo'shilishingiz kerak.",
+      error: "Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak.",
       code: 'PREMIUM_REQUIRED'
     });
   }
@@ -4062,7 +4065,7 @@ app.get('/api/library', (req, res) => {
   const authUser = getOptionalAuthUser(req);
   if (authUser && authUser.role === 'student' && getStudentTariff(authUser.id) === 'FREE') {
     return res.status(403).json({
-      error: "Bu bo'limdan foydalanish uchun Premium kursga qo'shilishingiz kerak.",
+      error: "Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak.",
       code: 'PREMIUM_REQUIRED'
     });
   }
@@ -4722,7 +4725,7 @@ app.post('/api/challenges/:day/complete', async (req, res) => {
     const targetUser = await db.prisma.user.findUnique({ where: { id: targetUserId }, select: { id: true, role: true } });
     if (targetUser?.role === 'student' && getStudentTariff(targetUser.id) === 'FREE') {
       return res.status(403).json({
-        error: "Bu bo'limdan foydalanish uchun Premium kursga qo'shilishingiz kerak.",
+        error: "Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak.",
         code: 'PREMIUM_REQUIRED'
       });
     }
@@ -5257,7 +5260,7 @@ app.get('/api/progress', authenticateToken, async (req, res) => {
   try {
     if (req.user.role === 'student' && getStudentTariff(req.user.id) === 'FREE') {
       return res.status(403).json({
-        error: "Bu bo'limdan foydalanish uchun Premium kursga qo'shilishingiz kerak.",
+        error: "Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak.",
         code: 'PREMIUM_REQUIRED'
       });
     }
@@ -5505,7 +5508,7 @@ app.delete('/api/push-notifications/:id', authenticateToken, requireRole('admin'
 app.post('/api/gamification/award', authenticateToken, async (req, res) => {
   try {
     const { type, eventKey, xp = 0, coins = 0, meta = null, allowDuplicate = false } = req.body || {};
-    const allowedTypes = ['practise', 'games', 'battle', 'live_class', 'speaking', 'grammar', 'vocabulary', 'daily_login'];
+    const allowedTypes = ['practise', 'games', 'battle', 'live_class', 'speaking', 'grammar', 'vocabulary', 'daily_login', 'ielts'];
     const safeType = allowedTypes.includes(type) ? type : 'practise';
 
     const maxXp = safeType === 'vocabulary' ? 500 : 100;
@@ -6714,7 +6717,10 @@ async function gracefulShutdown(signal) {
   shuttingDown = true;
   console.log(`[storage] ${signal}: oxirgi o'zgarishlar S3 ga yozilmoqda...`);
   try {
-    await Promise.race([flushLandingStore(), new Promise((r) => setTimeout(r, 15000))]);
+    await Promise.race([
+      Promise.all([flushLandingStore(), learningModule.flushAll()]),
+      new Promise((r) => setTimeout(r, 15000))
+    ]);
   } catch (e) {}
   process.exit(0);
 }

@@ -1,0 +1,262 @@
+{
+  "part1Vocab": {
+    "p1-1": [
+      { "id": "p1-1-v1", "term": "Career prospects", "meaningUz": "Kasbiy istiqbollar, martaba imkoniyatlari", "example": "I chose economics mainly because it has excellent career prospects in Uzbekistan.", "reviewed": false },
+      { "id": "p1-1-v2", "term": "Hands-on experience", "meaningUz": "Amaliy tajriba", "example": "What I like about my studies is that we get a lot of hands-on experience in the lab.", "reviewed": false },
+      { "id": "p1-1-v3", "term": "A heavy workload", "meaningUz": "Og'ir ish (o'quv) yuklamasi", "example": "The only thing I dislike about my job is the heavy workload at the end of each month.", "reviewed": false },
+      { "id": "p1-1-v4", "term": "Follow in someone's footsteps", "meaningUz": "Kimningdir izidan bormoq (uning kasbini tanlamoq)", "example": "As a child, my dream job was to be a doctor and follow in my mother's footsteps.", "reviewed": false }
+    ],
+    "p1-2": [
+      { "id": "p1-2-v1", "term": "A bustling city", "meaningUz": "Gavjum, hayot qaynab turgan shahar", "example": "My hometown, Tashkent, is a bustling city full of parks, markets and cafes.", "reviewed": false },
+      { "id": "p1-2-v2", "term": "Be well known for", "meaningUz": "...bilan mashhur bo'lmoq", "example": "My town is well known for its ancient architecture and delicious plov.", "reviewed": false },
+      { "id": "p1-2-v3", "term": "A slower pace of life", "meaningUz": "Shoshilinchsiz, sokin turmush tarzi", "example": "I'd love to live in the countryside one day because of the slower pace of life.", "reviewed": false },
+      { "id": "p1-2-v4", "term": "Undergo dramatic changes", "meaningUz": "Keskin o'zgarishlarni boshdan kechirmoq", "example": "Over the last twenty years my town has undergone dramatic changes, with new roads and high-rise buildings.", "reviewed": false }
+    ],
+    "p1-3": [
+      { "id": "p1-3-v1", "term": "A block of flats", "meaningUz": "Ko'p qavatli turar-joy binosi", "example": "I live in a two-bedroom flat in a nine-storey block of flats.", "reviewed": false },
+      { "id": "p1-3-v2", "term": "Spacious and well-lit", "meaningUz": "Keng va yorug'", "example": "What I like most about my flat is that it's spacious and well-lit.", "reviewed": false },
+      { "id": "p1-3-v3", "term": "A cosy atmosphere", "meaningUz": "Shinam, qulay muhit", "example": "I'd paint my bedroom walls light beige because it creates a cosy atmosphere.", "reviewed": false },
+      { "id": "p1-3-v4", "term": "A breathtaking view", "meaningUz": "Hayratlanarli manzara", "example": "From my bedroom window I have a breathtaking view of the mountains.", "reviewed": false }
+    ],
+    "p1-28": [
+      { "id": "p1-28-v1", "term": "Fresh local produce", "meaningUz": "Yangi uzilgan mahalliy mahsulotlar (meva-sabzavot)", "example": "Street markets in my country mostly sell fresh local produce like fruit, vegetables and herbs.", "reviewed": false },
+      { "id": "p1-28-v2", "term": "Haggle over the price", "meaningUz": "Narx ustida savdolashmoq", "example": "I enjoy street markets because you can haggle over the price, which you can't do in a supermarket.", "reviewed": false },
+      { "id": "p1-28-v3", "term": "A lively atmosphere", "meaningUz": "Jonli, qizg'in muhit", "example": "Yes, I love going to Chorsu Bazaar because of its lively atmosphere.", "reviewed": false },
+      { "id": "p1-28-v4", "term": "Value for money", "meaningUz": "Narxiga arziydigan sifat, pulga yarasha", "example": "I prefer street markets to shopping malls because they offer better value for money.", "reviewed": false }
+    ],
+    "p1-29": [
+      { "id": "p1-29-v1", "term": "Broaden my horizons", "meaningUz": "Dunyoqarashimni kengaytirmoq", "example": "I really like travelling because it broadens my horizons.", "reviewed": false },
+      { "id": "p1-29-v2", "term": "A long-haul flight", "meaningUz": "Uzoq masofali parvoz", "example": "I find long-haul flights quite exhausting, but the destination is usually worth it.", "reviewed": false },
+      { "id": "p1-29-v3", "term": "Get itchy feet", "meaningUz": "Sayohatga chiqish ishtiyoqi qo'zg'amoq, bir joyda tinch o'tirolmaslik", "example": "If I stay at home for too long, I get itchy feet and start planning a trip.", "reviewed": false },
+      { "id": "p1-29-v4", "term": "Off the beaten track", "meaningUz": "Sayyohlar kam boradigan, chekka joylarda", "example": "In the future I'd like to travel more, especially to places off the beaten track.", "reviewed": false }
+    ],
+    "p1-30": [
+      { "id": "p1-30-v1", "term": "Sentimental value", "meaningUz": "Hissiy (ma'naviy) qadr-qimmat", "example": "I collect postcards; they're cheap, but they have huge sentimental value for me.", "reviewed": false },
+      { "id": "p1-30-v2", "term": "A popular pastime", "meaningUz": "Ommabop bo'sh vaqt mashg'uloti", "example": "Collecting stamps used to be a popular pastime in my country, but it's much less common now.", "reviewed": false },
+      { "id": "p1-30-v3", "term": "Hunt for rare items", "meaningUz": "Noyob buyumlarni qidirmoq", "example": "I think people like collecting because they enjoy hunting for rare items.", "reviewed": false },
+      { "id": "p1-30-v4", "term": "Take my mind off things", "meaningUz": "Tashvishlardan chalg'itmoq, fikrni boshqa narsaga burmoq", "example": "Sorting my coin collection helps me take my mind off things after a stressful day.", "reviewed": false }
+    ],
+    "p1-31": [
+      { "id": "p1-31-v1", "term": "Tech-savvy", "meaningUz": "Texnologiyani yaxshi tushunadigan", "example": "My older brother is really tech-savvy, so he taught me how to use a computer.", "reviewed": false },
+      { "id": "p1-31-v2", "term": "Second nature", "meaningUz": "Odatga aylangan, tabiiy holga kirgan narsa", "example": "It's not difficult for me at all; using a computer is second nature to me now.", "reviewed": false },
+      { "id": "p1-31-v3", "term": "Glued to the screen", "meaningUz": "Ekrandan ko'z uzmay (uzoq vaqt) o'tirmoq", "example": "I use my laptop every day, and sometimes I'm glued to the screen for hours.", "reviewed": false },
+      { "id": "p1-31-v4", "term": "Do research for my assignments", "meaningUz": "Topshiriqlarim uchun ma'lumot izlamoq (izlanish olib bormoq)", "example": "I mostly use my computer to do research for my assignments and watch online lessons.", "reviewed": false }
+    ],
+    "p1-32": [
+      { "id": "p1-32-v1", "term": "Put comfort over style", "meaningUz": "Chiroydan ko'ra qulaylikni ustun qo'ymoq", "example": "I always put comfort over style because I walk a lot every day.", "reviewed": false },
+      { "id": "p1-32-v2", "term": "Wear out", "meaningUz": "Yeyilib (to'zib) ketmoq", "example": "I only buy new shoes when my old ones wear out, so maybe twice a year.", "reviewed": false },
+      { "id": "p1-32-v3", "term": "Splash out on", "meaningUz": "...ga ko'p pul sarflamoq (pulni ayamaslik)", "example": "I don't usually splash out on shoes, but I did buy expensive trainers last year.", "reviewed": false },
+      { "id": "p1-32-v4", "term": "Impulse buying", "meaningUz": "O'ylamasdan, hissiyotga berilib xarid qilish", "example": "I think some people have too many shoes because of impulse buying during sales.", "reviewed": false }
+    ],
+    "p1-33": [
+      { "id": "p1-33-v1", "term": "Single-use plastic", "meaningUz": "Bir martalik plastik", "example": "I always try to avoid single-use plastic, so I take my own bag to the shop.", "reviewed": false },
+      { "id": "p1-33-v2", "term": "Sort the rubbish", "meaningUz": "Chiqindilarni saralamoq", "example": "At home we sort the rubbish into paper, plastic and food waste.", "reviewed": false },
+      { "id": "p1-33-v3", "term": "An eyesore", "meaningUz": "Ko'rinishni buzadigan xunuk narsa", "example": "I feel annoyed when I see rubbish in the streets because it's such an eyesore.", "reviewed": false },
+      { "id": "p1-33-v4", "term": "Raise awareness", "meaningUz": "Xabardorlikni oshirmoq", "example": "I think attitudes have changed because social media has raised awareness about pollution.", "reviewed": false }
+    ],
+    "p1-34": [
+      { "id": "p1-34-v1", "term": "Instil good manners", "meaningUz": "Yaxshi odobni singdirmoq", "example": "My grandmother instilled good manners in me from a very early age.", "reviewed": false },
+      { "id": "p1-34-v2", "term": "Mind my manners", "meaningUz": "Odob-axloqqa rioya qilmoq, o'zini tutmoq", "example": "My parents always reminded me to mind my manners, especially when guests came.", "reviewed": false },
+      { "id": "p1-34-v3", "term": "Show respect to elders", "meaningUz": "Kattalarga hurmat ko'rsatmoq", "example": "In my country people show respect to elders by standing up when they enter the room.", "reviewed": false },
+      { "id": "p1-34-v4", "term": "Become less formal", "meaningUz": "Kamroq rasmiy bo'lib qolmoq", "example": "Compared to twenty years ago, greetings among young people have become less formal.", "reviewed": false }
+    ],
+    "p1-35": [
+      { "id": "p1-35-v1", "term": "Have a good memory for names", "meaningUz": "Ismlarni yaxshi eslab qolmoq", "example": "Unfortunately, I don't have a good memory for names, but I never forget faces.", "reviewed": false },
+      { "id": "p1-35-v2", "term": "On the tip of my tongue", "meaningUz": "Tilimning uchida turibdi (eslay olmayapman)", "example": "Sometimes a person's name is on the tip of my tongue, but I just can't remember it.", "reviewed": false },
+      { "id": "p1-35-v3", "term": "Associate a name with something", "meaningUz": "Ismni biror narsa bilan bog'lab eslab qolmoq", "example": "To remember names, I associate each name with something about the person.", "reviewed": false },
+      { "id": "p1-35-v4", "term": "Feel a bit hurt", "meaningUz": "Biroz ranjimoq, xafa bo'lmoq", "example": "If someone forgets my name, I feel a bit hurt, but I try not to show it.", "reviewed": false }
+    ],
+    "p1-36": [
+      { "id": "p1-36-v1", "term": "Bored to death", "meaningUz": "Juda qattiq zerikkan, zerikib o'lay degan", "example": "I get bored to death when I have to wait in long queues.", "reviewed": false },
+      { "id": "p1-36-v2", "term": "Kill time", "meaningUz": "Vaqt o'tkazmoq (bekorchilikda)", "example": "When I feel bored, I usually kill time by listening to podcasts.", "reviewed": false },
+      { "id": "p1-36-v3", "term": "A monotonous routine", "meaningUz": "Bir xil, zerikarli kun tartibi", "example": "I feel bored when I'm stuck in a monotonous routine of studying and sleeping.", "reviewed": false },
+      { "id": "p1-36-v4", "term": "A short attention span", "meaningUz": "Diqqatni uzoq jamlay olmaslik", "example": "I get bored more easily now than as a child, because I have a short attention span.", "reviewed": false }
+    ]
+  },
+  "part2Categories": {
+    "person": {
+      "vocab": [
+        { "id": "person-01", "term": "down-to-earth", "pos": "adj", "meaningUz": "Oddiy, kamtar, xokisor (o'zini katta tutmaydigan)", "definitionEn": "practical, modest and not arrogant", "example": "Even though he is famous in our city, my old football coach is incredibly down-to-earth.", "synonym": "unpretentious", "reviewed": false },
+        { "id": "person-02", "term": "larger-than-life", "pos": "adj", "meaningUz": "Juda yorqin, hammaning e'tiborini tortadigan (shaxs)", "definitionEn": "very lively and exciting, attracting a lot of attention", "example": "My uncle is a larger-than-life character who fills every room with laughter.", "synonym": "flamboyant", "reviewed": false },
+        { "id": "person-03", "term": "a people person", "pos": "noun", "meaningUz": "Odamlar bilan oson til topishadigan, kirishimli kishi", "definitionEn": "someone who enjoys being with others and is good at dealing with them", "example": "The woman I met on the train was a real people person; she chatted with everyone.", "synonym": "a sociable type", "reviewed": false },
+        { "id": "person-04", "term": "go out of one's way", "pos": "phrase", "meaningUz": "Kimgadir yordam berish uchun alohida harakat qilmoq", "definitionEn": "to make a special effort to do something for someone", "example": "My piano teacher always went out of her way to give me extra practice time.", "synonym": "make a special effort", "reviewed": false },
+        { "id": "person-05", "term": "strike up a conversation", "pos": "phrase", "meaningUz": "(Notanish odam bilan) suhbat boshlamoq", "definitionEn": "to start talking to someone, often a stranger", "example": "I struck up a conversation with him while we were waiting for a delayed flight.", "synonym": "start chatting", "reviewed": false },
+        { "id": "person-06", "term": "look up to", "pos": "phrase", "meaningUz": "Kimnidir hurmat qilib, unga havas qilmoq, o'rnak olmoq", "definitionEn": "to admire and respect someone", "example": "I have always looked up to my grandfather because he never gave up.", "synonym": "admire", "reviewed": false },
+        { "id": "person-07", "term": "a magnetic personality", "pos": "noun", "meaningUz": "O'ziga tortadigan, jozibali shaxsiyat", "definitionEn": "a character that naturally attracts other people", "example": "She has a magnetic personality, so people always gather around her at parties.", "synonym": "charisma", "reviewed": false },
+        { "id": "person-08", "term": "level-headed", "pos": "adj", "meaningUz": "Vazmin, sovuqqon, aql bilan ish ko'radigan", "definitionEn": "calm and sensible, especially in difficult situations", "example": "My captain is very level-headed; he never panics when we are losing.", "synonym": "composed", "reviewed": false },
+        { "id": "person-09", "term": "quick-witted", "pos": "adj", "meaningUz": "Hozirjavob, zehni o'tkir", "definitionEn": "able to think and answer quickly and cleverly", "example": "My grandmother is so quick-witted that she always has a funny answer ready.", "synonym": "sharp", "reviewed": false },
+        { "id": "person-10", "term": "a role model", "pos": "noun", "meaningUz": "Ibrat namunasi, o'rnak bo'ladigan inson", "definitionEn": "a person whose behaviour others want to copy", "example": "For me, my aunt is a real role model because she built her business from nothing.", "synonym": "a good example to follow", "reviewed": false },
+        { "id": "person-11", "term": "take someone under one's wing", "pos": "phrase", "meaningUz": "Kimnidir o'z qanoti ostiga olmoq (g'amxo'rlik qilib, yo'l-yo'riq ko'rsatmoq)", "definitionEn": "to look after and guide a less experienced person", "example": "When I joined the chess club, an older player took me under his wing.", "synonym": "mentor", "reviewed": false },
+        { "id": "person-12", "term": "see eye to eye", "pos": "phrase", "meaningUz": "Fikrlari bir joydan chiqmoq, kelishmoq", "definitionEn": "to agree with someone completely", "example": "My best friend and I don't always see eye to eye, but we respect each other.", "synonym": "agree completely", "reviewed": false },
+        { "id": "person-13", "term": "a heart of gold", "pos": "noun", "meaningUz": "Oltin qalb, juda mehribon va saxiy tabiat", "definitionEn": "a very kind and generous nature", "example": "The old lady next door has a heart of gold and cooks for anyone who is ill.", "synonym": "a very generous nature", "reviewed": false },
+        { "id": "person-14", "term": "easy-going", "pos": "adj", "meaningUz": "Yengil tabiatli, oson muomala qilinadigan, tez xafa bo'lmaydigan", "definitionEn": "relaxed and not easily upset or worried", "example": "My cousin is very easy-going, so it's impossible to have an argument with him.", "synonym": "laid-back", "reviewed": false },
+        { "id": "person-15", "term": "hit it off", "pos": "phrase", "meaningUz": "Darhol til topishib ketmoq", "definitionEn": "to like each other immediately", "example": "We hit it off straight away, even though we only talked for an hour.", "synonym": "get on well immediately", "reviewed": false },
+        { "id": "person-16", "term": "a great sense of humour", "pos": "noun", "meaningUz": "Kuchli hazil tuyg'usi", "definitionEn": "the ability to be funny and to enjoy jokes", "example": "What I love about my grandfather is that he has a great sense of humour.", "synonym": "a talent for making people laugh", "reviewed": false },
+        { "id": "person-17", "term": "well-built", "pos": "adj", "meaningUz": "Baquvvat, kelishgan gavdali", "definitionEn": "having a strong, muscular body", "example": "The wrestler I admire is tall and well-built, but he moves surprisingly fast.", "synonym": "muscular", "reviewed": false },
+        { "id": "person-18", "term": "in great shape", "pos": "phrase", "meaningUz": "Jismonan juda yaxshi holatda", "definitionEn": "physically fit and healthy", "example": "My neighbour is seventy but still in great shape because he walks every morning.", "synonym": "physically fit", "reviewed": false },
+        { "id": "person-19", "term": "single-minded", "pos": "adj", "meaningUz": "Bitta maqsadga qat'iy intiluvchi", "definitionEn": "focused on one goal and determined to achieve it", "example": "My favourite athlete is single-minded about winning an Olympic medal.", "synonym": "determined", "reviewed": false },
+        { "id": "person-20", "term": "a born leader", "pos": "noun", "meaningUz": "Tug'ma yetakchi (lider)", "definitionEn": "someone who naturally knows how to lead others", "example": "My class monitor was a born leader; everyone listened to her.", "synonym": "a natural at leading people", "reviewed": false },
+        { "id": "person-21", "term": "bubbly", "pos": "adj", "meaningUz": "Quvnoq, sho'x, g'ayratga to'la", "definitionEn": "cheerful, lively and full of energy", "example": "The happiest person I know is my sister; she's always so bubbly.", "synonym": "cheerful", "reviewed": false },
+        { "id": "person-22", "term": "look on the bright side", "pos": "phrase", "meaningUz": "Har narsaning yaxshi tomonini ko'rmoq, nikbin bo'lmoq", "definitionEn": "to see the good parts of a bad situation", "example": "Even after losing her job, my mum tried to look on the bright side.", "synonym": "stay optimistic", "reviewed": false },
+        { "id": "person-23", "term": "full of life", "pos": "phrase", "meaningUz": "Hayotga to'la, g'ayratli", "definitionEn": "very energetic and enthusiastic", "example": "Despite her age, my grandmother is full of life and loves dancing at weddings.", "synonym": "energetic", "reviewed": false },
+        { "id": "person-24", "term": "leave a lasting impression", "pos": "phrase", "meaningUz": "Unutilmas taassurot qoldirmoq", "definitionEn": "to be remembered for a long time", "example": "I only met him once, but he left a lasting impression on me.", "synonym": "be truly memorable", "reviewed": false },
+        { "id": "person-25", "term": "a wealth of knowledge", "pos": "noun", "meaningUz": "Katta bilim boyligi", "definitionEn": "a very large amount of knowledge", "example": "My history teacher has a wealth of knowledge about the Silk Road.", "synonym": "extensive knowledge", "reviewed": false },
+        { "id": "person-26", "term": "the patience of a saint", "pos": "noun", "meaningUz": "Cheksiz sabr-toqat", "definitionEn": "extremely great patience", "example": "My driving instructor had the patience of a saint, even when I stalled the car.", "synonym": "endless patience", "reviewed": false },
+        { "id": "person-27", "term": "approachable", "pos": "adj", "meaningUz": "Murojaat qilish oson, ochiq muomalali", "definitionEn": "friendly and easy to talk to", "example": "Although she's a famous doctor in our town, she's very approachable.", "synonym": "easy to talk to", "reviewed": false },
+        { "id": "person-28", "term": "inspire", "pos": "verb", "meaningUz": "Ilhomlantirmoq", "definitionEn": "to make someone want to do something better", "example": "Watching her train every morning inspired me to start running too.", "synonym": "motivate", "reviewed": false },
+        { "id": "person-29", "term": "a shoulder to cry on", "pos": "noun", "meaningUz": "Dardini aytsa bo'ladigan, suyanchiq inson", "definitionEn": "someone who listens and supports you when you are sad", "example": "During my exams, my older sister was always a shoulder to cry on.", "synonym": "a source of comfort", "reviewed": false },
+        { "id": "person-30", "term": "young at heart", "pos": "adj", "meaningUz": "Qalban yosh (yoshi katta bo'lsa ham)", "definitionEn": "feeling and behaving like a young person despite being old", "example": "My grandfather is eighty, but he's young at heart and plays games on his phone.", "synonym": "youthful in spirit", "reviewed": false },
+        { "id": "person-31", "term": "keep in touch", "pos": "phrase", "meaningUz": "Aloqada bo'lmoq, aloqani uzmaslik", "definitionEn": "to continue communicating with someone", "example": "We met only once, but we still keep in touch on Telegram.", "synonym": "stay in contact", "reviewed": false },
+        { "id": "person-32", "term": "bump into", "pos": "verb", "meaningUz": "Tasodifan uchrashib qolmoq", "definitionEn": "to meet someone by chance", "example": "I bumped into her at a bookshop and we ended up talking for hours.", "synonym": "meet by chance", "reviewed": false }
+      ],
+      "tfng": [
+        {
+          "id": "person-tf-1",
+          "title": "An old neighbour I admire",
+          "passage": "The person I'd like to describe is my neighbour, Rustam aka, who is in his seventies but still young at heart. Despite being a retired engineer with a wealth of knowledge, he is incredibly down-to-earth and always has time for the children on our street. When I was struggling with maths at school, he took me under his wing and helped me every evening, and he had the patience of a saint. I have looked up to him ever since, and he is truly a role model for me.",
+          "statements": [
+            { "text": "Rustam aka is older than sixty.", "answer": "TRUE", "explanationUz": "Matnda u yetmish yoshlarda ekani aytilgan." },
+            { "text": "Rustam aka used to work as a maths teacher.", "answer": "FALSE", "explanationUz": "U nafaqadagi muhandis, o'qituvchi emas." },
+            { "text": "Rustam aka helped the speaker only at weekends.", "answer": "FALSE", "explanationUz": "U har kuni kechqurun yordam bergan." },
+            { "text": "Rustam aka's grandchildren live on the same street.", "answer": "NOT GIVEN", "explanationUz": "Nevaralari haqida matnda hech narsa aytilmagan." },
+            { "text": "The speaker still admires Rustam aka today.", "answer": "TRUE", "explanationUz": "\"ever since\" o'shandan beri hurmat qilishini bildiradi." }
+          ],
+          "reviewed": false
+        },
+        {
+          "id": "person-tf-2",
+          "title": "A person I met only once",
+          "passage": "A few months ago, on a train to Samarkand, I struck up a conversation with a young woman called Madina who was travelling to a photography exhibition. She had a magnetic personality and a great sense of humour, so we hit it off immediately, even though we had only just met. What impressed me most was that she was a real people person, chatting easily with everyone in our carriage. Although we met only once, we promised to keep in touch, and she left a lasting impression on me.",
+          "statements": [
+            { "text": "The speaker met Madina on a train.", "answer": "TRUE", "explanationUz": "Ular Samarqandga ketayotgan poyezdda tanishgan." },
+            { "text": "It took a long time for the speaker and Madina to become friendly.", "answer": "FALSE", "explanationUz": "Ular darhol til topishib ketgan (hit it off immediately)." },
+            { "text": "Madina is a professional photographer.", "answer": "NOT GIVEN", "explanationUz": "Faqat ko'rgazmaga ketayotgani aytilgan, kasbi aytilmagan." },
+            { "text": "Madina was shy with the other passengers.", "answer": "FALSE", "explanationUz": "U vagondagi hamma bilan bemalol gaplashgan." },
+            { "text": "The speaker and Madina agreed to stay in contact.", "answer": "TRUE", "explanationUz": "Ular aloqada bo'lishga va'da berishgan (keep in touch)." }
+          ],
+          "reviewed": false
+        },
+        {
+          "id": "person-tf-3",
+          "title": "A sports person I admire",
+          "passage": "The sports person I admire most is my former football coach, Sardor, who is well-built and still in great shape at fifty. On the pitch he is level-headed and quick-witted, so he never panics when our team is losing. Off the pitch he is easy-going and approachable, and he always goes out of his way to support young players. He has inspired me to train harder and to look on the bright side even after a defeat.",
+          "statements": [
+            { "text": "Sardor is fifty years old.", "answer": "TRUE", "explanationUz": "Matnda \"at fifty\" deb aytilgan." },
+            { "text": "Sardor gets nervous when the team is losing.", "answer": "FALSE", "explanationUz": "U jamoa yutqazayotganda hech qachon vahimaga tushmaydi." },
+            { "text": "Sardor once played for the national team.", "answer": "NOT GIVEN", "explanationUz": "Uning terma jamoada o'ynagani haqida ma'lumot yo'q." },
+            { "text": "Sardor is difficult to talk to outside training.", "answer": "FALSE", "explanationUz": "Maydondan tashqarida u ochiq va oson muomala qilinadigan (approachable)." },
+            { "text": "The speaker now stays positive after losing a match.", "answer": "TRUE", "explanationUz": "U mag'lubiyatdan keyin ham yaxshi tomonni ko'rishga o'rgangan." }
+          ],
+          "reviewed": false
+        }
+      ]
+    }
+  },
+  "part3Articles": {
+    "p3-38": {
+      "topicId": "p3-38",
+      "bodyEn": "These days, people make friends in very different ways from their parents' generation. In the past, friendships were usually formed at school, in the neighbourhood or at work, whereas today many young people connect through social media and online communities. On the one hand, the internet allows us to find like-minded people who share niche interests, which can be especially valuable for those who are shy or live in small towns. On the other hand, online friendships can be superficial, because it is easy to present an idealised version of yourself behind a screen. Many argue that real friends are people who stand by you in difficult times, and that kind of trust is usually built face to face. Another debate is whether friends should be similar to us. Sharing hobbies certainly gives people common ground at the start, but friends with different personalities can broaden our perspective and challenge our opinions. In Uzbekistan, people still make friends at university, weddings and sports clubs, and they are most open to new acquaintances when they move to a new city or start a new job.",
+      "highlights": [
+        { "phrase": "like-minded people", "uz": "fikrdosh, qiziqishlari o'xshash odamlar" },
+        { "phrase": "niche interests", "uz": "tor doiradagi (kam uchraydigan) qiziqishlar" },
+        { "phrase": "superficial", "uz": "yuzaki" },
+        { "phrase": "stand by you", "uz": "yoningda turmoq, qo'llab-quvvatlamoq" },
+        { "phrase": "face to face", "uz": "yuzma-yuz" },
+        { "phrase": "common ground", "uz": "umumiy jihatlar, umumiy til" },
+        { "phrase": "broaden our perspective", "uz": "dunyoqarashimizni kengaytirmoq" },
+        { "phrase": "new acquaintances", "uz": "yangi tanishlar" }
+      ],
+      "keyIdeas": [
+        "Online friendship helps shy people find others with the same interests, but it can be superficial.",
+        "Trust is usually built face to face, especially in difficult times.",
+        "Shared hobbies help at the start, but different personalities broaden our perspective.",
+        "People are most open to new friends during life changes, such as moving city or starting a job."
+      ],
+      "reviewed": false
+    },
+    "p3-49": {
+      "topicId": "p3-49",
+      "bodyEn": "Older people have a great deal to offer the younger generation. Having lived through economic hardship and social change, they can pass on life experience, traditional values and practical wisdom, such as how to manage money or keep a family together. In return, young people can help their grandparents become more digitally literate, teaching them to make video calls, use banking apps or order taxis online. Compared with the past, many elderly people today lead a more active and fulfilling life. Thanks to better healthcare and higher life expectancy, they travel, attend fitness classes and even take up new hobbies after retirement. However, not everyone benefits equally; some feel isolated, especially when their children move abroad for work. Although there is often a generation gap in music or fashion, the two age groups can still share interests such as gardening, cooking, chess or watching football. In many Uzbek families, three generations live under one roof, which naturally encourages this kind of exchange and keeps older people at the heart of family life.",
+      "highlights": [
+        { "phrase": "pass on", "uz": "(bilim, tajribani) keyingi avlodga yetkazmoq" },
+        { "phrase": "practical wisdom", "uz": "hayotiy donolik" },
+        { "phrase": "digitally literate", "uz": "raqamli savodxon" },
+        { "phrase": "fulfilling life", "uz": "mazmunli, qoniqarli hayot" },
+        { "phrase": "life expectancy", "uz": "o'rtacha umr ko'rish davomiyligi" },
+        { "phrase": "take up new hobbies", "uz": "yangi mashg'ulotlarni boshlamoq" },
+        { "phrase": "feel isolated", "uz": "o'zini yolg'iz, chetda qolgandek his qilmoq" },
+        { "phrase": "generation gap", "uz": "avlodlar o'rtasidagi tafovut" }
+      ],
+      "keyIdeas": [
+        "Older people pass on life experience and practical wisdom; young people teach digital skills.",
+        "Thanks to better healthcare, many elderly people live more active lives than in the past.",
+        "Not all old people benefit: some feel isolated when their children move abroad.",
+        "Despite the generation gap, young and old can share hobbies, especially in multi-generation families."
+      ],
+      "reviewed": false
+    },
+    "p3-52": {
+      "topicId": "p3-52",
+      "bodyEn": "Most experts agree that physical education should be compulsory at school. Regular exercise not only keeps children fit but also teaches teamwork, discipline and how to cope with losing. Critics, however, argue that PE lessons take time away from academic subjects, and that children who are not sporty may lose confidence. When it comes to elite sport, talent is clearly important, yet it is rarely enough on its own. Successful athletes usually combine natural ability with mental toughness, a strong work ethic and years of rigorous training. This partly explains why there are so few top athletes: reaching the highest level requires enormous sacrifices, expert coaching and, often, financial support that many families cannot afford. Identifying talent in children is also tricky, because some develop late while others are pushed too hard too early and burn out. In Uzbekistan, football is by far the most popular sport, but wrestling, boxing and judo have produced many Olympic medallists, which has inspired a new generation of young athletes.",
+      "highlights": [
+        { "phrase": "compulsory", "uz": "majburiy" },
+        { "phrase": "cope with losing", "uz": "mag'lubiyatni ko'tara olmoq, unga bardosh bermoq" },
+        { "phrase": "mental toughness", "uz": "ruhiy chidamlilik, irodaning mustahkamligi" },
+        { "phrase": "a strong work ethic", "uz": "mehnatsevarlik, mehnatga mas'uliyatli munosabat" },
+        { "phrase": "rigorous training", "uz": "qattiq, jiddiy mashg'ulotlar" },
+        { "phrase": "enormous sacrifices", "uz": "katta qurbonliklar (fidoyilik)" },
+        { "phrase": "burn out", "uz": "haddan tashqari charchab, holdan toymoq (qiziqishni yo'qotmoq)" },
+        { "phrase": "by far", "uz": "shubhasiz, boshqalardan ancha (eng)" }
+      ],
+      "keyIdeas": [
+        "PE at school builds fitness, teamwork and discipline, but critics say it takes time from academic subjects.",
+        "Talent matters, but top athletes also need mental toughness and hard work.",
+        "Few people reach the top because it requires sacrifices, coaching and money.",
+        "Spotting talent in children is hard: some develop late, others burn out early."
+      ],
+      "reviewed": false
+    },
+    "p3-59": {
+      "topicId": "p3-59",
+      "bodyEn": "Happiness means different things to different people. For some, it is a sense of inner peace; for others, it comes from achieving goals or spending time with loved ones. Buying new things gives many people an instant boost, but this kind of pleasure tends to be short-lived because we quickly get used to our possessions. Money can certainly reduce stress and provide security, yet beyond a certain point it does not seem to make people much happier. Interestingly, failure and sadness are not always negative; they can make us appreciate good times more and motivate us to change. Having clear goals gives life a sense of purpose, although constantly chasing achievements can leave people feeling unsatisfied. Culture also matters. In Uzbekistan, happiness is often expressed openly and collectively, through weddings, family gatherings and generous hospitality, whereas some people hide their joy because they do not want to seem boastful. Finally, many believe that real happiness comes from helping others, since acts of kindness benefit both the giver and the receiver.",
+      "highlights": [
+        { "phrase": "inner peace", "uz": "ichki xotirjamlik" },
+        { "phrase": "an instant boost", "uz": "bir zumlik ko'tarinkilik (kayfiyatning ko'tarilishi)" },
+        { "phrase": "short-lived", "uz": "qisqa muddatli, tez o'tib ketadigan" },
+        { "phrase": "appreciate good times", "uz": "yaxshi kunlarning qadriga yetmoq" },
+        { "phrase": "a sense of purpose", "uz": "maqsad tuyg'usi, hayot mazmuni" },
+        { "phrase": "chasing achievements", "uz": "yutuqlar ortidan quvish" },
+        { "phrase": "boastful", "uz": "maqtanchoq" },
+        { "phrase": "acts of kindness", "uz": "yaxshiliklar, ezgu ishlar" }
+      ],
+      "keyIdeas": [
+        "Shopping and money bring short-lived pleasure; beyond a certain point they add little happiness.",
+        "Failure and sadness can help us appreciate good times and motivate change.",
+        "Goals give a sense of purpose, but endless chasing of achievements can leave people unsatisfied.",
+        "Culture shapes how happiness is shown, and many believe helping others brings real happiness."
+      ],
+      "reviewed": false
+    },
+    "p3-60": {
+      "topicId": "p3-60",
+      "bodyEn": "Modern life is full of sources of stress, from heavy workloads and tight deadlines to traffic jams, financial worries and the pressure to be constantly available online. Although people today know more about nutrition than previous generations, many find it hard to lead a healthy lifestyle because of long working hours, sedentary jobs and cheap fast food. Parents play a key role here: they can set a good example by cooking balanced meals, limiting screen time and doing sport with their children. Schools also have a responsibility to provide health education, since not every family has the knowledge or time to do so. Nowadays health information is everywhere, from doctors and official websites to social media, but much of it online is misleading, so people need to check sources carefully. Some governments use celebrities and athletes to promote healthy habits; this can work well with teenagers, who often imitate their idols, although critics say such campaigns are superficial. Ultimately, the media can raise awareness, but lasting change depends on personal choices.",
+      "highlights": [
+        { "phrase": "tight deadlines", "uz": "qisqa (siqiq) muddatlar" },
+        { "phrase": "lead a healthy lifestyle", "uz": "sog'lom turmush tarzini olib bormoq" },
+        { "phrase": "sedentary jobs", "uz": "kam harakatli (o'tirib bajariladigan) ishlar" },
+        { "phrase": "set a good example", "uz": "yaxshi o'rnak ko'rsatmoq" },
+        { "phrase": "screen time", "uz": "ekran oldida o'tkaziladigan vaqt" },
+        { "phrase": "misleading", "uz": "chalg'ituvchi, noto'g'ri tasavvur beradigan" },
+        { "phrase": "imitate their idols", "uz": "o'z sevimli yulduzlariga taqlid qilmoq" },
+        { "phrase": "raise awareness", "uz": "xabardorlikni oshirmoq" }
+      ],
+      "keyIdeas": [
+        "Workloads, deadlines and constant online pressure make modern life stressful.",
+        "Parents and schools share responsibility for children's health awareness.",
+        "Health information is everywhere, but much of it online is misleading.",
+        "Celebrity campaigns can influence teenagers, though critics call them superficial."
+      ],
+      "reviewed": false
+    }
+  }
+}
