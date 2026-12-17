@@ -162,7 +162,8 @@ function Part1Topic({ topic, progress, onBack, onViewed, onPractise }) {
 // ======================= PART 2 =======================
 function CueCard({ topic }) {
   return (
-    <div className="rounded-2xl border-2 border-on-surface/15 bg-white text-slate-900 p-5 sm:p-6 shadow-sm font-serif">
+    // certificate-paper: dark mode/dizayn rang almashtirishlaridan himoyalangan oq "qog'oz" karta (fon #FFFDF9, matn #18181B)
+    <div className="certificate-paper bg-[#FFFDF9] text-[#18181B] rounded-2xl border-2 border-on-surface/15 p-5 sm:p-6 shadow-sm font-serif">
       <p className="text-[10px] font-sans font-black tracking-widest text-slate-500 mb-3">IELTS SPEAKING · PART 2 · CANDIDATE TASK CARD</p>
       <p className="text-base sm:text-lg font-bold leading-snug">{topic.cueCard?.prompt}</p>
       <p className="mt-3 text-sm">You should say:</p>
