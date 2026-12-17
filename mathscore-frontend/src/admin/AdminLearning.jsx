@@ -383,7 +383,7 @@ export default function AdminLearning() {
   };
 
   const sel = (k, opts) => (
-    <select className={`${inputCls} w-auto`} value={filter[k]} onChange={(e) => setFilter({ ...filter, [k]: e.target.value })}>
+    <select className={`${inputCls.replace('w-full', 'w-auto')}`} value={filter[k]} onChange={(e) => setFilter({ ...filter, [k]: e.target.value })}>
       {opts.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
   );
@@ -475,7 +475,7 @@ export default function AdminLearning() {
                     </select>
                   )}
                   {module === 'ielts' && t.part === 2 && (
-                    <select aria-label="Kategoriya" className={`${inputCls} w-auto py-1`} value={t.category || ''} onChange={(e) => patch(t, { category: e.target.value }, 'Kategoriya o\'zgartirildi')}>
+                    <select aria-label="Kategoriya" className={`${inputCls.replace('w-full', 'w-auto')} py-1`} value={t.category || ''} onChange={(e) => patch(t, { category: e.target.value }, 'Kategoriya o\'zgartirildi')}>
                       {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
                     </select>
                   )}

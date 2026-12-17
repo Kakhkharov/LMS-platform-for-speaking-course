@@ -282,7 +282,7 @@ export default function AdminDesign() {
                   Practise Student
                 </span>
                 <div className="flex items-center gap-2 text-[11px] font-bold">
-                  <span style={{ color: previewTheme.muted }}>🪙 120</span>
+                  <span style={{ color: previewTheme.muted }}>💎 120</span>
                   <span style={{ color: previewTheme.button }}>⚡ 450 XP</span>
                 </div>
               </div>

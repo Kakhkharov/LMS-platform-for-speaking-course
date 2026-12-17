@@ -4074,25 +4074,27 @@ function StudentAppInner() {
 
           {/* Premium Header (Toki test yakuniga yetmagunicha test rejimida yashiriladi) */}
           {currentPage !== 'test-interface' && (
-            <header className="fixed top-0 left-0 w-full z-40 flex justify-between items-center px-6 h-14 bg-surface border-b border-outline-variant shadow-xs shrink-0">
-              <div className="flex items-center gap-4">
+            <header className="fixed top-0 left-0 w-full z-40 flex justify-between items-center gap-2 px-3 sm:px-6 h-14 bg-surface border-b border-outline-variant shadow-xs shrink-0">
+              <div className="flex items-center gap-2 sm:gap-4 min-w-0">
                 <button
+                  type="button"
+                  aria-label={isSidebarOpen ? 'Menyuni yopish' : 'Menyuni ochish'}
                   onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-                  className="lg:hidden text-on-surface p-1.5 rounded-lg hover:bg-surface-container"
+                  className="lg:hidden text-on-surface p-1.5 rounded-lg hover:bg-surface-container shrink-0"
                 >
                   <span className="material-symbols-outlined text-[20px]">{isSidebarOpen ? 'close' : 'menu'}</span>
                 </button>
 
                 <div
                   onClick={() => setCurrentPage('dashboard')}
-                  className="flex items-center gap-3 select-none cursor-pointer group py-1"
+                  className="flex items-center gap-2 sm:gap-3 select-none cursor-pointer group py-1 min-w-0"
                 >
                   <img
                     src={isDarkSurface ? "/logo-03.svg" : "/logo-01.svg"}
                     alt="Practise"
-                    className="h-10 sm:h-11 w-auto max-w-[160px] object-contain transition-transform group-hover:scale-105"
+                    className="h-9 sm:h-11 w-auto max-w-[160px] object-contain shrink-0 transition-transform group-hover:scale-105"
                   />
-                  <span className="font-outfit text-xl sm:text-2xl font-black tracking-tight text-on-surface">Practise</span>
+                  <span className="hidden sm:inline font-outfit text-xl sm:text-2xl font-black tracking-tight text-on-surface">Practise</span>
                 </div>
 
                 {/* Horizontal Navbar (2-rasm: Kurslarim va Sertifikatlarim o'rniga Homework va Challenge) */}
@@ -4118,7 +4120,7 @@ function StudentAppInner() {
                 </nav>
               </div>
 
-              <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+              <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
                 {/* Streak, Coins & XP gamification bar */}
                 <div className="flex items-center gap-1.5 sm:gap-2 mr-1 select-none shrink-0">
                   {/* Streak */}
@@ -4138,7 +4140,7 @@ function StudentAppInner() {
                   <button
                     type="button"
                     onClick={() => setCurrentPage('leaderboard')}
-                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/10 hover:bg-sky-500/15 border border-sky-500/20 transition-all cursor-pointer whitespace-nowrap shrink-0"
+                    className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/10 hover:bg-sky-500/15 border border-sky-500/20 transition-all cursor-pointer whitespace-nowrap shrink-0"
                     title="Tangalar / Kristallar (Coins)"
                   >
                     <img src="/gem_diamond.svg" alt="Coins" className="w-4 h-4 sm:w-5 sm:h-5 object-contain shrink-0" />
@@ -4278,7 +4280,7 @@ function StudentAppInner() {
                   type="button"
                   onClick={() => setShowUzbekToolbar(!showUzbekToolbar)}
                   title={showUzbekToolbar ? "Alifbo panelini yashirish" : "Alifbo panelini ko'rsatish"}
-                  className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors cursor-pointer shrink-0 ${
+                  className={`w-8 h-8 hidden sm:flex items-center justify-center rounded-lg transition-colors cursor-pointer shrink-0 ${
                     showUzbekToolbar
                       ? 'text-primary bg-primary/10 ring-1 ring-primary/30'
                       : 'text-outline hover:text-on-surface hover:bg-surface-container'
@@ -4296,7 +4298,7 @@ function StudentAppInner() {
                     setCurrentPage('profile');
                     if (!profile.phone || profile.phone.length < 17) setShowProfileAlert(true);
                   }}
-                  className="flex items-center gap-2.5 cursor-pointer pl-3 border-l border-outline-variant/60 shrink-0"
+                  className="flex items-center gap-2.5 cursor-pointer pl-2 sm:pl-3 border-l border-outline-variant/60 shrink-0"
                 >
                   <div className="w-8 h-8 rounded-full overflow-hidden border border-outline-variant bg-slate-100 shrink-0">
                     <img
@@ -4322,7 +4324,7 @@ function StudentAppInner() {
             {/* Sidebar Left Navigation (Frozen - toki test yakuniga yetmagunicha test rejimida yashiriladi) */}
             {currentPage !== 'test-interface' && (
               <aside className={`
-                fixed lg:static top-14 left-0 h-full w-56 shrink-0 bg-surface border-r border-outline-variant z-35 transition-transform duration-200 overflow-y-auto select-none
+                fixed lg:static top-14 left-0 h-[calc(100dvh-3.5rem)] lg:h-full w-56 shrink-0 bg-surface border-r border-outline-variant z-35 transition-transform duration-200 overflow-y-auto select-none
                 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
               `}>
                 <div className="p-3 flex flex-col h-full justify-between">
@@ -4468,7 +4470,7 @@ function StudentAppInner() {
                       className="flex items-center gap-2 px-3 py-1.5 w-full text-error/85 hover:bg-error-container/10 transition-colors rounded-lg font-semibold text-xs cursor-pointer"
                     >
                       {renderSidebarIcon('logout')}
-                      <span>Çiqiş</span>
+                      <span>Chiqish</span>
                     </button>
                   </div>
                 </div>
@@ -4484,7 +4486,7 @@ function StudentAppInner() {
             )}
 
             {/* Primary content area */}
-            <main className={`flex-1 h-full bg-background overflow-y-auto ${currentPage === 'test-interface' ? 'p-3 sm:p-5 lg:p-6' : currentPage === 'vocabulary' || currentPage === 'my-progress' ? 'px-3 sm:px-5 py-3' : 'px-4 sm:px-6 py-6'} relative scroll-smooth`}>
+            <main className={`flex-1 h-full bg-background overflow-y-auto ${currentPage === 'test-interface' ? 'p-3 sm:p-5 lg:p-6' : currentPage === 'vocabulary' || currentPage === 'my-progress' ? 'px-3 sm:px-5 pt-3 pb-24' : 'px-4 sm:px-6 pt-6 pb-24'} relative scroll-smooth`}>
               <div className={`${currentPage === 'test-interface' ? 'max-w-[1450px]' : currentPage === 'vocabulary' || currentPage === 'my-progress' ? 'max-w-[1440px]' : (currentPage === 'certificates' ? 'max-w-[1250px]' : (currentPage === 'dashboard' ? 'max-w-[1380px]' : 'max-w-[1000px]'))} mx-auto transition-[max-width] duration-300`}>
 
                 {/* -------------------- 1-TALAB: 1-RASMDAGI DASHBOARD VIEW -------------------- */}
@@ -4541,7 +4543,7 @@ function StudentAppInner() {
                               page: 'grammar',
                               openMyTasks: true,
                               title: 'Grammar',
-                              subtitle: '6 ta qoida',
+                              subtitle: '3 yo\'nalish',
                               badge: '+15 XP',
                               icon: 'spellcheck',
                               gradient: 'from-amber-500 to-orange-500',
@@ -4855,7 +4857,7 @@ function StudentAppInner() {
                                     title="Haftalik kirish coinlari (Mon-Sun)"
                                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/12 text-amber-700 dark:text-amber-300 border border-amber-500/25 text-[10px] font-black shrink-0"
                                   >
-                                    🪙 {weekEarnedCoins}/{weekTotalCoins}
+                                    💎 {weekEarnedCoins}/{weekTotalCoins}
                                   </span>
                                 </div>
                                 <button
@@ -5039,7 +5041,7 @@ function StudentAppInner() {
                                   )}
                                   {selectedDay.active && (
                                     <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-black shrink-0">
-                                      +{selectedDay.coinsEarned} 🪙
+                                      +{selectedDay.coinsEarned} 💎
                                     </span>
                                   )}
                                 </div>
@@ -5741,7 +5743,7 @@ function StudentAppInner() {
                                       title="Sertifikatni to'g'ridan-to'g'ri PDF fayl qilib yuklab olish"
                                     >
                                       <span className="material-symbols-outlined text-[14px]">picture_as_pdf</span>
-                                      <span>PDF yuklaş</span>
+                                      <span>PDF yuklash</span>
                                     </button>
 
                                     <button
@@ -5751,7 +5753,7 @@ function StudentAppInner() {
                                       title="Gorizontal (Albom) rejimida to'liq sifatli chop etish"
                                     >
                                       <span className="material-symbols-outlined text-[14px]">print</span>
-                                      <span>Çop etiş</span>
+                                      <span>Chop etish</span>
                                     </button>
                                   </div>
                                 </div>
@@ -6309,7 +6311,7 @@ function StudentAppInner() {
                                 ? 'bg-primary text-on-primary border-primary shadow-xs'
                                 : 'bg-surface-container text-outline hover:text-on-surface border-outline-variant hover:bg-surface-container-high'
                             }`}
-                            title={showUzbekToolbar ? "Alifbo panelini yashiriş" : "Alifbo panelini ko'rsatiş"}
+                            title={showUzbekToolbar ? "Alifbo panelini yashirish" : "Alifbo panelini ko'rsatish"}
                           >
                             <span className="material-symbols-outlined text-[16px]">keyboard</span>
                             <span className="hidden sm:inline">Alifbo</span>
@@ -7007,7 +7009,7 @@ function StudentAppInner() {
                 <img src="/sigma-logo.png" alt="Sigma Education" className="h-10 sm:h-11 w-auto object-contain drop-shadow-sm" />
                 <div className="text-left leading-tight">
                   <span className="font-outfit font-black text-xs sm:text-sm tracking-wider text-slate-900 uppercase block">Sigma Education</span>
-                  <span className="text-[8px] sm:text-[9px] font-bold text-amber-700 tracking-wider uppercase block">Öquv Markazi</span>
+                  <span className="text-[8px] sm:text-[9px] font-bold text-amber-700 tracking-wider uppercase block">O'quv Markazi</span>
                 </div>
               </div>
 
@@ -7034,7 +7036,7 @@ function StudentAppInner() {
             {/* Certificate Main Text */}
             <div className="my-auto py-3 space-y-2.5 z-10 max-w-xl w-full text-center">
               <p className="font-serif italic text-zinc-600 text-xs sm:text-sm">
-                Uşbu rasmiy akademik hujjat muvaffaqiyat bilan topshiriladi:
+                Ushbu rasmiy akademik hujjat muvaffaqiyat bilan topshiriladi:
               </p>
 
               <h3 className="font-outfit text-2xl sm:text-3xl font-black text-amber-950 border-b-2 border-amber-400 pb-1 px-6 inline-block tracking-wider uppercase">
@@ -7042,7 +7044,7 @@ function StudentAppInner() {
               </h3>
 
               <p className="text-xs text-zinc-700 leading-relaxed font-serif font-medium px-4">
-                talabaning <strong>"{quizResult.testTitle}"</strong> bölimidagi barça murakkab test sinovlaridan muvaffaqiyatli ötganligini va <strong>{quizResult.score}%</strong> yuqori körsatkiç qayd etganligini tasdiqlaydi.
+                talabaning <strong>"{quizResult.testTitle}"</strong> bo'limidagi barcha murakkab test sinovlaridan muvaffaqiyatli o'tganligini va <strong>{quizResult.score}%</strong> yuqori ko'rsatkich qayd etganligini tasdiqlaydi.
               </p>
             </div>
 
@@ -7053,7 +7055,7 @@ function StudentAppInner() {
               <div className="flex flex-col items-center">
                 <span className="font-serif italic text-zinc-900 text-sm font-bold block h-5">Toxirova Malika</span>
                 <div className="w-24 sm:w-28 border-t border-zinc-400 mt-1"></div>
-                <span className="text-zinc-600 uppercase text-[9px] tracking-wider mt-0.5 block font-bold">Boş Öqituvçi</span>
+                <span className="text-zinc-600 uppercase text-[9px] tracking-wider mt-0.5 block font-bold">Bosh O'qituvchi</span>
               </div>
 
               {/* Gold Medal Seal */}
@@ -7083,7 +7085,7 @@ function StudentAppInner() {
                 className="bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer transition-all shadow-md shadow-amber-600/20 active:scale-95 disabled:opacity-50"
               >
                 <span className="material-symbols-outlined text-[16px]">print</span>
-                <span>Çop etiş</span>
+                <span>Chop etish</span>
               </button>
 
               <button
@@ -7095,14 +7097,14 @@ function StudentAppInner() {
                 className="bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-400 px-5 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 border border-amber-600/20 font-bold disabled:opacity-50"
               >
                 <span className="material-symbols-outlined text-[16px]">picture_as_pdf</span>
-                <span>{isGeneratingPDF ? "Yuklanmoqda..." : "PDF saqlaş"}</span>
+                <span>{isGeneratingPDF ? "Yuklanmoqda..." : "PDF saqlash"}</span>
               </button>
 
               <button
                 onClick={() => setShowCertificate(false)}
                 className="bg-zinc-100 hover:bg-zinc-200 text-zinc-700 px-5 py-2.5 rounded-xl cursor-pointer transition-colors"
               >
-                Yopiş
+                Yopish
               </button>
             </div>
           </div>
@@ -7134,7 +7136,7 @@ function StudentAppInner() {
                 <img src="/sigma-logo.png" alt="Sigma Education" className="h-10 sm:h-11 w-auto object-contain drop-shadow-sm" />
                 <div className="text-left leading-tight">
                   <span className="font-outfit font-black text-xs sm:text-sm tracking-wider text-slate-900 uppercase block">Sigma Education</span>
-                  <span className="text-[8px] sm:text-[9px] font-bold text-amber-700 tracking-wider uppercase block">Öquv Markazi</span>
+                  <span className="text-[8px] sm:text-[9px] font-bold text-amber-700 tracking-wider uppercase block">O'quv Markazi</span>
                 </div>
               </div>
 
@@ -7161,7 +7163,7 @@ function StudentAppInner() {
             {/* Certificate Main Text */}
             <div className="my-auto py-3 space-y-2.5 z-10 max-w-xl w-full text-center">
               <p className="font-serif italic text-zinc-600 text-xs sm:text-sm">
-                Uşbu rasmiy bitiruv hujjati muvaffaqiyat bilan topshiriladi:
+                Ushbu rasmiy bitiruv hujjati muvaffaqiyat bilan topshiriladi:
               </p>
 
               <h3 className="font-outfit text-2xl sm:text-3xl font-black text-amber-950 border-b-2 border-amber-400 pb-1 px-6 inline-block tracking-wider uppercase">
@@ -7169,7 +7171,7 @@ function StudentAppInner() {
               </h3>
 
               <p className="text-xs text-zinc-700 leading-relaxed font-serif font-medium px-4">
-                talabaning <strong>"{completedCourseForCert?.title || activeCourse?.title || 'Video Kurs'}"</strong> kursi böyiça barça nazariy modullar, video darslar hamda amaliy topşiriqlarni <strong>100% muvaffaqiyat bilan</strong> töliq tamomlaganligini tasdiqlaydi.
+                talabaning <strong>"{completedCourseForCert?.title || activeCourse?.title || 'Video Kurs'}"</strong> kursi bo'yicha barcha nazariy modullar, video darslar hamda amaliy topshiriqlarni <strong>100% muvaffaqiyat bilan</strong> to'liq tamomlaganligini tasdiqlaydi.
               </p>
             </div>
 
@@ -7180,7 +7182,7 @@ function StudentAppInner() {
               <div className="flex flex-col items-center">
                 <span className="font-serif italic text-zinc-900 text-sm font-bold block h-5">Toxirova Malika</span>
                 <div className="w-24 sm:w-28 border-t border-zinc-400 mt-1"></div>
-                <span className="text-zinc-600 uppercase text-[9px] tracking-wider mt-0.5 block font-bold">Boş Öqituvçi</span>
+                <span className="text-zinc-600 uppercase text-[9px] tracking-wider mt-0.5 block font-bold">Bosh O'qituvchi</span>
               </div>
 
               {/* Gold Medal Seal */}
@@ -7210,7 +7212,7 @@ function StudentAppInner() {
                 className="bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer transition-all shadow-md shadow-amber-600/20 active:scale-95 disabled:opacity-50"
               >
                 <span className="material-symbols-outlined text-[16px]">print</span>
-                <span>Çop etiş</span>
+                <span>Chop etish</span>
               </button>
 
               <button
@@ -7223,14 +7225,14 @@ function StudentAppInner() {
                 className="bg-amber-500/10 hover:bg-amber-500/20 text-amber-800 dark:text-amber-400 px-5 py-2.5 rounded-xl flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 border border-amber-600/20 font-bold disabled:opacity-50"
               >
                 <span className="material-symbols-outlined text-[16px]">picture_as_pdf</span>
-                <span>{isGeneratingPDF ? "Yuklanmoqda..." : "PDF saqlaş"}</span>
+                <span>{isGeneratingPDF ? "Yuklanmoqda..." : "PDF saqlash"}</span>
               </button>
 
               <button
                 onClick={() => setShowCourseCertificate(false)}
                 className="bg-zinc-100 hover:bg-zinc-200 text-zinc-700 px-5 py-2.5 rounded-xl cursor-pointer transition-colors"
               >
-                Yopiş
+                Yopish
               </button>
             </div>
           </div>

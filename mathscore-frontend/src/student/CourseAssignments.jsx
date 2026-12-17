@@ -303,7 +303,7 @@ export default function CourseAssignments({
     const diff = target - currentTime;
 
     if (isNaN(target) || diff <= 0) {
-      return { text: '00d 00h 00m 00s (Muddati tugadi)', isExpired: true };
+      return { text: 'Muddati tugagan', isExpired: true };
     }
 
     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
@@ -975,12 +975,20 @@ export default function CourseAssignments({
                               O'qituvchi fikri bo'yicha yechimingizni qayta tayyorlab yangi faylni yuklang yoki yangi ovoz yozing:
                             </p>
 
-                            <input
-                              type="file"
-                              accept=".jpg,.jpeg,.png,.heic,.HEIC,.webp,.pdf,.doc,.docx,.mp3,.wav,.ogg,.m4a,.webm,.aac,.mp4,image/*,audio/*"
-                              onChange={(e) => handleStudentFileSelect(task.id, e)}
-                              className="w-full text-xs text-slate-500 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer"
-                            />
+                            <div className="flex items-center gap-2 min-w-0">
+                              <label className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold cursor-pointer transition-colors shrink-0">
+                                Fayl tanlash
+                                <input
+                                  type="file"
+                                  accept=".jpg,.jpeg,.png,.heic,.HEIC,.webp,.pdf,.doc,.docx,.mp3,.wav,.ogg,.m4a,.webm,.aac,.mp4,image/*,audio/*"
+                                  onChange={(e) => handleStudentFileSelect(task.id, e)}
+                                  className="sr-only"
+                                />
+                              </label>
+                              <span className="text-xs text-slate-500 dark:text-slate-400 truncate font-medium">
+                                {selectedFiles[task.id] ? selectedFiles[task.id].name : 'Fayl tanlanmagan'}
+                              </span>
+                            </div>
 
                             {selectedFiles[task.id] && selectedFilePreviews[task.id] && (
                               isAudioMediaFile(selectedFiles[task.id].name, selectedFiles[task.id].type) ? (
@@ -1097,7 +1105,7 @@ export default function CourseAssignments({
 
                           <div className="flex items-center gap-2">
                             <label className="px-3 py-1.5 bg-blue-100 hover:bg-blue-200 dark:bg-blue-900/60 dark:hover:bg-blue-800 text-blue-700 dark:text-blue-300 rounded-xl text-xs font-bold cursor-pointer transition-colors shrink-0">
-                              Выберите файл
+                              Fayl tanlash
                               <input
                                 type="file"
                                 accept=".jpg,.jpeg,.png,.heic,.HEIC,.webp,.pdf,.doc,.docx,.mp3,.wav,.ogg,.m4a,.webm,.aac,.opus,.flac,.mp4,image/*,audio/*"
@@ -1106,7 +1114,7 @@ export default function CourseAssignments({
                               />
                             </label>
                             <span className="text-xs text-slate-500 dark:text-slate-400 truncate font-medium">
-                              {selectedFiles[task.id] ? selectedFiles[task.id].name : "Файл не выбран"}
+                              {selectedFiles[task.id] ? selectedFiles[task.id].name : "Fayl tanlanmagan"}
                             </span>
                           </div>
                           {selectedFiles[task.id] && selectedFilePreviews[task.id] && (

@@ -410,7 +410,7 @@ export default function AdminLeaderboard() {
 
         <div className="p-4 rounded-2xl bg-white dark:bg-slate-850 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
           <div className="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
-            <span className="text-xl">🪙</span>
+            <span className="text-xl">💎</span>
           </div>
           <div>
             <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Jami Coinlar</p>
@@ -698,7 +698,7 @@ export default function AdminLeaderboard() {
                       {/* Coinlar */}
                       <td className="py-3.5 px-4 text-center font-mono font-bold text-amber-600 dark:text-amber-400">
                         <span className="inline-flex items-center gap-1">
-                          <span>🪙</span>
+                          <span>💎</span>
                           <span>{st.coins.toLocaleString()}</span>
                         </span>
                       </td>

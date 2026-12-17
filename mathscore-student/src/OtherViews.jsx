@@ -1372,7 +1372,7 @@ export function GamesView({ onStatsUpdate }) {
                   <p className="text-xs font-bold text-outline">{gameResult.extraLabel}</p>
                 )}
                 <p className="text-sm font-medium text-on-surface">
-                  Yutug'ingiz: <span className="font-black text-primary">+{gameResult.xp} XP</span> va <span className="font-black text-amber-500">+{gameResult.coins} Coin 🪙</span>
+                  Yutug'ingiz: <span className="font-black text-primary">+{gameResult.xp} XP</span> va <span className="font-black text-amber-500">+{gameResult.coins} Coin 💎</span>
                 </p>
                 <div className="flex items-center gap-3 pt-2">
                   <button
@@ -2307,7 +2307,7 @@ export function BattleView({ profile, onStatsUpdate, focusBattleId, onClearFocus
               </div>
               <div className="p-2 rounded-xl bg-surface">
                 <span className="text-[10px] text-outline font-bold block">Yutilgan Coin</span>
-                <span className="font-outfit font-black text-lg text-amber-500">+{myCoins} 🪙</span>
+                <span className="font-outfit font-black text-lg text-amber-500">+{myCoins} 💎</span>
               </div>
             </div>
           </div>
@@ -2333,7 +2333,7 @@ export function BattleView({ profile, onStatsUpdate, focusBattleId, onClearFocus
               </div>
               <div className="p-2 rounded-xl bg-surface">
                 <span className="text-[10px] text-outline font-bold block">Yutilgan Coin</span>
-                <span className="font-outfit font-black text-lg text-amber-500">+{oppCoins} 🪙</span>
+                <span className="font-outfit font-black text-lg text-amber-500">+{oppCoins} 💎</span>
               </div>
             </div>
           </div>
@@ -2442,7 +2442,7 @@ export function BattleView({ profile, onStatsUpdate, focusBattleId, onClearFocus
                     {inv.challengerName} sizni 1v1 bellashuvga chaqirdi!
                   </h4>
                   <p className="text-[11px] text-outline">
-                    5 ta MCQ savol · Har bir to'g'ri javobga +{inv.coinPerCorrect || 10} Coin 🪙
+                    5 ta MCQ savol · Har bir to'g'ri javobga +{inv.coinPerCorrect || 10} Coin 💎
                   </p>
                 </div>
               </div>
@@ -2512,7 +2512,7 @@ export function BattleView({ profile, onStatsUpdate, focusBattleId, onClearFocus
                   <h4 className="font-outfit font-black text-sm text-on-surface truncate">{myName} (Siz)</h4>
                   <div className="flex items-center justify-center gap-2 text-xs font-black">
                     <span className="text-emerald-600 dark:text-emerald-400">Ball: {myScore}/{totalQ}</span>
-                    <span className="text-amber-500">+{myCoins} 🪙</span>
+                    <span className="text-amber-500">+{myCoins} 💎</span>
                   </div>
                   <div className="flex justify-center gap-1 pt-0.5">
                     {Array.from({ length: totalQ }).map((_, i) => (
@@ -2576,7 +2576,7 @@ export function BattleView({ profile, onStatsUpdate, focusBattleId, onClearFocus
                       Savol {nextQIdx + 1} / {totalQ}
                     </span>
                     <span className="text-amber-600 dark:text-amber-400">
-                      To'g'ri javob: +{activeBattle.coinPerCorrect || 10} Coin 🪙
+                      To'g'ri javob: +{activeBattle.coinPerCorrect || 10} Coin 💎
                     </span>
                   </div>
 
@@ -2737,7 +2737,7 @@ export function BattleView({ profile, onStatsUpdate, focusBattleId, onClearFocus
                 <option value="">🎲 Avtomatik tasodifiy raqib topish ({battleData.opponents.length} ta talaba)</option>
                 {battleData.opponents.map((opp) => (
                   <option key={opp.id} value={opp.id}>
-                    {opp.name} — {Number(opp.xp || 0).toLocaleString()} XP · 🪙 {opp.coins || 0} Coin
+                    {opp.name} — {Number(opp.xp || 0).toLocaleString()} XP · 💎 {opp.coins || 0} Coin
                   </option>
                 ))}
               </select>
@@ -2787,7 +2787,7 @@ export function BattleView({ profile, onStatsUpdate, focusBattleId, onClearFocus
                     <div className="min-w-0">
                       <div className="text-xs font-extrabold text-on-surface truncate">vs {oppN}</div>
                       <div className="text-[10px] text-outline">
-                        Natija: {myS} : {oppS} · +{amChallenger ? b.challengerCoinsEarned : b.opponentCoinsEarned} Coin 🪙
+                        Natija: {myS} : {oppS} · +{amChallenger ? b.challengerCoinsEarned : b.opponentCoinsEarned} Coin 💎
                       </div>
                     </div>
                   </div>
@@ -2916,7 +2916,7 @@ export function LeaderboardView({ profile }) {
                     <div className="flex items-center gap-2.5 text-[11px] text-outline font-medium mt-0.5">
                       <span>🔥 {u.streak || 0} kun streak</span>
                       <span>·</span>
-                      <span>🪙 {(u.coins || 0).toLocaleString()} coin</span>
+                      <span>💎 {(u.coins || 0).toLocaleString()} coin</span>
                     </div>
                   </div>
                 </div>

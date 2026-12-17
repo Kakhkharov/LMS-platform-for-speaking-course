@@ -213,8 +213,7 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
     return rows.filter(row => {
       if (q) {
         const matchName = (row.fullName || '').toLowerCase().includes(q);
-        const matchEmail = (row.email || '').toLowerCase().includes(q);
-        if (!matchName && !matchEmail) return false;
+        if (!matchName) return false;
       }
       if (courseFilter !== 'all') {
         const rowCourses = Array.isArray(row.courses) && row.courses.length > 0
@@ -254,8 +253,7 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
     return rows.filter(row => {
       if (q) {
         const matchName = (row.fullName || '').toLowerCase().includes(q);
-        const matchEmail = (row.email || '').toLowerCase().includes(q);
-        if (!matchName && !matchEmail) return false;
+        if (!matchName) return false;
       }
       if (courseFilter !== 'all') {
         const rowCourses = Array.isArray(row.courses) && row.courses.length > 0
@@ -420,7 +418,7 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
               data-testid="student-progress-search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Talaba ismi yoki gmail..."
+              placeholder="Talaba ismi..."
               className="w-full pl-9 pr-8 py-2 rounded-xl bg-surface-container border border-outline-variant text-xs font-semibold text-on-surface outline-none focus:border-primary"
             />
             {searchQuery && (
@@ -577,9 +575,6 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
                     <th className="px-3 py-1.5 border border-[#123021] sticky left-12 z-20 bg-[#163b29] min-w-[190px]">
                       Homework Tasks
                     </th>
-                    <th className="px-3 py-1.5 border border-[#123021] min-w-[180px]">
-                      Aloqa
-                    </th>
                     <th className="px-3 py-1.5 border border-[#123021] min-w-[170px]">
                       Yo'nalish
                     </th>
@@ -601,9 +596,6 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
                     <th className="px-3 py-2.5 border border-[#173c2a] sticky left-12 z-20 bg-[#1F4E37] min-w-[190px]">
                       Full name
                     </th>
-                    <th className="px-3 py-2.5 border border-[#173c2a] min-w-[180px]">
-                      Gmail pochtasi
-                    </th>
                     <th className="px-3 py-2.5 border border-[#173c2a] min-w-[170px]">
                       Kurs nomi
                     </th>
@@ -622,7 +614,7 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
                   {filteredHomeworkRows.length === 0 ? (
                     <tr>
                       <td
-                        colSpan={4 + visibleHomeworkTasksMeta.length}
+                        colSpan={3 + visibleHomeworkTasksMeta.length}
                         className="px-4 py-10 text-center text-outline font-semibold"
                       >
                         Ma'lumot topilmadi.
@@ -649,9 +641,6 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
                                 </span>
                               )}
                             </div>
-                          </td>
-                          <td className="px-3 py-2.5 border border-outline-variant text-outline font-medium whitespace-nowrap">
-                            {row.email}
                           </td>
                           <td className="px-3 py-2.5 border border-outline-variant text-on-surface font-semibold">
                             {row.courseName}
@@ -732,9 +721,6 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
                     <th className="px-3 py-1.5 border border-[#123021] sticky left-12 z-20 bg-[#163b29] min-w-[190px]">
                       30 Day Challenge
                     </th>
-                    <th className="px-3 py-1.5 border border-[#123021] min-w-[180px]">
-                      Aloqa
-                    </th>
                     <th className="px-3 py-1.5 border border-[#123021] min-w-[170px]">
                       Yo'nalish
                     </th>
@@ -756,9 +742,6 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
                     <th className="px-3 py-2.5 border border-[#173c2a] sticky left-12 z-20 bg-[#1F4E37] min-w-[190px]">
                       Full name
                     </th>
-                    <th className="px-3 py-2.5 border border-[#173c2a] min-w-[180px]">
-                      Gmail pochtasi
-                    </th>
                     <th className="px-3 py-2.5 border border-[#173c2a] min-w-[170px]">
                       Kurs nomi
                     </th>
@@ -776,7 +759,7 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
                   {filteredChallengesRows.length === 0 ? (
                     <tr>
                       <td
-                        colSpan={4 + visibleChallengeDaysMeta.length}
+                        colSpan={3 + visibleChallengeDaysMeta.length}
                         className="px-4 py-10 text-center text-outline font-semibold"
                       >
                         Ma'lumot topilmadi.
@@ -803,9 +786,6 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
                                 </span>
                               )}
                             </div>
-                          </td>
-                          <td className="px-3 py-2.5 border border-outline-variant text-outline font-medium whitespace-nowrap">
-                            {row.email}
                           </td>
                           <td className="px-3 py-2.5 border border-outline-variant text-on-surface font-semibold">
                             {row.courseName}

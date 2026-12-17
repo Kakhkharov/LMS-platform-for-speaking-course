@@ -104,9 +104,9 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
             taskId: task.id,
             task,
             studentName: sub.studentName || 'Talaba',
-            fileName: sub.fileName || 'yeçim fayli',
+            fileName: sub.fileName || 'yechim fayli',
             submittedAt: sub.submittedAt,
-            title: "Yangi yeçim topshirildi!",
+            title: "Yangi yechim topshirildi!",
             message: `${sub.studentName || 'Talaba'} "${task.title}" topshirig'iga yangi fayl yukladi.`
           });
         }
@@ -126,7 +126,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
       alert("Fayl topilmadi yoki yuklanmagan.");
       return;
     }
-    const fileName = sub.fileName || 'topşiriq_yeçimi.docx';
+    const fileName = sub.fileName || 'topshiriq_yechimi.docx';
     const url = resolveAudioMediaUrl(sub.fileUrl) || sub.fileUrl;
 
     if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:') || url.startsWith('blob:')) {
@@ -328,11 +328,11 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
   const handleOkSubmitTask = async (e) => {
     e.preventDefault();
     if (!formTitle.trim()) {
-      alert("Iltimos, topşiriq nomini kiriting!");
+      alert("Iltimos, topshiriq nomini kiriting!");
       return;
     }
     if (!formDueDate) {
-      alert("Iltimos, topşiriq muddatini tanlang!");
+      alert("Iltimos, topshiriq muddatini tanlang!");
       return;
     }
 
@@ -550,7 +550,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
             </span>
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Öquvçilar uçun topşiriqlar, muddatlar va nazorat kartalari
+            O'quvchilar uchun topshiriqlar, muddatlar va nazorat kartalari
           </p>
         </div>
 
@@ -622,7 +622,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
                     type="button"
                     onClick={() => setTaskToDelete(task)}
                     className="w-9 h-9 min-w-[36px] min-h-[36px] max-w-[36px] max-h-[36px] aspect-square rounded-full shrink-0 bg-white flex items-center justify-center shadow-md hover:bg-rose-50 hover:scale-105 active:scale-95 transition-all cursor-pointer group/del"
-                    title="Topşiriqni öçiriş"
+                    title="Topshiriqni o'chirish"
                   >
                     <span className="material-symbols-outlined text-rose-500 text-[19px] group-hover/del:rotate-12 transition-transform">
                       delete
@@ -714,7 +714,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
                   <button
                     onClick={() => handleOpenEditTask(task)}
                     className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200/60 dark:border-slate-700 flex items-center justify-center text-slate-500 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
-                    title="Topşiriqni tahrirlaş (Edit)"
+                    title="Topshiriqni tahrirlash (Edit)"
                   >
                     <span className="material-symbols-outlined text-[20px]">more_horiz</span>
                   </button>
@@ -764,7 +764,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
               <div className="p-3.5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-100 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-300 space-y-3">
                 <div className="flex items-center justify-between gap-4">
                   <div className="space-y-0.5">
-                    <span className="text-[10px] uppercase font-bold text-slate-400">Topşiriq izohi:</span>
+                    <span className="text-[10px] uppercase font-bold text-slate-400">Topshiriq izohi:</span>
                     <p className="line-clamp-2">{currentViewingTask.description || "Izoh mavjud emas."}</p>
                   </div>
                   {currentViewingTask.fileName && !isAudioMediaFile(currentViewingTask.fileName, currentViewingTask.fileUrl) && (
@@ -796,17 +796,17 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-sm text-slate-800 dark:text-white flex items-center gap-2">
                     <span className="material-symbols-outlined text-blue-500 text-[18px]">group</span>
-                    <span>Talabalar tomonidan topshirilgan yeçimlar</span>
+                    <span>Talabalar tomonidan topshirilgan yechimlar</span>
                   </h4>
                   <span className="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-600 dark:bg-blue-900/30 text-xs font-bold">
-                    {(currentViewingTask.submissions || []).length} ta yeçim
+                    {(currentViewingTask.submissions || []).length} ta yechim
                   </span>
                 </div>
 
                 {(!currentViewingTask.submissions || currentViewingTask.submissions.length === 0) ? (
                   <div className="p-8 text-center bg-slate-50 dark:bg-slate-800/30 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 space-y-2">
                     <span className="material-symbols-outlined text-3xl text-slate-300">hourglass_empty</span>
-                    <p className="text-xs text-slate-500 font-medium">Hozirça heç bir talaba ushbu topşiriqqa fayl yuklamagan.</p>
+                    <p className="text-xs text-slate-500 font-medium">Hozircha hech bir talaba ushbu topshiriqqa fayl yuklamagan.</p>
                   </div>
                 ) : (
                   currentViewingTask.submissions.map((sub, idx) => {
@@ -923,7 +923,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
 
                           <div>
                             <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                              Feedback (Öqituvçi fikri va tavsiyasi):
+                              Feedback (O'qituvchi fikri va tavsiyasi):
                             </label>
                             <textarea
                               rows={2}
@@ -932,7 +932,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
                                 ...prev,
                                 [sub.id]: { ...(prev[sub.id] || {}), feedback: e.target.value }
                               }))}
-                              placeholder="Talabaga topşiriq böyiça fikringizni yozing..."
+                              placeholder="Talabaga topshiriq bo'yicha fikringizni yozing..."
                               className="w-full p-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs text-slate-800 dark:text-white focus:border-blue-500 focus:outline-hidden resize-none"
                             />
                           </div>
@@ -989,9 +989,9 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
                                   type="button"
                                   onClick={() => handleRevokeResubmit(currentViewingTask.id, sub.id)}
                                   className="px-2 py-1 rounded-lg text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
-                                  title="Qayta topshirish ruxsatini bekor qiliş"
+                                  title="Qayta topshirish ruxsatini bekor qilish"
                                 >
-                                  Bekor qiliş
+                                  Bekor qilish
                                 </button>
                               )}
                             </div>
@@ -1007,7 +1007,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
                               className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-lg shadow-xs flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
                             >
                               <span className="material-symbols-outlined text-[15px]">check</span>
-                              <span>{isSaving ? "Saqlanmoqda..." : "Baholash va saqlaş"}</span>
+                              <span>{isSaving ? "Saqlanmoqda..." : "Baholash va saqlash"}</span>
                             </button>
                           </div>
                         </div>
@@ -1083,7 +1083,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
                 onClick={() => setViewingTask(null)}
                 className="px-6 py-2 bg-white hover:bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-bold text-xs rounded-xl transition-all cursor-pointer shadow-xs"
               >
-                Yopiş
+                Yopish
               </button>
             </div>
           </div>
@@ -1102,7 +1102,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
                   <span className="material-symbols-outlined text-[18px]">edit</span>
                 </div>
                 <h3 className="font-black text-base text-slate-900 dark:text-white">
-                  Topşiriqni tahrirlaş (Edit Task)
+                  Topshiriqni tahrirlash (Edit Task)
                 </h3>
               </div>
 
@@ -1125,7 +1125,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
               {/* b) Card Title ni edit qila oladi */}
               <div>
                 <label className="text-xs font-bold text-slate-800 dark:text-slate-200 block mb-1">
-                  Card Title (Topşiriq nomi) <span className="text-rose-500">*</span>
+                  Card Title (Topshiriq nomi) <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="text"
@@ -1219,7 +1219,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
                 onClick={() => setEditingTask(null)}
                 className="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700 font-bold text-xs transition-all cursor-pointer shadow-xs"
               >
-                Bekor qiliş
+                Bekor qilish
               </button>
               <button
                 type="submit"
@@ -1228,7 +1228,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
                 className="px-7 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-blue-500/20 transition-all cursor-pointer disabled:opacity-50"
               >
                 <span className="material-symbols-outlined text-[16px]">save</span>
-                <span>{isSavingEdit ? "Saqlanmoqda..." : "Saqlaş"}</span>
+                <span>{isSavingEdit ? "Saqlanmoqda..." : "Saqlash"}</span>
               </button>
             </div>
           </div>
@@ -1494,7 +1494,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-xs font-bold text-slate-800 dark:text-slate-200 block mb-1.5">
-                    Reward Coins 🪙
+                    Reward Coins 💎
                   </label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-amber-500 text-[18px]">
@@ -1623,7 +1623,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                Yangi topşiriq topshirildi!
+                Yangi topshiriq topshirildi!
               </span>
               <button
                 onClick={() => setAdminPushNotification(null)}
@@ -1647,7 +1647,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
                 className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[15px]">visibility</span>
-                <span>Yeçimni köriş va baholash</span>
+                <span>Yechimni ko'rish va baholash</span>
               </button>
             </div>
           </div>

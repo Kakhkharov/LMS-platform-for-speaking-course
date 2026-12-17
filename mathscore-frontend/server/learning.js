@@ -10,6 +10,7 @@
 // Topics with status !== 'published' are hidden as well.
 
 const fs = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 
 const CONTENT_DIR = path.join(__dirname, 'content');
@@ -361,6 +362,7 @@ module.exports = function registerLearningRoutes(app, { authenticateToken, requi
     }
     return true;
   };
+  const publicCache = new Map();
   const touch = (doc) => { doc.version = (Number(doc.version) || 0) + 1; doc.updatedAt = new Date().toISOString(); };
 
   // ---- student: content ----
@@ -368,12 +370,21 @@ module.exports = function registerLearningRoutes(app, { authenticateToken, requi
     if (!guardModule(req, res)) return;
     try {
       const doc = await contentStore.load();
-      const etag = `W/"lc-${req.params.module}-${doc.version}"`;
-      res.setHeader('ETag', etag);
+      // ETag talabaga ko'rinadigan kontentning o'zidan (hash) olinadi, versiya raqamidan emas:
+      // server qayta ishga tushganda versiya takrorlanib, eski bo'sh kesh "yangi" deb qolib ketmasligi uchun.
+      const memoKey = `${req.params.module}:${doc.version}:${doc.updatedAt}`;
+      let cached = publicCache.get(req.params.module);
+      if (!cached || cached.key !== memoKey) {
+        const payload = req.params.module === 'grammar' ? publicGrammar(doc.grammar || {}) : publicIelts(doc.ielts || {});
+        const hash = crypto.createHash('sha1').update(JSON.stringify(payload)).digest('hex').slice(0, 16);
+        const etag = `W/"lc-${req.params.module}-${hash}"`;
+        cached = { key: memoKey, etag, body: JSON.stringify({ version: doc.version, updatedAt: doc.updatedAt, etag, ...payload }) };
+        publicCache.set(req.params.module, cached);
+      }
+      res.setHeader('ETag', cached.etag);
       res.setHeader('Cache-Control', 'no-cache');
-      if (req.headers['if-none-match'] === etag) return res.status(304).end();
-      const payload = req.params.module === 'grammar' ? publicGrammar(doc.grammar || {}) : publicIelts(doc.ielts || {});
-      res.json({ version: doc.version, updatedAt: doc.updatedAt, ...payload });
+      if (req.headers['if-none-match'] === cached.etag) return res.status(304).end();
+      res.type('application/json').send(cached.body);
     } catch (err) {
       console.error('[learning] content error', err);
       res.status(500).json({ error: "Kontentni yuklab bo'lmadi" });

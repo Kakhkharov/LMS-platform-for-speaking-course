@@ -15,7 +15,8 @@ const API_BASE =
 
 const token = () => localStorage.getItem('student_token') || '';
 const authHeaders = () => (token() ? { Authorization: `Bearer ${token()}` } : {});
-const CONTENT_KEY = (m) => `practise_learning_content_${m}`;
+// v2: eski (versiya raqamiga bog'langan) keshlar bekor qilinadi
+const CONTENT_KEY = (m) => `practise_learning_content_v2_${m}`;
 const PROGRESS_KEY = 'practise_learning_progress';
 const QUEUE_KEY = 'practise_learning_queue';
 
@@ -39,7 +40,7 @@ export function getCachedContent(module) {
 export async function fetchContent(module) {
   const cached = getCachedContent(module);
   const headers = { ...authHeaders() };
-  if (cached?.version) headers['If-None-Match'] = `W/"lc-${module}-${cached.version}"`;
+  if (cached?.etag) headers['If-None-Match'] = cached.etag;
   const res = await fetch(`${API_BASE}/api/learning/content/${module}`, { headers });
   if (res.status === 304 && cached) return cached;
   if (!res.ok) throw new Error('content load failed');

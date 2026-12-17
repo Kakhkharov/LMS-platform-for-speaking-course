@@ -5266,6 +5266,12 @@ app.get('/api/progress', authenticateToken, async (req, res) => {
     }
     const dbData = readLandingDB();
     const payload = await buildProgressReportsPayload(dbData, req.user);
+    if (req.user.role === 'student') {
+      // Talabalar boshqa talabalarning email manzillarini ko'rmasligi kerak
+      const hideEmail = (row) => (row.isSelf ? row : { ...row, email: '' });
+      payload.homeworkReport = (payload.homeworkReport || []).map(hideEmail);
+      payload.challengesReport = (payload.challengesReport || []).map(hideEmail);
+    }
     res.json(payload);
   } catch (err) {
     console.error('Progress GET error:', err);
@@ -5632,7 +5638,8 @@ app.get('/api/leaderboard', async (req, res) => {
       return {
         id: u.id,
         name: u.name,
-        email: u.email,
+        // Email faqat adminga va talabaning o'ziga ko'rsatiladi
+        email: (authUser?.role === 'admin' || (authUser?.id && u.id === authUser.id)) ? u.email : '',
         avatar: u.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop',
         course: displayCourse,
         courses: courseNames,

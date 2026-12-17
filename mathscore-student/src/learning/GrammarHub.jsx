@@ -420,6 +420,21 @@ export default function GrammarHub({ onStatsUpdate }) {
   const visibleLevels = (content?.levels || ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']).filter((l) => !(content?.hiddenLevels || ['C2']).includes(l));
 
   const listFor = useCallback((tr, lv) => topics.filter((t) => t.trackId === tr && (tr !== 'core' || t.level === lv)), [topics]);
+  // Tanlangan trek/daraja bo'sh bo'lsa (masalan, sessiyada C1 saqlanib qolgan), mavzusi bor birinchisiga o'tamiz
+  useEffect(() => {
+    if (!topics.length) return;
+    if (!topics.some((t) => t.trackId === track)) {
+      const firstTrack = tracks.find((tr) => topics.some((t) => t.trackId === tr.id));
+      if (firstTrack) setTrack(firstTrack.id);
+      return;
+    }
+    if (track === 'core' && !topics.some((t) => t.trackId === 'core' && t.level === level)) {
+      const firstLevel = visibleLevels.find((l) => topics.some((t) => t.trackId === 'core' && t.level === l));
+      if (firstLevel) setLevel(firstLevel);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [topics, track]);
+
   const current = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (q) {
