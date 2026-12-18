@@ -715,6 +715,8 @@ function StudentAppInner() {
         return <svg {...props}><polyline points="6 9 12 15 18 9" /></svg>;
       case 'lock':
         return <svg {...props}><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>;
+      case 'timer':
+        return <svg {...props}><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5" /><path d="M10 2h4" /></svg>;
       default:
         return <svg {...props}><circle cx="12" cy="12" r="8" /></svg>;
     }
@@ -4490,6 +4492,27 @@ function StudentAppInner() {
                                           {renderSidebarIcon(sub.icon, 'w-[15px] h-[15px]')}
                                           <span className="truncate">{sub.name}</span>
                                         </span>
+                                        {!locked && isFreeTariff && IELTS_TRIAL_PAGES.includes(sub.page) && (() => {
+                                          const left = getIeltsTrialLeftMs(sub.page);
+                                          const secs = left === null ? 300 : Math.ceil(left / 1000);
+                                          const running = left !== null;
+                                          return (
+                                            <span
+                                              data-testid={`trial-timer-${sub.page}`}
+                                              title={running ? 'Bepul sinov vaqti qolmoqda' : '5 daqiqalik bir martalik bepul sinov'}
+                                              className={`shrink-0 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md font-mono tabular-nums text-[10px] font-black ${
+                                                isActive
+                                                  ? 'bg-white/20 text-white'
+                                                  : running && secs <= 60
+                                                    ? 'bg-rose-500/15 text-rose-500'
+                                                    : 'bg-amber-500/15 text-amber-500'
+                                              }`}
+                                            >
+                                              {renderSidebarIcon('timer', 'w-3 h-3')}
+                                              {String(Math.floor(secs / 60)).padStart(2, '0')}:{String(secs % 60).padStart(2, '0')}
+                                            </span>
+                                          );
+                                        })()}
                                         {locked && (
                                           <span
                                             data-testid={`lock-icon-${sub.page}`}

@@ -715,6 +715,8 @@ function StudentAppInner() {
         return <svg {...props}><polyline points="6 9 12 15 18 9" /></svg>;
       case 'lock':
         return <svg {...props}><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>;
+      case 'timer':
+        return <svg {...props}><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5" /><path d="M10 2h4" /></svg>;
       default:
         return <svg {...props}><circle cx="12" cy="12" r="8" /></svg>;
     }
@@ -980,12 +982,94 @@ function StudentAppInner() {
     if (page === 'my-progress') return 'My Progress';
     return page;
   };
+  const isFreeTariff = String(profile?.tariff || 'VIP').toUpperCase() === 'FREE';
+
+  // ---- IELTS Speaking Part 2/3: FREE tarif uchun bir martalik 5 daqiqalik sinov ----
+  // Boshlanish vaqti serverda saqlanadi; qayta kirganda taymer yangidan boshlanmaydi.
+  const IELTS_TRIAL_PAGES = ['ielts-part2', 'ielts-part3'];
+  const [ieltsTrial, setIeltsTrial] = useState({ loaded: false, trials: {}, offset: 0 });
+  const [ieltsTrialNow, setIeltsTrialNow] = useState(Date.now());
+  const applyIeltsTrial = useCallback((data) => {
+    if (!data || typeof data !== 'object') return;
+    const serverNow = new Date(data.now).getTime();
+    setIeltsTrial({
+      loaded: true,
+      trials: data.trials || {},
+      offset: Number.isFinite(serverNow) ? serverNow - Date.now() : 0
+    });
+    setIeltsTrialNow(Date.now());
+  }, []);
+  const getIeltsTrialLeftMs = (page) => {
+    const t = ieltsTrial.trials?.[page];
+    if (!t) return null; // hali boshlanmagan
+    return Math.max(0, new Date(t.expiresAt).getTime() - (Math.max(ieltsTrialNow, Date.now()) + ieltsTrial.offset));
+  };
+  const isIeltsTrialExpired = (page) => {
+    const left = getIeltsTrialLeftMs(page);
+    return left !== null && left <= 0;
+  };
+
+  useEffect(() => {
+    if (!isFreeTariff) return;
+    const token = localStorage.getItem('student_token');
+    if (!token) return;
+    let alive = true;
+    fetch(`${API_BASE}/api/ielts-trial`, { cache: 'no-store', headers: { Authorization: `Bearer ${token}` } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (alive && d) applyIeltsTrial(d); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, [isFreeTariff, profile?.id, applyIeltsTrial]);
+
+  // FREE talaba Part 2/3 ga kirganda taymerni (faqat birinchi marta) boshlaymiz
+  useEffect(() => {
+    if (!isFreeTariff || !IELTS_TRIAL_PAGES.includes(currentPage)) return;
+    if (ieltsTrial.trials?.[currentPage]) return;
+    const token = localStorage.getItem('student_token');
+    if (!token) return;
+    let alive = true;
+    fetch(`${API_BASE}/api/ielts-trial/${currentPage}/start`, { method: 'POST', headers: { Authorization: `Bearer ${token}` } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (alive && d) applyIeltsTrial(d); })
+      .catch(() => {});
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isFreeTariff, currentPage, ieltsTrial.trials, applyIeltsTrial]);
+
+  // Sinov davom etayotgan paytda soniyama-soniya yangilaymiz (sidebar qulfi ham o'z vaqtida chiqadi)
+  const ieltsTrialActivePage = isFreeTariff && IELTS_TRIAL_PAGES.includes(currentPage) && ieltsTrial.trials?.[currentPage] ? currentPage : null;
+  const hasRunningIeltsTrial = isFreeTariff && IELTS_TRIAL_PAGES.some((p) => {
+    const left = getIeltsTrialLeftMs(p);
+    return left !== null && left > 0;
+  });
+  useEffect(() => {
+    if (!hasRunningIeltsTrial) return;
+    const iv = setInterval(() => setIeltsTrialNow(Date.now()), 1000);
+    return () => clearInterval(iv);
+  }, [hasRunningIeltsTrial]);
+
   const isSectionLocked = (page) =>
-    String(profile?.tariff || 'VIP').toUpperCase() === 'FREE' && LOCKED_FREE_PAGES.includes(page);
+    isFreeTariff && (LOCKED_FREE_PAGES.includes(page) || (IELTS_TRIAL_PAGES.includes(page) && isIeltsTrialExpired(page)));
 
   const openPremiumLockModal = useCallback((sectionName = '') => {
     setPremiumLockModal({ sectionName: sectionName || "Premium bo'lim" });
   }, []);
+
+  // Vaqt tugaganda talabani bo'limdan chiqarib, qulf oynasini ko'rsatamiz
+  const ieltsTrialExpiredHere = ieltsTrialActivePage ? isIeltsTrialExpired(ieltsTrialActivePage) : false;
+  useEffect(() => {
+    if (!ieltsTrialExpiredHere) return;
+    const name = ieltsTrialActivePage === 'ielts-part2' ? 'Speaking Part 2' : 'Speaking Part 3';
+    setCurrentPage('ielts-speaking');
+    openPremiumLockModal(name);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ieltsTrialExpiredHere]);
+
+  const getSectionDisplayTitleSafe = (page) => {
+    if (page === 'ielts-part2') return 'Speaking Part 2';
+    if (page === 'ielts-part3') return 'Speaking Part 3';
+    return getSectionDisplayTitle(page);
+  };
 
   const openMyProgressPremiumModal = useCallback(() => {
     openPremiumLockModal('My Progress');
@@ -993,7 +1077,7 @@ function StudentAppInner() {
 
   const navigateToStudentPage = (page, { openMyTasks = false } = {}) => {
     if (isSectionLocked(page)) {
-      openPremiumLockModal(getSectionDisplayTitle(page));
+      openPremiumLockModal(getSectionDisplayTitleSafe(page));
       setIsSidebarOpen(false);
       return;
     }
@@ -4408,6 +4492,27 @@ function StudentAppInner() {
                                           {renderSidebarIcon(sub.icon, 'w-[15px] h-[15px]')}
                                           <span className="truncate">{sub.name}</span>
                                         </span>
+                                        {!locked && isFreeTariff && IELTS_TRIAL_PAGES.includes(sub.page) && (() => {
+                                          const left = getIeltsTrialLeftMs(sub.page);
+                                          const secs = left === null ? 300 : Math.ceil(left / 1000);
+                                          const running = left !== null;
+                                          return (
+                                            <span
+                                              data-testid={`trial-timer-${sub.page}`}
+                                              title={running ? 'Bepul sinov vaqti qolmoqda' : '5 daqiqalik bir martalik bepul sinov'}
+                                              className={`shrink-0 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md font-mono tabular-nums text-[10px] font-black ${
+                                                isActive
+                                                  ? 'bg-white/20 text-white'
+                                                  : running && secs <= 60
+                                                    ? 'bg-rose-500/15 text-rose-500'
+                                                    : 'bg-amber-500/15 text-amber-500'
+                                              }`}
+                                            >
+                                              {renderSidebarIcon('timer', 'w-3 h-3')}
+                                              {String(Math.floor(secs / 60)).padStart(2, '0')}:{String(secs % 60).padStart(2, '0')}
+                                            </span>
+                                          );
+                                        })()}
                                         {locked && (
                                           <span
                                             data-testid={`lock-icon-${sub.page}`}
@@ -5902,7 +6007,11 @@ function StudentAppInner() {
                 {/* -------------------- GRAMMAR VIEW -------------------- */}
                 {currentPage === 'grammar' && (
                   <React.Suspense fallback={<LearningFallback />}>
-                    <GrammarHub onStatsUpdate={applyUserStats} />
+                    <GrammarHub
+                      onStatsUpdate={applyUserStats}
+                      isFree={isFreeTariff}
+                      onPremiumRequired={openPremiumLockModal}
+                    />
                   </React.Suspense>
                 )}
 
@@ -5910,8 +6019,16 @@ function StudentAppInner() {
                 {IELTS_PAGES.includes(currentPage) && (
                   <React.Suspense fallback={<LearningFallback />}>
                     <IeltsSpeaking
-                      page={currentPage}
-                      onNavigate={(p) => { setCurrentPage(p); setNavGroupsOpen(prev => ({ ...prev, [IELTS_SPEAKING_GROUP.key]: true })); }}
+                      page={isSectionLocked(currentPage) ? 'ielts-speaking' : currentPage}
+                      onNavigate={(p) => {
+                        if (isSectionLocked(p)) { openPremiumLockModal(getSectionDisplayTitleSafe(p)); return false; }
+                        setCurrentPage(p);
+                        setNavGroupsOpen(prev => ({ ...prev, [IELTS_SPEAKING_GROUP.key]: true }));
+                        return true;
+                      }}
+                      lockedPages={IELTS_TRIAL_PAGES.filter((p) => isSectionLocked(p))}
+                      trial={ieltsTrialActivePage && !ieltsTrialExpiredHere ? { leftMs: getIeltsTrialLeftMs(ieltsTrialActivePage) } : null}
+                      freeTrialPages={isFreeTariff ? IELTS_TRIAL_PAGES.filter((p) => !ieltsTrial.trials?.[p]) : []}
                       onStatsUpdate={applyUserStats}
                       onPractise={(title, questions) => { setPractiseFocus({ title, questions }); setCurrentPage('practise'); }}
                     />
