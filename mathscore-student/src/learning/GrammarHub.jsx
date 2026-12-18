@@ -33,7 +33,7 @@ function StatusPill({ status }) {
   return <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${cls}`}>{status.key === 'mastered' ? '✓ ' : ''}{status.label}</span>;
 }
 
-function TopicCard({ topic, progress, recommended, onOpen }) {
+function TopicCard({ topic, progress, recommended, locked = false, onOpen }) {
   const st = topicStatus(topic, progress);
   const count = (topic.exercises || []).length;
   return (
@@ -64,7 +64,11 @@ function TopicCard({ topic, progress, recommended, onOpen }) {
       </div>
       <div className="w-full pt-3 border-t border-outline-variant/50 flex items-center justify-between gap-2 text-xs font-bold">
         <span className="text-amber-600 dark:text-amber-400">{count} mashq · +{topic.xpReward || BASE_XP} XP</span>
-        <StatusPill status={st} />
+        {locked ? (
+          <span className="inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">
+            <Icon name="lock" className="text-[14px]" /> VIP
+          </span>
+        ) : <StatusPill status={st} />}
       </div>
     </button>
   );
@@ -384,12 +388,25 @@ function ReviewView({ topics, progress, onBack, onDone }) {
 }
 
 // ---------------- hub ----------------
-export default function GrammarHub({ onStatsUpdate }) {
+// FREE tarifda yopiq treklar (VIP berilgach ochiladi)
+const PREMIUM_TRACKS = ['advanced'];
+
+export default function GrammarHub({ onStatsUpdate, isFree = false, onPremiumRequired }) {
   const [content, setContent] = useState(() => getCachedContent('grammar'));
   const [progress, setProgress] = useState(() => getLocalProgress().grammar || {});
   const [loading, setLoading] = useState(!getCachedContent('grammar'));
   const [error, setError] = useState('');
-  const [track, setTrack] = useState(() => sessionStorage.getItem('grammar_track') || 'core');
+  const [track, setTrackRaw] = useState(() => {
+    const saved = sessionStorage.getItem('grammar_track') || 'core';
+    return isFree && PREMIUM_TRACKS.includes(saved) ? 'core' : saved;
+  });
+  const isTrackLocked = useCallback((id) => isFree && PREMIUM_TRACKS.includes(id), [isFree]);
+  const setTrack = useCallback((id) => {
+    if (isTrackLocked(id)) { onPremiumRequired?.('Advanced Grammar Structures'); return; }
+    setTrackRaw(id);
+  }, [isTrackLocked, onPremiumRequired]);
+  // tarif FREE ga o'zgarsa, yopiq trekdan chiqaramiz
+  useEffect(() => { if (isTrackLocked(track)) setTrackRaw('core'); }, [isTrackLocked, track]);
   const [level, setLevel] = useState(() => sessionStorage.getItem('grammar_level') || 'B1');
   const [query, setQuery] = useState('');
   const [openId, setOpenId] = useState(null);
@@ -448,9 +465,14 @@ export default function GrammarHub({ onStatsUpdate }) {
     return list.find((t) => topicStatus(t, progress[t.id]).key === 'progress') || list.find((t) => !progress[t.id]?.mastered) || null;
   }, [listFor, track, level, progress]);
 
-  const dueCount = topics.filter((t) => progress[t.id]?.mastered && isDue(progress[t.id]?.nextReviewDate)).length;
+  const reviewTopics = topics.filter((t) => !isTrackLocked(t.trackId));
+  const dueCount = reviewTopics.filter((t) => progress[t.id]?.mastered && isDue(progress[t.id]?.nextReviewDate)).length;
 
-  const openTopic = topics.find((t) => t.id === openId);
+  const openTopicSafe = (t) => {
+    if (isTrackLocked(t.trackId)) { onPremiumRequired?.('Advanced Grammar Structures'); return; }
+    setOpenId(t.id);
+  };
+  const openTopic = topics.find((t) => t.id === openId && !isTrackLocked(t.trackId));
   if (openTopic) {
     const siblings = openTopic.trackId === 'core' ? listFor('core', openTopic.level) : listFor(openTopic.trackId);
     const nextTopic = siblings[siblings.findIndex((t) => t.id === openTopic.id) + 1] || null;
@@ -463,12 +485,12 @@ export default function GrammarHub({ onStatsUpdate }) {
         onProgress={onProgress}
         onStatsUpdate={onStatsUpdate}
         nextTopic={nextTopic}
-        onNext={() => nextTopic && setOpenId(nextTopic.id)}
+        onNext={() => nextTopic && openTopicSafe(nextTopic)}
       />
     );
   }
   if (reviewMode) {
-    return <ReviewView topics={topics} progress={progress} onBack={() => setReviewMode(false)} onDone={onProgress} />;
+    return <ReviewView topics={reviewTopics} progress={progress} onBack={() => setReviewMode(false)} onDone={onProgress} />;
   }
 
   const trackMeta = tracks.find((t) => t.id === track);
@@ -498,7 +520,7 @@ export default function GrammarHub({ onStatsUpdate }) {
             ariaLabel="Treklar"
             value={track}
             onChange={setTrack}
-            options={tracks.map((t) => ({ value: t.id, label: t.name, count: topics.filter((x) => x.trackId === t.id).length }))}
+            options={tracks.map((t) => ({ value: t.id, label: t.name, locked: isTrackLocked(t.id), count: topics.filter((x) => x.trackId === t.id).length }))}
           />
           {trackMeta?.nameUz && <p className="text-xs text-outline">{trackMeta.nameUz}</p>}
           {track === 'core' && (
@@ -527,7 +549,7 @@ export default function GrammarHub({ onStatsUpdate }) {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {current.map((t) => (
-            <TopicCard key={t.id} topic={t} progress={progress[t.id]} recommended={!query && recommended?.id === t.id} onOpen={(x) => setOpenId(x.id)} />
+            <TopicCard key={t.id} topic={t} progress={progress[t.id]} recommended={!query && recommended?.id === t.id} locked={isTrackLocked(t.trackId)} onOpen={openTopicSafe} />
           ))}
         </div>
       )}

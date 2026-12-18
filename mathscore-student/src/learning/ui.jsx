@@ -96,6 +96,7 @@ export function Chips({ options, value, onChange, ariaLabel }) {
             }`}
           >
             {o.label}
+            {o.locked && <Icon name="lock" className="ml-1.5 text-[14px] align-[-2px] text-amber-500" />}
             {o.count !== undefined && <span className={`ml-1.5 ${active ? 'opacity-70' : 'opacity-60'}`}>{o.count}</span>}
           </button>
         );

@@ -2035,6 +2035,55 @@ app.put('/api/students/:id/tariff', authenticateToken, requireRole('admin'), asy
   }
 });
 
+// ==================== IELTS SPEAKING: FREE TARIF UCHUN BIR MARTALIK SINOV ====================
+// FREE talaba Part 2 va Part 3 ga birinchi kirganda 5 daqiqalik taymer bir marta boshlanadi.
+// Boshlanish vaqti serverda saqlanadi, shuning uchun qayta kirish/qayta login taymerni yangilamaydi.
+// Vaqt tugagach bo'lim admin VIP tarif bermaguncha yopiq qoladi.
+const IELTS_TRIAL_PARTS = ['ielts-part2', 'ielts-part3'];
+const IELTS_TRIAL_MS = 5 * 60 * 1000;
+
+function buildIeltsTrialState(userId) {
+  const dbData = readLandingDB();
+  const raw = dbData?.ieltsTrials?.[String(userId)] || {};
+  const trials = {};
+  IELTS_TRIAL_PARTS.forEach((part) => {
+    if (!raw[part]) return;
+    const startedAt = new Date(raw[part]).getTime();
+    if (!Number.isFinite(startedAt)) return;
+    const expiresAt = startedAt + IELTS_TRIAL_MS;
+    trials[part] = { startedAt: new Date(startedAt).toISOString(), expiresAt: new Date(expiresAt).toISOString(), expired: Date.now() >= expiresAt };
+  });
+  return { tariff: getStudentTariff(userId), durationMs: IELTS_TRIAL_MS, now: new Date().toISOString(), trials };
+}
+
+app.get('/api/ielts-trial', authenticateToken, (req, res) => {
+  try {
+    res.json(buildIeltsTrialState(req.user.id));
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/ielts-trial/:part/start', authenticateToken, (req, res) => {
+  const part = String(req.params.part || '');
+  if (!IELTS_TRIAL_PARTS.includes(part)) return res.status(400).json({ error: "Noto'g'ri bo'lim." });
+  try {
+    if (req.user.role === 'student' && getStudentTariff(req.user.id) === 'FREE') {
+      const dbData = readLandingDB();
+      if (!dbData.ieltsTrials || typeof dbData.ieltsTrials !== 'object') dbData.ieltsTrials = {};
+      const uid = String(req.user.id);
+      if (!dbData.ieltsTrials[uid]) dbData.ieltsTrials[uid] = {};
+      if (!dbData.ieltsTrials[uid][part]) {
+        dbData.ieltsTrials[uid][part] = new Date().toISOString();
+        writeLandingDB(dbData);
+      }
+    }
+    res.json(buildIeltsTrialState(req.user.id));
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 // ==================== ADMIN ACTIVITY LOGS (KIRISH / CHIQISH) ====================
 app.get('/api/admin/activity-logs', authenticateToken, requireRole('admin'), (req, res) => {
   try {

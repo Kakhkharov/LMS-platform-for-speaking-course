@@ -43,7 +43,7 @@ function useFilters(list, fields) {
 }
 
 // ======================= LANDING =======================
-function Landing({ data, onNavigate }) {
+function Landing({ data, onNavigate, lockedPages = [], freeTrialPages = [] }) {
   const t = data?.topics || [];
   const cards = [
     { page: 'ielts-part1', icon: 'chat', title: 'Speaking Part 1', text: "Qisqa savollar · mavzuga oid so'z va iboralar", stat: `${t.filter((x) => x.part === 1).length} mavzu` },
@@ -70,7 +70,13 @@ function Landing({ data, onNavigate }) {
             </div>
             <div className="flex items-center justify-between text-xs font-bold text-amber-600 dark:text-amber-400">
               <span>{c.stat}</span>
-              <Icon name="arrow_forward" className="text-[18px] group-hover:translate-x-1 transition-transform" />
+              {lockedPages.includes(c.page) ? (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15"><Icon name="lock" className="text-[16px]" /> VIP</span>
+              ) : freeTrialPages.includes(c.page) ? (
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15"><Icon name="timer" className="text-[16px]" /> 5 daqiqa bepul</span>
+              ) : (
+                <Icon name="arrow_forward" className="text-[18px] group-hover:translate-x-1 transition-transform" />
+              )}
             </div>
           </button>
         ))}
@@ -932,7 +938,31 @@ function Part3Topic({ topic, all, onBack, onOpenPart2, onViewed, onPractise }) {
 }
 
 // ======================= ROOT =======================
-export default function IeltsSpeaking({ page, onNavigate, onStatsUpdate, onPractise }) {
+// FREE tarif: Part 2/3 uchun bir martalik sinov taymeri
+function TrialBanner({ leftMs }) {
+  const total = Math.max(0, Math.ceil((leftMs || 0) / 1000));
+  const mm = String(Math.floor(total / 60)).padStart(2, '0');
+  const ss = String(total % 60).padStart(2, '0');
+  const urgent = total <= 60;
+  return (
+    <div
+      role="timer"
+      aria-live="off"
+      className={`sticky top-2 z-30 mb-4 rounded-2xl border px-4 py-3 flex items-center gap-3 shadow-sm backdrop-blur ${
+        urgent ? 'border-rose-500/50 bg-rose-500/10' : 'border-amber-500/40 bg-amber-500/10'
+      }`}
+    >
+      <Icon name="timer" className={`text-[24px] ${urgent ? 'text-rose-500' : 'text-amber-500'}`} />
+      <div className="flex-1 min-w-0">
+        <p className="font-black text-sm text-on-surface">Bepul sinov vaqti</p>
+        <p className="text-[11px] text-outline">Bu bo'lim bepul tarifda faqat bir marta 5 daqiqa ochiladi. Vaqt tugagach VIP tarif kerak bo'ladi.</p>
+      </div>
+      <span className={`font-mono font-black text-xl tabular-nums ${urgent ? 'text-rose-500' : 'text-amber-600 dark:text-amber-400'}`}>{mm}:{ss}</span>
+    </div>
+  );
+}
+
+export default function IeltsSpeaking({ page, onNavigate, onStatsUpdate, onPractise, lockedPages = [], trial = null, freeTrialPages = [] }) {
   const [data, setData] = useState(() => getCachedContent('ielts'));
   const [loading, setLoading] = useState(!getCachedContent('ielts'));
   const [error, setError] = useState('');
@@ -971,6 +1001,7 @@ export default function IeltsSpeaking({ page, onNavigate, onStatsUpdate, onPract
   }, [save]);
 
   const go = (nextPage, nextSel) => {
+    if (nextPage !== page && lockedPages.includes(nextPage)) { onNavigate(nextPage); return; }
     keepSel.current = nextPage !== page;
     setSel((s) => ({ ...s, ...nextSel }));
     if (nextPage !== page) onNavigate(nextPage);
@@ -1042,11 +1073,12 @@ export default function IeltsSpeaking({ page, onNavigate, onStatsUpdate, onPract
       />
     ) : <Part3List topics={byPart(3)} all={topics} progress={progress} onOpen={(id) => setSel((s) => ({ ...s, p3: id }))} />;
   } else {
-    body = <Landing data={data} onNavigate={onNavigate} />;
+    body = <Landing data={data} onNavigate={onNavigate} lockedPages={lockedPages} freeTrialPages={freeTrialPages} />;
   }
   return (
     <div className="font-sans">
       <Toast text={toast} />
+      {trial && page !== 'ielts-speaking' && <TrialBanner leftMs={trial.leftMs} />}
       {body}
     </div>
   );
