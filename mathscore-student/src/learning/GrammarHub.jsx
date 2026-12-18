@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { addDays, award, fetchContent, fetchProgress, flushPendingAwards, getCachedContent, getLocalProgress, isDue, saveProgress } from './api';
-import { Chips, EmptyState, ExerciseRunner, Highlighted, Icon, PageHeader, Pill, SearchBox, Toast, TtsButton, shuffle } from './ui';
+import { Chips, EmptyState, ExerciseRunner, Highlighted, Icon, LockIcon, PageHeader, Pill, SearchBox, Toast, TtsButton, shuffle } from './ui';
 
 const MASTERY = 80;
 const BASE_XP = 15;
@@ -66,7 +66,7 @@ function TopicCard({ topic, progress, recommended, locked = false, onOpen }) {
         <span className="text-amber-600 dark:text-amber-400">{count} mashq · +{topic.xpReward || BASE_XP} XP</span>
         {locked ? (
           <span className="inline-flex items-center gap-1 text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">
-            <Icon name="lock" className="text-[14px]" /> VIP
+            <LockIcon /> VIP
           </span>
         ) : <StatusPill status={st} />}
       </div>

@@ -2042,18 +2042,26 @@ app.put('/api/students/:id/tariff', authenticateToken, requireRole('admin'), asy
 const IELTS_TRIAL_PARTS = ['ielts-part2', 'ielts-part3'];
 const IELTS_TRIAL_MS = 5 * 60 * 1000;
 
+// Part 2 va Part 3 uchun BITTA umumiy taymer: qaysi biriga birinchi kirilsa, ikkalasiga hisob boshlanadi.
+// Eski yozuvlar (alohida part2/part3 vaqtlari) bo'lsa, eng birinchisi umumiy boshlanish hisoblanadi.
+function getIeltsTrialStart(raw = {}) {
+  const times = ['shared', ...IELTS_TRIAL_PARTS]
+    .map((k) => new Date(raw[k]).getTime())
+    .filter((t) => Number.isFinite(t));
+  return times.length ? Math.min(...times) : null;
+}
+
 function buildIeltsTrialState(userId) {
   const dbData = readLandingDB();
   const raw = dbData?.ieltsTrials?.[String(userId)] || {};
   const trials = {};
-  IELTS_TRIAL_PARTS.forEach((part) => {
-    if (!raw[part]) return;
-    const startedAt = new Date(raw[part]).getTime();
-    if (!Number.isFinite(startedAt)) return;
+  const startedAt = getIeltsTrialStart(raw);
+  if (startedAt !== null) {
     const expiresAt = startedAt + IELTS_TRIAL_MS;
-    trials[part] = { startedAt: new Date(startedAt).toISOString(), expiresAt: new Date(expiresAt).toISOString(), expired: Date.now() >= expiresAt };
-  });
-  return { tariff: getStudentTariff(userId), durationMs: IELTS_TRIAL_MS, now: new Date().toISOString(), trials };
+    const entry = { startedAt: new Date(startedAt).toISOString(), expiresAt: new Date(expiresAt).toISOString(), expired: Date.now() >= expiresAt };
+    IELTS_TRIAL_PARTS.forEach((part) => { trials[part] = entry; });
+  }
+  return { tariff: getStudentTariff(userId), durationMs: IELTS_TRIAL_MS, now: new Date().toISOString(), shared: true, trials };
 }
 
 app.get('/api/ielts-trial', authenticateToken, (req, res) => {
@@ -2073,8 +2081,8 @@ app.post('/api/ielts-trial/:part/start', authenticateToken, (req, res) => {
       if (!dbData.ieltsTrials || typeof dbData.ieltsTrials !== 'object') dbData.ieltsTrials = {};
       const uid = String(req.user.id);
       if (!dbData.ieltsTrials[uid]) dbData.ieltsTrials[uid] = {};
-      if (!dbData.ieltsTrials[uid][part]) {
-        dbData.ieltsTrials[uid][part] = new Date().toISOString();
+      if (getIeltsTrialStart(dbData.ieltsTrials[uid]) === null) {
+        dbData.ieltsTrials[uid].shared = new Date().toISOString();
         writeLandingDB(dbData);
       }
     }

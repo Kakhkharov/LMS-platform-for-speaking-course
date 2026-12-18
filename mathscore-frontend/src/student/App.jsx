@@ -1059,9 +1059,8 @@ function StudentAppInner() {
   const ieltsTrialExpiredHere = ieltsTrialActivePage ? isIeltsTrialExpired(ieltsTrialActivePage) : false;
   useEffect(() => {
     if (!ieltsTrialExpiredHere) return;
-    const name = ieltsTrialActivePage === 'ielts-part2' ? 'Speaking Part 2' : 'Speaking Part 3';
     setCurrentPage('ielts-speaking');
-    openPremiumLockModal(name);
+    openPremiumLockModal('Speaking Part 2 va Part 3');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ieltsTrialExpiredHere]);
 
@@ -4499,7 +4498,7 @@ function StudentAppInner() {
                                           return (
                                             <span
                                               data-testid={`trial-timer-${sub.page}`}
-                                              title={running ? 'Bepul sinov vaqti qolmoqda' : '5 daqiqalik bir martalik bepul sinov'}
+                                              title={running ? 'Part 2 va Part 3 uchun umumiy bepul sinov vaqti' : 'Part 2 va Part 3 uchun umumiy, bir martalik 5 daqiqalik bepul sinov'}
                                               className={`shrink-0 inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md font-mono tabular-nums text-[10px] font-black ${
                                                 isActive
                                                   ? 'bg-white/20 text-white'

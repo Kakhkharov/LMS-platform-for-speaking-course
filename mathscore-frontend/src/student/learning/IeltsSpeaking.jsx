@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { DAY, addDays, award, fetchContent, fetchProgress, flushPendingAwards, getCachedContent, getLocalProgress, isDue, saveProgress, syncReportedKeys } from './api';
-import { BADGE_ORDER, Chips, EmptyState, ExerciseRunner, Icon, PageHeader, PeriodBadge, Pill, ReportButton, SearchBox, SpeakRecorder, Toast, TtsButton, normalize, shuffle, withinOneEdit } from './ui';
+import { BADGE_ORDER, Chips, EmptyState, ExerciseRunner, Icon, LockIcon, PageHeader, PeriodBadge, Pill, ReportButton, SearchBox, SpeakRecorder, Toast, TtsButton, normalize, shuffle, withinOneEdit } from './ui';
 
 const GAME_XP = 15;
 const GAME_BONUS_XP = 5;
@@ -71,9 +71,9 @@ function Landing({ data, onNavigate, lockedPages = [], freeTrialPages = [] }) {
             <div className="flex items-center justify-between text-xs font-bold text-amber-600 dark:text-amber-400">
               <span>{c.stat}</span>
               {lockedPages.includes(c.page) ? (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15"><Icon name="lock" className="text-[16px]" /> VIP</span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15"><LockIcon /> VIP</span>
               ) : freeTrialPages.includes(c.page) ? (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15"><Icon name="timer" className="text-[16px]" /> 5 daqiqa bepul</span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15"><Icon name="timer" className="text-[16px]" /> 5 daqiqa bepul (umumiy)</span>
               ) : (
                 <Icon name="arrow_forward" className="text-[18px] group-hover:translate-x-1 transition-transform" />
               )}
@@ -955,7 +955,7 @@ function TrialBanner({ leftMs }) {
       <Icon name="timer" className={`text-[24px] ${urgent ? 'text-rose-500' : 'text-amber-500'}`} />
       <div className="flex-1 min-w-0">
         <p className="font-black text-sm text-on-surface">Bepul sinov vaqti</p>
-        <p className="text-[11px] text-outline">Bu bo'lim bepul tarifda faqat bir marta 5 daqiqa ochiladi. Vaqt tugagach VIP tarif kerak bo'ladi.</p>
+        <p className="text-[11px] text-outline">Part 2 va Part 3 uchun umumiy, bir martalik 5 daqiqa. Vaqt tugagach ikkalasi ham qulflanadi va VIP tarif kerak bo'ladi.</p>
       </div>
       <span className={`font-mono font-black text-xl tabular-nums ${urgent ? 'text-rose-500' : 'text-amber-600 dark:text-amber-400'}`}>{mm}:{ss}</span>
     </div>

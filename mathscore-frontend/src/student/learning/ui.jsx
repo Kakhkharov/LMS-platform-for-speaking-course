@@ -7,6 +7,14 @@ export const Icon = ({ name, className = '' }) => (
   <span className={`material-symbols-outlined ${className}`} aria-hidden="true">{name}</span>
 );
 
+// Bepul tarif qulfi — sidebar'dagi qulf bilan bir xil SVG
+export const LockIcon = ({ className = 'w-3.5 h-3.5' }) => (
+  <svg className={`${className} shrink-0 inline-block`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="11" width="18" height="11" rx="2" />
+    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+  </svg>
+);
+
 // ---------------- text-to-speech ----------------
 export function speak(text, { rate = 0.95, onEnd } = {}) {
   if (typeof window === 'undefined' || !('speechSynthesis' in window) || !text) {
@@ -96,7 +104,7 @@ export function Chips({ options, value, onChange, ariaLabel }) {
             }`}
           >
             {o.label}
-            {o.locked && <Icon name="lock" className="ml-1.5 text-[14px] align-[-2px] text-amber-500" />}
+            {o.locked && <span className="ml-1.5 text-amber-500 align-[-2px]"><LockIcon /></span>}
             {o.count !== undefined && <span className={`ml-1.5 ${active ? 'opacity-70' : 'opacity-60'}`}>{o.count}</span>}
           </button>
         );
