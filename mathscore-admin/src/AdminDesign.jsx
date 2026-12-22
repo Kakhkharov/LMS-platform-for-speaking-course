@@ -57,6 +57,19 @@ const PRESET_LIST = [
     muted: '#AFA28A',
     border: 'rgba(216,203,179,0.22)',
     badge: 'Studio Dark'
+  },
+  {
+    id: 'frosted-glass',
+    title: 'Frosted glass',
+    subtitle: "Shaffof xira shisha kartalar, orqada qor yog'ayotgan o'rmon videosi. Yorug' va tungi rejimi bor",
+    bg: '#C5D5E2',
+    surface: 'rgba(255,255,255,0.62)',
+    font: '#111821',
+    button: '#2563EB',
+    muted: '#3D4A58',
+    border: 'rgba(255,255,255,0.85)',
+    badge: 'Winter Glass',
+    image: `${API_BASE}/uploads/admin-bg-winter-day.jpg`
   }
 ];
 
@@ -266,6 +279,9 @@ export default function AdminDesign() {
               className="rounded-2xl p-4 border transition-colors duration-300 space-y-4"
               style={{
                 backgroundColor: previewTheme.bg,
+                backgroundImage: previewTheme.image ? `url(${previewTheme.image})` : undefined,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center bottom',
                 color: previewTheme.font,
                 borderColor: previewTheme.border
               }}
@@ -274,6 +290,7 @@ export default function AdminDesign() {
               <div
                 className="rounded-xl px-3.5 py-2.5 border flex items-center justify-between"
                 style={{
+                  backdropFilter: previewTheme.image ? 'blur(14px)' : undefined,
                   backgroundColor: previewTheme.surface,
                   borderColor: previewTheme.border
                 }}
@@ -291,6 +308,7 @@ export default function AdminDesign() {
               <div
                 className="rounded-xl p-4 border space-y-3"
                 style={{
+                  backdropFilter: previewTheme.image ? 'blur(14px)' : undefined,
                   backgroundColor: previewTheme.surface,
                   borderColor: previewTheme.border
                 }}

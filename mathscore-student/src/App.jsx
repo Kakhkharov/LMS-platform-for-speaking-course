@@ -32,6 +32,7 @@ import { getCroppedImg } from './cropImage';
 import 'katex/dist/katex.min.css';
 import katex from 'katex';
 import './studentDesign.css';
+import FrostedBackground from './FrostedBackground';
 import IdleLogout, { dropIdleSession } from './IdleLogout';
 import { ClerkProvider, useUser, useClerk } from '@clerk/clerk-react';
 
@@ -3671,6 +3672,9 @@ function StudentAppInner() {
       data-user-dark={darkMode ? 'true' : 'false'}
       className="student-shell min-h-screen bg-background text-on-background antialiased flex flex-col font-sans transition-colors duration-200"
     >
+      {activeDesign === 'frosted-glass' && !['login', 'forgot-password', 'reset-password'].includes(currentPage) && (
+        <FrostedBackground apiBase={API_BASE} dark={darkMode} />
+      )}
 
       {cropModalOpen && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">

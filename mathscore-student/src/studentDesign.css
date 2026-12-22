@@ -836,3 +836,125 @@ html[data-student-design="original"].dark .student-shell :is(.text-slate-500, .d
 .student-shell :is(.text-\[8px\], .text-\[9px\], .text-\[10px\]) { font-size: 11px; }
 html[data-student-design="original"] .student-shell .text-outline:not(:hover) { color: var(--outline); }
 .student-shell .bg-amber-500.text-white { background-color: #b45309; }
+
+/* ==========================================================================
+ * 4. Frosted glass — shisha kartalar, ortida qorli o'rmon videosi (FrostedBackground.jsx)
+ * ========================================================================== */
+html[data-student-design="frosted-glass"],
+.student-shell[data-student-design="frosted-glass"] {
+  color-scheme: light;
+  --design-bg: #C5D5E2;
+  --design-surface: rgb(255 255 255 / 0.64);
+  --design-surface-alt: rgb(255 255 255 / 0.5);
+  --design-surface-high: rgb(255 255 255 / 0.72);
+  --design-solid: #F4F8FB;
+  --design-solid-alt: #E4ECF3;
+  --design-font: #111821;
+  --design-muted: #3D4A58;
+  --design-border: rgb(255 255 255 / 0.85);
+  --design-field-border: rgb(24 48 70 / 0.24);
+  --design-button: #2563EB;
+  --design-button-hover: #1D4ED8;
+  --design-accent-ink: #1E40AF;
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 18px 40px -28px rgb(20 44 66 / 0.55);
+  --glass-scrim: rgb(240 246 250 / 0.4);
+}
+html[data-student-design="frosted-glass"].dark,
+html[data-student-design="frosted-glass"][data-user-dark="true"],
+.student-shell[data-student-design="frosted-glass"][data-user-dark="true"] {
+  color-scheme: dark;
+  --design-bg: #0B1C36;
+  --design-surface: rgb(20 38 60 / 0.6);
+  --design-surface-alt: rgb(255 255 255 / 0.09);
+  --design-surface-high: rgb(255 255 255 / 0.15);
+  --design-solid: #18263A;
+  --design-solid-alt: #24354C;
+  --design-font: #F5F8FB;
+  --design-muted: #CBD6E0;
+  --design-border: rgb(255 255 255 / 0.16);
+  --design-field-border: rgb(255 255 255 / 0.2);
+  --design-button-hover: #3B76F2;
+  --design-accent-ink: #A9C8FF;
+  --glass-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 20px 44px -28px rgb(0 0 0 / 0.8);
+  --glass-scrim: rgb(6 14 28 / 0.36);
+}
+html[data-student-design="frosted-glass"],
+.student-shell[data-student-design="frosted-glass"],
+html[data-student-design="frosted-glass"] .student-shell :is(.fixed:not(header, aside), header .absolute) {
+  --background: var(--design-bg);
+  --on-background: var(--design-font);
+  --surface: var(--design-surface);
+  --on-surface: var(--design-font);
+  --surface-container: var(--design-surface-alt);
+  --surface-container-low: var(--design-surface-alt);
+  --surface-container-high: var(--design-surface-high);
+  --outline: var(--design-muted);
+  --outline-variant: var(--design-border);
+  --primary: var(--design-button);
+  --on-primary: #FFFFFF;
+}
+/* Ustma-ust chiqadigan oynalar va menyular shaffof bo'lmasligi kerak */
+html[data-student-design="frosted-glass"] .student-shell :is(.fixed:not(header, aside), header .absolute),
+html[data-student-design="frosted-glass"] body > :is(.fixed, div:not(#root)) {
+  --design-surface: var(--design-solid);
+  --design-surface-alt: var(--design-solid-alt);
+  --design-surface-high: var(--design-solid-alt);
+  --design-border: var(--design-field-border);
+}
+
+/* Fon */
+.frosted-background { position: fixed; inset: 0; z-index: -1; background: var(--design-bg); }
+.frosted-background video { width: 100%; height: 100%; object-fit: cover; }
+.frosted-background::after { content: ''; position: absolute; inset: 0; background: var(--glass-scrim); }
+html[data-student-design="frosted-glass"][data-student-design] :is(body, #root, .student-shell, .student-shell main, .student-shell > .bg-background) { background-color: transparent !important; }
+html[data-student-design="frosted-glass"] { background-color: var(--design-bg); }
+
+/* Shisha yuzalar. Ichida position:fixed oyna ochilsa (:has), xiralik o'chadi, aks holda oyna karta ichida qamalib qoladi */
+html[data-student-design="frosted-glass"] .student-shell > div > header.fixed,
+html[data-student-design="frosted-glass"] .student-shell aside,
+html[data-student-design="frosted-glass"] .student-shell main :is(.dashboard-card-surface, section.rounded-3xl, .bg-surface:is(.rounded-xl, .rounded-2xl, .rounded-3xl)):not(.fixed, .fixed *, :has(.fixed)) {
+  -webkit-backdrop-filter: blur(24px) saturate(1.25);
+  backdrop-filter: blur(24px) saturate(1.25);
+}
+html[data-student-design="frosted-glass"] .student-shell main :is(.dashboard-card-surface, section.rounded-3xl, .bg-surface:is(.rounded-2xl, .rounded-3xl)):not(.fixed, .fixed *) { box-shadow: var(--glass-shadow); }
+/* Karta ichidagi karta va uzun ro'yxat qatorlari: ikkinchi xiralik kerak emas */
+html[data-student-design="frosted-glass"][data-student-design] .student-shell main :is(.dashboard-card-surface, section.rounded-3xl, .bg-surface:is(.rounded-2xl, .rounded-3xl)) :is(.dashboard-card-surface, .bg-surface),
+html[data-student-design="frosted-glass"][data-student-design] .student-shell main :has(> :nth-child(9)) > .bg-surface {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+/* Sahifa ichidagi sarlavhalar karta emas */
+html[data-student-design="frosted-glass"][data-student-design] .student-shell[data-student-design] main header:not(.bg-surface) { background-color: transparent !important; }
+
+html[data-student-design="frosted-glass"][data-student-design] :is(input:not([type="checkbox"], [type="radio"], .practise-letter-box, .chat-input-bare), select, textarea, .practise-letter-box:not(.border-emerald-500, .border-rose-500)) { border-color: var(--design-field-border) !important; }
+html[data-student-design="frosted-glass"].dark select option { background: #18263A; color: #F5F8FB; }
+
+/* Holat ranglari: yorug' shishada to'q, tungi shishada ochiq tus */
+html[data-student-design="frosted-glass"]:not(.dark) .student-shell :is(.text-amber-500, .text-amber-600, .text-amber-700, .text-orange-500, .text-orange-600):not(.game-gradient-card *) { color: #8A3F06; }
+html[data-student-design="frosted-glass"]:not(.dark) .student-shell :is(.text-emerald-500, .text-emerald-600) { color: #065F46; }
+html[data-student-design="frosted-glass"]:not(.dark) .student-shell :is(.text-rose-500, .text-rose-600, .text-red-500, .text-red-600) { color: #A11238; }
+html[data-student-design="frosted-glass"]:not(.dark) .student-shell :is(.text-sky-500, .text-sky-600) { color: #07527A; }
+html[data-student-design="frosted-glass"].dark .student-shell :is(.text-rose-500, .text-rose-600, .text-red-500, .text-red-600, [class*="text-error"]) { color: #FDA4AF; }
+html[data-student-design="frosted-glass"].dark .student-shell :is(.text-amber-500, .text-amber-600, .text-amber-700) { color: #FCD34D; }
+html[data-student-design="frosted-glass"].dark .student-shell :is(.text-emerald-500, .text-emerald-600, .text-tertiary) { color: #6EE7B7; }
+
+html[data-student-design="frosted-glass"].dark .typing-race-tile.typing-tile-correct { color: #6EE7B7 !important; }
+html[data-student-design="frosted-glass"].dark .typing-race-tile.typing-tile-wrong { color: #FDA4AF !important; }
+html[data-student-design="frosted-glass"] .speaking-plus-modal { -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+html[data-student-design="frosted-glass"] .speaking-card-premium { background: var(--design-surface-alt) !important; border-color: var(--design-border) !important; }
+html[data-student-design="frosted-glass"] .speaking-card-premium .speaking-card-heading { color: var(--design-font) !important; text-shadow: none !important; }
+html[data-student-design="frosted-glass"] .speaking-card-premium :is(.speaking-card-desc, .speaking-disabled-pill) { color: var(--design-muted) !important; }
+html[data-student-design="frosted-glass"] .speaking-card-premium .speaking-premium-badge { color: var(--design-font) !important; background: var(--design-surface-high) !important; }
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-student-design="frosted-glass"] .student-shell { --design-surface: var(--design-solid) !important; --design-surface-alt: var(--design-solid-alt) !important; }
+}
+
+/* Telefonda yengilroq xiralik */
+@media (max-width: 767px) {
+  html[data-student-design="frosted-glass"] .student-shell main :is(.dashboard-card-surface, section.rounded-3xl, .bg-surface:is(.rounded-xl, .rounded-2xl, .rounded-3xl)):not(.fixed, .fixed *, :has(.fixed)) {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}

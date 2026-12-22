@@ -6437,6 +6437,15 @@ const STUDENT_DESIGN_PRESETS = {
     surface: '#272724',
     font: '#D8CBB3',
     button: '#2F6BFF'
+  },
+  'frosted-glass': {
+    id: 'frosted-glass',
+    name: 'Frosted glass',
+    description: "Xira shisha kartalar, orqada qorli o'rmon videosi, yorug' va tungi rejim",
+    bg: '#C5D5E2',
+    surface: '#F4F8FB',
+    font: '#111821',
+    button: '#2563EB'
   }
 };
 
