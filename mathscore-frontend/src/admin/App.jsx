@@ -3769,6 +3769,7 @@ function App() {
                                     {std.email.replace(/\.archived\.\d+/, '')}
                                   </p>
                                   {std.phone && <p className="text-[10px] font-bold text-indigo-500 dark:text-indigo-400 mt-0.5">{std.phone}</p>}
+                                  {std.birthYear && <p className="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Sharifi: {std.middleName} · {std.birthYear}-yil</p>}
                                 </div>
                               </div>
                               <div className="flex flex-col gap-1 items-start">
