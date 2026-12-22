@@ -41,6 +41,7 @@ const normalizeChallengeItem = (ch) =>
   ch && typeof ch === 'object'
     ? {
         ...ch,
+        course: cleanDisplayText(ch.course),
         title: cleanDisplayText(ch.title),
         description: cleanDisplayText(ch.description),
         tasks: Array.isArray(ch.tasks) ? ch.tasks.map(cleanDisplayText) : []
@@ -200,8 +201,22 @@ function getDefaultDeadlineForDay(dayNum = 1) {
   return toLocalDateTimeInputValue(d);
 }
 
-export default function AdminChallenges() {
-  const [challenges, setChallenges] = useState([]);
+export default function AdminChallenges({ courses = [] }) {
+  const [allChallenges, setChallenges] = useState([]);
+  const [selectedCourse, setSelectedCourse] = useState('');
+  // Har bir kursning o'z 30 kuni bor: sahifa tanlangan kursni ko'rsatadi va o'zgartiradi.
+  const courseTitles = useMemo(() => {
+    const titles = [...courses.map(c => cleanDisplayText(c.title)), ...allChallenges.map(c => c.course)].filter(Boolean);
+    return titles.filter((t, i) => titles.findIndex(x => x.toLowerCase() === t.toLowerCase()) === i);
+  }, [courses, allChallenges]);
+  const countDays = (title) => allChallenges.filter(c => c.course?.toLowerCase() === title.toLowerCase()).length;
+  const course = courseTitles.includes(selectedCourse)
+    ? selectedCourse
+    : (courseTitles.find(t => countDays(t) > 0) || courseTitles[0] || '');
+  const challenges = useMemo(
+    () => allChallenges.filter(c => (c.course || '').toLowerCase() === course.toLowerCase()),
+    [allChallenges, course]
+  );
   const [loading, setLoading] = useState(true);
   const [statusBanner, setStatusBanner] = useState(null); // { type: 'success'|'error', text: string }
 
@@ -380,6 +395,7 @@ export default function AdminChallenges() {
         method: 'POST',
         headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({
+          course,
           announceTitle: pushTitle.trim() || "30 day Challenge boshlandi! 🏆",
           announceMessage:
             pushMessage.trim() ||
@@ -410,6 +426,7 @@ export default function AdminChallenges() {
     setNewTaskDraft('');
     setModalMode('add');
     setDayForm({
+      course,
       day: targetDay,
       title: `Day ${targetDay}: Speaking Practice`,
       description: `Day ${targetDay} mavzusi bo'yicha berilgan materiallarni ko'rib chiqing va vazifalarni o'z muddatida bajaring.`,
@@ -434,6 +451,7 @@ export default function AdminChallenges() {
     setNewTaskDraft('');
     setModalMode('edit');
     setDayForm({
+      course,
       day: Number(ch.day),
       title: ch.title || `Day ${ch.day}`,
       description: ch.description || '',
@@ -550,6 +568,7 @@ export default function AdminChallenges() {
     }
 
     const payload = {
+      course: dayForm.course,
       day: dayForm.day,
       title: dayForm.title.trim(),
       description: dayForm.description.trim(),
@@ -578,17 +597,13 @@ export default function AdminChallenges() {
         setDayModalError(data.error || "Kun ma'lumotlarini saqlashda xatolik.");
         return;
       }
-      if (Array.isArray(data.challenges)) {
-        setChallenges(data.challenges.map(normalizeChallengeItem));
-      } else {
-        await fetchChallenges();
-      }
+      await fetchChallenges();
       setModalMode(null);
       setDayForm(null);
       showBanner(
         'success',
         isAdd
-          ? `Day ${dayForm.day} muvaffaqiyatli qo'shildi va barcha talabalarga ko'rindi!`
+          ? `Day ${dayForm.day} "${dayForm.course}" kursiga qo'shildi va shu kurs talabalariga ko'rindi!`
           : `Day ${dayForm.day} yangilandi!`
       );
     } catch (err) {
@@ -599,17 +614,17 @@ export default function AdminChallenges() {
   };
 
   const handleDeleteDay = async (dayNum) => {
-    if (!window.confirm(`Day ${dayNum} kartasini o'chirmoqchimisiz? Qolgan kunlar ketma-ket qayta raqamlanadi.`)) {
+    if (!window.confirm(`"${course}" kursidagi Day ${dayNum} kartasini o'chirmoqchimisiz? Qolgan kunlar ketma-ket qayta raqamlanadi.`)) {
       return;
     }
     try {
-      const res = await fetch(`${API_BASE}/api/challenges/day/${dayNum}`, {
+      const res = await fetch(`${API_BASE}/api/challenges/day/${dayNum}?course=${encodeURIComponent(course)}`, {
         method: 'DELETE',
         headers: getAdminAuthHeaders()
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && Array.isArray(data.challenges)) {
-        setChallenges(data.challenges.map(normalizeChallengeItem));
+      if (res.ok) {
+        await fetchChallenges();
         if (dayForm?.day === dayNum) {
           setModalMode(null);
           setDayForm(null);
@@ -626,7 +641,7 @@ export default function AdminChallenges() {
   if (loading) {
     return (
       <div className="p-8 text-center text-slate-500 flex flex-col items-center">
-        <div className="w-8 h-8 rounded-full border-2 border-amber-500 border-t-transparent animate-spin" />
+        <div className="w-8 h-8 rounded-full border-2 border-indigo-500 border-t-transparent animate-spin" />
         <p className="mt-2 text-sm font-bold">30 day Challenge yuklanmoqda...</p>
       </div>
     );
@@ -660,17 +675,17 @@ export default function AdminChallenges() {
       )}
 
       {/* ==================== SECTION 3: SCHEDULED PUSH NOTIFICATION SYSTEM (MAX 10/DAY) ==================== */}
-      <div className="p-5 rounded-3xl bg-amber-50/90 dark:bg-amber-950/20 border border-amber-200/90 dark:border-amber-800/50 space-y-4 shadow-xs">
+      <div className="p-5 rounded-3xl bg-indigo-50/90 dark:bg-indigo-950/20 border border-indigo-200/90 dark:border-indigo-800/50 space-y-4 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-xs shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-indigo-500 text-white flex items-center justify-center shadow-xs shrink-0">
               <BellIcon className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <span className="font-outfit text-xs font-black text-amber-900 dark:text-amber-300 uppercase tracking-wider block">
+              <span className="font-outfit text-xs font-black text-indigo-900 dark:text-indigo-300 uppercase tracking-wider block">
                 Talabalarga Push Bildirishnoma Yuborish va Rejalashtirish
               </span>
-              <span className="text-[11px] text-amber-800/80 dark:text-amber-200/70 font-medium block">
+              <span className="text-[11px] text-indigo-800/80 dark:text-indigo-200/70 font-medium block">
                 Barcha talabalarning student panelida belgilangan vaqtda push bildirishnoma sifatida chiqadi
               </span>
             </div>
@@ -680,7 +695,7 @@ export default function AdminChallenges() {
             className={`px-3.5 py-1.5 rounded-full text-xs font-black flex items-center gap-1.5 shrink-0 border whitespace-nowrap ${
               pushDailyCount >= pushDailyLimit
                 ? 'bg-rose-600 text-white border-rose-700 shadow-sm'
-                : 'bg-white dark:bg-slate-900 text-amber-900 dark:text-amber-300 border-amber-300 dark:border-amber-700'
+                : 'bg-white dark:bg-slate-900 text-indigo-900 dark:text-indigo-300 border-indigo-300 dark:border-indigo-700'
             }`}
           >
             {pushDailyCount >= pushDailyLimit ? (
@@ -697,34 +712,34 @@ export default function AdminChallenges() {
         <form onSubmit={handleSendPushNotification} className="space-y-3">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
             <div className="lg:col-span-4 space-y-1">
-              <label className="text-[11px] font-bold text-amber-950 dark:text-amber-200 block">
+              <label className="text-[11px] font-bold text-indigo-950 dark:text-indigo-200 block">
                 Bildirishnoma sarlavhasi
               </label>
               <input
                 type="text"
                 value={pushTitle}
                 onChange={(e) => setPushTitle(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-amber-500 outline-none"
+                className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none"
                 placeholder="Push sarlavhasi..."
               />
             </div>
 
             <div className="lg:col-span-4 space-y-1">
-              <label className="text-[11px] font-bold text-amber-950 dark:text-amber-200 block">
+              <label className="text-[11px] font-bold text-indigo-950 dark:text-indigo-200 block">
                 Push xabar matni
               </label>
               <input
                 type="text"
                 value={pushMessage}
                 onChange={(e) => setPushMessage(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 rounded-xl text-xs font-medium text-slate-800 dark:text-slate-100 focus:border-amber-500 outline-none"
+                className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 rounded-xl text-xs font-medium text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none"
                 placeholder="Talabalarga boradigan push matni..."
               />
             </div>
 
             <div className="lg:col-span-4 space-y-1">
               <div className="flex items-center justify-between">
-                <label className="text-[11px] font-bold text-amber-950 dark:text-amber-200">
+                <label className="text-[11px] font-bold text-indigo-950 dark:text-indigo-200">
                   Yuborish vaqti
                 </label>
                 <div className="flex items-center gap-1.5 text-[10px] font-bold">
@@ -736,8 +751,8 @@ export default function AdminChallenges() {
                     }}
                     className={`px-2 py-0.5 rounded-md cursor-pointer transition-colors ${
                       pushSendNow
-                        ? 'bg-amber-500 text-white'
-                        : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-amber-200 dark:border-amber-800'
+                        ? 'bg-indigo-500 text-white'
+                        : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-indigo-200 dark:border-indigo-800'
                     }`}
                   >
                     Hozir
@@ -750,8 +765,8 @@ export default function AdminChallenges() {
                     }}
                     className={`px-2 py-0.5 rounded-md cursor-pointer transition-colors ${
                       !pushSendNow
-                        ? 'bg-amber-500 text-white'
-                        : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-amber-200 dark:border-amber-800'
+                        ? 'bg-indigo-500 text-white'
+                        : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-indigo-200 dark:border-indigo-800'
                     }`}
                   >
                     Rejalashtirish
@@ -767,12 +782,12 @@ export default function AdminChallenges() {
                     setPushSendNow(false);
                     setPushScheduledAt(e.target.value);
                   }}
-                  className="flex-1 min-w-0 px-3 py-2 bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-800 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-amber-500 outline-none"
+                  className="flex-1 min-w-0 px-3 py-2 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 rounded-xl text-xs font-bold text-slate-800 dark:text-slate-100 focus:border-indigo-500 outline-none"
                 />
                 <button
                   type="submit"
                   disabled={isSendingPush}
-                  className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-xs shadow-sm shadow-amber-500/20 flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shrink-0 transition-all whitespace-nowrap"
+                  className="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 active:scale-95 text-white font-bold text-xs shadow-sm shadow-indigo-500/20 flex items-center gap-1.5 cursor-pointer disabled:opacity-60 shrink-0 transition-all whitespace-nowrap"
                 >
                   <SendIcon className="w-3.5 h-3.5" />
                   <span>{isSendingPush ? 'Yuborilmoqda...' : 'Yuborish'}</span>
@@ -791,9 +806,9 @@ export default function AdminChallenges() {
 
         {/* Recent Scheduled / Sent Push Items */}
         {pushItems.filter(p => p.status !== 'cancelled').length > 0 && (
-          <div className="pt-2 border-t border-amber-200/80 dark:border-amber-800/40">
+          <div className="pt-2 border-t border-indigo-200/80 dark:border-indigo-800/40">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-bold text-amber-900 dark:text-amber-300 uppercase tracking-wider">
+              <span className="text-[11px] font-bold text-indigo-900 dark:text-indigo-300 uppercase tracking-wider">
                 Push navbat va tarix ({pushItems.filter(p => p.status !== 'cancelled').length} ta)
               </span>
             </div>
@@ -804,7 +819,7 @@ export default function AdminChallenges() {
                 .map((item) => (
                   <div
                     key={item.id}
-                    className="px-3 py-2 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-amber-200/70 dark:border-amber-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
+                    className="px-3 py-2 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-indigo-200/70 dark:border-indigo-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -853,16 +868,16 @@ export default function AdminChallenges() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5 flex-wrap">
-            <TrophyIcon className="w-7 h-7 text-amber-500" />
+            <TrophyIcon className="w-7 h-7 text-indigo-500" />
             <h1 className="font-outfit text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
               30 day Challenge
             </h1>
-            <span className="px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold text-xs border border-amber-500/25">
+            <span className="px-3 py-1 rounded-full bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold text-xs border border-indigo-500/25">
               {challenges.length} / 30 kun
             </span>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Har qatorda 5 tadan, jami 6 qator (30 ta card). Add Day tugmasi orqali har bir kunlik card rasm, vazifa va bonuslari bilan qo‘shiladi.
+            Har bir kursning o‘z 30 kuni bor. Kunlar va e'lonlar faqat tanlangan kurs talabalariga ko‘rinadi.
           </p>
         </div>
 
@@ -870,7 +885,7 @@ export default function AdminChallenges() {
           <button
             type="button"
             onClick={handleAnnounceChallenge}
-            disabled={isAnnouncingChallenge}
+            disabled={isAnnouncingChallenge || !course}
             className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50 whitespace-nowrap shrink-0"
           >
             <MegaphoneIcon className="w-4 h-4" />
@@ -880,13 +895,33 @@ export default function AdminChallenges() {
           <button
             type="button"
             onClick={() => openAddDayModal()}
-            disabled={challenges.length >= 30}
-            className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-xs shadow-md shadow-amber-500/20 flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-45 whitespace-nowrap shrink-0"
+            disabled={challenges.length >= 30 || !course}
+            className="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 active:scale-95 text-white font-bold text-xs shadow-md shadow-indigo-500/20 flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-45 whitespace-nowrap shrink-0"
           >
             <PlusCircleIcon className="w-4 h-4" />
             <span>Add Day {challenges.length < 30 ? `(Day ${nextSequentialDay})` : '(30/30)'}</span>
           </button>
         </div>
+      </div>
+
+      <div role="tablist" aria-label="Kurslar" data-testid="challenge-course-tabs" className="flex flex-wrap gap-2">
+        {courseTitles.map(title => (
+          <button
+            key={title}
+            type="button"
+            role="tab"
+            aria-selected={title === course}
+            onClick={() => setSelectedCourse(title)}
+            className={`px-4 py-2.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer flex items-center gap-2 ${
+              title === course
+                ? 'bg-indigo-500 border-indigo-500 text-white'
+                : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-500'
+            }`}
+          >
+            <span>{title}</span>
+            <span className={`px-2 py-0.5 rounded-full text-[11px] ${title === course ? 'bg-white/20' : 'bg-slate-100 dark:bg-slate-800'}`}>{countDays(title)}/30</span>
+          </button>
+        ))}
       </div>
 
       {/* ==================== 30 CARDS GRID: 5 CARDS PER ROW x 6 ROWS = 30 CARDS ==================== */}
@@ -902,14 +937,14 @@ export default function AdminChallenges() {
                 onClick={() => isNextSlot && openAddDayModal(dayNum)}
                 className={`rounded-2xl border-2 border-dashed p-3 flex flex-col items-center justify-center text-center min-h-[218px] transition-all ${
                   isNextSlot
-                    ? 'border-amber-400 bg-amber-50/60 dark:bg-amber-950/15 hover:bg-amber-100/70 dark:hover:bg-amber-950/30 cursor-pointer group'
+                    ? 'border-indigo-400 bg-indigo-50/60 dark:bg-indigo-950/15 hover:bg-indigo-100/70 dark:hover:bg-indigo-950/30 cursor-pointer group'
                     : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 opacity-65'
                 }`}
               >
                 <span
                   className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider mb-2 ${
                     isNextSlot
-                      ? 'bg-amber-500 text-white'
+                      ? 'bg-indigo-500 text-white'
                       : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                   }`}
                 >
@@ -918,11 +953,11 @@ export default function AdminChallenges() {
 
                 {isNextSlot ? (
                   <>
-                    <div className="w-10 h-10 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-1.5 group-hover:scale-110 transition-transform">
+                    <div className="w-10 h-10 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-1.5 group-hover:scale-110 transition-transform">
                       <PlusIcon className="w-5 h-5" />
                     </div>
-                    <span className="text-xs font-extrabold text-amber-800 dark:text-amber-300">Add Day {dayNum}</span>
-                    <span className="text-[10px] text-amber-700/80 dark:text-amber-400/80 mt-0.5">
+                    <span className="text-xs font-extrabold text-indigo-800 dark:text-indigo-300">Add Day {dayNum}</span>
+                    <span className="text-[10px] text-indigo-700/80 dark:text-indigo-400/80 mt-0.5">
                       Rasm va vazifa qo‘shish
                     </span>
                   </>
@@ -960,15 +995,15 @@ export default function AdminChallenges() {
                   />
                 ) : null}
                 <div
-                  className={`w-full h-full items-center justify-center bg-gradient-to-br from-amber-400/25 via-orange-400/20 to-indigo-500/25 ${
+                  className={`w-full h-full items-center justify-center bg-gradient-to-br from-indigo-400/25 via-orange-400/20 to-indigo-500/25 ${
                     ch.image ? 'hidden' : 'flex'
                   }`}
                 >
-                  <ImageIcon className="w-7 h-7 text-amber-500" />
+                  <ImageIcon className="w-7 h-7 text-indigo-500" />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
 
-                <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-amber-500 text-white font-outfit text-[10px] font-black uppercase tracking-wider shadow-xs">
+                <div className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-indigo-500 text-white font-outfit text-[10px] font-black uppercase tracking-wider shadow-xs">
                   Day {ch.day}
                 </div>
 
@@ -1006,7 +1041,7 @@ export default function AdminChallenges() {
                 <button
                   type="button"
                   onClick={() => openEditDayModal(ch)}
-                  className="w-full py-1.5 rounded-lg bg-amber-500/12 hover:bg-amber-500 hover:text-white text-amber-700 dark:text-amber-300 font-bold text-[11px] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                  className="w-full py-1.5 rounded-lg bg-indigo-500/12 hover:bg-indigo-500 hover:text-white text-indigo-700 dark:text-indigo-300 font-bold text-[11px] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <span>Ochish</span>
                   <OpenExternalIcon className="w-3.5 h-3.5" />
@@ -1026,7 +1061,7 @@ export default function AdminChallenges() {
               {/* Header */}
               <div className="flex items-center justify-between p-5 border-b border-slate-100 dark:border-slate-800 shrink-0">
                 <div className="flex items-center gap-2.5">
-                  <span className="px-3 py-1 rounded-full bg-amber-500 text-white font-outfit font-black text-xs">
+                  <span className="px-3 py-1 rounded-full bg-indigo-500 text-white font-outfit font-black text-xs">
                     Day {dayForm.day}
                   </span>
                   <h3 className="font-outfit font-black text-base sm:text-lg text-slate-900 dark:text-white">
@@ -1078,7 +1113,7 @@ export default function AdminChallenges() {
                       )}
                     </div>
                     <div className="sm:col-span-7 space-y-2">
-                      <label className="w-full py-2.5 px-4 rounded-xl border-2 border-dashed border-amber-300 dark:border-amber-700 bg-amber-50/50 dark:bg-amber-950/20 hover:bg-amber-50 dark:hover:bg-amber-950/40 text-amber-800 dark:text-amber-300 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors">
+                      <label className="w-full py-2.5 px-4 rounded-xl border-2 border-dashed border-indigo-300 dark:border-indigo-700 bg-indigo-50/50 dark:bg-indigo-950/20 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-indigo-800 dark:text-indigo-300 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer transition-colors">
                         <UploadIcon className="w-4 h-4" />
                         <span>{uploadingCover ? 'Rasm yuklanmoqda...' : 'Kompyuterdan muqova rasm yuklash'}</span>
                         <input type="file" accept="image/*" onChange={handleCoverUpload} className="hidden" disabled={uploadingCover} />
@@ -1088,7 +1123,7 @@ export default function AdminChallenges() {
                         value={dayForm.image}
                         onChange={(e) => setDayForm(prev => ({ ...prev, image: e.target.value }))}
                         placeholder="Yoki rasm URL manzili..."
-                        className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-white outline-none focus:border-amber-500"
+                        className="w-full px-3 py-2 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-800 dark:text-white outline-none focus:border-indigo-500"
                       />
                     </div>
                   </div>
@@ -1105,7 +1140,7 @@ export default function AdminChallenges() {
                     value={dayForm.title}
                     onChange={(e) => setDayForm(prev => ({ ...prev, title: e.target.value }))}
                     placeholder="Masalan: IELTS Speaking Fluency Part 1"
-                    className="w-full px-3.5 py-2.5 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:border-amber-500 outline-none"
+                    className="w-full px-3.5 py-2.5 text-xs font-semibold bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:border-indigo-500 outline-none"
                   />
                 </div>
 
@@ -1119,7 +1154,7 @@ export default function AdminChallenges() {
                     value={dayForm.description}
                     onChange={(e) => setDayForm(prev => ({ ...prev, description: e.target.value }))}
                     placeholder="Talabalar cardni ochganda ko'radigan batafsil ma'lumot..."
-                    className="w-full p-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:border-amber-500 outline-none resize-none"
+                    className="w-full p-3 text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:border-indigo-500 outline-none resize-none"
                   />
                 </div>
 
@@ -1307,9 +1342,9 @@ export default function AdminChallenges() {
                     type="checkbox"
                     checked={Boolean(dayForm.notifyStudents)}
                     onChange={(e) => setDayForm(prev => ({ ...prev, notifyStudents: e.target.checked }))}
-                    className="w-4 h-4 accent-amber-500 rounded"
+                    className="w-4 h-4 accent-indigo-500 rounded"
                   />
-                  <span>Saqlanganda barcha talabalarga bildirishnoma sifatida yuborish</span>
+                  <span>Saqlanganda shu kurs talabalariga bildirishnoma sifatida yuborish</span>
                 </label>
               </form>
 
@@ -1341,7 +1376,7 @@ export default function AdminChallenges() {
                     type="submit"
                     form="challengeDayForm"
                     disabled={isSavingDay || uploadingCover || uploadingGallery}
-                    className="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 active:scale-95 text-white font-bold text-xs rounded-xl shadow-md shadow-amber-500/25 transition-all cursor-pointer disabled:opacity-50"
+                    className="px-6 py-2.5 bg-indigo-500 hover:bg-indigo-600 active:scale-95 text-white font-bold text-xs rounded-xl shadow-md shadow-indigo-500/25 transition-all cursor-pointer disabled:opacity-50"
                   >
                     {isSavingDay ? 'Saqlanmoqda...' : 'Saqlash'}
                   </button>

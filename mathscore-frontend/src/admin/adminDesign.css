@@ -1,0 +1,243 @@
+/* Admin panel dizayni. Barcha qoidalar :root[data-admin] ichida, shuning uchun
+   talaba paneli va landing sahifasiga ta'sir qilmaydi (atribut App.jsx da qo'yiladi).
+   Asosiy rang indigo o'zgaruvchilari orqali beriladi, u Sozlamalardagi rang tanloviga bog'liq. */
+
+:root[data-admin] {
+  --font-sans: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --text-xs: 0.8125rem;
+
+  --color-slate-50: #f4f6fd;
+  --color-slate-100: #e9edfb;
+  --color-slate-200: #d8def4;
+  --color-slate-300: #c0c8e8;
+  --color-slate-400: #717aa1;
+  --color-slate-500: #565f86;
+  --color-slate-600: #434b70;
+  --color-slate-700: #30385c;
+  --color-slate-800: #1d2447;
+  --color-slate-900: #0f1537;
+  --color-slate-950: #080d26;
+
+  --color-purple-500: var(--color-indigo-500);
+  --color-purple-600: var(--color-indigo-600);
+  --color-violet-500: var(--color-indigo-500);
+  --color-violet-600: var(--color-indigo-600);
+
+  --ad-accent: var(--color-indigo-600);
+  --ad-page: #e4e8f4;
+  --ad-glow: color-mix(in srgb, var(--color-indigo-400) 52%, transparent);
+  --ad-glow-soft: color-mix(in srgb, var(--color-indigo-400) 30%, transparent);
+  --ad-card: linear-gradient(150deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.86) 55%, rgb(255 255 255 / 0.68));
+  --ad-solid: #f9faff;
+  --ad-border: rgb(255 255 255 / 0.9);
+  --ad-shadow: 0 18px 40px -24px rgb(36 52 140 / 0.38);
+  --ad-field: rgb(226 230 244 / 0.62);
+  --ad-field-border: rgb(24 34 92 / 0.13);
+  --ad-hover: rgb(43 72 238 / 0.08);
+  --ad-text: var(--color-slate-900);
+  --ad-muted: var(--color-slate-500);
+}
+
+:root[data-admin].dark {
+  --color-slate-50: #f3f5ff;
+  --color-slate-100: #e4e8fb;
+  --color-slate-200: #cdd3f0;
+  --color-slate-300: #b6bee2;
+  --color-slate-400: #9aa3cc;
+  --color-slate-500: #8790bb;
+  --color-slate-600: #4a5486;
+  --color-slate-700: #2a3365;
+  --color-slate-800: #171f4a;
+  --color-slate-900: #0d1438;
+  --color-slate-950: #060a20;
+
+  --ad-accent: var(--color-indigo-500);
+  --ad-page: #040819;
+  --ad-glow: color-mix(in srgb, var(--color-indigo-700) 72%, transparent);
+  --ad-glow-soft: color-mix(in srgb, var(--color-indigo-800) 62%, transparent);
+  --ad-card: linear-gradient(150deg, rgb(30 40 104 / 0.5), rgb(17 23 58 / 0.62) 50%, rgb(20 28 82 / 0.5));
+  --ad-solid: #101843;
+  --ad-border: rgb(255 255 255 / 0.1);
+  --ad-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.75);
+  --ad-field: rgb(255 255 255 / 0.05);
+  --ad-field-border: rgb(255 255 255 / 0.13);
+  --ad-hover: rgb(255 255 255 / 0.07);
+  --ad-text: #f3f5ff;
+  --ad-muted: #a3acd4;
+  color-scheme: dark;
+}
+
+:root[data-admin] body,
+:root[data-admin] #root { font-family: var(--font-sans); background: transparent; }
+:root[data-admin] { background-color: var(--ad-page); }
+
+/* ---------- Fon ---------- */
+:root[data-admin] .animated-gradient-bg {
+  background-color: var(--ad-page);
+  background-image:
+    radial-gradient(60% 70% at 12% 0%, var(--ad-glow), transparent 70%),
+    radial-gradient(55% 55% at 78% 102%, var(--ad-glow-soft), transparent 72%),
+    radial-gradient(40% 45% at 30% 100%, var(--ad-glow-soft), transparent 75%);
+}
+
+/* ---------- Tuzilma ---------- */
+.admin-grid {
+  position: relative;
+  z-index: 10;
+  height: 100dvh;
+  display: grid;
+  grid-template: 'top' auto 'main' minmax(0, 1fr) / minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+  color: var(--ad-text);
+}
+.admin-grid > header { grid-area: top; }
+.admin-grid > main { grid-area: main; min-width: 0; }
+.admin-grid > aside { display: none; }
+@media (min-width: 1024px) {
+  .admin-grid {
+    grid-template: 'side top' auto 'side main' minmax(0, 1fr) / 252px minmax(0, 1fr);
+    gap: 18px 20px;
+    padding: 18px;
+  }
+  .admin-grid > aside { grid-area: side; display: block; min-height: 0; }
+}
+
+:root[data-admin] .modern-card,
+.admin-grid > aside,
+.admin-topbar {
+  background: var(--ad-card);
+  border: 1px solid var(--ad-border);
+  border-radius: 20px;
+  box-shadow: var(--ad-shadow);
+}
+:root[data-admin] .modern-card { transition: border-color 0.2s, box-shadow 0.2s; }
+:root[data-admin] .modern-card-hover:hover {
+  transform: none;
+  border-color: color-mix(in srgb, var(--ad-accent) 45%, transparent);
+}
+/* Ustma-ust chiqadigan oynalar shaffof bo'lmasligi kerak */
+:root[data-admin] .fixed .modern-card,
+:root[data-admin] .modern-card.fixed,
+:root[data-admin] .modern-card.absolute,
+.admin-popover,
+.admin-drawer {
+  background: var(--ad-solid);
+  border: 1px solid var(--ad-field-border);
+}
+
+/* ---------- Yon menyu ---------- */
+.admin-sidebar { height: 100%; display: flex; flex-direction: column; padding: 16px 12px 12px; color: var(--ad-text); }
+.admin-brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 6px 10px; }
+.admin-brand-name { display: block; font-size: 1.125rem; font-weight: 600; line-height: 1.25; }
+.admin-nav { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -4px; padding: 0 4px 8px; }
+.admin-nav-label { margin: 0; padding: 12px 12px 6px; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ad-muted); }
+.admin-nav-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 13px;
+  font-size: 0.9375rem;
+  color: color-mix(in srgb, var(--ad-text) 84%, transparent);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.admin-nav-item .material-symbols-outlined { font-size: 21px; font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+.admin-nav-item:hover, [aria-selected='true'] > .admin-nav-item { background: var(--ad-hover); color: var(--ad-text); }
+.admin-nav-item[aria-current='page'] {
+  background: var(--ad-accent);
+  color: #fff;
+  font-weight: 500;
+  box-shadow: 0 10px 22px -12px var(--ad-accent), inset 0 1px 0 rgb(255 255 255 / 0.22);
+}
+.admin-count { min-width: 22px; padding: 2px 6px; border-radius: 999px; background: var(--ad-accent); color: #fff; font-size: 0.75rem; font-weight: 600; text-align: center; }
+.admin-nav-item[aria-current='page'] .admin-count { background: rgb(255 255 255 / 0.24); }
+.admin-profile { display: flex; align-items: center; gap: 8px; padding: 12px 6px 0; border-top: 1px solid var(--ad-field-border); }
+.admin-drawer { position: relative; width: 288px; max-width: 86vw; height: 100%; border-width: 0 1px 0 0; }
+.admin-muted { color: var(--ad-muted); }
+.admin-strong { color: var(--ad-text); font-weight: 500; }
+
+/* ---------- Yuqori panel ---------- */
+.admin-topbar { position: relative; z-index: 40; display: flex; align-items: center; gap: 8px; min-height: 64px; padding: 10px 12px; }
+@media (min-width: 640px) { .admin-topbar { padding: 10px 14px 10px 20px; } }
+.admin-crumb { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 1rem; }
+.admin-icon-btn {
+  position: relative;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 13px;
+  background: var(--ad-field);
+  border: 1px solid var(--ad-field-border);
+  color: var(--ad-text);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.admin-icon-btn:hover { border-color: var(--ad-accent); }
+.admin-icon-btn.is-on, .admin-icon-btn[aria-pressed='true'] { background: var(--ad-accent); border-color: var(--ad-accent); color: #fff; }
+.admin-icon-btn .admin-count { position: absolute; top: -7px; right: -7px; }
+@media (min-width: 1024px) { .admin-menu-btn { display: none; } }
+@media (max-width: 420px) { .admin-alphabet-btn { display: none; } }
+.admin-search { position: relative; display: none; flex: 0 1 340px; margin-left: auto; }
+@media (min-width: 1100px) { .admin-search { display: block; } }
+.admin-search > .material-symbols-outlined { position: absolute; left: 13px; top: 11px; font-size: 20px; color: var(--ad-muted); pointer-events: none; }
+.admin-search input {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px 0 42px;
+  border-radius: 13px;
+  background: var(--ad-field);
+  border: 1px solid var(--ad-field-border);
+  color: var(--ad-text);
+  font-size: 0.9375rem;
+  outline: none;
+}
+.admin-search input::placeholder { color: var(--ad-muted); }
+.admin-search input:focus { border-color: var(--ad-accent); }
+.admin-popover { position: absolute; top: calc(100% + 8px); left: 0; right: 0; margin: 0; padding: 6px; list-style: none; border-radius: 16px; box-shadow: var(--ad-shadow); }
+
+/* ---------- Matn ---------- */
+.admin-page-title { font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; color: var(--ad-text); }
+:root[data-admin] .font-black,
+:root[data-admin] .font-extrabold { font-weight: 600; }
+:root[data-admin] .font-bold { font-weight: 500; }
+:root[data-admin] .font-outfit { font-family: var(--font-sans); }
+:root[data-admin] .admin-grid main .uppercase,
+:root[data-admin] .fixed .uppercase { text-transform: none; letter-spacing: normal; }
+:root[data-admin] .text-\[8px\],
+:root[data-admin] .text-\[9px\],
+:root[data-admin] .text-\[10px\] { font-size: 0.71875rem; }
+:root[data-admin] .text-\[11px\] { font-size: 0.78125rem; }
+:root[data-admin] main table { font-variant-numeric: tabular-nums; }
+
+/* ---------- Maydonlar va tugmalar ---------- */
+:root[data-admin] main input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']),
+:root[data-admin] main select,
+:root[data-admin] main textarea { border-color: var(--ad-field-border); }
+:root[data-admin].dark select option { background: #101843; color: #f3f5ff; }
+:root[data-admin] :is(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--ad-accent); outline-offset: 2px; }
+
+/* Kartalar ichidagi oq/slate yuzalar kartaga qo'shilib turadi */
+:root[data-admin].dark main .dark\:bg-slate-900 { background-color: rgb(17 24 64 / 0.72); }
+:root[data-admin].dark main .dark\:bg-slate-800 { background-color: rgb(35 45 104 / 0.6); }
+:root[data-admin].dark main .dark\:border-slate-800,
+:root[data-admin].dark main .dark\:border-slate-700 { border-color: rgb(255 255 255 / 0.1); }
+/* Yopishqoq jadval ustunlari ostidan matn ko'rinmasligi uchun to'liq rang */
+:root[data-admin].dark main .sticky.dark\:bg-slate-900 { background-color: #0f1640; }
+:root[data-admin].dark main .sticky.dark\:bg-slate-800 { background-color: #18214f; }
+
+:root[data-admin] ::-webkit-scrollbar-track { background: transparent; }
+:root[data-admin] ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ad-muted) 45%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-admin] *, :root[data-admin] *::before { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Kodda slate-850 ishlatilgan, lekin Tailwindda bunday rang yo'q: kartalar dark rejimda oq qolib ketardi */
+:root[data-admin].dark .dark\:bg-slate-850 { background-color: #111943; }

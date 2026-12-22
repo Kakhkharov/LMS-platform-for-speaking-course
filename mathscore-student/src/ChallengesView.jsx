@@ -41,6 +41,7 @@ const normalizeChallengeItem = (ch) =>
   ch && typeof ch === 'object'
     ? {
         ...ch,
+        course: cleanDisplayText(ch.course),
         title: cleanDisplayText(ch.title),
         description: cleanDisplayText(ch.description),
         tasks: Array.isArray(ch.tasks) ? ch.tasks.map(cleanDisplayText) : []
@@ -143,7 +144,12 @@ function formatRemainingShort(ms) {
 }
 
 export default function ChallengesView({ currentUser, darkMode, onStatsUpdate, onPremiumRequired = null }) {
-  const [challenges, setChallenges] = useState([]);
+  const [allChallenges, setChallenges] = useState([]);
+  const [activeCourse, setActiveCourse] = useState('');
+  // Har bir kursning o'z 30 kuni bor; ikki kursda o'qiydigan talaba kursni tanlaydi.
+  const courseTitles = [...new Set(allChallenges.map(c => c.course).filter(Boolean))];
+  const currentCourse = courseTitles.includes(activeCourse) ? activeCourse : (courseTitles[0] || '');
+  const challenges = allChallenges.filter(c => (c.course || '') === currentCourse);
   const [selectedChallenge, setSelectedChallenge] = useState(null);
   const [lightboxUrl, setLightboxUrl] = useState('');
   const [loading, setLoading] = useState(true);
@@ -164,7 +170,7 @@ export default function ChallengesView({ currentUser, darkMode, onStatsUpdate, o
         setChallenges(list);
         setSelectedChallenge(prev => {
           if (!prev) return null;
-          return list.find(item => Number(item.day) === Number(prev.day)) || prev;
+          return list.find(item => item.id === prev.id) || prev;
         });
       }
     } catch (e) {
@@ -205,7 +211,8 @@ export default function ChallengesView({ currentUser, darkMode, onStatsUpdate, o
     setSelectedChallenge(ch);
   };
 
-  const handleCompleteDay = async (dayNum) => {
+  const handleCompleteDay = async (challenge) => {
+    const dayNum = challenge.day;
     setCompletingDay(dayNum);
     setCompleteError('');
     try {
@@ -218,6 +225,7 @@ export default function ChallengesView({ currentUser, darkMode, onStatsUpdate, o
           ...(token ? { Authorization: `Bearer ${token}` } : {})
         },
         body: JSON.stringify({
+          course: challenge.course || '',
           studentId: currentUser?.id || null,
           studentEmail: currentUser?.email || '',
           studentName: fullName,
@@ -235,13 +243,10 @@ export default function ChallengesView({ currentUser, darkMode, onStatsUpdate, o
         return;
       }
 
-      const updatedList = challenges.map(c =>
-        Number(c.day) === Number(dayNum) ? { ...c, ...(data.challenge || {}), completed: true } : c
-      );
-      setChallenges(updatedList);
-      if (selectedChallenge && Number(selectedChallenge.day) === Number(dayNum)) {
-        setSelectedChallenge(prev => ({ ...prev, ...(data.challenge || {}), completed: true }));
-      }
+      const markDone = (c) =>
+        c && c.id === challenge.id ? normalizeChallengeItem({ ...c, ...(data.challenge || {}), completed: true }) : c;
+      setChallenges(prev => prev.map(markDone));
+      setSelectedChallenge(markDone);
       if (data?.userStats) {
         const tierLabel = data.late || data.bonusPercent === 0
           ? 'Kech topshirildi (0% bonus)'
@@ -274,7 +279,7 @@ export default function ChallengesView({ currentUser, darkMode, onStatsUpdate, o
               </span>
             </div>
             <h1 className="font-outfit text-2xl sm:text-3xl font-black tracking-tight leading-tight">
-              30 day Challenge
+              {currentCourse || '30 day Challenge'}
             </h1>
             <p className="text-xs sm:text-sm text-white/90 max-w-xl font-medium leading-relaxed">
               O‘z muddatida bajarsangiz 100%, muddati juda kam qolganda topshirsangiz 50% miqdorida Coin, Streak va XP ballarga ega bo‘lasiz!
@@ -294,6 +299,27 @@ export default function ChallengesView({ currentUser, darkMode, onStatsUpdate, o
           </div>
         </div>
       </div>
+
+      {courseTitles.length > 1 && (
+        <div role="tablist" aria-label="Kurslar" data-testid="challenge-course-tabs" className="flex flex-wrap gap-2">
+          {courseTitles.map(title => (
+            <button
+              key={title}
+              type="button"
+              role="tab"
+              aria-selected={title === currentCourse}
+              onClick={() => setActiveCourse(title)}
+              className={`px-4 py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                title === currentCourse
+                  ? 'bg-amber-500 border-amber-500 text-white'
+                  : 'bg-surface border-outline-variant text-on-surface hover:border-amber-500'
+              }`}
+            >
+              {title}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Grid Section: 5 cards per row, up to 6 rows (30 cards) */}
       <div className="space-y-4">
@@ -331,7 +357,7 @@ export default function ChallengesView({ currentUser, darkMode, onStatsUpdate, o
 
               return (
                 <div
-                  key={ch.day}
+                  key={ch.id || ch.day}
                   onClick={() => handleOpenDay(ch)}
                   className={`rounded-2xl overflow-hidden border transition-all duration-300 flex flex-col justify-between cursor-pointer group shadow-2xs hover:shadow-md ${
                     isCompleted
@@ -681,7 +707,7 @@ export default function ChallengesView({ currentUser, darkMode, onStatsUpdate, o
                   return (
                     <button
                       type="button"
-                      onClick={() => handleCompleteDay(selectedChallenge.day)}
+                      onClick={() => handleCompleteDay(selectedChallenge)}
                       disabled={completingDay === selectedChallenge.day}
                       className={`px-6 py-2.5 rounded-full text-white font-bold text-xs flex items-center gap-2 shadow-md cursor-pointer disabled:opacity-45 ${
                         isLateNow

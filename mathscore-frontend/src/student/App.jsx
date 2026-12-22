@@ -14,6 +14,8 @@ import LibraryView from './LibraryView';
 import SpeakingPartnerView from './SpeakingPartnerView';
 import ChallengesView from './ChallengesView';
 import StudentProgress from './StudentProgress';
+import PhoneInput, { isFullUzPhone } from './PhoneInput';
+import InitialPasswordFields, { EMPTY_PASSWORDS, getPasswordFormError } from './InitialPasswordFields';
 import { PractiseView, GamesView, BattleView, LeaderboardView, VocabularyView } from './OtherViews';
 import { IELTS_SPEAKING_GROUP, IELTS_PAGES } from './learning/navConfig';
 
@@ -30,7 +32,10 @@ import { getCroppedImg } from './cropImage';
 import 'katex/dist/katex.min.css';
 import katex from 'katex';
 import './studentDesign.css';
+import IdleLogout, { dropIdleSession } from './IdleLogout';
 import { ClerkProvider, useUser, useClerk } from '@clerk/clerk-react';
+
+const sessionExpiredOnLoad = dropIdleSession('student_token');
 
 const CLERK_PUBLISHABLE_KEY =
   (typeof import.meta !== 'undefined' && import.meta.env?.VITE_CLERK_PUBLISHABLE_KEY)
@@ -422,16 +427,27 @@ const studentTests = [
   }
 ];
 
-function ClerkSyncHandler({ onLogin }) {
+// signOutFirst: harakatsizlikdan chiqarilganda Google sessiyasi ham yopiladi, aks holda sahifa
+// yangilanganda talaba parolsiz qayta kirib ketardi.
+function ClerkSyncHandler({ onLogin, signOutFirst, onSignedOut }) {
   const { user, isLoaded, isSignedIn } = useUser();
+  const clerk = useClerk();
   const syncedRef = useRef(false);
 
   useEffect(() => {
+    if (!signOutFirst || !isLoaded) return;
+    syncedRef.current = false;
+    if (isSignedIn) clerk.signOut(() => {}).catch(() => {});
+    else onSignedOut();
+  }, [signOutFirst, isLoaded, isSignedIn, clerk, onSignedOut]);
+
+  useEffect(() => {
+    if (signOutFirst) return;
     if (isLoaded && isSignedIn && user && !syncedRef.current) {
       syncedRef.current = true;
       onLogin(user);
     }
-  }, [isLoaded, isSignedIn, user, onLogin]);
+  }, [isLoaded, isSignedIn, user, onLogin, signOutFirst]);
 
   return null;
 }
@@ -463,6 +479,8 @@ function ClerkLoginButton({ onError }) {
 
 function StudentAppInner() {
   const [currentPage, setCurrentPage] = useState('login');
+  const [clerkSignOut, setClerkSignOut] = useState(sessionExpiredOnLoad);
+  const handleClerkSignedOut = useCallback(() => setClerkSignOut(false), []);
 
   // 2-talab: O'chirilgan bo'limlar (Kurslarim, Library, Sertifikatlarim, Testlar markazi, Imtixon natijalari) ga kirishni bloklash
   useEffect(() => {
@@ -595,7 +613,15 @@ function StudentAppInner() {
   const [selectedGoalDayIdx, setSelectedGoalDayIdx] = useState(null);
   const [claimingDailyCheckin, setClaimingDailyCheckin] = useState(false);
   const [mustChangePassword, setMustChangePassword] = useState(false);
-  const [otpModalData, setOtpModalData] = useState({ newPassword: '', confirmPassword: '', saving: false, error: '', show: false });
+  const [initialPasswords, setInitialPasswords] = useState(EMPTY_PASSWORDS);
+  const [initialPasswordError, setInitialPasswordError] = useState('');
+  const [savingProfile, setSavingProfile] = useState(false);
+  // Bir martalik parol almashtirilmaguncha talaba faqat sozlamalar bo'limida bo'ladi.
+  useEffect(() => {
+    if (mustChangePassword && !['login', 'forgot-password', 'reset-password', 'profile'].includes(currentPage)) {
+      setCurrentPage('profile');
+    }
+  }, [mustChangePassword, currentPage]);
   const [practiseRefreshKey, setPractiseRefreshKey] = useState(0);
   const [practiseFocus, setPractiseFocus] = useState(null); // { title, questions } from IELTS Speaking
   const [navGroupsOpen, setNavGroupsOpen] = useState({});
@@ -1707,6 +1733,7 @@ function StudentAppInner() {
                 } catch (e) {}
                 return updated;
               });
+              if (profile?.id) syncData();
             }
           } else if (parsed.type === 'support_chat_update') {
             if (!profile?.id || !parsed.data?.studentId || String(parsed.data.studentId) === String(profile.id)) {
@@ -2209,12 +2236,20 @@ function StudentAppInner() {
   const [showFreeModal, setShowFreeModal] = useState(false);
   const [freeLoading, setFreeLoading] = useState(false);
   const [freeError, setFreeError] = useState('');
-  const [freeForm, setFreeForm] = useState({ name: '', email: '', phone: '' });
+  const [freeForm, setFreeForm] = useState({ firstName: '', lastName: '', email: '', phone: '' });
 
   const handleFreeSubmit = async (e) => {
     e.preventDefault();
+    if (!freeForm.firstName.trim() || !freeForm.lastName.trim()) {
+      setFreeError('Iltimos, ism va familiyangizni kiriting.');
+      return;
+    }
     if (!freeForm.email || !freeForm.email.includes('@')) {
       setFreeError("Iltimos, to'g'ri elektron pochta (Gmail) kiriting.");
+      return;
+    }
+    if (!isFullUzPhone(freeForm.phone)) {
+      setFreeError("Telefon raqamingizni to'liq kiriting. Masalan: 90 123 45 67");
       return;
     }
     setFreeLoading(true);
@@ -2224,9 +2259,10 @@ function StudentAppInner() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          email: freeForm.email,
-          name: freeForm.name || freeForm.email.split('@')[0],
-          phone: freeForm.phone || ''
+          email: freeForm.email.trim(),
+          firstName: freeForm.firstName.trim(),
+          lastName: freeForm.lastName.trim(),
+          phone: freeForm.phone
         })
       });
       const data = await res.json();
@@ -2257,6 +2293,7 @@ function StudentAppInner() {
         activityDates: Array.isArray(data.user.activityDates) ? data.user.activityDates : []
       };
       setProfile(studentProfile);
+      setMustChangePassword(false);
       setShowFreeModal(false);
       setCurrentPage('dashboard');
       alert("Xush kelibsiz! FREE tarifi faollashtirildi.");
@@ -2313,6 +2350,7 @@ function StudentAppInner() {
         activityDates: Array.isArray(data.user.activityDates) ? data.user.activityDates : []
       };
       setProfile(studentProfile);
+      setMustChangePassword(false);
       setShowFreeModal(false);
       setCurrentPage('dashboard');
       alert("Xush kelibsiz! Clerk orqali FREE tarifi faollashtirildi.");
@@ -3546,8 +3584,40 @@ function StudentAppInner() {
 
   const handleProfileSave = async (e) => {
     e.preventDefault();
+    if (savingProfile) return;
+    if (!isFullUzPhone(profile.phone)) {
+      setShowProfileAlert(true);
+      return;
+    }
+    const isInitialPassword = mustChangePassword;
+    if (isInitialPassword) {
+      const passwordError = getPasswordFormError(initialPasswords);
+      setInitialPasswordError(passwordError);
+      if (passwordError) return;
+    }
+    setSavingProfile(true);
     try {
       const token = localStorage.getItem('student_token');
+
+      if (isInitialPassword) {
+        const res = await fetchWithAuth('/api/auth/set-initial-password', {
+          method: 'POST',
+          body: JSON.stringify({
+            currentPassword: initialPasswords.current,
+            newPassword: initialPasswords.next,
+            phone: profile.phone,
+            loginUrl: `${window.location.origin}${window.location.pathname}`
+          })
+        });
+        const d = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setInitialPasswordError(d.error || 'Parolni saqlashda xatolik');
+          return;
+        }
+        setMustChangePassword(false);
+        setInitialPasswords(EMPTY_PASSWORDS);
+      }
+
       let currentAvatar = profile.avatar;
 
       if (avatarFile) {
@@ -3584,9 +3654,14 @@ function StudentAppInner() {
       setProfile(prev => ({ ...prev, avatar: currentAvatar }));
       setAvatarFile(null);
       setShowProfileAlert(false);
-      alert("Sozlamalar muvaffaqiyatli saqlandi!");
+      if (isInitialPassword) setCurrentPage('dashboard');
+      alert(isInitialPassword
+        ? "Yangi parolingiz saqlandi! Endi platformaga shu parol bilan kirasiz."
+        : "Sozlamalar muvaffaqiyatli saqlandi!");
     } catch (err) {
       alert(err.message);
+    } finally {
+      setSavingProfile(false);
     }
   };
 
@@ -3636,6 +3711,12 @@ function StudentAppInner() {
       )}
 
       {/* -------------------- MINIMALIST LOGIN -------------------- */}
+      <IdleLogout
+        tokenKey="student_token"
+        active={!['login', 'forgot-password', 'reset-password'].includes(currentPage)}
+        expiredOnLoad={sessionExpiredOnLoad}
+        onLogout={() => { setClerkSignOut(true); handleLogout(); }}
+      />
       {currentPage === 'login' && (
         <div
           data-testid="student-login-page"
@@ -3720,8 +3801,10 @@ function StudentAppInner() {
                   }
                   fetchDashboardLeaderboard();
 
+                  setInitialPasswords(EMPTY_PASSWORDS);
+                  setInitialPasswordError('');
                   if (data.user.mustChangePassword) {
-                    setCurrentPage('dashboard');
+                    setCurrentPage('profile');
                   } else if (!data.user.phone || data.user.phone.trim() === '') {
                     setCurrentPage('profile');
                     setShowProfileAlert(true);
@@ -3861,25 +3944,45 @@ function StudentAppInner() {
                 ) : null}
 
                 <form onSubmit={handleFreeSubmit} className="space-y-3.5 mt-1">
-                  <div>
-                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                      Ism va familiyangiz:
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      value={freeForm.name}
-                      onChange={(e) => setFreeForm({ ...freeForm, name: e.target.value })}
-                      placeholder="Masalan: Azizbek Aliyev"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                    />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label htmlFor="free-first-name" className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                        Ismingiz <span className="text-rose-500">*</span>
+                      </label>
+                      <input
+                        id="free-first-name"
+                        type="text"
+                        required
+                        autoComplete="given-name"
+                        value={freeForm.firstName}
+                        onChange={(e) => setFreeForm({ ...freeForm, firstName: e.target.value })}
+                        placeholder="Azizbek"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="free-last-name" className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                        Familiyangiz <span className="text-rose-500">*</span>
+                      </label>
+                      <input
+                        id="free-last-name"
+                        type="text"
+                        required
+                        autoComplete="family-name"
+                        value={freeForm.lastName}
+                        onChange={(e) => setFreeForm({ ...freeForm, lastName: e.target.value })}
+                        placeholder="Aliyev"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      />
+                    </div>
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                      Elektron pochta (Gmail):
+                    <label htmlFor="free-email" className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                      Elektron pochta (Gmail) <span className="text-rose-500">*</span>
                     </label>
                     <input
+                      id="free-email"
                       type="email"
                       required
                       value={freeForm.email}
@@ -3890,15 +3993,15 @@ function StudentAppInner() {
                   </div>
 
                   <div>
-                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
-                      Telefon raqamingiz (ixtiyoriy):
+                    <label htmlFor="free-phone" className="text-xs font-bold text-slate-700 dark:text-slate-300 block mb-1">
+                      Telefon raqamingiz <span className="text-rose-500">*</span>
                     </label>
-                    <input
-                      type="tel"
+                    <PhoneInput
+                      id="free-phone"
+                      testId="free-phone"
                       value={freeForm.phone}
-                      onChange={(e) => setFreeForm({ ...freeForm, phone: e.target.value })}
-                      placeholder="+998 90 123 45 67"
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                      onChange={(phone) => setFreeForm(prev => ({ ...prev, phone }))}
+                      className="w-full px-3.5 h-[38px] rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white focus-within:ring-2 focus-within:ring-emerald-500"
                     />
                   </div>
 
@@ -4379,7 +4482,7 @@ function StudentAppInner() {
                 <div
                   onClick={() => {
                     setCurrentPage('profile');
-                    if (!profile.phone || profile.phone.length < 17) setShowProfileAlert(true);
+                    if (!isFullUzPhone(profile.phone)) setShowProfileAlert(true);
                   }}
                   className="flex items-center gap-2.5 cursor-pointer pl-2 sm:pl-3 border-l border-outline-variant/60 shrink-0"
                 >
@@ -6959,7 +7062,7 @@ function StudentAppInner() {
                             />
                           </div>
 
-                          <form className="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-bold">
+                          <form noValidate onSubmit={handleProfileSave} className="flex-1 w-full grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-bold">
                             <div className="flex flex-col gap-1.5">
                               <label className="text-outline">Ismingiz</label>
                               <input
@@ -6989,45 +7092,32 @@ function StudentAppInner() {
                               />
                             </div>
                             <div className="flex flex-col gap-1.5 sm:col-span-2">
-                              <label className="text-outline">Telefon raqami <span className="text-rose-500">*</span></label>
-                              <input
-                                className="h-10 px-3 bg-surface-container rounded-lg border border-outline-variant text-xs font-bold focus:border-primary focus:outline-none text-on-surface"
-                                type="tel"
-                                placeholder="+998 90 123 45 67"
-                                required
+                              <label htmlFor="profile-phone" className="text-outline">Telefon raqami <span className="text-rose-500">*</span></label>
+                              <PhoneInput
+                                id="profile-phone"
+                                testId="profile-phone"
                                 value={profile.phone}
-                                onChange={(e) => {
-                                  let val = e.target.value.replace(/[^\d+]/g, '');
-                                  if (!val.startsWith('+')) {
-                                    val = '+' + val.replace(/\+/g, '');
-                                  }
-                                  const cleaned = val.replace(/\D/g, '').substring(0, 12);
-                                  let formatted = '+';
-                                  if (cleaned.length > 0) formatted += cleaned.substring(0, 3);
-                                  if (cleaned.length > 3) formatted += ' ' + cleaned.substring(3, 5);
-                                  if (cleaned.length > 5) formatted += ' ' + cleaned.substring(5, 8);
-                                  if (cleaned.length > 8) formatted += ' ' + cleaned.substring(8, 10);
-                                  if (cleaned.length > 10) formatted += ' ' + cleaned.substring(10, 12);
-                                  if (cleaned.length === 0) formatted = '';
-                                  setProfile({ ...profile, phone: formatted });
-                                }}
+                                onChange={(phone) => setProfile(prev => ({ ...prev, phone }))}
+                                className="h-10 px-3 bg-surface-container rounded-lg border border-outline-variant text-xs focus-within:border-primary text-on-surface"
                               />
                             </div>
 
+                            {mustChangePassword && (
+                              <InitialPasswordFields
+                                value={initialPasswords}
+                                error={initialPasswordError}
+                                onChange={(next) => { setInitialPasswords(next); setInitialPasswordError(''); }}
+                              />
+                            )}
+
                             <div className="sm:col-span-2 flex justify-end">
                               <button
-                                onClick={(e) => {
-                                  if (!profile.phone || profile.phone.length < 17) {
-                                    e.preventDefault();
-                                    setShowProfileAlert(true);
-                                    return;
-                                  }
-                                  handleProfileSave(e);
-                                }}
-                                className="bg-primary text-on-primary font-semibold text-xs py-2 px-4 rounded-lg hover:opacity-90 transition-opacity cursor-pointer shadow-xs"
-                                type="button"
+                                data-testid="profile-save"
+                                disabled={savingProfile}
+                                className="bg-primary text-on-primary font-semibold text-xs py-2 px-4 rounded-lg hover:opacity-90 transition-opacity cursor-pointer shadow-xs disabled:opacity-60"
+                                type="submit"
                               >
-                                Saqlash
+                                {savingProfile ? 'Saqlanmoqda...' : 'Saqlash'}
                               </button>
                             </div>
                           </form>
@@ -7557,112 +7647,6 @@ function StudentAppInner() {
         );
       })()}
 
-      {/* First-login One-Time Password -> Set Personal Password Modal */}
-      {mustChangePassword && currentPage !== 'login' && currentPage !== 'forgot-password' && currentPage !== 'reset-password' && (
-        <div className="fixed inset-0 z-[9998] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 animate-fade-in">
-          <div className="dashboard-card-surface w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5">
-            <div className="flex items-start gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                </svg>
-              </div>
-              <div>
-                <h3 className="font-outfit text-lg font-black text-slate-900 dark:text-white">
-                  Doimiy parolingizni o'rnating
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                  Siz bir martalik parol yordamida kirdingiz. Xavfsizlik uchun o'zingiz xohlagan shaxsiy parolni o'rnating — eski bir martalik parol bekor qilinadi.
-                </p>
-              </div>
-            </div>
-
-            {otpModalData.error && (
-              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs font-bold">
-                {otpModalData.error}
-              </div>
-            )}
-
-            <form
-              onSubmit={async (e) => {
-                e.preventDefault();
-                if ((otpModalData.newPassword || '').length < 4) {
-                  setOtpModalData(prev => ({ ...prev, error: 'Parol kamida 4 ta belgidan iborat bo\'lishi kerak.' }));
-                  return;
-                }
-                if (otpModalData.newPassword !== otpModalData.confirmPassword) {
-                  setOtpModalData(prev => ({ ...prev, error: 'Parollar bir-biriga mos emas.' }));
-                  return;
-                }
-                setOtpModalData(prev => ({ ...prev, saving: true, error: '' }));
-                try {
-                  const res = await fetchWithAuth('/api/auth/set-initial-password', {
-                    method: 'POST',
-                    body: JSON.stringify({
-                      newPassword: otpModalData.newPassword,
-                      loginUrl: `${window.location.origin}${window.location.pathname}`
-                    })
-                  });
-                  const d = await res.json();
-                  if (!res.ok) throw new Error(d.error || 'Parolni saqlashda xatolik');
-                  setMustChangePassword(false);
-                  setOtpModalData({ newPassword: '', confirmPassword: '', saving: false, error: '', show: false });
-                  setXpToast({ xp: 0, coins: 0, streak: 0, label: 'Yangi doimiy parolingiz muvaffaqiyatli saqlandi!' });
-                  if (xpToastTimeoutRef.current) clearTimeout(xpToastTimeoutRef.current);
-                  xpToastTimeoutRef.current = setTimeout(() => setXpToast(null), 4000);
-                } catch (err) {
-                  setOtpModalData(prev => ({ ...prev, saving: false, error: err.message }));
-                }
-              }}
-              className="space-y-3.5"
-            >
-              <div className="space-y-1">
-                <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Yangi doimiy parol (kamida 4 ta belgi)</label>
-                <input
-                  type={otpModalData.show ? 'text' : 'password'}
-                  required
-                  minLength={4}
-                  value={otpModalData.newPassword}
-                  onChange={(e) => setOtpModalData(prev => ({ ...prev, newPassword: e.target.value, error: '' }))}
-                  placeholder="Masalan: meningparolim2026"
-                  className="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold outline-none focus:border-primary"
-                />
-              </div>
-              <div className="space-y-1">
-                <label className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Parolni tasdiqlang</label>
-                <input
-                  type={otpModalData.show ? 'text' : 'password'}
-                  required
-                  minLength={4}
-                  value={otpModalData.confirmPassword}
-                  onChange={(e) => setOtpModalData(prev => ({ ...prev, confirmPassword: e.target.value, error: '' }))}
-                  placeholder="Yangi parolni qayta kiriting"
-                  className="w-full h-11 px-4 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold outline-none focus:border-primary"
-                />
-              </div>
-              <div className="flex items-center justify-between pt-1">
-                <label className="inline-flex items-center gap-2 text-[11px] font-semibold text-slate-500 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={otpModalData.show}
-                    onChange={(e) => setOtpModalData(prev => ({ ...prev, show: e.target.checked }))}
-                  />
-                  <span>Parolni ko'rsatish</span>
-                </label>
-              </div>
-              <button
-                type="submit"
-                disabled={otpModalData.saving}
-                className="w-full h-11 rounded-xl bg-primary text-white font-black text-xs shadow-md hover:opacity-95 cursor-pointer disabled:opacity-60"
-              >
-                {otpModalData.saving ? 'Saqlanmoqda...' : 'Doimiy parolni saqlash'}
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
-
       {/* XP / Coins / Streak Earned Floating Reward Toast */}
       {xpToast && (
         <div className="fixed bottom-6 left-6 z-[9999] bg-slate-900 dark:bg-slate-800 text-white border border-amber-400/50 rounded-2xl px-4 py-3 shadow-2xl flex items-center gap-3 animate-fade-in">
@@ -7953,7 +7937,7 @@ function StudentAppInner() {
         </div>
       )}
 
-      {CLERK_PUBLISHABLE_KEY ? <ClerkSyncHandler onLogin={handleClerkUserLogin} /> : null}
+      {CLERK_PUBLISHABLE_KEY ? <ClerkSyncHandler onLogin={handleClerkUserLogin} signOutFirst={clerkSignOut} onSignedOut={handleClerkSignedOut} /> : null}
     </div>
   );
 }

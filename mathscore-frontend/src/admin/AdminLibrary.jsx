@@ -124,7 +124,7 @@ export default function AdminLibrary() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="material-symbols-outlined text-[#5B5FEF] text-[30px]">local_library</span>
+            <span className="material-symbols-outlined text-indigo-500 text-[30px]">local_library</span>
             <h1 className="font-outfit text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
               Kitoblar Kutubxonasi (Library)
             </h1>
@@ -136,7 +136,7 @@ export default function AdminLibrary() {
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="px-5 py-2.5 rounded-xl bg-[#5B5FEF] hover:bg-[#4A4DE0] text-white font-bold text-xs shadow-md shadow-[#5B5FEF]/25 flex items-center gap-2 transition-all cursor-pointer self-start sm:self-auto"
+          className="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-xs shadow-md shadow-indigo-500/25 flex items-center gap-2 transition-all cursor-pointer self-start sm:self-auto"
         >
           <span className="material-symbols-outlined text-[18px]">add</span>
           <span>Yangi kitob qo'shish</span>
@@ -196,7 +196,7 @@ export default function AdminLibrary() {
           <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl">
             <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <span className="material-symbols-outlined text-[#5B5FEF] text-[24px]">post_add</span>
+                <span className="material-symbols-outlined text-indigo-500 text-[24px]">post_add</span>
                 <h3 className="font-outfit font-black text-lg text-slate-900 dark:text-white">
                   Libraryga Yangi Kitob Qo'shish
                 </h3>
@@ -221,7 +221,7 @@ export default function AdminLibrary() {
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Masalan: SAT Math Advanced Prep 2026"
                   required
-                  className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:border-[#5B5FEF] focus:outline-hidden"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:border-indigo-500 focus:outline-hidden"
                 />
               </div>
 
@@ -237,7 +237,7 @@ export default function AdminLibrary() {
                     onChange={(e) => setAuthor(e.target.value)}
                     placeholder="Masalan: Dr. John Chung"
                     required
-                    className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:border-[#5B5FEF] focus:outline-hidden"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-medium text-slate-900 dark:text-white focus:border-indigo-500 focus:outline-hidden"
                   />
                 </div>
                 <div>
@@ -261,7 +261,7 @@ export default function AdminLibrary() {
                           try { e.target.showPicker(); } catch (err) {}
                         }
                       }}
-                      className="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:border-[#5B5FEF] focus:outline-hidden cursor-pointer"
+                      className="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:border-indigo-500 focus:outline-hidden cursor-pointer"
                     />
                   </div>
                 </div>
@@ -288,7 +288,7 @@ export default function AdminLibrary() {
                     ) : (
                       <span className="material-symbols-outlined text-3xl text-slate-400 mb-1">add_photo_alternate</span>
                     )}
-                    <span className="text-xs font-bold text-[#5B5FEF] hover:underline">
+                    <span className="text-xs font-bold text-indigo-500 hover:underline">
                       {coverFile ? coverFile.name : "Rasm tanlang (Max 3 MB)"}
                     </span>
                     <span className="text-[10px] text-slate-400 mt-0.5">PNG, JPG, WEBP</span>
@@ -306,7 +306,7 @@ export default function AdminLibrary() {
                   type="file"
                   accept=".pdf"
                   onChange={(e) => setPdfFile(e.target.files[0] || null)}
-                  className="w-full text-xs text-slate-500 file:mr-2.5 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#EEF0FF] file:text-[#5B5FEF] hover:file:bg-indigo-100 cursor-pointer"
+                  className="w-full text-xs text-slate-500 file:mr-2.5 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#EEF0FF] file:text-indigo-500 hover:file:bg-indigo-100 cursor-pointer"
                 />
               </div>
 
@@ -322,7 +322,7 @@ export default function AdminLibrary() {
                 <button
                   type="submit"
                   disabled={isSubmitting || !!coverError}
-                  className="px-6 py-2.5 rounded-xl bg-[#5B5FEF] hover:bg-[#4A4DE0] text-white font-bold text-xs shadow-md shadow-[#5B5FEF]/25 disabled:opacity-40 cursor-pointer"
+                  className="px-6 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white font-bold text-xs shadow-md shadow-indigo-500/25 disabled:opacity-40 cursor-pointer"
                 >
                   {isSubmitting ? "Yuklanmoqda..." : "Add (Kitobni qo'shish)"}
                 </button>

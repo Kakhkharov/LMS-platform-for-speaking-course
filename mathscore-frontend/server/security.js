@@ -89,7 +89,7 @@ const authRateLimiter = rateLimit({
   }
 });
 
-const RAW_CREDENTIAL_FIELDS = new Set(['password', 'newPassword', 'confirmPassword', 'oldPassword', 'token']);
+const RAW_CREDENTIAL_FIELDS = new Set(['password', 'newPassword', 'confirmPassword', 'oldPassword', 'currentPassword', 'oneTimePassword', 'token']);
 
 // Middleware for validating input data and preventing XSS & Injection attacks
 function sanitizeInput(req, res, next) {

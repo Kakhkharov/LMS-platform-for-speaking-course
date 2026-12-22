@@ -41,6 +41,18 @@ const { transporter, sendStudentCredentials, sendCourseAssignedNotification, sen
 const db = require('./db');
 const s3 = require('./storage');
 const { gradeShortAnswerQuestion } = require('./geminiGrader');
+const challengeCourses = require('./challengeCourses');
+const {
+  getStrongPasswordError,
+  getOneTimePasswordError,
+  normalizeUzPhone,
+  isPasswordMatch,
+  parseFutureDeadline,
+  createVipUpgrade
+} = require('./studentAccess');
+const upgradeStudentToVip = createVipUpgrade({
+  db, readLandingDB, writeLandingDB, sendNotificationToUser, sendStudentCredentials, broadcastToDashboard
+});
 const {
   JWT_SECRET,
   corsOptions,
@@ -638,6 +650,11 @@ function setStudentTariff(userId, tariff) {
   return clean;
 }
 
+// VIP talaba bir martalik parol bilan kirsa, o'z parolini o'rnatmaguncha sozlamalar bo'limida qoladi.
+function mustChangePasswordNow(user) {
+  return user?.role === 'student' && getStudentTariff(user.id) === 'VIP' && isUserOneTimePasswordActive(user.id);
+}
+
 function recordAdminActivity({ action, user, ip }) {
   try {
     if (!user || user.role !== 'admin') return null;
@@ -899,9 +916,12 @@ app.put('/api/auth/profile', authenticateToken, async (req, res) => {
   
   const updateData = {};
   if (avatar !== undefined && avatar !== null && String(avatar).trim()) updateData.avatar = String(avatar).trim();
-  if (phone !== undefined && phone !== null && String(phone).trim()) updateData.phone = String(phone).trim();
+  if (phone !== undefined && phone !== null && String(phone).trim()) updateData.phone = normalizeUzPhone(phone) || String(phone).trim();
   if (name !== undefined && name !== null && String(name).trim()) updateData.name = String(name).trim();
   if (newPassword && String(newPassword).trim().length > 0) {
+    if (mustChangePasswordNow(req.user)) {
+      return res.status(400).json({ error: "Avval bir martalik parolingizni kiritib, yangi parol o'rnating." });
+    }
     const cleanPass = String(newPassword).trim();
     if (cleanPass.length < 4) return res.status(400).json({ error: 'Parol kamida 4 ta belgidan iborat bo\'lishi kerak.' });
     updateData.password = await bcrypt.hash(cleanPass, 10);
@@ -950,18 +970,27 @@ app.put('/api/auth/profile', authenticateToken, async (req, res) => {
 app.post('/api/auth/set-initial-password', authenticateToken, async (req, res) => {
   try {
     const rawPassword = typeof req.body?.newPassword === 'string' ? req.body.newPassword : String(req.body?.newPassword || '');
-    if (rawPassword.length < 4) {
-      return res.status(400).json({ error: 'Yangi parol kamida 4 ta belgidan iborat bo\'lishi kerak.' });
-    }
     const existingUser = await db.prisma.user.findUnique({ where: { id: req.user.id } });
     if (!existingUser) {
       return res.status(404).json({ error: 'Foydalanuvchi topilmadi.' });
+    }
+    if (!isPasswordMatch(req.body?.currentPassword, existingUser.password)) {
+      return res.status(400).json({ error: "Bir martalik parol noto'g'ri. Admin bergan parolni kiriting." });
+    }
+    const weakError = getStrongPasswordError(rawPassword);
+    if (weakError) return res.status(400).json({ error: weakError });
+    if (isPasswordMatch(rawPassword, existingUser.password)) {
+      return res.status(400).json({ error: 'Yangi parol bir martalik paroldan farq qilishi kerak.' });
+    }
+    const phone = normalizeUzPhone(req.body?.phone || existingUser.phone);
+    if (existingUser.role === 'student' && !phone) {
+      return res.status(400).json({ error: "Telefon raqamingizni to'liq kiriting." });
     }
 
     const hashedPassword = await bcrypt.hash(rawPassword, 10);
     await db.prisma.user.update({
       where: { id: req.user.id },
-      data: { password: hashedPassword }
+      data: { password: hashedPassword, ...(phone && { phone }) }
     });
     clearUserOneTimePassword(req.user.id);
 
@@ -975,6 +1004,7 @@ app.post('/api/auth/set-initial-password', authenticateToken, async (req, res) =
     res.json({
       success: true,
       mustChangePassword: false,
+      phone: phone || existingUser.phone,
       message: 'Doimiy parolingiz saqlandi! Bir martalik parol bekor qilindi.'
     });
   } catch (err) {
@@ -1013,7 +1043,6 @@ app.post('/api/auth/login', authRateLimiter, async (req, res) => {
 
   const cleanEmail = String(email || '').trim().toLowerCase();
   const rawPassword = String(password || '');
-  const cleanPassword = rawPassword.trim();
 
   let user = await db.prisma.user.findFirst({
     where: {
@@ -1025,16 +1054,7 @@ app.post('/api/auth/login', authRateLimiter, async (req, res) => {
     user = allUsers.find(u => String(u.email || '').trim().toLowerCase() === cleanEmail) || null;
   }
 
-  let isPasswordValid = false;
-  if (user && user.password) {
-    if (bcrypt.compareSync(rawPassword, user.password)) {
-      isPasswordValid = true;
-    } else if (cleanPassword !== rawPassword && bcrypt.compareSync(cleanPassword, user.password)) {
-      isPasswordValid = true;
-    } else if (/^pr-\d+$/i.test(cleanPassword)) {
-      isPasswordValid = bcrypt.compareSync(cleanPassword.toUpperCase(), user.password);
-    }
-  }
+  const isPasswordValid = Boolean(user && isPasswordMatch(rawPassword, user.password));
 
   if (!user || !isPasswordValid) {
     db.logSecurityIncident({ type: 'FAILED_LOGIN', severity: 'HIGH', message: `Failed login attempt for user: ${email}`, ip: req.ip });
@@ -1070,7 +1090,7 @@ app.post('/api/auth/login', authRateLimiter, async (req, res) => {
     weeklyCheckins = await getWeeklyCheckinSummary(user.id);
   }
 
-  const mustChangePassword = isUserOneTimePasswordActive(user.id);
+  const mustChangePassword = mustChangePasswordNow(user);
   const dailyGoalXp = getStudentDailyGoalXp(user.id);
   const adminType = user.role === 'admin' ? getAdminType(user.email) : undefined;
   const studentTariff = user.role === 'student' ? getStudentTariff(user.id) : undefined;
@@ -1103,13 +1123,21 @@ app.post('/api/auth/login', authRateLimiter, async (req, res) => {
 
 app.post('/api/auth/clerk-login', authRateLimiter, async (req, res) => {
   try {
-    const { email, name, avatar, clerkId } = req.body;
-    if (!email) {
-      return res.status(400).json({ error: "Elektron pochta kiritilmadi." });
+    const { email, name, avatar, clerkId, firstName, lastName, phone } = req.body;
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      return res.status(400).json({ error: "To'g'ri elektron pochta (Gmail) kiriting." });
     }
 
-    const cleanEmail = String(email).trim().toLowerCase();
-    const cleanName = String(name || cleanEmail.split('@')[0] || 'Talaba').trim();
+    const cleanFirstName = String(firstName || '').trim();
+    const cleanLastName = String(lastName || '').trim();
+    const cleanPhone = normalizeUzPhone(phone);
+    // Google (Clerk) orqali kirganda telefon keyin sozlamalar bo'limida so'raladi.
+    if (!clerkId) {
+      if (!cleanFirstName || !cleanLastName) return res.status(400).json({ error: 'Ism va familiyangizni kiriting.' });
+      if (!cleanPhone) return res.status(400).json({ error: "Telefon raqamingizni to'liq kiriting." });
+    }
+    const cleanName = `${cleanFirstName} ${cleanLastName}`.trim() || String(name || cleanEmail.split('@')[0]).trim();
     const cleanAvatar = avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop';
 
     // Check if user exists in database
@@ -1129,6 +1157,7 @@ app.post('/api/auth/clerk-login', authRateLimiter, async (req, res) => {
           password: hashedPass,
           role: 'student',
           avatar: cleanAvatar,
+          phone: cleanPhone,
           course: 'Speaking Practice (Free)',
           status: 'Faol'
         }
@@ -1145,6 +1174,11 @@ app.post('/api/auth/clerk-login', authRateLimiter, async (req, res) => {
 
     if (user.status === 'Chetlashtirilgan') {
       return res.status(403).json({ error: 'Siz tizimdan chetlashtirilgansiz. Kirish taqiqlangan.' });
+    }
+
+    // Email egasi tekshirilmagani uchun mavjud raqam almashtirilmaydi, faqat bo'sh bo'lsa to'ldiriladi.
+    if (cleanPhone && !user.phone) {
+      user = await db.prisma.user.update({ where: { id: user.id }, data: { phone: cleanPhone } });
     }
 
     const currentTariff = getStudentTariff(user.id);
@@ -1249,7 +1283,7 @@ app.get('/api/auth/me', authenticateToken, async (req, res) => {
     tariff: user.role === 'student' ? getStudentTariff(user.id) : 'VIP',
     avatar: user.avatar, course: user.course, status: user.status, phone: user.phone,
     dailyGoalXp: getStudentDailyGoalXp(user.id),
-    mustChangePassword: isUserOneTimePasswordActive(user.id),
+    mustChangePassword: mustChangePasswordNow(user),
     weeklyCheckins,
     dailyCheckinAwarded,
     ...gamification,
@@ -1345,7 +1379,7 @@ app.get('/api/students', authenticateToken, requireRole('admin'), async (req, re
 });
 
 app.post('/api/students', authenticateToken, requireRole('admin'), async (req, res) => {
-  const { name, email, course, deadline, loginUrl, tariff } = req.body;
+  const { name, email, course, deadline, loginUrl, tariff, oneTimePassword: adminPassword } = req.body;
   const cleanEmail = String(email || '').trim().toLowerCase();
   const cleanName = String(name || '').trim();
   if (!cleanName || !cleanEmail) return res.status(400).json({ error: 'Foydalanuvchi ismi va e-maili talab qilinadi.' });
@@ -1386,6 +1420,12 @@ app.post('/api/students', authenticateToken, requireRole('admin'), async (req, r
   if (existing) {
     if (existing.role !== 'student') {
       return res.status(400).json({ error: 'Bu email admin akkauntiga tegishli.' });
+    }
+    if (tariff === 'VIP' && getStudentTariff(existing.id) === 'FREE') {
+      const result = await upgradeStudentToVip({
+        user: existing, name: cleanName, courseTitle: course, deadline, oneTimePassword: adminPassword, loginUrl: studentLoginUrl
+      });
+      return res.status(result.status).json(result.body);
     }
 
     // Find the course by title (case-insensitive) or auto-create to avoid blocking
@@ -1499,8 +1539,10 @@ app.post('/api/students', authenticateToken, requireRole('admin'), async (req, r
     });
   }
 
-  // New student creation with one-time password ("bir martalik parol")
-  const oneTimePassword = `PR-${crypto.randomInt(100000, 999999)}`;
+  // New student creation with one-time password ("bir martalik parol"): admin yozgani yoki avtomatik
+  const adminPasswordError = adminPassword ? getOneTimePasswordError(adminPassword) : null;
+  if (adminPasswordError) return res.status(400).json({ error: adminPasswordError });
+  const oneTimePassword = adminPassword ? String(adminPassword).trim() : `PR-${crypto.randomInt(100000, 999999)}`;
   const salt = bcrypt.genSaltSync(10);
   const hashedPassword = bcrypt.hashSync(oneTimePassword, salt);
 
@@ -2026,10 +2068,52 @@ app.put('/api/students/:id/tariff', authenticateToken, requireRole('admin'), asy
     if (!user || user.role !== 'student') {
       return res.status(404).json({ error: 'Talaba topilmadi.' });
     }
-    const savedTariff = setStudentTariff(user.id, req.body?.tariff);
+    const nextTariff = String(req.body?.tariff || '').trim().toUpperCase();
+    if (nextTariff !== 'FREE' && getStudentTariff(user.id) === 'FREE') {
+      const result = await upgradeStudentToVip({
+        user,
+        name: req.body?.name,
+        courseTitle: req.body?.course,
+        deadline: req.body?.deadline,
+        oneTimePassword: req.body?.oneTimePassword,
+        loginUrl: String(req.body?.loginUrl || '').trim() || `${getPublicOrigin(req)}/student`
+      });
+      return res.status(result.status).json(result.body);
+    }
+    const savedTariff = setStudentTariff(user.id, nextTariff);
     broadcastToDashboard('student_tariff_update', { userId: user.id, tariff: savedTariff });
     broadcastToDashboard('progress_update', { source: 'student_tariff_updated', userId: user.id, tariff: savedTariff });
     res.json({ success: true, userId: user.id, tariff: savedTariff });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Tugash muddatini uzaytirish: faqat VIP talabalar uchun.
+app.put('/api/students/:id/deadline', authenticateToken, requireRole('admin'), async (req, res) => {
+  try {
+    const user = await db.prisma.user.findUnique({ where: { id: req.params.id } });
+    if (!user || user.role !== 'student') return res.status(404).json({ error: 'Talaba topilmadi.' });
+    if (user.status === 'Chetlashtirilgan') {
+      return res.status(400).json({ error: "Chetlashtirilgan talabaning muddatini uzaytirib bo'lmaydi." });
+    }
+    if (getStudentTariff(user.id) === 'FREE') {
+      return res.status(400).json({ error: 'Muddatni faqat VIP tarifidagi talabalar uchun uzaytirish mumkin.' });
+    }
+    const { date, error } = parseFutureDeadline(req.body?.deadline);
+    if (error) return res.status(400).json({ error });
+    if (user.deadline && date <= new Date(user.deadline)) {
+      return res.status(400).json({ error: "Yangi muddat hozirgi muddatdan keyin bo'lishi kerak." });
+    }
+
+    const saved = await db.prisma.user.update({ where: { id: user.id }, data: { deadline: date } });
+    await sendNotificationToUser(
+      user.id,
+      'Kurs muddati uzaytirildi',
+      `Kursingiz muddati ${formatYmdToDisplay(toTashkentYmd(date))} sanasigacha uzaytirildi.`
+    );
+    broadcastToDashboard('progress_update', { source: 'student_deadline_updated', userId: user.id });
+    res.json({ success: true, userId: user.id, deadline: saved.deadline });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -2655,7 +2739,12 @@ app.post('/api/courses', authenticateToken, requireRole('admin'), async (req, re
   res.status(201).json(saved);
 });
 app.put('/api/courses/:id', authenticateToken, requireRole('admin'), async (req, res) => {
+  const before = await db.prisma.course.findUnique({ where: { id: req.params.id }, select: { title: true } });
   const updated = await db.update('courses', req.params.id, req.body);
+  if (before?.title && updated?.title) {
+    const dbData = readLandingDB();
+    if (challengeCourses.renameCourse(dbData, before.title, updated.title)) writeLandingDB(dbData);
+  }
   res.json(updated);
 });
 app.delete('/api/courses/:id', authenticateToken, requireRole('admin'), async (req, res) => {
@@ -4435,7 +4524,30 @@ function evaluateChallengeDeadlineBonus(ch, nowMs = Date.now()) {
   return { status: 'on_time', bonusPercent: 100, remainingMs, effectiveUrgentMs };
 }
 
-function normalizeChallengeDayPayload(input = {}, dayNum, existing = null) {
+// Admin tanlagan kurs (bazadagi aniq nomi bilan). Kurs yuborilmasa eski umumiy challenge'lar kursi olinadi.
+async function resolveChallengeCourse(dbData, requested) {
+  const wanted = challengeCourses.decode(requested) || challengeCourses.getLegacyCourse(dbData);
+  const catalog = await db.prisma.course.findMany({ select: { title: true } });
+  const match = catalog.find(c => challengeCourses.isSameCourse(c.title, wanted));
+  if (match) return challengeCourses.decode(match.title);
+  return challengeCourses.getCourseChallenges(dbData, wanted).length > 0 ? wanted : null;
+}
+
+async function notifyChallengeCourseStudents(course, title, message) {
+  const students = await db.prisma.user.findMany({
+    where: { role: 'student', status: { not: 'Chetlashtirilgan' } },
+    include: { userCourses: { include: { course: true } } }
+  });
+  const dbData = readLandingDB();
+  let count = 0;
+  for (const s of students) {
+    if (!challengeCourses.isStudentInCourse(dbData, s, course)) continue;
+    if (await sendNotificationToUser(s.id, title, message)) count++;
+  }
+  return count;
+}
+
+function normalizeChallengeDayPayload(input = {}, dayNum, existing = null, course = null) {
   const cleanTasks = Array.isArray(input.tasks)
     ? input.tasks.map(t => String(t || '').trim()).filter(Boolean)
     : (typeof input.tasks === 'string'
@@ -4454,6 +4566,7 @@ function normalizeChallengeDayPayload(input = {}, dayNum, existing = null) {
   return {
     id: existing?.id || `ch_day_${dayNum}_${Date.now()}`,
     day: Number(dayNum),
+    course,
     title: String(input.title ?? existing?.title ?? `Day ${dayNum} Challenge`).trim(),
     description: String(input.description ?? existing?.description ?? '').trim(),
     image: coverImage,
@@ -4559,27 +4672,41 @@ async function processDueScheduledPushes() {
   }
 }
 
-app.get('/api/challenges', (req, res) => {
+// Bitta kursning kunlari, mijoz uchun tayyor ko'rinishda.
+function formatCourseChallenges(dbData, course, authUser = null) {
+  return challengeCourses.getCourseChallenges(dbData, course)
+    .map(ch => ({ ...formatChallengeForClient(ch, authUser), course: challengeCourses.getChallengeCourse(dbData, ch) }));
+}
+
+// Talaba faqat o'z kurslarining challenge'larini ko'radi; admin ?course= bilan bitta kursni tanlaydi.
+app.get('/api/challenges', async (req, res) => {
   const dbData = readLandingDB();
-  if (!Array.isArray(dbData.challenges)) {
-    dbData.challenges = [];
-    writeLandingDB(dbData);
-  }
   const authUser = getOptionalAuthUser(req);
-  const sorted = [...dbData.challenges].sort((a, b) => Number(a.day) - Number(b.day));
-  res.json(sorted.map(ch => formatChallengeForClient(ch, authUser)));
+  if (authUser?.role === 'student') {
+    const student = await db.prisma.user.findUnique({
+      where: { id: authUser.id },
+      include: { userCourses: { include: { course: true } } }
+    });
+    const own = challengeCourses.getStudentCourses(dbData, student);
+    return res.json(own.flatMap(course => formatCourseChallenges(dbData, course, authUser)));
+  }
+  if (req.query.course) return res.json(formatCourseChallenges(dbData, req.query.course, authUser));
+  const sorted = [...(Array.isArray(dbData.challenges) ? dbData.challenges : [])].sort((a, b) => Number(a.day) - Number(b.day));
+  res.json(sorted.map(ch => ({ ...formatChallengeForClient(ch, authUser), course: challengeCourses.getChallengeCourse(dbData, ch) })));
 });
 
 app.post('/api/challenges/day', authenticateToken, requireRole('admin'), async (req, res) => {
   try {
+    const course = await resolveChallengeCourse(readLandingDB(), req.body?.course);
+    if (!course) return res.status(400).json({ error: 'Kurs topilmadi. Sahifani yangilab, kursni qayta tanlang.' });
     const dbData = readLandingDB();
     if (!Array.isArray(dbData.challenges)) dbData.challenges = [];
 
-    if (dbData.challenges.length >= MAX_CHALLENGE_DAYS) {
-      return res.status(400).json({ error: "Maksimal 30 ta kun qo'shish mumkin (Day 1 - Day 30 to'ldi)." });
+    const sortedExisting = challengeCourses.getCourseChallenges(dbData, course);
+    if (sortedExisting.length >= MAX_CHALLENGE_DAYS) {
+      return res.status(400).json({ error: "Bu kursga maksimal 30 ta kun qo'shish mumkin (Day 1 - Day 30 to'ldi)." });
     }
 
-    const sortedExisting = [...dbData.challenges].sort((a, b) => Number(a.day) - Number(b.day));
     let nextDay = Number(req.body?.day);
     if (!nextDay || nextDay < 1 || nextDay > MAX_CHALLENGE_DAYS || sortedExisting.some(c => Number(c.day) === nextDay)) {
       nextDay = 1;
@@ -4595,23 +4722,16 @@ app.post('/api/challenges/day', authenticateToken, requireRole('admin'), async (
       return res.status(400).json({ error: "Mavzu nomi kiritilishi shart." });
     }
 
-    const newDay = normalizeChallengeDayPayload(req.body, nextDay, null);
+    const newDay = normalizeChallengeDayPayload(req.body, nextDay, null, course);
     dbData.challenges.push(newDay);
-    dbData.challenges.sort((a, b) => Number(a.day) - Number(b.day));
     dbData.challengesInitialized = true;
     writeLandingDB(dbData);
 
     if (req.body?.notifyStudents !== false) {
       try {
-        const allStudents = await db.prisma.user.findMany({
-          where: { role: 'student', status: { not: 'Chetlashtirilgan' } },
-          select: { id: true }
-        });
         const notifTitle = `30 day Challenge: Day ${nextDay} ochildi! 🏆`;
         const notifMsg = `"${newDay.title}" mavzusidagi yangi kunlik challenge qo'shildi! Mukofot: +${newDay.xp} XP, +${newDay.coins} Coin, +${newDay.streakBonus} Streak.`;
-        for (const s of allStudents) {
-          await sendNotificationToUser(s.id, notifTitle, notifMsg);
-        }
+        await notifyChallengeCourseStudents(course, notifTitle, notifMsg);
       } catch (notifErr) {
         console.error('Challenge day notify error:', notifErr);
       }
@@ -4622,8 +4742,9 @@ app.post('/api/challenges/day', authenticateToken, requireRole('admin'), async (
 
     res.status(201).json({
       success: true,
+      course,
       day: formatChallengeForClient(newDay),
-      challenges: dbData.challenges.map(c => formatChallengeForClient(c))
+      challenges: formatCourseChallenges(dbData, course)
     });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -4635,30 +4756,23 @@ app.put('/api/challenges/day/:day', authenticateToken, requireRole('admin'), asy
     const dbData = readLandingDB();
     if (!Array.isArray(dbData.challenges)) dbData.challenges = [];
     const dayNum = parseInt(req.params.day, 10);
-    const idx = dbData.challenges.findIndex(c => Number(c.day) === dayNum);
-    if (idx === -1) {
+    const course = challengeCourses.decode(req.body?.course) || challengeCourses.getLegacyCourse(dbData);
+    const existing = challengeCourses.getCourseChallenges(dbData, course).find(c => Number(c.day) === dayNum);
+    if (!existing) {
       return res.status(404).json({ error: `Day ${dayNum} topilmadi.` });
     }
 
-    const existing = dbData.challenges[idx];
-    const updated = normalizeChallengeDayPayload(req.body, dayNum, existing);
-    dbData.challenges[idx] = updated;
-    dbData.challenges.sort((a, b) => Number(a.day) - Number(b.day));
+    const updated = normalizeChallengeDayPayload(req.body, dayNum, existing, challengeCourses.getChallengeCourse(dbData, existing));
+    dbData.challenges[dbData.challenges.indexOf(existing)] = updated;
     writeLandingDB(dbData);
 
     if (req.body?.notifyStudents === true) {
       try {
-        const allStudents = await db.prisma.user.findMany({
-          where: { role: 'student', status: { not: 'Chetlashtirilgan' } },
-          select: { id: true }
-        });
-        for (const s of allStudents) {
-          await sendNotificationToUser(
-            s.id,
-            `30 day Challenge: Day ${dayNum} yangilandi! 🔔`,
-            `"${updated.title}" vazifasi yangilandi. Kirib ko'rishingiz mumkin.`
-          );
-        }
+        await notifyChallengeCourseStudents(
+          course,
+          `30 day Challenge: Day ${dayNum} yangilandi! 🔔`,
+          `"${updated.title}" vazifasi yangilandi. Kirib ko'rishingiz mumkin.`
+        );
       } catch (e) {}
     }
 
@@ -4667,8 +4781,9 @@ app.put('/api/challenges/day/:day', authenticateToken, requireRole('admin'), asy
 
     res.json({
       success: true,
+      course,
       day: formatChallengeForClient(updated),
-      challenges: dbData.challenges.map(c => formatChallengeForClient(c))
+      challenges: formatCourseChallenges(dbData, course)
     });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -4680,38 +4795,26 @@ app.delete('/api/challenges/day/:day', authenticateToken, requireRole('admin'), 
     const dbData = readLandingDB();
     if (!Array.isArray(dbData.challenges)) dbData.challenges = [];
     const dayNum = parseInt(req.params.day, 10);
-    const exists = dbData.challenges.some(c => Number(c.day) === dayNum);
-    if (!exists) {
+    const course = challengeCourses.decode(req.query.course) || challengeCourses.getLegacyCourse(dbData);
+    const courseDays = challengeCourses.getCourseChallenges(dbData, course);
+    if (!courseDays.some(c => Number(c.day) === dayNum)) {
       return res.status(404).json({ error: `Day ${dayNum} topilmadi.` });
     }
 
-    const remaining = dbData.challenges
+    // Faqat shu kursning kunlari qayta raqamlanadi, boshqa kurslarga tegilmaydi.
+    const remaining = courseDays
       .filter(c => Number(c.day) !== dayNum)
-      .sort((a, b) => Number(a.day) - Number(b.day))
       .map((c, idx) => ({ ...c, day: idx + 1 }));
-
-    dbData.challenges = remaining;
-    if (dbData.challengeProgressOverrides && typeof dbData.challengeProgressOverrides === 'object') {
-      Object.keys(dbData.challengeProgressOverrides).forEach(uid => {
-        const userMap = dbData.challengeProgressOverrides[uid];
-        if (!userMap || typeof userMap !== 'object') return;
-        const shifted = {};
-        Object.entries(userMap).forEach(([dKey, val]) => {
-          const dVal = parseInt(dKey, 10);
-          if (!Number.isInteger(dVal)) return;
-          if (dVal < dayNum) shifted[String(dVal)] = val;
-          else if (dVal > dayNum) shifted[String(dVal - 1)] = val;
-        });
-        dbData.challengeProgressOverrides[uid] = shifted;
-      });
-    }
+    dbData.challenges = [...dbData.challenges.filter(c => !courseDays.includes(c)), ...remaining];
+    challengeCourses.shiftOverridesAfterDelete(dbData, course, dayNum);
     writeLandingDB(dbData);
     broadcastToDashboard('challenge_update', { action: 'day_deleted', day: dayNum });
     broadcastToDashboard('progress_update', { source: 'challenge_day_deleted', day: dayNum });
 
     res.json({
       success: true,
-      challenges: remaining.map(c => formatChallengeForClient(c))
+      course,
+      challenges: formatCourseChallenges(dbData, course)
     });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -4721,20 +4824,14 @@ app.delete('/api/challenges/day/:day', authenticateToken, requireRole('admin'), 
 app.post('/api/challenges/announce', authenticateToken, requireRole('admin'), async (req, res) => {
   try {
     const { announceTitle, announceMessage } = req.body || {};
-    const allStudents = await db.prisma.user.findMany({
-      where: { role: 'student', status: { not: 'Chetlashtirilgan' } },
-      select: { id: true }
-    });
+    const course = await resolveChallengeCourse(readLandingDB(), req.body?.course);
+    if (!course) return res.status(400).json({ error: 'Kurs topilmadi. Sahifani yangilab, kursni qayta tanlang.' });
     const title = String(announceTitle || "30 day Challenge boshlandi! 🏆").trim();
     const msg = String(announceMessage || "Admin tomonidan yangi 30 day Challenge e'lon qilindi! Har kuni vazifani bajarib Coin, Streak va XP ballar yuting.").trim();
 
-    let count = 0;
-    for (const s of allStudents) {
-      const created = await sendNotificationToUser(s.id, title, msg);
-      if (created) count++;
-    }
+    const count = await notifyChallengeCourseStudents(course, title, msg);
     broadcastToDashboard('challenge_update', { action: 'announced', title, message: msg, recipientCount: count });
-    res.json({ success: true, recipientCount: count, message: "Challenge e'lon qilindi va barcha talabalarga bildirishnoma yuborildi!" });
+    res.json({ success: true, recipientCount: count, message: `Challenge e'lon qilindi: "${course}" kursidagi ${count} ta talabaga bildirishnoma yuborildi!` });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -4745,7 +4842,7 @@ app.post('/api/challenges/admin-save', authenticateToken, requireRole('admin'), 
     const dbData = readLandingDB();
     const { challenges, announceTitle, announceMessage } = req.body || {};
     if (Array.isArray(challenges)) {
-      dbData.challenges = challenges.map((c, idx) => normalizeChallengeDayPayload(c, c.day || idx + 1, c));
+      dbData.challenges = challenges.map((c, idx) => normalizeChallengeDayPayload(c, c.day || idx + 1, c, challengeCourses.getChallengeCourse(dbData, c)));
       dbData.challengesInitialized = true;
       writeLandingDB(dbData);
     }
@@ -4773,27 +4870,35 @@ app.post('/api/challenges/admin-save', authenticateToken, requireRole('admin'), 
 
 app.post('/api/challenges/:day/complete', async (req, res) => {
   try {
-    const dbData = readLandingDB();
-    if (!Array.isArray(dbData.challenges)) dbData.challenges = [];
     const dayNum = parseInt(req.params.day, 10);
-    const ch = dbData.challenges.find(c => Number(c.day) === dayNum);
-    if (!ch) {
-      return res.status(404).json({ error: `Challenge Day ${dayNum} topilmadi.` });
-    }
-
     const authUser = getOptionalAuthUser(req);
     const targetUserId = authUser?.id || await findStudentIdFromPayload(req.body || {});
     if (!targetUserId) {
       return res.status(401).json({ error: "Talaba aniqlanmadi. Iltimos tizimga qaytadan kiring." });
     }
 
-    const targetUser = await db.prisma.user.findUnique({ where: { id: targetUserId }, select: { id: true, role: true } });
+    const targetUser = await db.prisma.user.findUnique({
+      where: { id: targetUserId },
+      include: { userCourses: { include: { course: true } } }
+    });
     if (targetUser?.role === 'student' && getStudentTariff(targetUser.id) === 'FREE') {
       return res.status(403).json({
         error: "Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak.",
         code: 'PREMIUM_REQUIRED'
       });
     }
+
+    // Talaba faqat o'z kursining kunini topshira oladi.
+    const dbData = readLandingDB();
+    const requestedCourse = challengeCourses.decode(req.body?.course);
+    const ch = challengeCourses.getStudentCourses(dbData, targetUser)
+      .filter(course => !requestedCourse || challengeCourses.isSameCourse(course, requestedCourse))
+      .map(course => challengeCourses.getCourseChallenges(dbData, course).find(c => Number(c.day) === dayNum))
+      .find(Boolean);
+    if (!ch) {
+      return res.status(404).json({ error: `Kursingizda Challenge Day ${dayNum} topilmadi.` });
+    }
+    ch.course = challengeCourses.getChallengeCourse(dbData, ch);
 
     if (!Array.isArray(ch.completedBy)) ch.completedBy = [];
     if (!ch.submissions || typeof ch.submissions !== 'object') ch.submissions = {};
@@ -4862,9 +4967,18 @@ app.post('/api/challenges/:day/complete', async (req, res) => {
       note: String(req.body?.note || '').trim().slice(0, 500)
     };
 
+    // Yuqoridagi await'lar vaqtida db.json o'zgargan bo'lishi mumkin, shuning uchun yozishdan oldin qayta o'qiladi.
+    const freshData = readLandingDB();
+    const freshCh = (freshData.challenges || []).find(c => c.id === ch.id && Number(c.day) === dayNum);
+    if (freshCh) {
+      if (!Array.isArray(freshCh.completedBy)) freshCh.completedBy = [];
+      if (!freshCh.submissions || typeof freshCh.submissions !== 'object') freshCh.submissions = {};
+      if (!freshCh.completedBy.includes(targetUserId)) freshCh.completedBy.push(targetUserId);
+      freshCh.submissions[targetUserId] = submissionRecord;
+      writeLandingDB(freshData);
+    }
     ch.completedBy.push(targetUserId);
     ch.submissions[targetUserId] = submissionRecord;
-    writeLandingDB(dbData);
 
     broadcastToDashboard('challenge_update', { action: 'completed', day: dayNum, userId: targetUserId, late: isLate });
     broadcastToDashboard('progress_update', { source: 'challenge_completed', day: dayNum, userId: targetUserId, late: isLate });
@@ -4965,7 +5079,80 @@ function evaluateTimingColor(submittedAt, deadline, explicitLate = false) {
   return subMs <= dlMs ? 'green' : 'yellow';
 }
 
-async function buildProgressReportsPayload(dbData, authUser = null) {
+// Bitta kursning 30 kunlik challenge jadvali: kunlar, sanalar va filtr uchun ro'yxatlar.
+function buildCourseChallengeTable(dbData, course) {
+  const byDay = new Map();
+  challengeCourses.getCourseChallenges(dbData, course).forEach(ch => {
+    const d = Number(ch.day);
+    if (d >= 1 && d <= MAX_CHALLENGE_DAYS) byDay.set(d, ch);
+  });
+  const daysMeta = Array.from({ length: MAX_CHALLENGE_DAYS }, (_, idx) => {
+    const dayNum = idx + 1;
+    const ch = byDay.get(dayNum);
+    const dateIso = ch ? (toTashkentYmd(ch.createdAt) || toTashkentYmd(ch.deadline)) : '';
+    const deadlineIso = ch ? toTashkentYmd(ch.deadline) : '';
+    return {
+      day: dayNum,
+      exists: Boolean(ch),
+      title: decodeProgressText(ch?.title || `Day ${dayNum}`),
+      dateIso,
+      dateDisplay: dateIso ? formatYmdToDisplay(dateIso) : '—',
+      deadlineIso,
+      deadlineDisplay: deadlineIso ? formatYmdToDisplay(deadlineIso) : '',
+      deadline: ch?.deadline || null,
+      createdAt: ch?.createdAt || null
+    };
+  });
+  return {
+    course,
+    byDay,
+    daysMeta,
+    createdIsos: daysMeta.map(m => m.dateIso).filter(Boolean),
+    deadlineIsos: daysMeta.map(m => m.deadlineIso).filter(Boolean)
+  };
+}
+
+// Talabaning bitta kursdagi 30 kuni: avtomatik rang + admin qo'lda bergan rang.
+function evaluateStudentChallengeDays(dbData, table, studentId) {
+  const studentOverrides = dbData?.challengeProgressOverrides?.[studentId] || {};
+  return table.daysMeta.map(meta => {
+    const ch = table.byDay.get(meta.day);
+    const rawOverride = studentOverrides[challengeCourses.overrideKey(dbData, table.course, meta.day)];
+    const manualColor = ['green', 'yellow', 'red'].includes(rawOverride) ? rawOverride : null;
+
+    let autoColor = 'none';
+    let submittedAt = null;
+    let bonusPercent = null;
+    let late = false;
+    if (ch) {
+      const sub = ch.submissions?.[studentId] || null;
+      if (sub || (Array.isArray(ch.completedBy) && ch.completedBy.includes(studentId))) {
+        submittedAt = sub?.submittedAt || null;
+        bonusPercent = sub?.bonusPercent ?? (sub?.late ? 0 : 100);
+        late = Boolean(sub?.late || sub?.bonusStatus === 'late' || sub?.bonusStatus === 'expired');
+        autoColor = evaluateTimingColor(submittedAt, ch.deadline, late);
+      } else {
+        autoColor = 'red';
+      }
+    }
+    return {
+      day: meta.day,
+      exists: Boolean(ch),
+      dateIso: meta.dateIso,
+      deadlineIso: meta.deadlineIso,
+      dateDisplay: meta.dateDisplay,
+      autoColor,
+      manualColor,
+      effectiveColor: manualColor || autoColor,
+      submittedAt,
+      bonusPercent,
+      late
+    };
+  });
+}
+
+// requestedCourse: Challenges Report qaysi kurs bo'yicha ko'rsatilsin.
+async function buildProgressReportsPayload(dbData, authUser = null, requestedCourse = '') {
   const [activeStudents, allCatalogCourses] = await Promise.all([
     db.prisma.user.findMany({
       where: { role: 'student', status: { not: 'Chetlashtirilgan' } },
@@ -4995,66 +5182,25 @@ async function buildProgressReportsPayload(dbData, authUser = null) {
       deadline: t.deadline || null
     };
   });
-  const challenges = [...(Array.isArray(dbData?.challenges) ? dbData.challenges : [])]
-    .sort((a, b) => Number(a.day) - Number(b.day));
-  const overrides = (dbData?.challengeProgressOverrides && typeof dbData.challengeProgressOverrides === 'object')
-    ? dbData.challengeProgressOverrides
-    : {};
 
-  const challengeByDay = new Map();
-  challenges.forEach(ch => {
-    const d = Number(ch.day);
-    if (d >= 1 && d <= MAX_CHALLENGE_DAYS) {
-      challengeByDay.set(d, ch);
-    }
-  });
-
-  const challengeDaysMeta = Array.from({ length: MAX_CHALLENGE_DAYS }, (_, idx) => {
-    const dayNum = idx + 1;
-    const ch = challengeByDay.get(dayNum);
-    if (!ch) {
-      return {
-        day: dayNum,
-        exists: false,
-        title: `Day ${dayNum}`,
-        dateIso: '',
-        dateDisplay: '—',
-        deadlineIso: '',
-        deadlineDisplay: '',
-        deadline: null,
-        createdAt: null
-      };
-    }
-    const dateIso = toTashkentYmd(ch.createdAt) || toTashkentYmd(ch.deadline);
-    const deadlineIso = toTashkentYmd(ch.deadline);
-    return {
-      day: dayNum,
-      exists: true,
-      title: decodeProgressText(ch.title || `Day ${dayNum}`),
-      dateIso,
-      dateDisplay: dateIso ? formatYmdToDisplay(dateIso) : '—',
-      deadlineIso,
-      deadlineDisplay: deadlineIso ? formatYmdToDisplay(deadlineIso) : '',
-      deadline: ch.deadline || null,
-      createdAt: ch.createdAt || null
-    };
-  });
-
-  const activeChallengeCreatedIsos = challengeDaysMeta
-    .filter(m => m.exists && m.dateIso)
-    .map(m => m.dateIso)
-    .sort();
-  const activeChallengeDeadlineIsos = challengeDaysMeta
-    .filter(m => m.exists && m.deadlineIso)
-    .map(m => m.deadlineIso)
-    .sort();
-  const latestChallengeDateIso = activeChallengeCreatedIsos.length
-    ? activeChallengeCreatedIsos[activeChallengeCreatedIsos.length - 1]
-    : '';
-  const challengeDatesDisplay = activeChallengeCreatedIsos.length > 1
-    ? `${formatYmdToDisplay(activeChallengeCreatedIsos[0])} - ${formatYmdToDisplay(activeChallengeCreatedIsos[activeChallengeCreatedIsos.length - 1])}`
-    : (latestChallengeDateIso ? formatYmdToDisplay(latestChallengeDateIso) : '—');
-  const challengeDateFilterIsos = Array.from(new Set([...activeChallengeCreatedIsos, ...activeChallengeDeadlineIsos]));
+  // Har bir kursning o'z 30 kuni bor; talaba faqat o'z kurslarini ko'radi.
+  const tables = new Map();
+  const getTable = (course) => {
+    const key = challengeCourses.decode(course).toLowerCase();
+    if (!tables.has(key)) tables.set(key, buildCourseChallengeTable(dbData, course));
+    return tables.get(key);
+  };
+  const legacyCourse = challengeCourses.getLegacyCourse(dbData);
+  const self = authUser?.role === 'student' ? rawStudents.find(s => s.id === authUser.id) : null;
+  const challengeCourseList = self
+    ? challengeCourses.getStudentCourses(dbData, self)
+    : [legacyCourse, ...allCatalogCourses.map(c => challengeCourses.decode(c.title))]
+        .filter((c, i, arr) => c && arr.findIndex(x => challengeCourses.isSameCourse(x, c)) === i);
+  const challengeCourse = challengeCourseList.find(c => challengeCourses.isSameCourse(c, requestedCourse))
+    || (self && challengeCourseList.find(c => getTable(c).byDay.size > 0))
+    || challengeCourseList[0]
+    || legacyCourse;
+  const challengeDaysMeta = getTable(challengeCourse).daysMeta;
 
   const courseSet = new Set(
     allCatalogCourses.map(c => decodeProgressText(c.title)).filter(Boolean)
@@ -5111,73 +5257,22 @@ async function buildProgressReportsPayload(dbData, authUser = null) {
       : (uniqueTaskIsos[0] ? formatYmdToDisplay(uniqueTaskIsos[0]) : '—');
     const latestHomeworkDateIso = uniqueTaskIsos.length ? uniqueTaskIsos[uniqueTaskIsos.length - 1] : '';
 
-    // 2) Challenges 30-day metrics (auto deadline + admin manual override)
-    const studentOverrides = (overrides[s.id] && typeof overrides[s.id] === 'object') ? overrides[s.id] : {};
-    let chGreenCount = 0;
-    let chYellowCount = 0;
-    let chRedCount = 0;
-    let chManualCount = 0;
-
-    const days = Array.from({ length: MAX_CHALLENGE_DAYS }, (_, idx) => {
-      const dayNum = idx + 1;
-      const ch = challengeByDay.get(dayNum);
-      const rawOverride = studentOverrides[String(dayNum)];
-      const manualColor = ['green', 'yellow', 'red'].includes(rawOverride) ? rawOverride : null;
-
-      let autoColor = 'none';
-      let submittedAt = null;
-      let bonusPercent = null;
-      let late = false;
-
-      if (ch) {
-        const subsObj = (ch.submissions && typeof ch.submissions === 'object') ? ch.submissions : {};
-        const sub = subsObj[s.id] || null;
-        const completedArr = Array.isArray(ch.completedBy) ? ch.completedBy : [];
-        const isCompleted = Boolean(sub) || completedArr.includes(s.id);
-
-        if (isCompleted) {
-          submittedAt = sub?.submittedAt || null;
-          bonusPercent = sub?.bonusPercent ?? (sub?.late ? 0 : 100);
-          late = Boolean(sub?.late || sub?.bonusStatus === 'late' || sub?.bonusStatus === 'expired');
-          autoColor = evaluateTimingColor(submittedAt, ch.deadline, late);
-        } else {
-          autoColor = 'red';
-        }
-      }
-
-      const effectiveColor = manualColor || autoColor;
-      if (manualColor) chManualCount++;
-
-      if (ch || manualColor) {
-        if (effectiveColor === 'green') chGreenCount++;
-        else if (effectiveColor === 'yellow') chYellowCount++;
-        else if (effectiveColor === 'red') chRedCount++;
-      }
-
-      const meta = challengeDaysMeta[idx];
-      return {
-        day: dayNum,
-        exists: Boolean(ch),
-        dateIso: meta.dateIso,
-        deadlineIso: meta.deadlineIso,
-        dateDisplay: meta.dateDisplay,
-        autoColor,
-        manualColor,
-        effectiveColor,
-        submittedAt,
-        bonusPercent,
-        late
-      };
-    });
-
-    const existingDays = days.filter(d => d.exists);
-    const challengeDoneExisting = existingDays.filter(d => d.effectiveColor === 'green' || d.effectiveColor === 'yellow').length;
+    // 2) Challenges: homework jadvalidagi jami talabaning barcha kurslari bo'yicha hisoblanadi
+    const ownTables = challengeCourses.getStudentCourses(dbData, s).map(getTable);
+    const existingDays = ownTables
+      .flatMap(table => evaluateStudentChallengeDays(dbData, table, s.id))
+      .filter(d => d.exists);
     const challengeOnTime = existingDays.filter(d => d.effectiveColor === 'green').length;
     const challengeLate = existingDays.filter(d => d.effectiveColor === 'yellow').length;
     const challengeNotDone = existingDays.filter(d => d.effectiveColor === 'red').length;
+    const challengeDoneExisting = challengeOnTime + challengeLate;
     const challengeTotal = existingDays.length;
+    const challengeCreatedIsos = ownTables.flatMap(t => t.createdIsos).sort();
+    const latestChallengeDateIso = challengeCreatedIsos[challengeCreatedIsos.length - 1] || '';
+    const challengeDatesDisplay = challengeCreatedIsos.length > 1
+      ? `${formatYmdToDisplay(challengeCreatedIsos[0])} - ${formatYmdToDisplay(latestChallengeDateIso)}`
+      : (latestChallengeDateIso ? formatYmdToDisplay(latestChallengeDateIso) : '—');
 
-    const challengeDoneForRank = chGreenCount + chYellowCount;
     const homeworkTotal = assignedTasks.length;
     const totalAssigned = homeworkTotal + challengeTotal;
     const totalCompleted = homeworkDone + challengeDoneExisting;
@@ -5258,7 +5353,7 @@ async function buildProgressReportsPayload(dbData, authUser = null) {
       homeworkLate,
       challengesDate: challengeDatesDisplay,
       challengesDateIso: latestChallengeDateIso,
-      challengeDateIsos: challengeDateFilterIsos,
+      challengeDateIsos: Array.from(new Set(ownTables.flatMap(t => [...t.createdIsos, ...t.deadlineIsos]))),
       challengeDone: challengeDoneExisting,
       challengeNotDone,
       challengeTotal,
@@ -5272,6 +5367,12 @@ async function buildProgressReportsPayload(dbData, authUser = null) {
       taskCells: homeworkCells
     });
 
+    // Challenges Report: faqat tanlangan kursda o'qiydigan talabalar
+    if (!challengeCourses.isStudentInCourse(dbData, s, challengeCourse)) continue;
+    const days = evaluateStudentChallengeDays(dbData, getTable(challengeCourse), s.id);
+    const countColor = (color) => days.filter(d => d.effectiveColor === color).length;
+    const greenCount = countColor('green');
+    const yellowCount = countColor('yellow');
     rawChallengesRows.push({
       userId: s.id,
       fullName,
@@ -5280,12 +5381,12 @@ async function buildProgressReportsPayload(dbData, authUser = null) {
       courses: enrolledList,
       tariff,
       isSelf,
-      completedCount: challengeDoneForRank,
-      greenCount: chGreenCount,
-      yellowCount: chYellowCount,
-      redCount: chRedCount,
-      manualOverrideCount: chManualCount,
-      challengeTotal,
+      completedCount: greenCount + yellowCount,
+      greenCount,
+      yellowCount,
+      redCount: countColor('red'),
+      manualOverrideCount: days.filter(d => d.manualColor).length,
+      challengeTotal: days.filter(d => d.exists).length,
       days
     });
   }
@@ -5312,6 +5413,9 @@ async function buildProgressReportsPayload(dbData, authUser = null) {
 
   return {
     generatedAt: new Date().toISOString(),
+    challengeCourse,
+    challengeCourses: challengeCourseList,
+    totalChallengeStudents: challengesReport.length,
     challengeDaysMeta,
     homeworkTasksMeta,
     courses: Array.from(courseSet).sort((a, b) => a.localeCompare(b, 'uz')),
@@ -5333,7 +5437,7 @@ app.get('/api/progress', authenticateToken, async (req, res) => {
       });
     }
     const dbData = readLandingDB();
-    const payload = await buildProgressReportsPayload(dbData, req.user);
+    const payload = await buildProgressReportsPayload(dbData, req.user, req.query.course);
     if (req.user.role === 'student') {
       // Talabalar boshqa talabalarning email manzillarini ko'rmasligi kerak
       const hideEmail = (row) => (row.isSelf ? row : { ...row, email: '' });
@@ -5376,10 +5480,12 @@ app.put('/api/progress/challenges/override', authenticateToken, requireRole('adm
       dbData.challengeProgressOverrides[userId] = {};
     }
 
+    const course = challengeCourses.decode(req.body?.course) || challengeCourses.getLegacyCourse(dbData);
+    const cellKey = challengeCourses.overrideKey(dbData, course, dayNum);
     if (['green', 'yellow', 'red'].includes(rawColor)) {
-      dbData.challengeProgressOverrides[userId][String(dayNum)] = rawColor;
+      dbData.challengeProgressOverrides[userId][cellKey] = rawColor;
     } else {
-      delete dbData.challengeProgressOverrides[userId][String(dayNum)];
+      delete dbData.challengeProgressOverrides[userId][cellKey];
       if (Object.keys(dbData.challengeProgressOverrides[userId]).length === 0) {
         delete dbData.challengeProgressOverrides[userId];
       }
@@ -5393,7 +5499,7 @@ app.put('/api/progress/challenges/override', authenticateToken, requireRole('adm
       color: ['green', 'yellow', 'red'].includes(rawColor) ? rawColor : 'auto'
     });
 
-    const updatedPayload = await buildProgressReportsPayload(dbData, req.user);
+    const updatedPayload = await buildProgressReportsPayload(dbData, req.user, req.body?.course);
     res.json({ success: true, ...updatedPayload });
   } catch (err) {
     console.error('Challenge override error:', err);
@@ -5447,7 +5553,7 @@ app.put('/api/progress/homework/override', authenticateToken, requireRole('admin
       color: ['green', 'yellow', 'red'].includes(rawColor) ? rawColor : 'auto'
     });
 
-    const updatedPayload = await buildProgressReportsPayload(dbData, req.user);
+    const updatedPayload = await buildProgressReportsPayload(dbData, req.user, req.body?.course);
     res.json({ success: true, ...updatedPayload });
   } catch (err) {
     console.error('Homework override error:', err);

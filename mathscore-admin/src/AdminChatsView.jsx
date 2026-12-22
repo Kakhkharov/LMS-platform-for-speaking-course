@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { trackRecording } from './IdleLogout';
 import { createPortal } from 'react-dom';
 import AudioWaveformPlayer from './AudioWaveformPlayer';
 
@@ -205,6 +206,7 @@ export default function AdminChatsView({
         ? 'audio/webm;codecs=opus'
         : 'audio/webm';
       const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      trackRecording(recorder);
       mediaRecorderRef.current = recorder;
 
       recorder.ondataavailable = (ev) => {

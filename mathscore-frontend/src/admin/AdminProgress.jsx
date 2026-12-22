@@ -103,6 +103,8 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
   const [searchQuery, setSearchQuery] = useState('');
   const [colorFilter, setColorFilter] = useState('all'); // 'all' | 'green' | 'yellow' | 'red'
   const [courseFilter, setCourseFilter] = useState('all');
+  // Challenges Report har doim bitta kursning 30 kunini ko'rsatadi.
+  const challengeCourseRef = useRef('');
   const [dateFilter, setDateFilter] = useState('');
 
   // Horizontal scroll table refs (2-talab: scroll left, scroll right)
@@ -141,9 +143,10 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
     } else if (!silent) {
       setRefreshing(true);
     }
+    const requestedCourse = challengeCourseRef.current;
     try {
       const token = localStorage.getItem('admin_token') || localStorage.getItem('token');
-      const res = await fetch(`${API_BASE}/api/progress`, {
+      const res = await fetch(`${API_BASE}/api/progress${requestedCourse ? `?course=${encodeURIComponent(requestedCourse)}` : ''}`, {
         cache: 'no-store',
         headers: token ? { Authorization: `Bearer ${token}` } : {}
       });
@@ -156,6 +159,7 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
         throw new Error(d.error || 'Progress ma\'lumotlarini yuklashda xatolik');
       }
       const data = await res.json();
+      if (requestedCourse !== challengeCourseRef.current) return; // kurs so'rov davomida almashtirilgan
       const { generatedAt: _ignoredTs, ...comparable } = data || {};
       const nextSig = JSON.stringify(comparable);
       if (nextSig !== lastPayloadSigRef.current) {
@@ -288,13 +292,6 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
         const matchEmail = (row.email || '').toLowerCase().includes(q);
         if (!matchName && !matchEmail) return false;
       }
-      if (courseFilter !== 'all') {
-        const rowCourses = Array.isArray(row.courses) && row.courses.length > 0
-          ? row.courses
-          : String(row.courseName || '').split(',').map(x => x.trim());
-        const matchedCourse = rowCourses.some(c => c.toLowerCase() === courseFilter.toLowerCase());
-        if (!matchedCourse) return false;
-      }
       if (colorFilter !== 'all') {
         const hasMatchingColor = (row.days || []).some(
           d => (!dateFilter || visibleDaySet.has(Number(d.day))) && d.effectiveColor === colorFilter
@@ -317,7 +314,7 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
           'Content-Type': 'application/json',
           ...(token ? { Authorization: `Bearer ${token}` } : {})
         },
-        body: JSON.stringify({ userId, day: dayNum, color })
+        body: JSON.stringify({ userId, day: dayNum, color, course: progressData.challengeCourse || '' })
       });
       if (res.status === 401 || res.status === 403) {
         onSessionExpiredRef.current?.();
@@ -358,7 +355,7 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
           'Content-Type': 'application/json',
           ...(token ? { Authorization: `Bearer ${token}` } : {})
         },
-        body: JSON.stringify({ userId, taskId, color })
+        body: JSON.stringify({ userId, taskId, color, course: progressData.challengeCourse || '' })
       });
       if (res.status === 401 || res.status === 403) {
         onSessionExpiredRef.current?.();
@@ -483,7 +480,8 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
         ];
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, 'Challenges Report');
-        XLSX.writeFile(wb, `Challenges_Report_${todayStr}.xlsx`);
+        const courseSlug = String(progressData.challengeCourse || '').replace(/[^\p{L}\p{N}]+/gu, '_');
+        XLSX.writeFile(wb, `Challenges_Report_${courseSlug ? `${courseSlug}_` : ''}${todayStr}.xlsx`);
         showToast('Challenges Report Excel (.xlsx) fayli yuklab olindi!');
       }
     } catch (err) {
@@ -491,7 +489,7 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
     }
   };
 
-  const hasActiveFilter = Boolean(searchQuery.trim() || colorFilter !== 'all' || courseFilter !== 'all' || dateFilter);
+  const hasActiveFilter = Boolean(searchQuery.trim() || colorFilter !== 'all' || (activeReport === 'homework' && courseFilter !== 'all') || dateFilter);
 
   const clearAllFilters = () => {
     setSearchQuery('');
@@ -592,7 +590,7 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
             }}
             className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black flex items-center gap-2 transition-all cursor-pointer ${
               activeReport === 'homework'
-                ? 'bg-[#1F4E37] text-white shadow-md'
+                ? 'bg-indigo-600 text-white shadow-md'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/50'
             }`}
           >
@@ -611,7 +609,7 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
             onClick={() => setActiveReport('challenges')}
             className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black flex items-center gap-2 transition-all cursor-pointer ${
               activeReport === 'challenges'
-                ? 'bg-[#1F4E37] text-white shadow-md'
+                ? 'bg-indigo-600 text-white shadow-md'
                 : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-700/50'
             }`}
           >
@@ -673,12 +671,18 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
           <div className="md:col-span-3">
             <select
               data-testid="progress-course-filter"
-              value={courseFilter}
-              onChange={(e) => setCourseFilter(e.target.value)}
+              aria-label="Kurs"
+              value={activeReport === 'challenges' ? (progressData.challengeCourse || '') : courseFilter}
+              onChange={(e) => {
+                if (activeReport !== 'challenges') return setCourseFilter(e.target.value);
+                challengeCourseRef.current = e.target.value;
+                setSelectedCell(null);
+                fetchProgress();
+              }}
               className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100 outline-none focus:border-emerald-500 cursor-pointer"
             >
-              <option value="all">Barcha kurslar</option>
-              {availableCourses.map(c => (
+              {activeReport === 'homework' && <option value="all">Barcha kurslar</option>}
+              {(activeReport === 'challenges' ? (progressData.challengeCourses || []) : availableCourses).map(c => (
                 <option key={c} value={c}>{c}</option>
               ))}
             </select>
@@ -847,11 +851,11 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
             <div ref={homeworkTableContainerRef} className="overflow-x-auto scroll-smooth">
               <table className="w-full border-collapse text-left text-xs min-w-[1380px]" data-testid="admin-homework-report-table">
                 <thead>
-                  <tr className="bg-[#163b29] text-emerald-100 text-[10px] font-bold">
-                    <th className="px-2.5 py-1.5 border border-[#123021] text-center sticky left-0 z-20 bg-[#163b29] w-12">
+                  <tr className="bg-indigo-700 text-emerald-100 text-[10px] font-bold">
+                    <th className="px-2.5 py-1.5 border border-[#123021] text-center sticky left-0 z-20 bg-indigo-700 w-12">
                       Sana
                     </th>
-                    <th className="px-3 py-1.5 border border-[#123021] sticky left-12 z-20 bg-[#163b29] min-w-[190px]">
+                    <th className="px-3 py-1.5 border border-[#123021] sticky left-12 z-20 bg-indigo-700 min-w-[190px]">
                       Homework Tasks
                     </th>
                     <th className="px-3 py-1.5 border border-[#123021] min-w-[190px]">
@@ -871,11 +875,11 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
                     ))}
                   </tr>
 
-                  <tr className="bg-[#1F4E37] text-white font-bold">
-                    <th className="px-2.5 py-2.5 border border-[#173c2a] text-center sticky left-0 z-20 bg-[#1F4E37] w-12">
+                  <tr className="bg-indigo-600 text-white font-bold">
+                    <th className="px-2.5 py-2.5 border border-[#173c2a] text-center sticky left-0 z-20 bg-indigo-600 w-12">
                       #
                     </th>
-                    <th className="px-3 py-2.5 border border-[#173c2a] sticky left-12 z-20 bg-[#1F4E37] min-w-[190px]">
+                    <th className="px-3 py-2.5 border border-[#173c2a] sticky left-12 z-20 bg-indigo-600 min-w-[190px]">
                       Full name
                     </th>
                     <th className="px-3 py-2.5 border border-[#173c2a] min-w-[190px]">
@@ -1052,11 +1056,11 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
               <table className="w-full border-collapse text-left text-xs min-w-[1400px]" data-testid="admin-challenges-report-table">
                 <thead>
                   {/* Row 1: Dates above Day 1..Day 30 */}
-                  <tr className="bg-[#163b29] text-emerald-100 text-[10px] font-bold">
-                    <th className="px-2.5 py-1.5 border border-[#123021] text-center sticky left-0 z-20 bg-[#163b29] w-12">
+                  <tr className="bg-indigo-700 text-emerald-100 text-[10px] font-bold">
+                    <th className="px-2.5 py-1.5 border border-[#123021] text-center sticky left-0 z-20 bg-indigo-700 w-12">
                       Sana
                     </th>
-                    <th className="px-3 py-1.5 border border-[#123021] sticky left-12 z-20 bg-[#163b29] min-w-[190px]">
+                    <th className="px-3 py-1.5 border border-[#123021] sticky left-12 z-20 bg-indigo-700 min-w-[190px]">
                       30 Day Challenge
                     </th>
                     <th className="px-3 py-1.5 border border-[#123021] min-w-[190px]">
@@ -1077,11 +1081,11 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
                   </tr>
 
                   {/* Row 2: Main Column Headers */}
-                  <tr className="bg-[#1F4E37] text-white font-bold">
-                    <th className="px-2.5 py-2.5 border border-[#173c2a] text-center sticky left-0 z-20 bg-[#1F4E37] w-12">
+                  <tr className="bg-indigo-600 text-white font-bold">
+                    <th className="px-2.5 py-2.5 border border-[#173c2a] text-center sticky left-0 z-20 bg-indigo-600 w-12">
                       #
                     </th>
-                    <th className="px-3 py-2.5 border border-[#173c2a] sticky left-12 z-20 bg-[#1F4E37] min-w-[190px]">
+                    <th className="px-3 py-2.5 border border-[#173c2a] sticky left-12 z-20 bg-indigo-600 min-w-[190px]">
                       Full name
                     </th>
                     <th className="px-3 py-2.5 border border-[#173c2a] min-w-[190px]">
@@ -1181,7 +1185,7 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-2.5 py-0.5 rounded-lg bg-[#1F4E37] text-white font-black text-xs">
+                  <span className="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white font-black text-xs">
                     Day {selectedCell.day}
                   </span>
                   <span className="font-black text-sm text-slate-900 dark:text-white">

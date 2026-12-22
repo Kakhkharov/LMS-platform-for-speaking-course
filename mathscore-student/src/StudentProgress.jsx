@@ -98,6 +98,8 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
   const [searchQuery, setSearchQuery] = useState('');
   const [colorFilter, setColorFilter] = useState('all');
   const [courseFilter, setCourseFilter] = useState('all');
+  // Challenges Report har doim bitta kursning 30 kunini ko'rsatadi.
+  const challengeCourseRef = useRef('');
   const [dateFilter, setDateFilter] = useState('');
 
   // Table horizontal scroll refs (2-talab: scroll left, scroll right)
@@ -123,9 +125,10 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
     } else if (!silent) {
       setRefreshing(true);
     }
+    const requestedCourse = challengeCourseRef.current;
     try {
       const token = localStorage.getItem('student_token') || localStorage.getItem('token');
-      const res = await fetch(`${API_BASE}/api/progress`, {
+      const res = await fetch(`${API_BASE}/api/progress${requestedCourse ? `?course=${encodeURIComponent(requestedCourse)}` : ''}`, {
         cache: 'no-store',
         headers: token ? { Authorization: `Bearer ${token}` } : {}
       });
@@ -138,6 +141,7 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
       if (!res.ok) {
         throw new Error(data.error || "Progress ma'lumotlarini yuklashda xatolik");
       }
+      if (requestedCourse !== challengeCourseRef.current) return; // kurs so'rov davomida almashtirilgan
       const { generatedAt: _ignoredTs, ...comparable } = data || {};
       const nextSig = JSON.stringify(comparable);
       if (nextSig !== lastPayloadSigRef.current) {
@@ -256,12 +260,6 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
         const matchName = (row.fullName || '').toLowerCase().includes(q);
         if (!matchName) return false;
       }
-      if (courseFilter !== 'all') {
-        const rowCourses = Array.isArray(row.courses) && row.courses.length > 0
-          ? row.courses
-          : String(row.courseName || '').split(',').map(x => x.trim());
-        if (!rowCourses.some(c => c.toLowerCase() === courseFilter.toLowerCase())) return false;
-      }
       if (colorFilter !== 'all') {
         const hasMatch = (row.days || []).some(
           d => (!dateFilter || visibleDaySet.has(Number(d.day))) && d.effectiveColor === colorFilter
@@ -272,7 +270,7 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
     });
   }, [progressData.challengesReport, visibleChallengeDaysMeta, searchQuery, courseFilter, colorFilter, dateFilter]);
 
-  const hasActiveFilter = Boolean(searchQuery.trim() || colorFilter !== 'all' || courseFilter !== 'all' || dateFilter);
+  const hasActiveFilter = Boolean(searchQuery.trim() || colorFilter !== 'all' || (activeReport === 'homework' && courseFilter !== 'all') || dateFilter);
 
   const clearAllFilters = () => {
     setSearchQuery('');
@@ -284,6 +282,7 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
   const myHwRank = progressData.myHomeworkRank || myHomeworkRow?.rank || null;
   const myChRank = progressData.myChallengesRank || myChallengesRow?.rank || null;
   const totalStudents = progressData.totalStudents || (progressData.homeworkReport || []).length;
+  const totalChallengeStudents = progressData.totalChallengeStudents ?? totalStudents;
 
   return (
     <div className="space-y-5 animate-fade-in pb-14 font-sans" data-testid="student-my-progress-view">
@@ -365,8 +364,8 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
             </div>
             <div className="font-outfit text-2xl font-black text-on-surface flex items-baseline gap-2">
               <span>{myChRank ? `${myChRank}-o'rin` : '—'}</span>
-              {totalStudents > 0 && (
-                <span className="text-xs font-bold text-outline">/ {totalStudents} talaba</span>
+              {totalChallengeStudents > 0 && (
+                <span className="text-xs font-bold text-outline">/ {totalChallengeStudents} talaba</span>
               )}
             </div>
             {myChallengesRow && (
@@ -438,12 +437,17 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
           <div className="md:col-span-3">
             <select
               data-testid="student-progress-course-filter"
-              value={courseFilter}
-              onChange={(e) => setCourseFilter(e.target.value)}
+              aria-label="Kurs"
+              value={activeReport === 'challenges' ? (progressData.challengeCourse || '') : courseFilter}
+              onChange={(e) => {
+                if (activeReport !== 'challenges') return setCourseFilter(e.target.value);
+                challengeCourseRef.current = e.target.value;
+                fetchProgress();
+              }}
               className="w-full px-3 py-2 rounded-xl bg-surface-container border border-outline-variant text-xs font-bold text-on-surface outline-none focus:border-primary cursor-pointer"
             >
-              <option value="all">Barcha kurslar</option>
-              {(progressData.courses || []).map(c => (
+              {activeReport === 'homework' && <option value="all">Barcha kurslar</option>}
+              {((activeReport === 'challenges' ? progressData.challengeCourses : progressData.courses) || []).map(c => (
                 <option key={c} value={c}>{c}</option>
               ))}
             </select>

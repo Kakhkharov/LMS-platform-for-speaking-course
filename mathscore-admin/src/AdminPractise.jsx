@@ -220,7 +220,7 @@ export default function AdminPractise() {
         <button
           type="button"
           onClick={openCreateForm}
-          className="px-4 py-2.5 rounded-xl bg-[#5B5FEF] hover:bg-indigo-600 text-white text-xs font-black shadow-md shadow-indigo-500/25 flex items-center gap-1.5 cursor-pointer self-start md:self-auto"
+          className="px-4 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-black shadow-md shadow-indigo-500/25 flex items-center gap-1.5 cursor-pointer self-start md:self-auto"
         >
           <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="12" cy="12" r="10" />
@@ -424,7 +424,7 @@ export default function AdminPractise() {
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2.5 rounded-xl bg-[#5B5FEF] hover:bg-indigo-600 text-white text-xs font-black shadow-md cursor-pointer disabled:opacity-60"
+              className="px-5 py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-black shadow-md cursor-pointer disabled:opacity-60"
             >
               {saving ? 'Saqlanmoqda...' : (editingId ? 'O\'zgarishlarni saqlash' : 'Savolni qo\'shish')}
             </button>

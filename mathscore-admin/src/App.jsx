@@ -6,7 +6,7 @@ const API_BASE =
         ['5173', '5174', '5175'].includes(window.location.port))
         ? 'http://localhost:5000'
         : '');
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import Cropper from 'react-easy-crop';
 import { getCroppedImg } from './cropImage';
 import { initialCourses, initialStudents, initialActivities } from './mockData';
@@ -20,6 +20,12 @@ import TasksDashboard from './TasksDashboard';
 import AdminLibrary from './AdminLibrary';
 import AdminLiveClasses from './AdminLiveClasses';
 import AdminChallenges from './AdminChallenges';
+import { StudentAccessModal, ExtendDeadlineModal } from './StudentModals';
+import { AdminSidebar, PageSearch, getPageLabel } from './AdminNav';
+import IdleLogout, { dropIdleSession } from './IdleLogout';
+import './adminDesign.css';
+
+const sessionExpiredOnLoad = dropIdleSession('admin_token');
 import AdminLeaderboard from './AdminLeaderboard';
 import AdminDesign from './AdminDesign';
 import AdminPractise from './AdminPractise';
@@ -119,8 +125,15 @@ const CustomTooltip = ({ active, payload, label }) => {
 
 function App() {
   const [currentPage, setCurrentPage] = useState('login');
-  const [testsMenuOpen, setTestsMenuOpen] = useState(true);
-  const [darkMode, setDarkMode] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem('admin_dark_mode') === '1');
+  useEffect(() => {
+    localStorage.setItem('admin_dark_mode', darkMode ? '1' : '0');
+  }, [darkMode]);
+  // adminDesign.css faqat admin panel ochiq paytda ishlaydi
+  useLayoutEffect(() => {
+    document.documentElement.setAttribute('data-admin', '');
+    return () => document.documentElement.removeAttribute('data-admin');
+  }, []);
   const [showUzbekToolbar, setShowUzbekToolbar] = useState(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('show_admin_uzbek_toolbar');
@@ -292,11 +305,9 @@ function App() {
 
   const [showAddStudentModal, setShowAddStudentModal] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false); // 10-talab: Mobil & Planshet menyu boshqaruvi
-  const [isAddingStudent, setIsAddingStudent] = useState(false);
+  const [upgradeStudent, setUpgradeStudent] = useState(null); // VIP ga o'tkazilayotgan FREE talaba
+  const [deadlineStudent, setDeadlineStudent] = useState(null); // muddati uzaytirilayotgan VIP talaba
   const [isResendingMail, setIsResendingMail] = useState(false);
-  const [newStudent, setNewStudent] = useState({
-    name: '', email: '', course: '', status: 'Online', deadline: '', tariff: 'VIP'
-  });
 
   const [showAssignCourseModal, setShowAssignCourseModal] = useState(false);
   const [assignCourseData, setAssignCourseData] = useState({ name: '', email: '', course: '', deadline: '' });
@@ -2051,71 +2062,68 @@ function App() {
     }
   };
 
-  const handleAddStudentSubmit = async (e) => {
-    e.preventDefault();
-    if (!newStudent.name || !newStudent.email || isAddingStudent) return;
+  const getStudentLoginUrl = () => (typeof window !== 'undefined' && window.location.port === '5175')
+    ? `${window.location.protocol}//${window.location.hostname}:5174`
+    : `${window.location.origin}/student`;
 
-    const studentLoginUrl = (typeof window !== 'undefined' && window.location.port === '5175')
-      ? `${window.location.protocol}//${window.location.hostname}:5174`
-      : `${window.location.origin}/student`;
+  // Talabaga beriladigan bir martalik parol va kirish havolasi oynasi
+  const showStudentCredentials = (data, loginUrl) => setCreatedStudentCredentials({
+    name: data.student.name,
+    email: data.student.email,
+    tariff: data.student.tariff || data.tariff || 'VIP',
+    password: data.oneTimePassword || data.password,
+    loginUrl: data.loginUrl || loginUrl,
+    emailSent: Boolean(data.emailSent),
+    bannerAttached: Boolean(data.bannerAttached),
+    mailError: data.mailError || null
+  });
 
-    setIsAddingStudent(true);
-    try {
-      const response = await fetchWithAuth('/api/students', {
-        method: 'POST',
-        body: JSON.stringify({
-          name: newStudent.name,
-          email: newStudent.email,
-          course: newStudent.course,
-          deadline: newStudent.deadline,
-          tariff: newStudent.tariff || 'VIP',
-          loginUrl: studentLoginUrl
-        })
-      });
-
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || 'O\'quvchini qo\'shishda xatolik.');
-      }
-
-      if (data.newCourseAdded) {
-        // Existing student — new course was granted
-        alert(`✅ ${data.message}`);
-      } else {
-        // New student created — show one-time credentials & login link status
-        setCreatedStudentCredentials({
-          name: data.student.name,
-          email: data.student.email,
-          tariff: data.student?.tariff || data.tariff || newStudent.tariff || 'VIP',
-          password: data.oneTimePassword || data.password,
-          loginUrl: data.loginUrl || studentLoginUrl,
-          emailSent: Boolean(data.emailSent),
-          bannerAttached: Boolean(data.bannerAttached),
-          mailError: data.mailError || null
-        });
-      }
-
-      setNewStudent({ name: '', email: '', course: '', status: 'Online', deadline: '', tariff: 'VIP' });
-      setShowAddStudentModal(false);
-      syncData();
-    } catch (err) {
-      alert(err.message);
-    } finally {
-      setIsAddingStudent(false);
-    }
+  const requestJson = async (url, method, body, fallbackError) => {
+    const response = await fetchWithAuth(url, { method, body: JSON.stringify(body) });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || fallbackError);
+    return data;
   };
 
-  const handleToggleStudentTariff = async (studentId, nextTariff) => {
+  const handleAddStudentSubmit = async (form) => {
+    const loginUrl = getStudentLoginUrl();
+    const data = await requestJson('/api/students', 'POST', { ...form, loginUrl }, "O'quvchini qo'shishda xatolik.");
+    setShowAddStudentModal(false);
+    if (data.newCourseAdded) {
+      // Mavjud VIP talabaga yangi kurs ochildi, uning eski paroli o'zgarmaydi
+      alert(`✅ ${data.message}\nTalabaning hozirgi paroli o'zgarmadi.`);
+    } else {
+      showStudentCredentials(data, loginUrl);
+    }
+    syncData();
+  };
+
+  const handleUpgradeStudentSubmit = async ({ name, course, deadline, oneTimePassword }) => {
+    const loginUrl = getStudentLoginUrl();
+    const data = await requestJson(
+      `/api/students/${upgradeStudent.id}/tariff`, 'PUT',
+      { tariff: 'VIP', name, course, deadline, oneTimePassword, loginUrl },
+      "VIP tarifiga o'tkazishda xatolik."
+    );
+    setUpgradeStudent(null);
+    showStudentCredentials(data, loginUrl);
+    syncData();
+  };
+
+  const handleExtendDeadlineSubmit = async (deadline) => {
+    const id = deadlineStudent.id;
+    const data = await requestJson(`/api/students/${id}/deadline`, 'PUT', { deadline }, 'Muddatni uzaytirishda xatolik.');
+    setStudents(prev => prev.map(s => (s.id === id ? { ...s, deadline: data.deadline } : s)));
+    setDeadlineStudent(null);
+    syncData();
+  };
+
+  const handleTariffClick = async (student) => {
+    if (student.tariff === 'FREE') return setUpgradeStudent(student);
+    if (!window.confirm(`${student.name} FREE tarifiga o'tkazilsinmi? Library, Challenges va Topshiriqlar yopiladi.`)) return;
     try {
-      const res = await fetchWithAuth(`/api/students/${studentId}/tariff`, {
-        method: 'PUT',
-        body: JSON.stringify({ tariff: nextTariff })
-      });
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.error || 'Tarifni yangilashda xatolik.');
-      }
-      setStudents(prev => prev.map(s => (s.id === studentId ? { ...s, tariff: nextTariff } : s)));
+      await requestJson(`/api/students/${student.id}/tariff`, 'PUT', { tariff: 'FREE' }, 'Tarifni yangilashda xatolik.');
+      setStudents(prev => prev.map(s => (s.id === student.id ? { ...s, tariff: 'FREE' } : s)));
     } catch (err) {
       alert(err.message);
     }
@@ -2698,12 +2706,34 @@ function App() {
         }
       `;
     }
-    return '';
+    return `
+        :root {
+          --color-indigo-50: #eef1ff;
+          --color-indigo-100: #dfe4ff;
+          --color-indigo-200: #c5ceff;
+          --color-indigo-300: #a3b0ff;
+          --color-indigo-400: #7487ff;
+          --color-indigo-500: #405cff;
+          --color-indigo-600: #2b48ee;
+          --color-indigo-700: #2338c4;
+          --color-indigo-800: #1f319b;
+          --color-indigo-900: #1c2a78;
+          --color-indigo-950: #121a4a;
+        }
+      `;
+  };
+
+  const navigateTo = (page) => {
+    setCurrentPage(page);
+    setSearchQuery('');
+    setMobileSidebarOpen(false);
+    syncData();
   };
 
   return (
     <div className="min-h-screen text-slate-900 dark:text-slate-50 antialiased flex flex-col font-sans transition-colors duration-300 relative bg-transparent">
       <style>{getThemeStyles()}</style>
+      <IdleLogout tokenKey="admin_token" active={currentPage !== 'login'} expiredOnLoad={sessionExpiredOnLoad} onLogout={handleLogout} />
       {cropModalOpen && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
           <div className="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl p-6 shadow-xl flex flex-col gap-4 border border-slate-200 dark:border-slate-800">
@@ -2814,48 +2844,81 @@ function App() {
 
       {/* -------------------- MAIN DASHBOARD SHELL -------------------- */}
       {currentPage !== 'login' && (
-        <div className="h-screen w-screen overflow-hidden flex flex-col bg-slate-50/50 dark:bg-slate-950/50 relative z-10">
-
-          {/* Header */}
-          <header className="modern-card fixed top-3 left-3 sm:left-4 right-3 sm:right-4 h-16 flex items-center justify-between px-3 sm:px-6 z-40 rounded-2xl shrink-0">
-            <div className="flex items-center gap-2 sm:gap-3 select-none">
-              {/* 10-talab: Mobil & Planshet Gamburger menyu tugmasi */}
-              <button
-                type="button"
-                onClick={() => setMobileSidebarOpen(true)}
-                className="lg:hidden w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-800 dark:text-slate-100 transition-colors cursor-pointer shrink-0 border border-slate-200 dark:border-slate-700"
-                title="Barcha menyularni ochish"
-              >
-                <span className="material-symbols-outlined text-[24px]">menu</span>
-              </button>
-
-              <div
-                onClick={() => { setCurrentPage('dashboard'); syncData(); }}
-                className="flex items-center gap-2 sm:gap-3 cursor-pointer group py-1"
-              >
-                <img
-                  src={darkMode ? "/logo-03.svg" : "/logo-01.svg"}
-                  alt={settings.brandName || 'Practise'}
-                  className="h-9 sm:h-11 w-auto max-w-[120px] sm:max-w-[160px] object-contain transition-transform group-hover:scale-105"
+        <div className="relative z-10">
+          {/* Mobil va planshet menyusi */}
+          {mobileSidebarOpen && (
+            <div className="fixed inset-0 z-50 lg:hidden flex animate-fade-in">
+              <div className="fixed inset-0 bg-black/60" onClick={() => setMobileSidebarOpen(false)} />
+              <div className="admin-drawer">
+                <AdminSidebar
+                  page={currentPage}
+                  onNavigate={navigateTo}
+                  badges={{ chats: totalUnreadChats, reports: newReportsCount }}
+                  brandName={settings.brandName || 'Practise'}
+                  logoSrc={darkMode ? '/logo-03.svg' : '/logo-01.svg'}
+                  profile={adminProfile}
+                  avatarSrc={getAuthMediaUrl(adminProfile.avatar) || getInitialsAvatar(adminProfile.name)}
+                  fallbackAvatar={getInitialsAvatar(adminProfile.name)}
+                  onLogout={handleLogout}
+                  onHelp={() => { setShowHelpModal(true); setMobileSidebarOpen(false); }}
+                  onClose={() => setMobileSidebarOpen(false)}
                 />
-                <span className="text-lg sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white hidden sm:inline">{settings.brandName || 'Practise'}</span>
               </div>
             </div>
+          )}
 
-            <div className="flex items-center gap-2 sm:gap-4">
-              <div className="relative">
-                <button
-                  onClick={() => setShowNotifications(!showNotifications)}
-                  className="w-10 h-10 rounded-full bg-white/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 transition-all relative cursor-pointer"
-                  title="Bildirishnomalar"
-                >
-                  <span className="material-symbols-outlined text-[20px]">notifications</span>
-                  {adminNotifications.filter(n => !n.isRead).length > 0 && (
-                    <span className="absolute -top-1 -right-1 px-1.5 py-0.5 min-w-[18px] text-[10px] font-black leading-none rounded-full bg-rose-500 text-white shadow-sm ring-2 ring-white dark:ring-slate-900 animate-pulse flex items-center justify-center">
-                      {adminNotifications.filter(n => !n.isRead).length}
-                    </span>
-                  )}
+          <div className="admin-grid">
+            <aside>
+                <AdminSidebar
+                  page={currentPage}
+                  onNavigate={navigateTo}
+                  badges={{ chats: totalUnreadChats, reports: newReportsCount }}
+                  brandName={settings.brandName || 'Practise'}
+                  logoSrc={darkMode ? '/logo-03.svg' : '/logo-01.svg'}
+                  profile={adminProfile}
+                  avatarSrc={getAuthMediaUrl(adminProfile.avatar) || getInitialsAvatar(adminProfile.name)}
+                  fallbackAvatar={getInitialsAvatar(adminProfile.name)}
+                  onLogout={handleLogout}
+                  onHelp={() => { setShowHelpModal(true); setMobileSidebarOpen(false); }}
+                />
+            </aside>
+
+            <header className="admin-topbar">
+              <button type="button" onClick={() => setMobileSidebarOpen(true)} aria-label="Menyuni ochish" className="admin-icon-btn admin-menu-btn">
+                <span className="material-symbols-outlined text-[22px]">menu</span>
+              </button>
+              <div className="admin-crumb">
+                <span className="admin-muted hidden sm:inline">{settings.brandName || 'Practise'}</span>
+                <span className="admin-muted hidden sm:inline" aria-hidden="true">›</span>
+                <span className="admin-strong truncate">{getPageLabel(currentPage)}</span>
+              </div>
+
+              <PageSearch onNavigate={navigateTo} />
+
+              <div className="flex items-center gap-2 ml-auto min-[1100px]:ml-0">
+                <button type="button" onClick={() => setShowAddStudentModal(true)} title="Yangi talaba qo'shish" aria-label="Yangi talaba qo'shish" className="admin-icon-btn is-on">
+                  <span className="material-symbols-outlined text-[22px]">add</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setShowUzbekToolbar(!showUzbekToolbar)}
+                  aria-pressed={showUzbekToolbar}
+                  title={showUzbekToolbar ? "Alifbo panelini yashirish" : "Alifbo panelini ko'rsatish"}
+                  aria-label="Alifbo paneli"
+                  className="admin-icon-btn admin-alphabet-btn"
+                >
+                  <span className="material-symbols-outlined text-[20px]">keyboard</span>
+                </button>
+                <button type="button" onClick={() => setDarkMode(!darkMode)} title={darkMode ? "Yorug' rejim" : "Qorong'i rejim"} aria-label={darkMode ? "Yorug' rejim" : "Qorong'i rejim"} data-testid="admin-theme-toggle" className="admin-icon-btn">
+                  <span className="material-symbols-outlined text-[20px]">{darkMode ? 'light_mode' : 'dark_mode'}</span>
+                </button>
+                <div className="relative">
+                  <button type="button" onClick={() => setShowNotifications(!showNotifications)} title="Bildirishnomalar" aria-label="Bildirishnomalar" className="admin-icon-btn">
+                    <span className="material-symbols-outlined text-[20px]">notifications</span>
+                    {adminNotifications.some(n => !n.isRead) && (
+                      <span className="admin-count">{adminNotifications.filter(n => !n.isRead).length}</span>
+                    )}
+                  </button>
                 {showNotifications && (
                   <div className="absolute right-0 mt-3 w-80 modern-card p-4 animate-fade-in z-50 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[420px] flex flex-col">
                     <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-2.5 mb-3">
@@ -2918,306 +2981,32 @@ function App() {
                     </div>
                   </div>
                 )}
-              </div>
-
-              <button onClick={() => setShowHelpModal(true)} className="w-10 h-10 rounded-full bg-white/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 transition-all">
-                <span className="material-symbols-outlined text-[20px]">help</span>
-              </button>
-
-              <button onClick={() => setDarkMode(!darkMode)} className="w-10 h-10 rounded-full bg-white/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 transition-all cursor-pointer" title={darkMode ? "Yorug' rejim" : "Qorong'i rejim"}>
-                <span className="material-symbols-outlined text-[20px]">{darkMode ? 'light_mode' : 'dark_mode'}</span>
-              </button>
-
-              {/* Uzbek Alphabet Toolbar Toggle button */}
-              <button
-                type="button"
-                onClick={() => setShowUzbekToolbar(!showUzbekToolbar)}
-                title={showUzbekToolbar ? "Alifbo panelini yashirish" : "Alifbo panelini ko'rsatish"}
-                className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all cursor-pointer ${
-                  showUzbekToolbar
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/25 ring-2 ring-indigo-500/30'
-                    : 'bg-white/50 dark:bg-slate-800/50 hover:bg-white dark:hover:bg-slate-700 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
-                }`}
-              >
-                <span className="material-symbols-outlined text-[20px]">keyboard</span>
-              </button>
-
-              <div className="h-6 w-px bg-slate-200 dark:bg-slate-700 mx-1 hidden sm:block"></div>
-
-              <div className="flex items-center gap-3">
-                <div className="hidden sm:block text-right">
-                  <p className="text-sm font-bold text-slate-900 dark:text-white leading-none">{adminProfile.name}</p>
-                  <p className="text-[10px] font-bold text-indigo-500 uppercase mt-1">{adminProfile.role}</p>
                 </div>
-                <div className="w-10 h-10 shrink-0">
+                <button type="button" onClick={() => navigateTo('settings')} title={adminProfile.name} aria-label="Profil sozlamalari" className="hidden sm:block shrink-0 cursor-pointer rounded-full">
                   <img
-                    alt="Admin"
-                    className="w-10 h-10 rounded-full object-cover ring-2 ring-indigo-500/30"
+                    alt=""
+                    className="w-[42px] h-[42px] rounded-full object-cover"
                     src={getAuthMediaUrl(adminProfile.avatar) || getInitialsAvatar(adminProfile.name)}
                     onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = getInitialsAvatar(adminProfile.name); }}
                   />
-                </div>
+                </button>
               </div>
-            </div>
-          </header>
-
-          {/* 10-talab: Mobil, Planshet va iPad uchun to'liq interaktiv Sidebar Drawer */}
-          {mobileSidebarOpen && (
-            <div className="fixed inset-0 z-50 lg:hidden animate-fade-in flex">
-              {/* Qoraytirilgan orqa fon (Backdrop) */}
-              <div
-                className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity"
-                onClick={() => setMobileSidebarOpen(false)}
-              />
-
-              {/* Drawer Paneli */}
-              <div className="relative w-72 sm:w-80 max-w-[85vw] h-full bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl z-50 p-4 flex flex-col justify-between overflow-y-auto">
-                <div className="space-y-4">
-                  {/* Drawer Header */}
-                  <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
-                    <div className="flex items-center gap-2.5">
-                      <img
-                        src={darkMode ? "/logo-03.svg" : "/logo-01.svg"}
-                        alt={settings.brandName || 'Practise'}
-                        className="h-8 w-auto object-contain"
-                      />
-                      <span className="font-black text-lg text-slate-900 dark:text-white">{settings.brandName || 'Practise'}</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setMobileSidebarOpen(false)}
-                      className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
-                    >
-                      <span className="material-symbols-outlined text-[20px]">close</span>
-                    </button>
-                  </div>
-
-                  {/* Yangi Talaba Qo'shish Tezkor Tugmasi */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setNewStudent({ name: '', email: '', course: courses[0]?.title || '', status: 'Online', deadline: '', tariff: 'VIP' });
-                      setShowAddStudentModal(true);
-                      setMobileSidebarOpen(false);
-                    }}
-                    className="w-full py-2.5 px-3.5 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold text-xs rounded-xl shadow-md shadow-indigo-600/30 flex items-center justify-center gap-2 transition-all cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-[18px]">person_add</span>
-                    <span>+ Yangi O'quvchi Qo'shish</span>
-                  </button>
-
-                  {/* Mobil Menyu Ro'yxati */}
-                  <nav className="space-y-1">
-                    {[
-                      { id: 'dashboard', icon: 'dashboard', label: 'Dashboard' },
-                      { id: 'students', icon: 'group', label: 'Talabalar', badge: students.length },
-                      { id: 'tasks', icon: 'assignment', label: 'Homework' },
-                      { id: 'challenges', icon: 'military_tech', label: '30 day Challenge' },
-                      { id: 'progress', icon: 'monitoring', label: 'Progress Report' },
-                      { id: 'courses', icon: 'smart_display', label: 'Videolar' },
-                      { id: 'tests', icon: 'quiz', label: 'Testlar' },
-                      { id: 'test-results', icon: 'grade', label: 'Test natijalari' },
-                      { id: 'library', icon: 'menu_book', label: 'Library' },
-                      { id: 'live-classes', icon: 'videocam', label: 'Live Classes' },
-                      { id: 'practise', icon: 'record_voice_over', label: 'Speaking Practise' },
-                      { id: 'learning', icon: 'school', label: 'Grammar & IELTS' },
-                      { id: 'reports', icon: 'flag', label: 'Xabarlar', badge: newReportsCount },
-                      { id: 'leaderboard', icon: 'leaderboard', label: 'Leaderboard' },
-                      { id: 'design', icon: 'palette', label: 'Design' },
-                      { id: 'chats', icon: 'forum', label: 'Chatlar', badge: totalUnreadChats },
-                      { id: 'categories', icon: 'category', label: 'Kategoriyalar' },
-                      { id: 'support-admins', icon: 'admin_panel_settings', label: 'Support admin' },
-                      { id: 'settings', icon: 'settings', label: 'Sozlamalar' }
-                    ].map(item => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => {
-                          setCurrentPage(item.id);
-                          setSearchQuery('');
-                          setMobileSidebarOpen(false);
-                          syncData();
-                        }}
-                        className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-bold text-xs transition-all cursor-pointer ${
-                          currentPage === item.id
-                            ? 'bg-indigo-600 text-white shadow-sm'
-                            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
-                          <span>{item.label}</span>
-                        </div>
-                        {item.badge ? (
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-                            currentPage === item.id ? 'bg-white/20 text-white' : 'bg-indigo-100 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300'
-                          }`}>
-                            {item.badge}
-                          </span>
-                        ) : null}
-                      </button>
-                    ))}
-                  </nav>
-                </div>
-
-                {/* Footer: Admin info & Chiqish */}
-                <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <img
-                      src={getAuthMediaUrl(adminProfile.avatar) || getInitialsAvatar(adminProfile.name)}
-                      alt="Admin"
-                      className="w-8 h-8 rounded-full object-cover shrink-0"
-                    />
-                    <div className="truncate text-left">
-                      <p className="text-xs font-bold text-slate-900 dark:text-white truncate">{adminProfile.name}</p>
-                      <p className="text-[10px] text-slate-400 uppercase">{adminProfile.role}</p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleLogout}
-                    className="p-2 rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer"
-                    title="Chiqish"
-                  >
-                    <span className="material-symbols-outlined text-[20px]">logout</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          <div className="flex flex-1 pt-[88px] px-2 sm:px-4 pb-3 gap-5 h-screen overflow-hidden">
-
-            {/* Modern Sidebar (Frozen) */}
-            <aside className="w-56 shrink-0 rounded-[24px] bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 shadow-[0_2px_12px_rgba(0,0,0,0.03)] h-full flex flex-col p-2.5 gap-1 z-30 overflow-y-auto hidden lg:flex select-none">
-              {[
-                { id: 'dashboard', icon: 'dashboard', label: 'Dashboard' },
-                { id: 'home', icon: 'home', label: 'Bosh sahifa' },
-                { id: 'categories', icon: 'category', label: 'Kategoriyalar' },
-                { id: 'courses', icon: 'smart_display', label: 'Videolar' },
-                {
-                  id: 'tests',
-                  icon: 'quiz',
-                  label: 'Testlar',
-                  hasSubmenu: true,
-                  subItems: [
-                    { id: 'tests', icon: 'quiz', label: 'Testlar' },
-                    { id: 'test-results', icon: 'grade', label: 'Test natijalari' },
-                    { id: 'tasks', icon: 'assignment', label: 'Homework' },
-                    { id: 'progress', icon: 'monitoring', label: 'Progress' }
-                  ]
-                },
-                { id: 'library', icon: 'menu_book', label: 'Library' },
-                { id: 'live-classes', icon: 'videocam', label: 'Live Classes' },
-                { id: 'challenges', icon: 'military_tech', label: '30 day Challenge' },
-                { id: 'practise', icon: 'record_voice_over', label: 'Speaking Practise' },
-                      { id: 'learning', icon: 'school', label: 'Grammar & IELTS' },
-                { id: 'reports', icon: 'flag', label: 'Xabarlar', badge: newReportsCount },
-                { id: 'leaderboard', icon: 'leaderboard', label: 'Leaderboard' },
-                { id: 'design', icon: 'palette', label: 'Design' },
-                { id: 'settings', icon: 'settings', label: 'Sozlamalar' },
-                { id: 'students', icon: 'group', label: 'Talabalar' },
-                { id: 'chats', icon: 'forum', label: 'Chatlar', badge: totalUnreadChats },
-                { id: 'support-admins', icon: 'admin_panel_settings', label: 'Support admin' }
-              ].map(item => {
-                if (item.hasSubmenu) {
-                  const isParentActive = currentPage === 'tests' || currentPage === 'test-results' || currentPage === 'tasks' || currentPage === 'progress';
-                  return (
-                    <div key={item.id} className="flex flex-col gap-0.5">
-                      <button
-                        onClick={() => {
-                          setTestsMenuOpen(!testsMenuOpen);
-                          if (!isParentActive) {
-                            setCurrentPage('tests');
-                            setSearchQuery('');
-                            syncData();
-                          }
-                        }}
-                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl font-bold text-xs transition-all cursor-pointer ${
-                          isParentActive
-                            ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25 rounded-xl'
-                            : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-xl font-semibold border border-transparent'
-                        }`}
-                      >
-                        <div className="flex items-center gap-2.5">
-                          <span className="material-symbols-outlined text-[19px]">{item.icon}</span>
-                          <span>{item.label}</span>
-                        </div>
-                        <span className="material-symbols-outlined text-[16px]">
-                          {testsMenuOpen ? 'expand_less' : 'expand_more'}
-                        </span>
-                      </button>
-
-                      {/* Submenu: Testlar & Topşiriqlar */}
-                      {testsMenuOpen && (
-                        <div className="ml-3 pl-2.5 py-0.5 flex flex-col gap-0.5 border-l border-indigo-100 dark:border-indigo-900/60 animate-fade-in">
-                          {item.subItems.map(sub => (
-                            <button
-                              key={sub.id}
-                              onClick={() => {
-                                setCurrentPage(sub.id);
-                                setSearchQuery('');
-                                syncData();
-                              }}
-                              className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg font-bold text-[11px] transition-all cursor-pointer ${
-                                currentPage === sub.id
-                                  ? 'bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/80'
-                                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/40'
-                              }`}
-                            >
-                              <span className="material-symbols-outlined text-[15px]">{sub.icon}</span>
-                              <span>{sub.label}</span>
-                            </button>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  );
-                }
-
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => { setCurrentPage(item.id); setSearchQuery(''); syncData(); }}
-                    className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-xl font-bold text-xs transition-all cursor-pointer ${currentPage === item.id
-                        ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25 rounded-xl font-bold'
-                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-xl font-semibold border border-transparent'
-                      }`}
-                  >
-                    {item.id === 'practise' ? (
-                      <svg className="w-[18px] h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                        <line x1="12" y1="19" x2="12" y2="22" />
-                      </svg>
-                    ) : (
-                      <span className="material-symbols-outlined text-[19px]">{item.icon}</span>
-                    )}
-                    <span className="flex-1 text-left truncate">{item.label}</span>
-                    {item.badge > 0 && (
-                      <span className="px-1.5 py-0.5 min-w-[18px] text-[10px] font-black leading-none rounded-full bg-rose-500 text-white text-center">
-                        {item.badge}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-
-              <button
-                onClick={handleLogout}
-                className="w-full flex items-center justify-center gap-2 px-3 py-2 mt-auto rounded-xl font-bold text-xs text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer select-none"
-              >
-                <span className="material-symbols-outlined text-[18px]">logout</span> Chiqish
-              </button>
-            </aside>
+            </header>
 
             {/* Main Content Area */}
-            <main className="flex-1 h-full overflow-y-auto pr-1 pb-6 scroll-smooth">
-              <div className="max-w-6xl mx-auto space-y-6">
+            <main className="overflow-y-auto pr-1 pb-6 scroll-smooth">
+              <div className="max-w-[1400px] mx-auto space-y-6">
 
                 {/* VIEW 1: DASHBOARD */}
                 {currentPage === 'dashboard' && (
                   <div className="space-y-6 animate-fade-in">
+
+                    <div>
+                      <h1 className="admin-page-title">Xush kelibsiz, {adminProfile.name || 'Admin'}</h1>
+                      <p className="admin-muted mt-1">
+                        {students.filter(s => s.tariff !== 'FREE' && s.status !== 'Chetlashtirilgan').length} nafar VIP talaba, {totalUnreadChats} ta o'qilmagan chat.
+                      </p>
+                    </div>
 
                     {/* Stats Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -3296,10 +3085,10 @@ function App() {
                           <ResponsiveContainer width="100%" height="100%">
                             <BarChart data={yearlyData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#cbd5e1" opacity={0.3} />
-                              <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#64748b' }} dy={10} />
-                              <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#64748b' }} />
+                              <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: 'var(--color-slate-500)' }} dy={10} />
+                              <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: 'var(--color-slate-500)' }} />
                               <Tooltip cursor={{ fill: 'rgba(99, 102, 241, 0.1)' }} content={<CustomTooltip />} />
-                              <Bar dataKey="sotuv" name="Sotuvlar soni" fill="#6366f1" radius={[4, 4, 0, 0]} barSize={30} />
+                              <Bar dataKey="sotuv" name="Sotuvlar soni" fill="var(--color-indigo-500)" radius={[4, 4, 0, 0]} barSize={30} />
                             </BarChart>
                           </ResponsiveContainer>
                         </div>
@@ -3314,15 +3103,15 @@ function App() {
                             <AreaChart data={yearlyData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                               <defs>
                                 <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
-                                  <stop offset="5%" stopColor="#8b5cf6" stopOpacity={0.4} />
-                                  <stop offset="95%" stopColor="#8b5cf6" stopOpacity={0} />
+                                  <stop offset="5%" stopColor="var(--color-indigo-500)" stopOpacity={0.4} />
+                                  <stop offset="95%" stopColor="var(--color-indigo-500)" stopOpacity={0} />
                                 </linearGradient>
                               </defs>
                               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#cbd5e1" opacity={0.3} />
-                              <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#64748b' }} dy={10} />
-                              <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#64748b' }} tickFormatter={(value) => value >= 1000000 ? (value / 1000000) + 'M' : value} />
+                              <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: 'var(--color-slate-500)' }} dy={10} />
+                              <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: 'var(--color-slate-500)' }} tickFormatter={(value) => value >= 1000000 ? (value / 1000000) + 'M' : value} />
                               <Tooltip content={<CustomTooltip />} />
-                              <Area type="monotone" dataKey="daromad" name="Daromad (UZS)" stroke="#8b5cf6" strokeWidth={3} fillOpacity={1} fill="url(#colorRevenue)" />
+                              <Area type="monotone" dataKey="daromad" name="Daromad (UZS)" stroke="var(--color-indigo-500)" strokeWidth={2} fillOpacity={1} fill="url(#colorRevenue)" />
                             </AreaChart>
                           </ResponsiveContainer>
                         </div>
@@ -3660,7 +3449,7 @@ function App() {
                         <h2 className="text-2xl font-black text-slate-900 dark:text-white">O'quvchilar Tizimi</h2>
                         <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">Platformada ta'lim olayotgan o'quvchilarni boshqarish.</p>
                       </div>
-                      <button onClick={() => { setNewStudent({ name: '', email: '', course: '', status: 'Online', deadline: '', tariff: 'VIP' }); setShowAddStudentModal(true); }} className="bg-indigo-500 text-white font-bold px-5 py-3 rounded-xl shadow-lg shadow-indigo-500/30 flex items-center gap-2 hover:opacity-90 cursor-pointer">
+                      <button onClick={() => setShowAddStudentModal(true)} className="bg-indigo-500 text-white font-bold px-5 py-3 rounded-xl shadow-lg shadow-indigo-500/30 flex items-center gap-2 hover:opacity-90 cursor-pointer">
                         <span className="material-symbols-outlined">person_add</span> Yangi Talaba
                       </button>
                     </div>
@@ -3743,9 +3532,9 @@ function App() {
                     </div>
 
                     <div className="modern-card overflow-hidden overflow-x-auto">
-                      <div className="min-w-[920px]">
-                        <div className="p-5 border-b border-slate-200 dark:border-slate-700 bg-white/30 dark:bg-slate-800/30 grid grid-cols-8 font-black text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                          <div className="col-span-2">Talaba Ma'lumotlari</div>
+                      <div className="min-w-[1080px]">
+                        <div className="p-5 border-b border-slate-200 dark:border-slate-700 bg-white/30 dark:bg-slate-800/30 grid grid-cols-[minmax(0,2.4fr)_minmax(0,1.5fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_72px_minmax(0,1fr)_128px] gap-4 font-black text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                          <div>Talaba Ma'lumotlari</div>
                           <div>Kurs nomi</div>
                           <div>Qo'shilgan sana</div>
                           <div>Tugash muddati</div>
@@ -3755,17 +3544,17 @@ function App() {
                         </div>
                         <div className="divide-y divide-slate-200 dark:divide-slate-700">
                           {filteredStudents.map(std => (
-                            <div key={std.id} className="p-5 grid grid-cols-8 items-center hover:bg-white/30 dark:hover:bg-slate-800/30 transition-colors gap-4">
-                              <div className="col-span-2 flex items-center gap-4">
+                            <div key={std.id} className="p-5 grid grid-cols-[minmax(0,2.4fr)_minmax(0,1.5fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_72px_minmax(0,1fr)_128px] items-center hover:bg-white/30 dark:hover:bg-slate-800/30 transition-colors gap-4">
+                              <div className="min-w-0 flex items-center gap-4">
                                 <img
                                   src={getAuthMediaUrl(std.avatar) || getInitialsAvatar(std.name)}
-                                  className="w-12 h-12 rounded-full border-2 border-slate-200 dark:border-slate-700 object-cover"
+                                  className="w-11 h-11 shrink-0 rounded-full border-2 border-slate-200 dark:border-slate-700 object-cover"
                                   alt={std.name}
                                   onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = getInitialsAvatar(std.name); }}
                                 />
-                                <div>
-                                  <p className="font-bold text-sm text-slate-900 dark:text-white">{std.name}</p>
-                                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate max-w-[180px] xl:max-w-[220px]" title={std.email.replace(/\.archived\.\d+/, '')}>
+                                <div className="min-w-0">
+                                  <p className="font-bold text-sm text-slate-900 dark:text-white truncate" title={std.name}>{std.name}</p>
+                                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate" title={std.email.replace(/\.archived\.\d+/, '')}>
                                     {std.email.replace(/\.archived\.\d+/, '')}
                                   </p>
                                   {std.phone && <p className="text-[10px] font-bold text-indigo-500 dark:text-indigo-400 mt-0.5">{std.phone}</p>}
@@ -3787,7 +3576,8 @@ function App() {
                               <div>
                                 <button
                                   type="button"
-                                  onClick={() => handleToggleStudentTariff(std.id, std.tariff === 'FREE' ? 'VIP' : 'FREE')}
+                                  data-testid={`tariff-${std.id}`}
+                                  onClick={() => handleTariffClick(std)}
                                   className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border cursor-pointer transition-all hover:scale-105 ${
                                     std.tariff === 'FREE'
                                       ? 'bg-slate-500/10 text-slate-600 dark:text-slate-300 border-slate-400/30 hover:bg-indigo-500/10 hover:text-indigo-500'
@@ -3806,14 +3596,27 @@ function App() {
                                   {std.status === 'Muddati tugagan' ? 'Muddati tugagan' : std.status === 'Chetlashtirilgan' ? 'Chetlashtirilgan' : 'Aktiv'}
                                 </span>
                               </div>
-                              <div className="text-right flex justify-end gap-3">
+                              <div className="text-right flex justify-end gap-2">
                                 {std.email.includes('.archived.') && (
                                   <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-500/10 text-slate-500 cursor-not-allowed" title="Ushbu hisob arxivlangan (Taqiqlangan)">
                                     <span className="material-symbols-outlined text-[16px]">block</span>
                                   </div>
                                 )}
+                                {std.tariff !== 'FREE' && std.status !== 'Chetlashtirilgan' && (
+                                  <button
+                                    type="button"
+                                    data-testid={`extend-${std.id}`}
+                                    onClick={() => setDeadlineStudent(std)}
+                                    className="w-8 h-8 flex items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white transition-all cursor-pointer"
+                                    title="Muddatni uzaytirish"
+                                    aria-label="Muddatni uzaytirish"
+                                  >
+                                    <span className="material-symbols-outlined text-[16px]">event_upcoming</span>
+                                  </button>
+                                )}
                                 <button
                                   onClick={() => {
+                                    if (std.tariff === 'FREE' && std.status !== 'Chetlashtirilgan') return setUpgradeStudent(std);
                                     setAssignCourseData({ name: std.name, email: std.email.replace(/\.archived\.\d+/, ''), course: '', deadline: std.deadline ? new Date(std.deadline).toISOString().split('T')[0] : '' });
                                     setShowAssignCourseModal(true);
                                   }}
@@ -4039,7 +3842,7 @@ function App() {
 
                 {/* VIEW 9.1d: 30-DAY CHALLENGES MANAGEMENT */}
                 {currentPage === 'challenges' && (
-                  <AdminChallenges />
+                  <AdminChallenges courses={courses} />
                 )}
 
                 {/* VIEW 9.1d2: SPEAKING PRACTISE MANAGEMENT */}
@@ -5841,100 +5644,15 @@ function App() {
             </main>
           </div>
 
-          {/* Add Student Modal (Mobil va planshetga moslangan) */}
+          {/* Yangi talaba qo'shish / FREE talabani VIP ga o'tkazish */}
           {showAddStudentModal && (
-            <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 animate-fade-in">
-              <div className="modern-card w-full max-w-md p-5 sm:p-8 space-y-4 sm:space-y-6 max-h-[92vh] overflow-y-auto shadow-2xl">
-                <div className="flex justify-between items-center pb-2 border-b border-slate-200 dark:border-slate-800">
-                  <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
-                    <span className="material-symbols-outlined text-indigo-500">person_add</span>
-                    <span>Yangi Talaba Qo'shish</span>
-                  </h3>
-                  <button onClick={() => setShowAddStudentModal(false)} className="w-8 h-8 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center text-slate-900 dark:text-white cursor-pointer hover:bg-slate-200 dark:hover:bg-slate-700"><span className="material-symbols-outlined text-[18px]">close</span></button>
-                </div>
-                <form onSubmit={handleAddStudentSubmit} className="space-y-4">
-                  <div className="space-y-1">
-                    <label className="text-xs font-bold text-slate-500 uppercase">F.I.SH. (Full Name)</label>
-                    <input required value={newStudent.name} onChange={e => setNewStudent({ ...newStudent, name: e.target.value })} placeholder="Ism Familiya" className="w-full p-4 bg-white/50 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-700 rounded-xl font-bold text-sm focus:border-indigo-500 outline-none text-slate-900 dark:text-white" />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-xs font-bold text-slate-500 uppercase">Email manzili</label>
-                    <input type="email" required value={newStudent.email} onChange={e => setNewStudent({ ...newStudent, email: e.target.value })} placeholder="Email" className="w-full p-4 bg-white/50 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-700 rounded-xl font-bold text-sm focus:border-indigo-500 outline-none text-slate-900 dark:text-white" />
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-xs font-bold text-slate-500 uppercase">Yo'nalish (Kurs)</label>
-                    <select
-                      required
-                      value={newStudent.course}
-                      onChange={e => setNewStudent({ ...newStudent, course: e.target.value })}
-                      className="w-full p-4 bg-white/50 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-700 rounded-xl font-bold text-sm focus:border-indigo-500 outline-none text-slate-900 dark:text-white"
-                    >
-                      <option value="" disabled hidden>Kursni tanlang...</option>
-                      {courses.map(c => (
-                        <option key={c.id} value={c.title}>{c.title}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="space-y-1">
-                    <label className="text-xs font-bold text-slate-500 uppercase">Muddat (Deadline)</label>
-                    <input type="date" required value={newStudent.deadline || ''} onChange={e => setNewStudent({ ...newStudent, deadline: e.target.value })} className="w-full p-4 bg-white/50 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-700 rounded-xl font-bold text-sm focus:border-indigo-500 outline-none text-slate-900 dark:text-white" />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-xs font-bold text-slate-500 uppercase block">Kurs tarifi</label>
-                    <div className="grid grid-cols-2 gap-3">
-                      <button
-                        type="button"
-                        onClick={() => setNewStudent({ ...newStudent, tariff: 'VIP' })}
-                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                          (newStudent.tariff || 'VIP') === 'VIP'
-                            ? 'border-indigo-500 bg-indigo-500/10 ring-2 ring-indigo-500/20'
-                            : 'border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-900/40 hover:border-slate-300'
-                        }`}
-                      >
-                        <div className="flex items-center gap-1.5 font-black text-xs text-slate-900 dark:text-white">
-                          <span className="material-symbols-outlined text-[17px] text-amber-500">workspace_premium</span>
-                          <span>VIP</span>
-                        </div>
-                        <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
-                          Barcha bo'limlar ochiq
-                        </p>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setNewStudent({ ...newStudent, tariff: 'FREE' })}
-                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                          newStudent.tariff === 'FREE'
-                            ? 'border-indigo-500 bg-indigo-500/10 ring-2 ring-indigo-500/20'
-                            : 'border-slate-200 dark:border-slate-700 bg-white/40 dark:bg-slate-900/40 hover:border-slate-300'
-                        }`}
-                      >
-                        <div className="flex items-center gap-1.5 font-black text-xs text-slate-900 dark:text-white">
-                          <span className="material-symbols-outlined text-[17px] text-slate-500">lock</span>
-                          <span>FREE</span>
-                        </div>
-                        <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
-                          Library, Challenges, Topshiriqlar yopiq
-                        </p>
-                      </button>
-                    </div>
-                  </div>
-                  <button
-                    type="submit"
-                    disabled={isAddingStudent}
-                    data-testid="add-student-submit"
-                    className={`w-full p-4 text-white font-black rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 ${(newStudent.name && newStudent.email && newStudent.course && newStudent.deadline && !isAddingStudent)
-                        ? 'bg-indigo-500 shadow-indigo-500/30 hover:opacity-90 cursor-pointer'
-                        : 'bg-indigo-500/50 cursor-not-allowed'
-                      }`}
-                  >
-                    {isAddingStudent && (
-                      <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin inline-block" />
-                    )}
-                    <span>{isAddingStudent ? 'Saqlanmoqda va Gmailga yuborilmoqda...' : 'Saqlash'}</span>
-                  </button>
-                </form>
-              </div>
-            </div>
+            <StudentAccessModal courses={courses} onClose={() => setShowAddStudentModal(false)} onSubmit={handleAddStudentSubmit} />
+          )}
+          {upgradeStudent && (
+            <StudentAccessModal key={upgradeStudent.id} student={upgradeStudent} courses={courses} onClose={() => setUpgradeStudent(null)} onSubmit={handleUpgradeStudentSubmit} />
+          )}
+          {deadlineStudent && (
+            <ExtendDeadlineModal key={deadlineStudent.id} student={deadlineStudent} onClose={() => setDeadlineStudent(null)} onSubmit={handleExtendDeadlineSubmit} />
           )}
 
           {/* Assign Course Modal */}

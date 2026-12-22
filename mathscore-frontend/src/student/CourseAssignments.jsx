@@ -7,6 +7,7 @@ const API_BASE =
         ? 'http://localhost:5000'
         : '');
 import React, { useState, useEffect } from 'react';
+import { trackRecording } from './IdleLogout';
 import { createPortal } from 'react-dom';
 import AudioWaveformPlayer, { isAudioMediaFile, resolveAudioMediaUrl } from './AudioWaveformPlayer';
 
@@ -70,6 +71,7 @@ export default function CourseAssignments({
       recordingSecondsRef.current = 0;
 
       const recorder = new MediaRecorder(stream);
+      trackRecording(recorder);
       mediaRecorderRef.current = recorder;
 
       recorder.ondataavailable = (e) => {

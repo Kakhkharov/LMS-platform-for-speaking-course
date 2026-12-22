@@ -125,7 +125,7 @@ export default function AdminDesign() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="material-symbols-outlined text-[#5B5FEF] text-[28px]">palette</span>
+            <span className="material-symbols-outlined text-indigo-500 text-[28px]">palette</span>
             <h2 className="text-xl font-black text-slate-900 dark:text-white tracking-tight">
               Design — Student Panel Ranglarini Boshqarish
             </h2>
@@ -251,7 +251,7 @@ export default function AdminDesign() {
           <div className="xl:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-xs space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-black text-slate-900 dark:text-white flex items-center gap-2">
-                <span className="material-symbols-outlined text-[18px] text-[#5B5FEF]">preview</span>
+                <span className="material-symbols-outlined text-[18px] text-indigo-500">preview</span>
                 <span>Jonli Ko'rinish: {previewTheme.title}</span>
               </h3>
               {updatedAt && (

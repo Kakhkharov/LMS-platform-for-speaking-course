@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { trackRecording } from '../IdleLogout';
 import { createPortal } from 'react-dom';
 import { evaluateSpeech, getReportedKeys, onReportedChange, reportKey, sendReport } from './api';
 
@@ -259,6 +260,7 @@ export function SpeakRecorder({ prompt, target, checkPattern, sampleAnswer, minS
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       const mr = new MediaRecorder(stream);
+      trackRecording(mr);
       chunksRef.current = [];
       mr.ondataavailable = (e) => e.data.size && chunksRef.current.push(e.data);
       mr.onstop = () => {
