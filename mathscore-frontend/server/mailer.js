@@ -5,7 +5,6 @@ if (dns.setDefaultResultOrder) {
   try { dns.setDefaultResultOrder('ipv4first'); } catch (e) {}
 }
 const nodemailer = require('nodemailer');
-const { isFreeTelegramEmail } = require('./telegramAuth');
 
 try { require('dotenv').config({ path: path.join(__dirname, '.env') }); } catch (e) {}
 try { require('dotenv').config(); } catch (e) {}
@@ -63,9 +62,6 @@ const transporter = nodemailer.createTransport({
 });
 
 async function deliverMail(mailOptions) {
-  // Telegram orqali kirgan FREE talabalarning pochtasi yo'q: manzil faqat ichki identifikator.
-  if (isFreeTelegramEmail(mailOptions.to)) return { sent: false };
-
   // 1. If GMAIL_WEBAPP_URL is configured, send directly via Google Apps Script HTTPS Web App (bypasses cloud SMTP firewall blocks)
   if (process.env.GMAIL_WEBAPP_URL) {
     try {

@@ -41,7 +41,6 @@ const { transporter, sendStudentCredentials, sendCourseAssignedNotification, sen
 const db = require('./db');
 const s3 = require('./storage');
 const { gradeShortAnswerQuestion } = require('./geminiGrader');
-const { createTelegramAuth, isFreeTelegramEmail, FREE_EMAIL_DOMAIN, WEBHOOK_PATH: TELEGRAM_WEBHOOK_PATH } = require('./telegramAuth');
 const {
   JWT_SECRET,
   corsOptions,
@@ -117,10 +116,6 @@ app.use(helmet({
 app.use(cors(corsOptions));
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
-// sanitizeInput'dan oldin: u 400 qaytarsa, Telegram xabarni qayta-qayta yuborib navbatni to'sib qo'yadi.
-const telegramAuth = createTelegramAuth({ loginFreeStudent });
-app.locals.telegramAuth = telegramAuth;
-app.post(TELEGRAM_WEBHOOK_PATH, telegramAuth.handleWebhook);
 app.use(sanitizeInput);
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -992,9 +987,7 @@ app.post('/api/auth/set-initial-password', authenticateToken, async (req, res) =
 app.post('/api/auth/register', authRateLimiter, async (req, res) => {
   const { name, email, password, role } = req.body;
   if (!name || !email || !password) return res.status(400).json({ error: 'Barcha maydonlarni to\'ldirish shart.' });
-  // Telegram orqali tasdiqlangan hisoblar manzilini oldindan band qilib bo'lmasin.
-  if (isFreeTelegramEmail(email)) return res.status(400).json({ error: 'Bu elektron pochta manzilidan foydalanib bo\'lmaydi.' });
-
+  
   const users = await db.get('users');
   if (users.find(u => u.email === email)) return res.status(400).json({ error: 'Ushbu elektron pochta allaqachon ro\'yxatdan o\'tgan.' });
 
@@ -1108,80 +1101,86 @@ app.post('/api/auth/login', authRateLimiter, async (req, res) => {
   });
 });
 
-// Eski bepul kirish emailni tekshirmasdan istalgan hisobni ochib berardi, shuning uchun yopildi.
-app.post('/api/auth/clerk-login', (req, res) => {
-  res.status(410).json({ error: "Bepul kirish endi Telegram orqali ishlaydi. Sahifani yangilab, qayta urinib ko'ring." });
-});
+app.post('/api/auth/clerk-login', authRateLimiter, async (req, res) => {
+  try {
+    const { email, name, avatar, clerkId } = req.body;
+    if (!email) {
+      return res.status(400).json({ error: "Elektron pochta kiritilmadi." });
+    }
 
-app.post('/api/auth/free/start', telegramAuth.handleStart);
-app.post('/api/auth/free/verify', telegramAuth.handleVerify);
+    const cleanEmail = String(email).trim().toLowerCase();
+    const cleanName = String(name || cleanEmail.split('@')[0] || 'Talaba').trim();
+    const cleanAvatar = avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=256&auto=format&fit=crop';
 
-// Telegram orqali tasdiqlangan talabaning hisobini topadi yoki FREE tarif bilan yaratadi.
-async function loginFreeStudent({ firstName, lastName, middleName, birthYear, phone, telegramId }) {
-  const email = `${phone}@${FREE_EMAIL_DOMAIN}`;
-  let user = await db.prisma.user.findUnique({ where: { email } });
+    // Check if user exists in database
+    let user = await db.prisma.user.findFirst({
+      where: { email: { equals: cleanEmail, mode: 'insensitive' } }
+    });
 
-  if (user?.status === 'Chetlashtirilgan') {
-    return { status: 403, body: { error: 'Siz tizimdan chetlashtirilgansiz. Kirish taqiqlangan.' } };
-  }
-  if (user?.deadline && new Date(user.deadline) < new Date()) {
-    return { status: 403, body: { error: 'Kurs muddati tugagan. Tizimga kirish taqiqlangan.' } };
-  }
-
-  if (!user) {
-    const displayPhone = phone.startsWith('998')
-      ? phone.replace(/^(\d{3})(\d{2})(\d{3})(\d{2})(\d{2})$/, '+$1 $2 $3 $4 $5')
-      : `+${phone}`;
-    const id = uuidv4();
-    // Tarif hisobdan oldin yoziladi: yozuvi yo'q talaba VIP hisoblanadi.
-    setStudentTariff(id, 'FREE');
-    try {
+    if (!user) {
+      // Create new student in database with FREE tariff
+      const tempPass = uuidv4();
+      const hashedPass = await bcrypt.hash(tempPass, 10);
       user = await db.prisma.user.create({
         data: {
-          id,
-          email,
-          name: `${firstName} ${lastName}`,
-          password: await bcrypt.hash(uuidv4(), 10),
+          id: uuidv4(),
+          email: cleanEmail,
+          name: cleanName,
+          password: hashedPass,
           role: 'student',
-          phone: displayPhone,
+          avatar: cleanAvatar,
           course: 'Speaking Practice (Free)',
           status: 'Faol'
         }
       });
-    } catch (err) {
-      const failedDb = readLandingDB();
-      delete failedDb.studentTariffs[id];
-      writeLandingDB(failedDb);
-      throw err;
+      // Set student tariff to FREE
+      setStudentTariff(user.id, 'FREE');
+    } else {
+      // If user exists and is a student, ensure tariff is FREE if logging in via Free Access (unless admin set them to VIP)
+      const existingTariff = getStudentTariff(user.id);
+      if (!existingTariff || existingTariff !== 'VIP') {
+        setStudentTariff(user.id, 'FREE');
+      }
     }
-  }
 
-  const dbData = readLandingDB();
-  if (!dbData.freeProfiles || typeof dbData.freeProfiles !== 'object') dbData.freeProfiles = {};
-  dbData.freeProfiles[user.id] = { firstName, lastName, middleName, birthYear, phone, telegramId, verifiedAt: new Date().toISOString() };
-  writeLandingDB(dbData);
+    if (user.status === 'Chetlashtirilgan') {
+      return res.status(403).json({ error: 'Siz tizimdan chetlashtirilgansiz. Kirish taqiqlangan.' });
+    }
 
-  const token = jwt.sign({ id: user.id, name: user.name, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '7d' });
-  return {
-    status: 200,
-    body: {
+    const currentTariff = getStudentTariff(user.id);
+    const token = jwt.sign(
+      { id: user.id, name: user.name, email: user.email, role: user.role },
+      JWT_SECRET,
+      { expiresIn: '7d' }
+    );
+
+    res.json({
       token,
       user: {
         id: user.id,
         name: user.name,
         email: user.email,
         role: user.role,
-        tariff: getStudentTariff(user.id),
+        tariff: currentTariff,
         avatar: user.avatar,
         phone: user.phone || '',
-        course: user.course,
-        dailyGoalXp: getStudentDailyGoalXp(user.id),
+        course: user.course || 'Speaking Practice (Free)',
+        dailyGoalXp: 100,
         mustChangePassword: false,
-        ...normalizePeriodBuckets(user)
+        streak: user.streak || 0,
+        coins: user.coins || 0,
+        xp: user.xp || 0,
+        dailyXp: user.dailyXp || 0,
+        weeklyXp: user.weeklyXp || 0,
+        monthlyXp: user.monthlyXp || 0,
+        activityDates: Array.isArray(user.activityDates) ? user.activityDates : []
       }
-    }
-  };
-}
+    });
+  } catch (err) {
+    console.error("Clerk login error:", err);
+    res.status(500).json({ error: "Serverda xatolik yuz berdi: " + err.message });
+  }
+});
 
 app.post('/api/auth/logout', authenticateToken, async (req, res) => {
   try {
@@ -1329,7 +1328,6 @@ app.get('/api/students', authenticateToken, requireRole('admin'), async (req, re
       }
     }
   });
-  const freeProfiles = readLandingDB().freeProfiles || {};
   res.json(users.map(u => {
     let currentStatus = u.status || 'Online';
     if (currentStatus !== 'Chetlashtirilgan' && u.deadline && new Date(u.deadline) < new Date()) {
@@ -1341,8 +1339,6 @@ app.get('/api/students', authenticateToken, requireRole('admin'), async (req, re
       courses: u.userCourses.map(uc => ({ id: uc.course.id, title: uc.course.title })),
       tariff: getStudentTariff(u.id),
       status: currentStatus, avatar: u.avatar, phone: u.phone, deadline: u.deadline,
-      middleName: freeProfiles[u.id]?.middleName || '',
-      birthYear: freeProfiles[u.id]?.birthYear || null,
       createdAt: u.createdAt
     };
   }));
@@ -5077,7 +5073,7 @@ async function buildProgressReportsPayload(dbData, authUser = null) {
     enrolledList.forEach(c => courseSet.add(c));
     const enrolledLowerSet = new Set(enrolledList.map(c => c.toLowerCase()));
     const courseName = enrolledList.join(', ') || 'Biriktirilmagan';
-    const tariff = 'VIP';
+    const tariff = getStudentTariff(s.id);
 
     // 1) Homework metrics
     const assignedTasks = tasks.filter(t => doesTaskApplyToStudent(t, enrolledLowerSet, s.course));
@@ -6819,7 +6815,6 @@ function startHttpServer() {
     console.log(`🔒 MathScore SECURE BACKEND RUNNING ON PORT: ${PORT}`);
     console.log(`🖥️  LIVE CONTROL PANEL: http://localhost:${PORT}`);
     console.log(`==================================================`);
-    telegramAuth.start();
     processDueScheduledPushes().catch(() => {});
     setInterval(() => {
       processDueScheduledPushes().catch(() => {});
