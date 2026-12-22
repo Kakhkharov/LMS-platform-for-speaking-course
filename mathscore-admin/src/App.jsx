@@ -21,13 +21,14 @@ import AdminLibrary from './AdminLibrary';
 import AdminLiveClasses from './AdminLiveClasses';
 import AdminChallenges from './AdminChallenges';
 import { StudentAccessModal, ExtendDeadlineModal } from './StudentModals';
-import { AdminSidebar, PageSearch, getPageLabel } from './AdminNav';
+import { AdminSidebar, getPageLabel } from './AdminNav';
 import IdleLogout, { dropIdleSession } from './IdleLogout';
 import './adminDesign.css';
 
 const sessionExpiredOnLoad = dropIdleSession('admin_token');
 import AdminLeaderboard from './AdminLeaderboard';
 import AdminDesign from './AdminDesign';
+import AdminBackground, { BackgroundManager } from './AdminBackground';
 import AdminPractise from './AdminPractise';
 import AdminLearning from './AdminLearning';
 import AdminReports, { fetchNewReportsCount } from './AdminReports';
@@ -35,6 +36,11 @@ import MathDiagramStudio from './MathDiagramStudio';
 import SupportAdminsView from './SupportAdminsView';
 import AdminChatsView from './AdminChatsView';
 import AdminProgress from './AdminProgress';
+
+// Eski standart ko'k rang saqlangan bo'lsa, yangi standart laym ishlatiladi. Ko'kni alohida tanlash mumkin.
+const DEFAULT_ACCENT = 'Laym (Frosted Glass)';
+const BLUE_ACCENT = "Ko'k (Sapphire)";
+const normalizeAccent = (value) => (/Royal Indigo/.test(value || '') ? DEFAULT_ACCENT : value);
 
 const DEFAULT_COURSE_COVER = 'https://cdn.jsdelivr.net/gh/Kakhkharov/LMS-platform-for-speaking-course@main/image/course_default_cover.jpg';
 
@@ -92,20 +98,27 @@ export function insertAdminUzbekChar(char) {
   target.focus();
 }
 
-const yearlyData = [
-  { name: 'Yan', daromad: 4000000, sotuv: 24 },
-  { name: 'Fev', daromad: 3000000, sotuv: 18 },
-  { name: 'Mar', daromad: 5000000, sotuv: 29 },
-  { name: 'Apr', daromad: 4500000, sotuv: 27 },
-  { name: 'May', daromad: 6000000, sotuv: 34 },
-  { name: 'Iyun', daromad: 5500000, sotuv: 30 },
-  { name: 'Iyul', daromad: 7000000, sotuv: 42 },
-  { name: 'Avg', daromad: 8500000, sotuv: 50 },
-  { name: 'Sen', daromad: 10000000, sotuv: 65 },
-  { name: 'Okt', daromad: 9500000, sotuv: 60 },
-  { name: 'Noy', daromad: 11000000, sotuv: 72 },
-  { name: 'Dek', daromad: 12500000, sotuv: 80 },
-];
+const MONTHS = ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyun', 'Iyul', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'];
+
+// Talaba kurslarining umumiy narxi ("Umumiy daromad" va grafiklar bir xil hisoblanadi)
+function getStudentRevenue(student, courses) {
+  const own = student.courses?.length
+    ? student.courses.map(sc => courses.find(c => c.id === sc.id || c.title === sc.title))
+    : [courses.find(c => c.title.toLowerCase() === (student.course || '').toLowerCase())];
+  return own.reduce((sum, c) => sum + (Number(c?.price) || 0), 0);
+}
+
+// Joriy yil: qaysi oyda nechta VIP talaba qo'shilgan va ularning kurslari qancha turadi
+function getYearlyData(students, courses, year) {
+  const rows = MONTHS.map(name => ({ name, daromad: 0, sotuv: 0 }));
+  students.forEach(student => {
+    const joined = new Date(student.createdAt || NaN);
+    if (joined.getFullYear() !== year || student.tariff === 'FREE') return;
+    rows[joined.getMonth()].sotuv += 1;
+    rows[joined.getMonth()].daromad += getStudentRevenue(student, courses);
+  });
+  return rows;
+}
 
 const CustomTooltip = ({ active, payload, label }) => {
   if (active && payload && payload.length) {
@@ -129,6 +142,19 @@ function App() {
   useEffect(() => {
     localStorage.setItem('admin_dark_mode', darkMode ? '1' : '0');
   }, [darkMode]);
+
+  // Admin panel foni (Design bo'limidan almashtiriladi); null bo'lsa standart qorli o'rmon
+  const [adminBackground, setAdminBackground] = useState(null);
+  useEffect(() => {
+    fetch(`${API_BASE}/api/admin-background`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => { if (data?.url) setAdminBackground(data); })
+      .catch(() => {});
+  }, []);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => localStorage.getItem('admin_sidebar_collapsed') === '1');
+  useEffect(() => {
+    localStorage.setItem('admin_sidebar_collapsed', sidebarCollapsed ? '1' : '0');
+  }, [sidebarCollapsed]);
   // adminDesign.css faqat admin panel ochiq paytda ishlaydi
   useLayoutEffect(() => {
     document.documentElement.setAttribute('data-admin', '');
@@ -179,7 +205,7 @@ function App() {
   const getInitialsAvatar = (fullName = 'User') => {
     const parts = String(fullName || 'U').trim().split(/\s+/);
     const initials = ((parts[0]?.[0] || '') + (parts[1]?.[0] || '')).toUpperCase() || 'PR';
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs><rect width="80" height="80" rx="40" fill="url(#g)"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-weight="700" font-size="28">${initials}</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2f4860"/><stop offset="100%" stop-color="#14202e"/></linearGradient></defs><rect width="80" height="80" rx="40" fill="url(#g)"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#cbf03c" font-family="Arial,sans-serif" font-weight="700" font-size="28">${initials}</text></svg>`;
     return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
   };
   const [showPassword, setShowPassword] = useState(false);
@@ -550,7 +576,7 @@ function App() {
           setSettings(prev => ({
             ...prev,
             brandName: admSet.brandName || prev.brandName,
-            primaryColor: admSet.primaryColor === 'Kök (Royal Indigo)' ? "Ko'k (Royal Indigo)" : (admSet.primaryColor || prev.primaryColor),
+            primaryColor: normalizeAccent(admSet.primaryColor || prev.primaryColor),
             supabaseKey: admSet.supabaseKey ?? prev.supabaseKey,
             vimeoToken: admSet.vimeoToken ?? prev.vimeoToken
           }));
@@ -753,7 +779,7 @@ function App() {
           setSettings(prev => ({
             ...prev,
             brandName: next.brandName || prev.brandName,
-            primaryColor: next.primaryColor === 'Kök (Royal Indigo)' ? "Ko'k (Royal Indigo)" : (next.primaryColor || prev.primaryColor),
+            primaryColor: normalizeAccent(next.primaryColor || prev.primaryColor),
             supabaseKey: next.supabaseKey ?? prev.supabaseKey,
             vimeoToken: next.vimeoToken ?? prev.vimeoToken
           }));
@@ -2342,7 +2368,7 @@ function App() {
   const [settings, setSettings] = useState({
     adminName: "Azizbek Turg'unboyev", // admin name
     brandName: 'Practise Academy',
-    primaryColor: "Ko'k (Royal Indigo)",
+    primaryColor: DEFAULT_ACCENT,
     newPassword: '',
     supabaseKey: 'sb_proj_key_mathscore_18972412',
     vimeoToken: ''
@@ -2622,7 +2648,7 @@ function App() {
           ...prev,
           adminName: updateData.user?.name ?? prev.adminName,
           brandName: settingsData.settings.brandName || prev.brandName,
-          primaryColor: settingsData.settings.primaryColor || prev.primaryColor,
+          primaryColor: normalizeAccent(settingsData.settings.primaryColor || prev.primaryColor),
           supabaseKey: settingsData.settings.supabaseKey ?? prev.supabaseKey,
           vimeoToken: settingsData.settings.vimeoToken ?? prev.vimeoToken,
           newPassword: ''
@@ -2706,6 +2732,25 @@ function App() {
         }
       `;
     }
+    if (settings.primaryColor !== BLUE_ACCENT) {
+      return `
+        :root {
+          --color-indigo-50: #f8fde4;
+          --color-indigo-100: #eefac1;
+          --color-indigo-200: #e0f58e;
+          --color-indigo-300: #d4f25f;
+          --color-indigo-400: #cbf03c;
+          --color-indigo-500: #c3ea2b;
+          --color-indigo-600: #bbe31f;
+          --color-indigo-700: #a5ca14;
+          --color-indigo-800: #5d7310;
+          --color-indigo-900: #3f4e10;
+          --color-indigo-950: #262f0c;
+          --accent-on: #171b08;
+          --accent-ink: #4f6506;
+        }
+      `;
+    }
     return `
         :root {
           --color-indigo-50: #eef1ff;
@@ -2722,6 +2767,9 @@ function App() {
         }
       `;
   };
+
+  const currentYear = new Date().getFullYear();
+  const yearlyData = getYearlyData(students, courses, currentYear);
 
   const navigateTo = (page) => {
     setCurrentPage(page);
@@ -2774,7 +2822,7 @@ function App() {
 
 
       {/* -------------------- ANIMATED GRADIENT BACKGROUND -------------------- */}
-      <div className="animated-gradient-bg"></div>
+      <AdminBackground apiBase={API_BASE} background={adminBackground} darkMode={darkMode} />
 
       {/* -------------------- LOGIN -------------------- */}
       {currentPage === 'login' && (
@@ -2860,6 +2908,8 @@ function App() {
                   avatarSrc={getAuthMediaUrl(adminProfile.avatar) || getInitialsAvatar(adminProfile.name)}
                   fallbackAvatar={getInitialsAvatar(adminProfile.name)}
                   onLogout={handleLogout}
+                  darkMode={darkMode}
+                  onToggleDark={() => setDarkMode(!darkMode)}
                   onHelp={() => { setShowHelpModal(true); setMobileSidebarOpen(false); }}
                   onClose={() => setMobileSidebarOpen(false)}
                 />
@@ -2867,7 +2917,7 @@ function App() {
             </div>
           )}
 
-          <div className="admin-grid">
+          <div className={`admin-grid ${sidebarCollapsed ? 'is-collapsed' : ''}`}>
             <aside>
                 <AdminSidebar
                   page={currentPage}
@@ -2879,7 +2929,11 @@ function App() {
                   avatarSrc={getAuthMediaUrl(adminProfile.avatar) || getInitialsAvatar(adminProfile.name)}
                   fallbackAvatar={getInitialsAvatar(adminProfile.name)}
                   onLogout={handleLogout}
+                  darkMode={darkMode}
+                  onToggleDark={() => setDarkMode(!darkMode)}
                   onHelp={() => { setShowHelpModal(true); setMobileSidebarOpen(false); }}
+                  collapsed={sidebarCollapsed}
+                  onToggleCollapsed={() => setSidebarCollapsed(v => !v)}
                 />
             </aside>
 
@@ -2893,9 +2947,7 @@ function App() {
                 <span className="admin-strong truncate">{getPageLabel(currentPage)}</span>
               </div>
 
-              <PageSearch onNavigate={navigateTo} />
-
-              <div className="flex items-center gap-2 ml-auto min-[1100px]:ml-0">
+              <div className="flex items-center gap-2 ml-auto">
                 <button type="button" onClick={() => setShowAddStudentModal(true)} title="Yangi talaba qo'shish" aria-label="Yangi talaba qo'shish" className="admin-icon-btn is-on">
                   <span className="material-symbols-outlined text-[22px]">add</span>
                 </button>
@@ -2908,9 +2960,6 @@ function App() {
                   className="admin-icon-btn admin-alphabet-btn"
                 >
                   <span className="material-symbols-outlined text-[20px]">keyboard</span>
-                </button>
-                <button type="button" onClick={() => setDarkMode(!darkMode)} title={darkMode ? "Yorug' rejim" : "Qorong'i rejim"} aria-label={darkMode ? "Yorug' rejim" : "Qorong'i rejim"} data-testid="admin-theme-toggle" className="admin-icon-btn">
-                  <span className="material-symbols-outlined text-[20px]">{darkMode ? 'light_mode' : 'dark_mode'}</span>
                 </button>
                 <div className="relative">
                   <button type="button" onClick={() => setShowNotifications(!showNotifications)} title="Bildirishnomalar" aria-label="Bildirishnomalar" className="admin-icon-btn">
@@ -2982,14 +3031,6 @@ function App() {
                   </div>
                 )}
                 </div>
-                <button type="button" onClick={() => navigateTo('settings')} title={adminProfile.name} aria-label="Profil sozlamalari" className="hidden sm:block shrink-0 cursor-pointer rounded-full">
-                  <img
-                    alt=""
-                    className="w-[42px] h-[42px] rounded-full object-cover"
-                    src={getAuthMediaUrl(adminProfile.avatar) || getInitialsAvatar(adminProfile.name)}
-                    onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = getInitialsAvatar(adminProfile.name); }}
-                  />
-                </button>
               </div>
             </header>
 
@@ -3015,22 +3056,7 @@ function App() {
                           <div>
                             <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Umumiy Daromad</p>
                             {(() => {
-                              let total = 0;
-                              students.forEach(student => {
-                                if (student.courses && student.courses.length > 0) {
-                                  student.courses.forEach(studentCourse => {
-                                    const enrolledCourse = courses.find(c => c.id === studentCourse.id || c.title === studentCourse.title);
-                                    if (enrolledCourse && enrolledCourse.price) {
-                                      total += Number(enrolledCourse.price) || 0;
-                                    }
-                                  });
-                                } else {
-                                  const enrolledCourse = courses.find(c => c.title.toLowerCase() === (student.course || '').toLowerCase());
-                                  if (enrolledCourse && enrolledCourse.price) {
-                                    total += Number(enrolledCourse.price) || 0;
-                                  }
-                                }
-                              });
+                              const total = students.reduce((sum, student) => sum + getStudentRevenue(student, courses), 0);
                               const formattedRevenue = total.toLocaleString('ru-RU');
                               return <h3 className="text-3xl font-black text-slate-900 dark:text-white mt-2">{formattedRevenue} <span className="text-sm font-bold text-slate-500 dark:text-slate-400">UZS</span></h3>;
                             })()}
@@ -3039,8 +3065,8 @@ function App() {
                             <span className="material-symbols-outlined text-[24px]">payments</span>
                           </div>
                         </div>
-                        <p className="text-xs font-bold text-emerald-500 mt-4 flex items-center gap-1">
-                          <span className="material-symbols-outlined text-[16px]">trending_up</span> +12.4% o'tgan oydan
+                        <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-4 flex items-center gap-1">
+                          <span className="material-symbols-outlined text-[16px]">trending_up</span> Bu oy: +{yearlyData[new Date().getMonth()].daromad.toLocaleString('ru-RU')} UZS
                         </p>
                       </div>
 
@@ -3096,7 +3122,7 @@ function App() {
 
                       <div className="modern-card p-6 space-y-6">
                         <div className="flex justify-between items-center">
-                          <h4 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">Daromad Trendi (2026-yil)</h4>
+                          <h4 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">Daromad Trendi ({currentYear}-yil)</h4>
                         </div>
                         <div className="h-64">
                           <ResponsiveContainer width="100%" height="100%">
@@ -3109,7 +3135,7 @@ function App() {
                               </defs>
                               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#cbd5e1" opacity={0.3} />
                               <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: 'var(--color-slate-500)' }} dy={10} />
-                              <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: 'var(--color-slate-500)' }} tickFormatter={(value) => value >= 1000000 ? (value / 1000000) + 'M' : value} />
+                              <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: 'var(--color-slate-500)' }} tickFormatter={(value) => value >= 1000000 ? (value / 1000000) + 'M' : value >= 1000 ? (value / 1000) + 'K' : value} />
                               <Tooltip content={<CustomTooltip />} />
                               <Area type="monotone" dataKey="daromad" name="Daromad (UZS)" stroke="var(--color-indigo-500)" strokeWidth={2} fillOpacity={1} fill="url(#colorRevenue)" />
                             </AreaChart>
@@ -3259,8 +3285,8 @@ function App() {
                             <div className="flex justify-between items-center pt-2">
                               <p className="text-lg font-black text-indigo-500">{Number(course.price || 0).toLocaleString()} UZS</p>
                               <div className="flex gap-2">
-                                <button onClick={() => triggerEditCourse(course)} className="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-amber-500 flex items-center justify-center hover:bg-amber-500 hover:text-white transition-all"><span className="material-symbols-outlined text-[18px]">edit</span></button>
-                                <button onClick={() => { setDeleteCourseTarget(course); setDeleteCourseInput(''); }} className="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-rose-500 flex items-center justify-center hover:bg-rose-500 hover:text-white transition-all"><span className="material-symbols-outlined text-[18px]">delete</span></button>
+                                <button aria-label="Kursni tahrirlash" onClick={() => triggerEditCourse(course)} className="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-amber-500 flex items-center justify-center hover:bg-amber-500 hover:text-white transition-all"><span className="material-symbols-outlined text-[18px]">edit</span></button>
+                                <button aria-label="Kursni o'chirish" onClick={() => { setDeleteCourseTarget(course); setDeleteCourseInput(''); }} className="w-9 h-9 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-rose-500 flex items-center justify-center hover:bg-rose-500 hover:text-white transition-all"><span className="material-symbols-outlined text-[18px]">delete</span></button>
                               </div>
                             </div>
                           </div>
@@ -3532,7 +3558,7 @@ function App() {
                     </div>
 
                     <div className="modern-card overflow-hidden overflow-x-auto">
-                      <div className="min-w-[1080px]">
+                      <div className="min-w-[920px]">
                         <div className="p-5 border-b border-slate-200 dark:border-slate-700 bg-white/30 dark:bg-slate-800/30 grid grid-cols-[minmax(0,2.4fr)_minmax(0,1.5fr)_minmax(0,0.9fr)_minmax(0,0.9fr)_72px_minmax(0,1fr)_128px] gap-4 font-black text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
                           <div>Talaba Ma'lumotlari</div>
                           <div>Kurs nomi</div>
@@ -3693,7 +3719,7 @@ function App() {
                               <span className="px-3 py-1 bg-white/80 dark:bg-slate-800 text-[10px] font-bold rounded-full text-slate-700 dark:text-slate-300 shadow-sm">{cat.count} ta kurs</span>
                               <button
                                 onClick={() => handleDeleteCategory(cat.id)}
-                                className="w-7 h-7 flex items-center justify-center rounded-lg bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white transition-all opacity-0 group-hover:opacity-100"
+                                className="w-7 h-7 flex items-center justify-center rounded-lg bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white transition-all"
                                 title="Kategoriyani o'chirish"
                               >
                                 <span className="material-symbols-outlined text-[14px]">close</span>
@@ -3764,7 +3790,8 @@ function App() {
                           <div className="space-y-1">
                             <label className="text-xs font-bold text-slate-500 uppercase">Asosiy rang mavzusi</label>
                             <select value={settings.primaryColor} onChange={e => setSettings({ ...settings, primaryColor: e.target.value })} className="w-full p-3 bg-white/50 dark:bg-slate-900/50 border border-slate-300 dark:border-slate-700 rounded-xl font-bold text-sm text-slate-900 dark:text-white outline-none focus:border-indigo-500">
-                              <option value="Ko'k (Royal Indigo)">Ko'k (Royal Indigo)</option>
+                              <option value={DEFAULT_ACCENT}>{DEFAULT_ACCENT}</option>
+                              <option value={BLUE_ACCENT}>{BLUE_ACCENT}</option>
                               <option value="Yashil (Forest Emerald)">Yashil (Forest Emerald)</option>
                               <option value="Qizil (Sunset Rose)">Qizil (Sunset Rose)</option>
                             </select>
@@ -3859,7 +3886,10 @@ function App() {
 
                 {/* VIEW 9.1f: DESIGN THEME MANAGER */}
                 {currentPage === 'design' && (
-                  <AdminDesign />
+                  <div className="space-y-8">
+                    <BackgroundManager apiBase={API_BASE} background={adminBackground} darkMode={darkMode} onChange={setAdminBackground} />
+                    <AdminDesign />
+                  </div>
                 )}
 
                 {/* VIEW 9.1g: SUPPORT CHATS */}

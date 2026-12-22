@@ -171,7 +171,8 @@ app.use('/uploads', (req, res, next) => {
   ];
   
   // Allow public access to images, PDFs, audio recordings, and documents (used in landing page, task assignments, homeworks, etc.)
-  if (publicExtensions.includes(ext)) {
+  // Admin panel foni login sahifasida ham ko'rinadi, shuning uchun token so'ralmaydi
+  if (publicExtensions.includes(ext) || path.basename(req.path).startsWith('admin-bg-')) {
     return next();
   }
 
@@ -198,7 +199,7 @@ const storage = multer.diskStorage({
       else if (file.mimetype.includes('mpeg') || file.mimetype.includes('mp3')) ext = '.mp3';
       else if (file.mimetype.includes('wav')) ext = '.wav';
     }
-    cb(null, uuidv4() + ext);
+    cb(null, (file.fieldname === 'adminBackground' ? 'admin-bg-' : '') + uuidv4() + ext);
   }
 });
 const multerUpload = multer({
@@ -6480,6 +6481,52 @@ app.put('/api/design', authenticateToken, requireRole('admin'), (req, res) => {
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
+});
+
+// ==========================================
+// 8.1 ADMIN PANEL FONI (/api/admin-background)
+// ==========================================
+const ADMIN_BACKGROUND_TYPES = {
+  'video/mp4': ['.mp4'],
+  'video/webm': ['.webm'],
+  'image/gif': ['.gif'],
+  'image/webp': ['.webp'],
+  'image/png': ['.png'],
+  'image/jpeg': ['.jpg', '.jpeg']
+};
+const ADMIN_BACKGROUND_MAX_BYTES = 60 * 1024 * 1024;
+
+app.get('/api/admin-background', (req, res) => {
+  const { url = null, type = null, name = null } = readLandingDB().adminBackground || {};
+  res.json({ url, type, name });
+});
+
+app.post('/api/admin-background', authenticateToken, requireRole('admin'), upload.single('adminBackground'), (req, res) => {
+  const file = req.file;
+  if (!file) return res.status(400).json({ error: 'Fayl tanlanmadi.' });
+  // 4xx javobda S3 ga tushgan fayl avtomatik o'chiriladi (pushUploadsToS3)
+  if (!ADMIN_BACKGROUND_TYPES[file.mimetype]?.includes(path.extname(file.filename).toLowerCase())) {
+    return res.status(400).json({ error: 'MP4, WebM, GIF yoki rasm (JPG, PNG, WebP) yuklang.' });
+  }
+  if (file.size > ADMIN_BACKGROUND_MAX_BYTES) {
+    return res.status(400).json({ error: 'Fayl 60 MB dan katta. Kichikroq fayl tanlang.' });
+  }
+  const background = {
+    url: `/uploads/${file.filename}`,
+    type: file.mimetype.startsWith('video/') ? 'video' : 'image',
+    name: Buffer.from(file.originalname || '', 'latin1').toString('utf8').slice(0, 120)
+  };
+  const dbData = readLandingDB();
+  dbData.adminBackground = { ...background, updatedAt: new Date().toISOString() };
+  writeLandingDB(dbData);
+  res.status(201).json(background);
+});
+
+app.delete('/api/admin-background', authenticateToken, requireRole('admin'), (req, res) => {
+  const dbData = readLandingDB();
+  delete dbData.adminBackground;
+  writeLandingDB(dbData);
+  res.json({ url: null, type: null, name: null });
 });
 
 // ==========================================

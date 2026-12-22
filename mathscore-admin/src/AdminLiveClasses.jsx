@@ -162,6 +162,7 @@ export default function AdminLiveClasses() {
 
                   <button
                     onClick={() => handleDeleteClass(cls.id)}
+                    aria-label="Jonli darsni o'chirish"
                     className="text-slate-400 hover:text-rose-600 p-1 rounded-lg transition-colors cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-[18px]">delete</span>

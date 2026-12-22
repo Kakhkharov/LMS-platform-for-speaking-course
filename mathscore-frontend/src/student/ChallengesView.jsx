@@ -269,7 +269,7 @@ export default function ChallengesView({ currentUser, darkMode, onStatsUpdate, o
   return (
     <div className="space-y-6 animate-fade-in font-sans pb-16">
       {/* Header & Progress Banner */}
-      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white p-6 sm:p-8 shadow-md">
+      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#b45309] via-[#c2410c] to-[#9a3412] text-white p-6 sm:p-8 shadow-md">
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">

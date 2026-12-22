@@ -819,3 +819,20 @@ html[data-student-design] .support-chat .chat-input-bare { background-color: tra
 .support-chat .support-chat-send:hover:not(:disabled) { background-color: var(--design-button-hover, #1D4ED8); }
 .support-chat .support-chat-send:disabled { background-color: var(--design-surface-high, #CBD5E1); color: var(--design-muted, #64748B); }
 html.dark .support-chat .support-chat-send:disabled { background-color: var(--design-surface-high, #334155); color: var(--design-muted, #94A3B8); }
+
+/* ==========================================================================
+ * "Original" mavzu: o'qilishi qiyin edi (och kulrang/sariq yozuvlar, tungi
+ * rejimda qora fonda to'q ko'k). Faqat matn ranglari, tugmalar o'zgarmaydi.
+ * ========================================================================== */
+html[data-student-design="original"] { --outline: #5b5b66; }
+html[data-student-design="original"]:not(.dark) .student-shell .text-slate-400 { color: #5b6678; }
+html[data-student-design="original"]:not(.dark) .student-shell :is(.text-amber-500, .text-amber-600):not(.material-symbols-outlined) { color: #a04a06; }
+html[data-student-design="original"]:not(.dark) .student-shell .text-emerald-600 { color: #04714f; }
+html[data-student-design="original"].dark { --outline: #adadb8; }
+html[data-student-design="original"].dark .student-shell .text-primary { color: #a5b4fc; }
+html[data-student-design="original"].dark .student-shell :is(.text-slate-500, .dark\:text-slate-500) { color: #94a3b8; }
+
+/* Juda mayda yozuvlar telefonda o'qilmasdi */
+.student-shell :is(.text-\[8px\], .text-\[9px\], .text-\[10px\]) { font-size: 11px; }
+html[data-student-design="original"] .student-shell .text-outline:not(:hover) { color: var(--outline); }
+.student-shell .bg-amber-500.text-white { background-color: #b45309; }

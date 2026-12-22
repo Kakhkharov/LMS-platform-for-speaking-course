@@ -178,7 +178,8 @@ function serveUploadFromS3() {
       if (obj.ContentRange) res.setHeader('Content-Range', obj.ContentRange);
       if (obj.ETag) res.setHeader('ETag', obj.ETag);
       if (obj.LastModified) res.setHeader('Last-Modified', new Date(obj.LastModified).toUTCString());
-      res.setHeader('Cache-Control', 'public, max-age=86400');
+      // Admin foni nomi takrorlanmas: brauzer uni bir marta yuklab, qayta so'ramaydi
+      res.setHeader('Cache-Control', filename.startsWith('admin-bg-') ? 'public, max-age=31536000, immutable' : 'public, max-age=86400');
 
       if (req.method === 'HEAD') {
         if (obj.Body && typeof obj.Body.destroy === 'function') obj.Body.destroy();

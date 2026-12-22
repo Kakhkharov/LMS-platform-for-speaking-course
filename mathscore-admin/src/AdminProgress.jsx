@@ -851,7 +851,7 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
             <div ref={homeworkTableContainerRef} className="overflow-x-auto scroll-smooth">
               <table className="w-full border-collapse text-left text-xs min-w-[1380px]" data-testid="admin-homework-report-table">
                 <thead>
-                  <tr className="bg-indigo-700 text-emerald-100 text-[10px] font-bold">
+                  <tr className="bg-indigo-700 text-white text-[10px] font-bold">
                     <th className="px-2.5 py-1.5 border border-[#123021] text-center sticky left-0 z-20 bg-indigo-700 w-12">
                       Sana
                     </th>
@@ -1056,7 +1056,7 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
               <table className="w-full border-collapse text-left text-xs min-w-[1400px]" data-testid="admin-challenges-report-table">
                 <thead>
                   {/* Row 1: Dates above Day 1..Day 30 */}
-                  <tr className="bg-indigo-700 text-emerald-100 text-[10px] font-bold">
+                  <tr className="bg-indigo-700 text-white text-[10px] font-bold">
                     <th className="px-2.5 py-1.5 border border-[#123021] text-center sticky left-0 z-20 bg-indigo-700 w-12">
                       Sana
                     </th>

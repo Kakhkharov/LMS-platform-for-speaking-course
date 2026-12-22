@@ -685,7 +685,7 @@ export default function AdminChallenges({ courses = [] }) {
               <span className="font-outfit text-xs font-black text-indigo-900 dark:text-indigo-300 uppercase tracking-wider block">
                 Talabalarga Push Bildirishnoma Yuborish va Rejalashtirish
               </span>
-              <span className="text-[11px] text-indigo-800/80 dark:text-indigo-200/70 font-medium block">
+              <span className="text-[11px] text-slate-600 dark:text-slate-300 font-medium block">
                 Barcha talabalarning student panelida belgilangan vaqtda push bildirishnoma sifatida chiqadi
               </span>
             </div>
@@ -938,7 +938,7 @@ export default function AdminChallenges({ courses = [] }) {
                 className={`rounded-2xl border-2 border-dashed p-3 flex flex-col items-center justify-center text-center min-h-[218px] transition-all ${
                   isNextSlot
                     ? 'border-indigo-400 bg-indigo-50/60 dark:bg-indigo-950/15 hover:bg-indigo-100/70 dark:hover:bg-indigo-950/30 cursor-pointer group'
-                    : 'border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 opacity-65'
+                    : 'border-slate-200 dark:border-slate-800 challenge-slot'
                 }`}
               >
                 <span
@@ -957,12 +957,12 @@ export default function AdminChallenges({ courses = [] }) {
                       <PlusIcon className="w-5 h-5" />
                     </div>
                     <span className="text-xs font-extrabold text-indigo-800 dark:text-indigo-300">Add Day {dayNum}</span>
-                    <span className="text-[10px] text-indigo-700/80 dark:text-indigo-400/80 mt-0.5">
+                    <span className="text-[10px] text-indigo-700 dark:text-indigo-400 mt-0.5">
                       Rasm va vazifa qo‘shish
                     </span>
                   </>
                 ) : (
-                  <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500">
+                  <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-300">
                     Kutilmoqda
                   </span>
                 )}

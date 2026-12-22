@@ -581,7 +581,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
               className="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all border border-slate-100 dark:border-slate-800 flex flex-col justify-between group"
             >
               {/* Top Banner (Yashil to'lqinli qism - 1-rasm) */}
-              <div className="relative bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-400 pt-4 px-5 pb-8 overflow-hidden">
+              <div className="task-banner relative pt-4 px-5 pb-4 overflow-hidden">
                 {/* 3D Calculator & Worksheet Illustration effect in background */}
                 <div className="absolute right-2 bottom-1 opacity-70 pointer-events-none select-none">
                   <svg width="115" height="75" viewBox="0 0 115 75" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -605,9 +605,6 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
                     </g>
                   </svg>
                 </div>
-
-                {/* Silliq to'lqinsimon ötiş (Wave Curve) */}
-                <div className="absolute -bottom-1 left-0 right-0 h-6 bg-white dark:bg-slate-900 rounded-t-[28px]" />
 
                 {/* Top Row: [📖 Kurs / Fan nomi (2 qatorgacha siğadigan)] + Aylana Delete Button */}
                 <div className="relative z-10 flex items-start justify-between gap-3">
@@ -642,7 +639,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
               </div>
 
               {/* Card Body (Oq qism - 1-rasm) */}
-              <div className="px-5 pb-5 pt-1 space-y-4 flex-1 flex flex-col justify-between">
+              <div className="px-5 pb-5 pt-4 space-y-4 flex-1 flex flex-col justify-between">
                 <div>
                   <h3 className="font-black text-lg text-slate-800 dark:text-white tracking-tight line-clamp-2 leading-snug break-words" title={task.title}>
                     {task.title}

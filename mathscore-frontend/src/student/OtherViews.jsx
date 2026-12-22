@@ -1162,7 +1162,7 @@ export function GamesView({ onStatsUpdate }) {
       title: 'Multiple choice',
       desc: 'See the word, pick its meaning — or the other way round.',
       footer: 'A · B · C · D',
-      gradient: 'from-[#0684D6] via-[#0274BE] to-[#1E40AF]',
+      gradient: 'from-[#0369A1] via-[#0369A1] to-[#1E40AF]',
       badgeBg: 'bg-emerald-500',
       iconSvg: (
         <div className="w-8 h-8 rounded-lg bg-emerald-500 shadow-md flex items-center justify-center">
@@ -1177,7 +1177,7 @@ export function GamesView({ onStatsUpdate }) {
       title: 'Matching pairs',
       desc: 'Six words, six meanings. Match them as fast as you can.',
       footer: `⏱ best ${bestMatchTime}`,
-      gradient: 'from-[#10B981] via-[#059669] to-[#15803D]',
+      gradient: 'from-[#047857] via-[#047857] to-[#166534]',
       badgeBg: 'bg-white/20',
       iconSvg: (
         <svg className="w-7 h-7 text-lime-200" viewBox="0 0 24 24" fill="currentColor">
@@ -1190,7 +1190,7 @@ export function GamesView({ onStatsUpdate }) {
       title: 'Fill the gap',
       desc: 'The real sentence you met the word in — with the word missing.',
       footer: '"... a ___ signal"',
-      gradient: 'from-[#F59E0B] via-[#EA580C] to-[#C2410C]',
+      gradient: 'from-[#B45309] via-[#C2410C] to-[#9A3412]',
       badgeBg: 'bg-white/20',
       iconSvg: (
         <svg className="w-7 h-7 text-amber-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -1217,7 +1217,7 @@ export function GamesView({ onStatsUpdate }) {
       title: 'Typing race',
       desc: 'See the meaning, type the English word — against the clock.',
       footer: `🏁 best ${bestTypingTime}`,
-      gradient: 'from-[#8B5CF6] via-[#7C3AED] to-[#4338CA]',
+      gradient: 'from-[#7C3AED] via-[#7C3AED] to-[#4338CA]',
       badgeBg: 'bg-white/20',
       iconSvg: (
         <svg className="w-8 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -1231,7 +1231,7 @@ export function GamesView({ onStatsUpdate }) {
       title: 'Sentence builder',
       desc: 'Put the real sentence back in order, then write one of your own.',
       footer: 'plants · emit · ...',
-      gradient: 'from-[#EC4899] via-[#DB2777] to-[#BE185D]',
+      gradient: 'from-[#DB2777] via-[#DB2777] to-[#BE185D]',
       badgeBg: 'bg-white/20',
       iconSvg: (
         <svg className="w-7 h-7 text-amber-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
