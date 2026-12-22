@@ -1135,12 +1135,12 @@ app.post('/api/auth/clerk-login', authRateLimiter, async (req, res) => {
       });
       // Set student tariff to FREE
       setStudentTariff(user.id, 'FREE');
-    } else {
-      // If user exists and is a student, ensure tariff is FREE if logging in via Free Access (unless admin set them to VIP)
-      const existingTariff = getStudentTariff(user.id);
-      if (!existingTariff || existingTariff !== 'VIP') {
-        setStudentTariff(user.id, 'FREE');
-      }
+    } else if (user.role !== 'student' || getStudentTariff(user.id) !== 'FREE') {
+      // Bu yerda email egasi tekshirilmaydi, shuning uchun admin va VIP hisoblar faqat parol bilan ochiladi.
+      db.logSecurityIncident({ type: 'FREE_LOGIN_BLOCKED', severity: 'HIGH', message: `Bepul kirish orqali himoyalangan hisobga urinish: ${cleanEmail}`, ip: req.ip });
+      return res.status(403).json({
+        error: "Bu email bilan bepul kirib bo'lmaydi. Email va parolingiz bilan kiring. Parolni bilmasangiz, «Unutdingizmi?» tugmasini bosing."
+      });
     }
 
     if (user.status === 'Chetlashtirilgan') {
