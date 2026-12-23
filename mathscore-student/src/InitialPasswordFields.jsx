@@ -4,19 +4,20 @@ const RULES = [
   { label: 'Kamida 8 ta belgi', test: (p) => p.length >= 8 },
   { label: 'Kamida bitta kichik harf', test: (p) => /\p{Ll}/u.test(p) },
   { label: 'Kamida bitta katta harf', test: (p) => /\p{Lu}/u.test(p) },
-  { label: 'Raqam', test: (p) => /\d/.test(p) }
+  { label: 'Raqam', test: (p) => /\d/.test(p) },
+  { label: 'Hozirgi paroldan boshqacha', test: (p, current) => p !== '' && p !== current.trim() }
 ];
 
 export const EMPTY_PASSWORDS = { current: '', next: '' };
 
 export function getPasswordFormError({ current, next }) {
-  if (!current.trim()) return 'Admin bergan bir martalik parolni kiriting.';
-  const failed = RULES.find((r) => !r.test(next));
+  if (!current.trim()) return 'Hozirgi parolingizni kiriting.';
+  const failed = RULES.find((r) => !r.test(next, current));
   if (failed) return `Yangi parol talabga mos emas: ${failed.label.toLowerCase()} bo'lishi kerak.`;
   return '';
 }
 
-// Bir martalik parol bilan kirgan VIP talaba uchun majburiy bo'lim.
+// O'z parolini hali o'rnatmagan VIP talaba uchun majburiy bo'lim.
 export default function InitialPasswordFields({ value, onChange, error }) {
   const [show, setShow] = useState(false);
   const inputClass = 'h-10 px-3 bg-surface-container rounded-lg border border-outline-variant text-xs font-medium focus:border-primary focus:outline-none text-on-surface w-full';
@@ -27,19 +28,19 @@ export default function InitialPasswordFields({ value, onChange, error }) {
       <div>
         <h3 className="font-outfit text-sm font-bold text-on-surface">Parolni o'zgartirish (majburiy)</h3>
         <p className="text-[11px] text-outline font-medium mt-1 leading-relaxed">
-          Siz bir martalik parol bilan kirdingiz. Platformadan foydalanish uchun o'zingizning yangi parolingizni o'rnating.
+          Platformadan foydalanish uchun o'zingizning yangi parolingizni o'rnating. Keyin faqat yangi parol bilan kirasiz, eski parol ishlamaydi. Hozirgi parolni eslay olmasangiz, hisobdan chiqib, kirish sahifasida «Unutdingizmi?» tugmasini bosing.
         </p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <label className="flex flex-col gap-1.5 text-outline">
-          <span>Bir martalik parol <span className="text-rose-500">*</span></span>
+          <span>Hozirgi parol <span className="text-rose-500">*</span></span>
           <input
             data-testid="initial-password-current"
             type={type}
             autoComplete="current-password"
             value={value.current}
             onChange={(e) => onChange({ ...value, current: e.target.value })}
-            placeholder="Admin bergan parol"
+            placeholder="Platformaga kirgan parolingiz"
             className={inputClass}
           />
         </label>
@@ -58,7 +59,7 @@ export default function InitialPasswordFields({ value, onChange, error }) {
       </div>
       <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] font-semibold">
         {RULES.map((r) => {
-          const ok = r.test(value.next);
+          const ok = r.test(value.next, value.current);
           return (
             <li key={r.label} className={`flex items-center gap-1.5 ${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-outline'}`}>
               <span className="material-symbols-outlined text-[15px]">{ok ? 'check_circle' : 'radio_button_unchecked'}</span>

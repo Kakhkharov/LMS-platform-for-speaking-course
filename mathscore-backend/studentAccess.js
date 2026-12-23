@@ -42,6 +42,37 @@ function parseFutureDeadline(value) {
   return { date };
 }
 
+// Talaba o'z parolini o'rnatgan bo'lsa personalPasswordAt yoziladi. Bir martalik parol berilganda yozuv
+// yangidan yaratiladi va bu belgi yo'qoladi. Belgisi yo'q eski talabalar ham parol o'rnatishi shart.
+function createPasswordState({ readLandingDB, writeLandingDB }) {
+  function save(userId, buildEntry) {
+    try {
+      const dbData = readLandingDB();
+      const key = String(userId);
+      dbData.oneTimePasswordUsers = {
+        ...dbData.oneTimePasswordUsers,
+        [key]: buildEntry(dbData.oneTimePasswordUsers?.[key], new Date().toISOString())
+      };
+      writeLandingDB(dbData);
+    } catch (e) {
+      console.error('Parol holatini saqlashda xatolik:', e);
+    }
+  }
+  return {
+    hasPersonalPassword(userId) {
+      try {
+        return Boolean(readLandingDB()?.oneTimePasswordUsers?.[String(userId)]?.personalPasswordAt);
+      } catch (e) {
+        return true;
+      }
+    },
+    markPersonalPasswordSet: (userId) => save(userId, (prev, now) => ({
+      ...prev, active: false, clearedAt: now, personalPasswordAt: now
+    })),
+    markOneTimePasswordIssued: (userId) => save(userId, (prev, now) => ({ active: true, issuedAt: now }))
+  };
+}
+
 // Kurs, muddat va admin yozgan bir martalik parol birga saqlanadi, shunda VIP talaba darhol kira oladi.
 function createVipUpgrade({ db, readLandingDB, writeLandingDB, sendNotificationToUser, sendStudentCredentials, broadcastToDashboard }) {
   return async function upgradeStudentToVip({ user, name, courseTitle, deadline, oneTimePassword, loginUrl }) {
@@ -122,5 +153,6 @@ module.exports = {
   normalizeUzPhone,
   isPasswordMatch,
   parseFutureDeadline,
+  createPasswordState,
   createVipUpgrade
 };

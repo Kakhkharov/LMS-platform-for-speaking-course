@@ -48,6 +48,7 @@ const {
   normalizeUzPhone,
   isPasswordMatch,
   parseFutureDeadline,
+  createPasswordState,
   createVipUpgrade
 } = require('./studentAccess');
 const upgradeStudentToVip = createVipUpgrade({
@@ -592,30 +593,7 @@ function getStudentDailyGoalXp(userId) {
   }
 }
 
-function isUserOneTimePasswordActive(userId) {
-  try {
-    const dbData = readLandingDB();
-    return Boolean(dbData?.oneTimePasswordUsers?.[String(userId)]?.active);
-  } catch (e) {
-    return false;
-  }
-}
-
-function clearUserOneTimePassword(userId) {
-  try {
-    const dbData = readLandingDB();
-    if (dbData?.oneTimePasswordUsers?.[String(userId)]?.active) {
-      dbData.oneTimePasswordUsers[String(userId)] = {
-        ...dbData.oneTimePasswordUsers[String(userId)],
-        active: false,
-        clearedAt: new Date().toISOString()
-      };
-      writeLandingDB(dbData);
-    }
-  } catch (e) {
-    console.error('Failed to clear OTP flag:', e);
-  }
-}
+const { hasPersonalPassword, markPersonalPasswordSet, markOneTimePasswordIssued } = createPasswordState({ readLandingDB, writeLandingDB });
 
 const PRIMARY_ADMIN_EMAILS = new Set([
   'turgunboevsss@gmail.com',
@@ -651,9 +629,9 @@ function setStudentTariff(userId, tariff) {
   return clean;
 }
 
-// VIP talaba bir martalik parol bilan kirsa, o'z parolini o'rnatmaguncha sozlamalar bo'limida qoladi.
+// VIP talaba o'z parolini o'rnatmaguncha sozlamalar bo'limida qoladi.
 function mustChangePasswordNow(user) {
-  return user?.role === 'student' && getStudentTariff(user.id) === 'VIP' && isUserOneTimePasswordActive(user.id);
+  return user?.role === 'student' && getStudentTariff(user.id) === 'VIP' && !hasPersonalPassword(user.id);
 }
 
 function recordAdminActivity({ action, user, ip }) {
@@ -938,7 +916,7 @@ app.put('/api/auth/profile', authenticateToken, async (req, res) => {
   
   if (newPassword && String(newPassword).trim().length > 0) {
     const cleanPass = String(newPassword).trim();
-    clearUserOneTimePassword(req.user.id);
+    markPersonalPasswordSet(req.user.id);
     try {
       const dbData = readLandingDB();
       if (dbData?.supportAdmins?.[String(req.user.id)]) {
@@ -976,10 +954,13 @@ app.post('/api/auth/set-initial-password', authenticateToken, async (req, res) =
       return res.status(404).json({ error: 'Foydalanuvchi topilmadi.' });
     }
     if (!isPasswordMatch(req.body?.currentPassword, existingUser.password)) {
-      return res.status(400).json({ error: "Bir martalik parol noto'g'ri. Admin bergan parolni kiriting." });
+      return res.status(400).json({ error: "Hozirgi parol noto'g'ri. Platformaga kirgan parolingizni kiriting." });
     }
     const weakError = getStrongPasswordError(rawPassword);
     if (weakError) return res.status(400).json({ error: weakError });
+    if (isPasswordMatch(rawPassword, existingUser.password)) {
+      return res.status(400).json({ error: "Yangi parol hozirgi paroldan boshqacha bo'lishi kerak." });
+    }
     const phone = normalizeUzPhone(req.body?.phone || existingUser.phone);
     if (existingUser.role === 'student' && !phone) {
       return res.status(400).json({ error: "Telefon raqamingizni to'liq kiriting." });
@@ -990,7 +971,7 @@ app.post('/api/auth/set-initial-password', authenticateToken, async (req, res) =
       where: { id: req.user.id },
       data: { password: hashedPassword, ...(phone && { phone }) }
     });
-    clearUserOneTimePassword(req.user.id);
+    markPersonalPasswordSet(req.user.id);
 
     const loginUrl = req.body?.loginUrl || `${getPublicOrigin(req)}/student`;
     sendPasswordChangeNotification(existingUser.email, existingUser.name, rawPassword, loginUrl).catch(() => {});
@@ -1854,7 +1835,7 @@ app.post('/api/auth/forgot-password', authRateLimiter, async (req, res) => {
     where: { id: user.id },
     data: { password: hashedPassword }
   });
-  clearUserOneTimePassword(user.id);
+  markOneTimePasswordIssued(user.id);
 
   const resetId = uuidv4();
   const expiresInMs = 24 * 60 * 60 * 1000; // 24 soat
@@ -2025,12 +2006,17 @@ app.post('/api/auth/reset-password', authRateLimiter, async (req, res) => {
       where: { id: targetUserId },
       data: { password: hashedPassword }
     });
-    clearUserOneTimePassword(targetUserId);
+    markPersonalPasswordSet(targetUserId);
 
     if (storedRecord) {
-      storedRecord.used = true;
-      storedRecord.usedAt = new Date().toISOString();
-      writeLandingDB(dbData);
+      // Qayta o'qiladi: yuqorida o'qilgan nusxa parol belgisini eski holatga qaytarib yuborardi.
+      const freshDb = readLandingDB();
+      const record = (freshDb.passwordResetTokens || []).find((t) => t?.resetId === storedRecord.resetId);
+      if (record) {
+        record.used = true;
+        record.usedAt = new Date().toISOString();
+        writeLandingDB(freshDb);
+      }
     }
 
     try {
