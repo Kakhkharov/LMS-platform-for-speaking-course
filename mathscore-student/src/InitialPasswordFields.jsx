@@ -4,8 +4,7 @@ const RULES = [
   { label: 'Kamida 8 ta belgi', test: (p) => p.length >= 8 },
   { label: 'Kamida bitta kichik harf', test: (p) => /\p{Ll}/u.test(p) },
   { label: 'Kamida bitta katta harf', test: (p) => /\p{Lu}/u.test(p) },
-  { label: 'Raqam', test: (p) => /\d/.test(p) },
-  { label: 'Kamida bitta belgi (! @ # $)', test: (p) => /[^\p{L}\p{N}\s]/u.test(p) }
+  { label: 'Raqam', test: (p) => /\d/.test(p) }
 ];
 
 export const EMPTY_PASSWORDS = { current: '', next: '' };
@@ -14,7 +13,6 @@ export function getPasswordFormError({ current, next }) {
   if (!current.trim()) return 'Admin bergan bir martalik parolni kiriting.';
   const failed = RULES.find((r) => !r.test(next));
   if (failed) return `Yangi parol talabga mos emas: ${failed.label.toLowerCase()} bo'lishi kerak.`;
-  if (current.trim() === next) return 'Yangi parol bir martalik paroldan farq qilishi kerak.';
   return '';
 }
 

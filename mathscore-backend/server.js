@@ -980,9 +980,6 @@ app.post('/api/auth/set-initial-password', authenticateToken, async (req, res) =
     }
     const weakError = getStrongPasswordError(rawPassword);
     if (weakError) return res.status(400).json({ error: weakError });
-    if (isPasswordMatch(rawPassword, existingUser.password)) {
-      return res.status(400).json({ error: 'Yangi parol bir martalik paroldan farq qilishi kerak.' });
-    }
     const phone = normalizeUzPhone(req.body?.phone || existingUser.phone);
     if (existingUser.role === 'student' && !phone) {
       return res.status(400).json({ error: "Telefon raqamingizni to'liq kiriting." });

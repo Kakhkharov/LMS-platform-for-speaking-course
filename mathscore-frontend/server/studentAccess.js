@@ -8,7 +8,6 @@ function getStrongPasswordError(password) {
   if (!/\p{Ll}/u.test(p)) return "Yangi parolda kamida bitta kichik harf bo'lishi kerak.";
   if (!/\p{Lu}/u.test(p)) return "Yangi parolda kamida bitta katta harf bo'lishi kerak.";
   if (!/\d/.test(p)) return "Yangi parolda kamida bitta raqam bo'lishi kerak.";
-  if (!/[^\p{L}\p{N}\s]/u.test(p)) return "Yangi parolda kamida bitta belgi (masalan: ! @ # $) bo'lishi kerak.";
   return null;
 }
 
