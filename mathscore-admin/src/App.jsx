@@ -1158,11 +1158,14 @@ function App() {
     else document.documentElement.classList.remove('dark');
   }, [darkMode]);
 
+  const [loginLoading, setLoginLoading] = useState(false);
   const handleLoginSubmit = async (e) => {
     e.preventDefault();
+    if (loginLoading) return;
     const email = e.target.elements.email.value;
     const password = e.target.elements.password.value;
 
+    setLoginLoading(true);
     try {
       const response = await fetch(`${API_BASE}/api/auth/login`, {
         method: 'POST',
@@ -1193,7 +1196,10 @@ function App() {
       setCurrentPage('dashboard');
       syncData();
     } catch (err) {
-      alert(err.message);
+      // alert() sahifani muzlatadi: avval tugma oddiy holatiga qaytib chizilsin.
+      setTimeout(() => alert(err.message), 60);
+    } finally {
+      setLoginLoading(false);
     }
   };
 
@@ -2882,8 +2888,10 @@ function App() {
                 </div>
               </div>
 
-              <button className="w-full h-12 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-xl text-sm transition-all shadow-[0_4px_14px_0_rgba(79,70,229,0.39)] flex items-center justify-center gap-2 active:scale-95" type="submit">
-                Tizimga kirish <span className="material-symbols-outlined text-lg">arrow_forward</span>
+              <button className="w-full h-12 bg-indigo-500 hover:bg-indigo-600 text-white font-bold rounded-xl text-sm transition-all shadow-[0_4px_14px_0_rgba(79,70,229,0.39)] flex items-center justify-center gap-2 active:scale-95 disabled:opacity-80 disabled:cursor-wait" type="submit" disabled={loginLoading} aria-busy={loginLoading}>
+                {loginLoading
+                  ? <><span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin inline-block" aria-hidden="true" /> Kirilmoqda...</>
+                  : <>Tizimga kirish <span className="material-symbols-outlined text-lg">arrow_forward</span></>}
               </button>
             </form>
           </div>

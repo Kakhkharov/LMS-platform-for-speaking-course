@@ -617,6 +617,9 @@ function StudentAppInner() {
   const [initialPasswords, setInitialPasswords] = useState(EMPTY_PASSWORDS);
   const [initialPasswordError, setInitialPasswordError] = useState('');
   const [savingProfile, setSavingProfile] = useState(false);
+  const [loginLoading, setLoginLoading] = useState(false);
+  // alert() sahifani muzlatadi, shuning uchun avval yangi holat chizilib olinadi.
+  const alertAfterPaint = (message) => setTimeout(() => alert(message), 60);
   // Bir martalik parol almashtirilmaguncha talaba faqat sozlamalar bo'limida bo'ladi.
   useEffect(() => {
     if (mustChangePassword && !['login', 'forgot-password', 'reset-password', 'profile'].includes(currentPage)) {
@@ -3656,11 +3659,11 @@ function StudentAppInner() {
       setAvatarFile(null);
       setShowProfileAlert(false);
       if (isInitialPassword) setCurrentPage('dashboard');
-      alert(isInitialPassword
+      alertAfterPaint(isInitialPassword
         ? "Yangi parolingiz saqlandi! Endi platformaga shu parol bilan kirasiz."
         : "Sozlamalar muvaffaqiyatli saqlandi!");
     } catch (err) {
-      alert(err.message);
+      alertAfterPaint(err.message);
     } finally {
       setSavingProfile(false);
     }
@@ -3754,9 +3757,11 @@ function StudentAppInner() {
             <form
               onSubmit={async (e) => {
                 e.preventDefault();
+                if (loginLoading) return;
                 const email = String(e.target.elements.email?.value || '').trim();
                 const password = String(e.target.elements.password?.value || '').trim();
 
+                setLoginLoading(true);
                 try {
                   const response = await fetch(`${API_BASE}/api/auth/login`, {
                     method: 'POST',
@@ -3816,9 +3821,11 @@ function StudentAppInner() {
                     setCurrentPage('dashboard');
                   }
                   syncData(studentProfile);
-                  alert("Tizimga muvaffaqiyatli kirildi!");
+                  alertAfterPaint("Tizimga muvaffaqiyatli kirildi!");
                 } catch (err) {
-                  alert(err.message);
+                  alertAfterPaint(err.message);
+                } finally {
+                  setLoginLoading(false);
                 }
               }}
               className="space-y-4"
@@ -3875,8 +3882,15 @@ function StudentAppInner() {
                 </div>
               </div>
 
-              <button className="w-full h-11 bg-primary text-on-primary font-semibold rounded-lg text-xs hover:bg-primary/95 transition-all mt-4 cursor-pointer" type="submit">
-                Tizimga kirish
+              <button
+                data-testid="student-login-submit"
+                disabled={loginLoading}
+                aria-busy={loginLoading}
+                className="w-full h-11 bg-primary text-on-primary font-semibold rounded-lg text-xs hover:bg-primary/95 transition-all mt-4 cursor-pointer disabled:opacity-80 disabled:cursor-wait flex items-center justify-center gap-2"
+                type="submit"
+              >
+                {loginLoading && <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin inline-block" aria-hidden="true" />}
+                {loginLoading ? 'Kirilmoqda...' : 'Tizimga kirish'}
               </button>
 
               <button
@@ -7118,9 +7132,11 @@ function StudentAppInner() {
                               <button
                                 data-testid="profile-save"
                                 disabled={savingProfile}
-                                className="bg-primary text-on-primary font-semibold text-xs py-2 px-4 rounded-lg hover:opacity-90 transition-opacity cursor-pointer shadow-xs disabled:opacity-60"
+                                aria-busy={savingProfile}
+                                className="bg-primary text-on-primary font-semibold text-xs py-2 px-4 rounded-lg hover:opacity-90 transition-opacity cursor-pointer shadow-xs disabled:opacity-80 disabled:cursor-wait inline-flex items-center justify-center gap-2"
                                 type="submit"
                               >
+                                {savingProfile && <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin inline-block" aria-hidden="true" />}
                                 {savingProfile ? 'Saqlanmoqda...' : 'Saqlash'}
                               </button>
                             </div>
