@@ -20,6 +20,9 @@ export function getPasswordFormError({ current, next }) {
 // O'z parolini hali o'rnatmagan VIP talaba uchun majburiy bo'lim.
 export default function InitialPasswordFields({ value, onChange, error }) {
   const [show, setShow] = useState(false);
+  // Admin va talaba paneli bitta domenda: brauzer saqlangan admin parolini bu yerga o'zi yozib qo'ymasligi uchun
+  // maydonlar bosilguncha readOnly turadi.
+  const [unlocked, setUnlocked] = useState({ current: false, next: false });
   const inputClass = 'h-10 px-3 bg-surface-container rounded-lg border border-outline-variant text-xs font-medium focus:border-primary focus:outline-none text-on-surface w-full';
   const type = show ? 'text' : 'password';
 
@@ -37,7 +40,10 @@ export default function InitialPasswordFields({ value, onChange, error }) {
           <input
             data-testid="initial-password-current"
             type={type}
-            autoComplete="current-password"
+            name="initial-current"
+            autoComplete="one-time-code"
+            readOnly={!unlocked.current}
+            onFocus={() => setUnlocked((u) => ({ ...u, current: true }))}
             value={value.current}
             onChange={(e) => onChange({ ...value, current: e.target.value })}
             placeholder="Platformaga kirgan parolingiz"
@@ -49,7 +55,10 @@ export default function InitialPasswordFields({ value, onChange, error }) {
           <input
             data-testid="initial-password-new"
             type={type}
+            name="initial-new"
             autoComplete="new-password"
+            readOnly={!unlocked.next}
+            onFocus={() => setUnlocked((u) => ({ ...u, next: true }))}
             value={value.next}
             onChange={(e) => onChange({ ...value, next: e.target.value })}
             placeholder="O'zingiz eslab qoladigan parol"
