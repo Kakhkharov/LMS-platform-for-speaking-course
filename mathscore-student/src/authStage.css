@@ -1,0 +1,124 @@
+/* Kirish sahifalari (AuthStage.jsx). --design-* o'zgaruvchilari studentDesign.css dagi
+   mavzu qoidalari bu kartaga boshqa rang bermasligi uchun qayta belgilanadi. */
+.auth-stage {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  --design-bg: #0b1c36;
+  --glass-scrim: rgb(6 14 28 / 0.34);
+}
+
+.auth-card {
+  --auth-accent: #c3ea2b;
+  --auth-text: #f5f8fb;
+  --auth-muted: #b9c5d0;
+  --auth-field: rgb(21 28 37 / 0.55);
+  --auth-border: rgb(255 255 255 / 0.15);
+  --design-surface-alt: var(--auth-field);
+  --design-font: var(--auth-text);
+  --design-muted: var(--auth-muted);
+  --design-border: var(--auth-border);
+  --design-field-border: var(--auth-border);
+
+  color-scheme: dark;
+  width: 100%;
+  max-width: 384px;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  color: var(--auth-text);
+  font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgb(62 88 116 / 0.44), rgb(13 24 40 / 0.68));
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 24px 48px -28px rgb(0 0 0 / 0.8);
+  animation: auth-rise 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes auth-rise { from { transform: translateY(8px); } }
+
+.auth-head { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.auth-head img { height: 80px; width: auto; margin-bottom: 16px; }
+.auth-head h1 { font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.025em; }
+.auth-head p { margin-top: 4px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--auth-muted); }
+
+.auth-form { display: flex; flex-direction: column; gap: 20px; }
+.auth-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 13px; line-height: 18px; }
+.auth-label label { font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--auth-muted); }
+.auth-link { font-size: 12px; font-weight: 700; color: var(--auth-accent); cursor: pointer; }
+.auth-link:hover { text-decoration: underline; }
+
+.auth-field { position: relative; }
+.auth-field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 48px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--auth-text);
+  background-color: var(--auth-field);
+  border: 1px solid var(--auth-border);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.auth-field input::placeholder { color: var(--auth-muted); opacity: 0.6; font-weight: 500; }
+.auth-field input:focus { box-shadow: 0 0 0 2px var(--auth-accent); }
+/* Brauzer saqlangan parolni qo'yganda maydon oq yoki sariq bo'lib qolmasin */
+.auth-field input:is(:-webkit-autofill, :-webkit-autofill:hover, :-webkit-autofill:focus) {
+  -webkit-text-fill-color: var(--auth-text);
+  caret-color: var(--auth-text);
+  transition: background-color 99999s;
+}
+.auth-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); z-index: 1; color: var(--auth-muted); pointer-events: none; font-variation-settings: 'FILL' 1; }
+.auth-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; color: var(--auth-muted); cursor: pointer; }
+.auth-eye:hover { color: var(--auth-accent); }
+.auth-eye .material-symbols-outlined { font-size: 22px; font-variation-settings: 'FILL' 1; }
+
+.auth-submit,
+.auth-ghost {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+.auth-submit { color: #171b08; background: var(--auth-accent); box-shadow: 0 4px 14px rgb(79 70 229 / 0.39); }
+.auth-submit:hover:not(:disabled) { background: #d4f25f; }
+.auth-submit:active:not(:disabled) { transform: scale(0.97); }
+.auth-submit:disabled { opacity: 0.8; cursor: wait; }
+.auth-spinner { width: 16px; height: 16px; border: 2px solid rgb(23 27 8 / 0.3); border-top-color: #171b08; border-radius: 50%; animation: spin 1s linear infinite; }
+
+.auth-ghost { color: var(--auth-text); background: rgb(255 255 255 / 0.07); border: 1px solid var(--auth-border); text-decoration: none; }
+.auth-ghost:hover { background: rgb(255 255 255 / 0.14); }
+.auth-ghost svg { width: 20px; height: 20px; fill: #5cc3f0; }
+.auth-ghost .material-symbols-outlined { font-size: 20px; color: var(--auth-accent); }
+.auth-badge { padding: 2px 8px; font-size: 11px; font-weight: 700; border-radius: 99px; color: var(--auth-accent); background: rgb(195 234 43 / 0.14); }
+.auth-more { display: flex; flex-direction: column; gap: 10px; }
+
+.auth-card :is(a, button):focus-visible { outline: 2px solid var(--auth-text); outline-offset: 2px; }
+
+.auth-status { padding: 12px; font-size: 13px; line-height: 19px; font-weight: 600; border: 1px solid; border-radius: 12px; }
+.auth-status.is-success { color: #6ee7b7; background: rgb(16 185 129 / 0.14); border-color: rgb(16 185 129 / 0.4); }
+.auth-status.is-error { color: #fda4af; background: rgb(244 63 94 / 0.14); border-color: rgb(244 63 94 / 0.4); }
+
+@media (max-width: 480px) {
+  .auth-card { padding: 32px 24px; gap: 26px; }
+  .auth-head img { height: 64px; }
+}
+@media (prefers-reduced-transparency: reduce) { .auth-card { background: #18263a; } }
+@media (prefers-reduced-motion: reduce) { .auth-card { animation: none; } }

@@ -33,6 +33,7 @@ import 'katex/dist/katex.min.css';
 import katex from 'katex';
 import './studentDesign.css';
 import FrostedBackground from './FrostedBackground';
+import AuthStage, { AuthField, AuthStatus, AuthSubmit, PasswordToggle } from './AuthStage';
 import IdleLogout, { dropIdleSession } from './IdleLogout';
 import { ClerkProvider, useUser, useClerk } from '@clerk/clerk-react';
 
@@ -3725,35 +3726,14 @@ function StudentAppInner() {
         onLogout={() => { setClerkSignOut(true); handleLogout(); }}
       />
       {currentPage === 'login' && (
-        <div
-          data-testid="student-login-page"
-          className="login-banner-stage relative min-h-screen w-full overflow-hidden flex items-center justify-center md:justify-start p-5 sm:p-8 md:pl-12 lg:pl-20 xl:pl-28 bg-[#1B0205]"
-        >
-          <img
-            src="/banner_03.png"
-            alt="Practise"
-            className="absolute inset-0 w-full h-full object-cover object-[78%_top] md:object-right-top select-none pointer-events-none"
-          />
-          <div
-            className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#120104]/80 via-[#280408]/35 via-45% to-transparent"
-            aria-hidden="true"
-          />
-          <div
-            data-testid="student-login-card"
-            className="relative z-10 w-full max-w-[400px] lg:max-w-[416px] bg-surface rounded-2xl border border-outline-variant p-7 sm:p-8 shadow-2xl shadow-black/45 flex flex-col gap-6"
+        <>
+          <AuthStage
+            apiBase={API_BASE}
+            testId="student-login-page"
+            cardTestId="student-login-card"
+            title="Practise Paneliga Kirish"
+            subtitle="Talabalar paneliga xush kelibsiz"
           >
-
-            {/* Logo */}
-            <div className="flex flex-col items-center text-center gap-2.5">
-              <img
-                src={isDarkSurface ? "/logo-03.svg" : "/logo-01.svg"}
-                alt="Practise"
-                className="h-16 sm:h-20 w-auto max-w-[200px] object-contain mb-1 drop-shadow-sm"
-              />
-              <h1 className="font-outfit text-3xl font-black tracking-tight text-on-surface">Practise</h1>
-              <p className="text-xs text-outline font-medium">Tizimga kirish uchun ma'lumotlarni kiriting</p>
-            </div>
-
             <form
               onSubmit={async (e) => {
                 e.preventDefault();
@@ -3828,94 +3808,73 @@ function StudentAppInner() {
                   setLoginLoading(false);
                 }
               }}
-              className="space-y-4"
+              className="auth-form"
             >
-              <div className="space-y-1.5 text-xs font-bold">
-                <label className="text-on-surface" htmlFor="email">Email yoki Telefon</label>
-                <input
-                  key={`login-email-${loginEmailPrefill}`}
-                  name="email"
-                  required
-                  defaultValue={loginEmailPrefill}
-                  className="w-full h-11 px-4 bg-surface-container rounded-lg border border-outline-variant text-on-surface focus:border-primary focus:outline-none text-xs font-medium placeholder:text-outline/40"
-                  id="email"
-                  type="text"
-                  placeholder="student@practise.uz"
-                />
-              </div>
+              <AuthField
+                key={`login-email-${loginEmailPrefill}`}
+                id="email"
+                name="email"
+                label="Email yoki telefon"
+                icon="mail"
+                type="text"
+                autoComplete="username"
+                required
+                defaultValue={loginEmailPrefill}
+              />
 
-              <div className="space-y-1.5 text-xs font-bold">
-                <div className="flex justify-between items-center">
-                  <label className="text-on-surface" htmlFor="password">Parol</label>
-                  <a
+              <AuthField
+                id="password"
+                name="password"
+                label="Parol"
+                icon="lock"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="current-password"
+                required
+                action={
+                  <button
+                    type="button"
                     data-testid="student-forgot-password-link"
-                    onClick={(e) => {
-                      e.preventDefault();
+                    className="auth-link"
+                    onClick={() => {
                       const typed = document.getElementById('email')?.value?.trim();
                       if (typed && typed.includes('@')) setLoginEmailPrefill(typed);
                       setResetStatus(null);
                       setCurrentPage('forgot-password');
                     }}
-                    className="text-[10px] text-primary hover:underline font-semibold cursor-pointer"
                   >
                     Unutdingizmi?
-                  </a>
-                </div>
-                <div className="relative">
-                  <input
-                    name="password"
-                    required
-                    className="w-full h-11 pl-4 pr-10 bg-surface-container rounded-lg border border-outline-variant text-on-surface focus:border-primary focus:outline-none text-xs font-medium placeholder:text-outline/40"
-                    id="password"
-                    type={showPassword ? "text" : "password"}
-                    placeholder="••••••••"
-                  />
-                  <button
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary cursor-pointer flex items-center justify-center"
-                    type="button"
-                  >
-                    <span className="material-symbols-outlined text-[18px]">
-                      {showPassword ? "visibility_off" : "visibility"}
-                    </span>
                   </button>
-                </div>
+                }
+                trailing={<PasswordToggle shown={showPassword} onToggle={() => setShowPassword(!showPassword)} />}
+              />
+
+              <AuthSubmit data-testid="student-login-submit" loading={loginLoading} loadingText="Kirilmoqda...">Tizimga kirish</AuthSubmit>
+
+              <div className="auth-more">
+                <button
+                  type="button"
+                  onClick={() => { setShowFreeModal(true); setFreeError(''); }}
+                  data-testid="login-free-access-btn"
+                  className="auth-ghost"
+                >
+                  <span className="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+                  <span>Bepul foydalanish</span>
+                  <span className="auth-badge">FREE</span>
+                </button>
+
+                <a
+                  href="https://t.me/azizbekbro"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid="login-contact-admin"
+                  className="auth-ghost"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.31-.346-.11l-6.4 4.03-2.76-.86c-.6-.188-.61-.6.126-.89l10.81-4.17c.5-.188.943.114.75 1.485z" /></svg>
+                  <span>Admin bilan bog'lanish</span>
+                </a>
               </div>
-
-              <button
-                data-testid="student-login-submit"
-                disabled={loginLoading}
-                aria-busy={loginLoading}
-                className="w-full h-11 bg-primary text-on-primary font-semibold rounded-lg text-xs hover:bg-primary/95 transition-all mt-4 cursor-pointer disabled:opacity-80 disabled:cursor-wait flex items-center justify-center gap-2"
-                type="submit"
-              >
-                {loginLoading && <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin inline-block" aria-hidden="true" />}
-                {loginLoading ? 'Kirilmoqda...' : 'Tizimga kirish'}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => { setShowFreeModal(true); setFreeError(''); }}
-                data-testid="login-free-access-btn"
-                className="w-full h-11 bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold rounded-lg text-xs transition-all mt-3 cursor-pointer flex items-center justify-center gap-2 shadow-sm shadow-emerald-700/20 active:scale-[0.99]"
-              >
-                <span className="material-symbols-outlined text-[18px]">auto_awesome</span>
-                <span>Bepul foydalanish</span>
-                <span className="text-[9px] bg-white/25 px-1.5 py-0.5 rounded-full font-black uppercase tracking-wider">FREE</span>
-              </button>
-
-              <a
-                href="https://t.me/azizbekbro"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="login-contact-admin"
-                className="w-full h-11 bg-[#229ED9] hover:bg-[#1f8fc4] text-white font-semibold rounded-lg text-xs transition-all mt-3 cursor-pointer flex items-center justify-center gap-2 shadow-sm no-underline"
-              >
-                <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.223-.548.223l.188-2.85 5.18-4.68c.223-.198-.054-.31-.346-.11l-6.4 4.03-2.76-.86c-.6-.188-.61-.6.126-.89l10.81-4.17c.5-.188.943.114.75 1.485z" /></svg>
-                <span>Admin bilan bog'lanish</span>
-              </a>
             </form>
-          </div>
+          </AuthStage>
 
           {/* Bepul foydalanish (FREE Access Modal) */}
           {showFreeModal && (
@@ -4057,32 +4016,17 @@ function StudentAppInner() {
               </div>
             </div>
           )}
-        </div>
+        </>
       )}
 
       {/* -------------------- FORGOT PASSWORD -------------------- */}
       {currentPage === 'forgot-password' && (
-        <div
-          data-testid="student-forgot-page"
-          className="login-banner-stage relative min-h-screen w-full overflow-hidden flex items-center justify-center md:justify-start p-5 sm:p-8 md:pl-12 lg:pl-20 xl:pl-28 bg-[#1B0205] animate-fade-in"
+        <AuthStage
+          apiBase={API_BASE}
+          testId="student-forgot-page"
+          title="Parolni Tiklash"
+          subtitle="Gmail manzilingizni kiriting, yangi parol pochtangizga yuboriladi"
         >
-          <img
-            src="/banner_03.png"
-            alt="Practise"
-            className="absolute inset-0 w-full h-full object-cover object-[78%_top] md:object-right-top select-none pointer-events-none"
-          />
-          <div
-            className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#120104]/80 via-[#280408]/35 via-45% to-transparent"
-            aria-hidden="true"
-          />
-          <div className="relative z-10 w-full max-w-[400px] lg:max-w-[416px] bg-surface rounded-2xl border border-outline-variant p-7 sm:p-8 shadow-2xl shadow-black/45 flex flex-col gap-6">
-            <div className="flex flex-col items-center text-center gap-2">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold">
-                <span className="material-symbols-outlined text-[22px] block">lock_reset</span>
-              </div>
-              <h1 className="font-outfit text-xl font-bold tracking-tight text-on-surface">Parolni Tiklash — Practise</h1>
-              <p className="text-xs text-outline font-medium leading-relaxed">Ro'yxatdan o'tgan Gmail manzilingizni kiriting. Tizimga kirish uchun yangi parol Gmail pochtangizga xat bo'lib yuboriladi.</p>
-            </div>
             <form onSubmit={async (e) => {
               e.preventDefault();
               const email = e.target.elements.email.value.trim();
@@ -4115,80 +4059,40 @@ function StudentAppInner() {
               } finally {
                 setResetSubmitting(false);
               }
-            }} className="space-y-4">
-              {resetStatus && (
-                <div
-                  data-testid="forgot-password-status"
-                  className={`p-3 rounded-xl text-xs font-bold border ${
-                    resetStatus.type === 'success'
-                      ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
-                      : 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400'
-                  }`}
-                >
-                  {resetStatus.text}
-                </div>
-              )}
-              <div className="space-y-1.5 text-xs font-bold">
-                <label className="text-on-surface" htmlFor="reset-email">Gmail manzili</label>
-                <input
-                  key={`reset-email-${loginEmailPrefill}`}
-                  name="email"
-                  required
-                  defaultValue={loginEmailPrefill}
-                  className="w-full h-11 px-4 bg-surface-container rounded-lg border border-outline-variant text-on-surface focus:border-primary focus:outline-none text-xs font-medium placeholder:text-outline/40"
-                  id="reset-email"
-                  type="email"
-                  placeholder="talaba@gmail.com"
-                />
-              </div>
-              <button
-                data-testid="forgot-password-submit"
-                disabled={resetSubmitting}
-                className="w-full h-11 bg-primary text-on-primary font-semibold rounded-lg text-xs hover:bg-primary/95 transition-all mt-4 cursor-pointer disabled:opacity-60"
-                type="submit"
-              >
-                {resetSubmitting ? 'Yangi parol yuborilmoqda...' : 'Yangi parolni Gmailga yuborish'}
-              </button>
+            }} className="auth-form">
+              <AuthStatus status={resetStatus} testId="forgot-password-status" />
+              <AuthField
+                key={`reset-email-${loginEmailPrefill}`}
+                id="reset-email"
+                name="email"
+                label="Gmail manzili"
+                icon="mail"
+                type="email"
+                autoComplete="email"
+                required
+                defaultValue={loginEmailPrefill}
+              />
+              <AuthSubmit data-testid="forgot-password-submit" loading={resetSubmitting} loadingText="Yuborilmoqda...">Yangi parolni yuborish</AuthSubmit>
               <button
                 type="button"
                 data-testid="forgot-password-back"
                 onClick={() => { setResetStatus(null); setCurrentPage('login'); }}
-                className={`w-full h-11 font-semibold rounded-lg text-xs transition-all mt-3 cursor-pointer ${
-                  resetStatus?.type === 'success'
-                    ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20'
-                    : 'bg-surface-container text-on-surface hover:bg-outline-variant'
-                }`}
+                className="auth-ghost"
               >
                 {resetStatus?.type === 'success' ? "Kirish sahifasiga o'tish" : 'Orqaga qaytish'}
               </button>
             </form>
-          </div>
-        </div>
+        </AuthStage>
       )}
 
       {/* -------------------- RESET PASSWORD -------------------- */}
       {currentPage === 'reset-password' && (
-        <div
-          data-testid="student-reset-page"
-          className="login-banner-stage relative min-h-screen w-full overflow-hidden flex items-center justify-center md:justify-start p-5 sm:p-8 md:pl-12 lg:pl-20 xl:pl-28 bg-[#1B0205] animate-fade-in"
+        <AuthStage
+          apiBase={API_BASE}
+          testId="student-reset-page"
+          title="Yangi Parol O'rnatish"
+          subtitle="Kamida 4 ta belgidan iborat yangi parol kiriting"
         >
-          <img
-            src="/banner_03.png"
-            alt="Practise"
-            className="absolute inset-0 w-full h-full object-cover object-[78%_top] md:object-right-top select-none pointer-events-none"
-          />
-          <div
-            className="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#120104]/80 via-[#280408]/35 via-45% to-transparent"
-            aria-hidden="true"
-          />
-          <div className="relative z-10 w-full max-w-[400px] lg:max-w-[416px] bg-surface rounded-2xl border border-outline-variant p-7 sm:p-8 shadow-2xl shadow-black/45 flex flex-col gap-6">
-            <div className="flex flex-col items-center text-center gap-2">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary font-bold">
-                <span className="material-symbols-outlined text-[22px] block">password</span>
-              </div>
-              <h1 className="font-outfit text-xl font-bold tracking-tight text-on-surface">Yangi Parol O'rnatish</h1>
-              <p className="text-xs text-outline font-medium">Practise hisobingiz uchun o'zingiz xohlagan yangi parolni kiriting (kamida 4 ta belgi).</p>
-            </div>
             <form onSubmit={async (e) => {
               e.preventDefault();
               const newPassword = resetPasswordInput;
@@ -4225,51 +4129,27 @@ function StudentAppInner() {
               } finally {
                 setResetSubmitting(false);
               }
-            }} className="space-y-4">
-              {resetStatus && (
-                <div className={`p-3 rounded-xl text-xs font-bold border ${
-                  resetStatus.type === 'success'
-                    ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
-                    : 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400'
-                }`}>
-                  {resetStatus.text}
-                </div>
-              )}
-              <div className="space-y-1.5 text-xs font-bold">
-                <label className="text-on-surface" htmlFor="new-password">Yangi parol</label>
-                <div className="relative">
-                  <input
-                    name="newPassword"
-                    required
-                    minLength={4}
-                    value={resetPasswordInput}
-                    onChange={(e) => setResetPasswordInput(e.target.value)}
-                    className="w-full h-11 pl-4 pr-10 bg-surface-container rounded-lg border border-outline-variant text-on-surface focus:border-primary focus:outline-none text-xs font-medium placeholder:text-outline/40"
-                    id="new-password"
-                    type={showResetPassword ? 'text' : 'password'}
-                    placeholder="Istalgan yangi parolni kiriting"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowResetPassword(v => !v)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary cursor-pointer flex items-center justify-center"
-                    aria-label="Parolni ko'rish"
-                  >
-                    <span className="material-symbols-outlined text-[18px]">
-                      {showResetPassword ? 'visibility_off' : 'visibility'}
-                    </span>
-                  </button>
-                </div>
-              </div>
-              <button disabled={resetSubmitting} className="w-full h-11 bg-primary text-on-primary font-semibold rounded-lg text-xs hover:bg-primary/95 transition-all mt-4 cursor-pointer disabled:opacity-60" type="submit">
-                {resetSubmitting ? 'Saqlanmoqda...' : 'Parolni o\'zgartirish'}
-              </button>
-              <button type="button" onClick={() => { setResetStatus(null); setCurrentPage('login'); }} className="w-full h-10 bg-surface-container text-on-surface font-semibold rounded-lg text-xs hover:bg-outline-variant transition-all cursor-pointer">
+            }} className="auth-form">
+              <AuthStatus status={resetStatus} />
+              <AuthField
+                id="new-password"
+                name="newPassword"
+                label="Yangi parol"
+                icon="lock"
+                type={showResetPassword ? 'text' : 'password'}
+                autoComplete="new-password"
+                required
+                minLength={4}
+                value={resetPasswordInput}
+                onChange={(e) => setResetPasswordInput(e.target.value)}
+                trailing={<PasswordToggle shown={showResetPassword} onToggle={() => setShowResetPassword(v => !v)} />}
+              />
+              <AuthSubmit loading={resetSubmitting} loadingText="Saqlanmoqda...">Parolni o'zgartirish</AuthSubmit>
+              <button type="button" onClick={() => { setResetStatus(null); setCurrentPage('login'); }} className="auth-ghost">
                 Kirish sahifasiga o'tish
               </button>
             </form>
-          </div>
-        </div>
+        </AuthStage>
       )}
 
       {/* -------------------- MAIN LMS SHELL -------------------- */}
