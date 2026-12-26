@@ -1,3 +1,4 @@
+import AuthEventStream from './eventStream';
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -187,7 +188,7 @@ export default function ChallengesView({ currentUser, darkMode, onStatsUpdate, o
 
     let es = null;
     try {
-      es = new EventSource(`${API_BASE}/api/system/stream`);
+      es = new AuthEventStream(`${API_BASE}/api/system/stream`, () => localStorage.getItem('student_token'));
       es.onmessage = (evt) => {
         try {
           const parsed = JSON.parse(evt.data || '{}');

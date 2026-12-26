@@ -6,6 +6,7 @@ const API_BASE =
         ['5173', '5174', '5175'].includes(window.location.port))
         ? 'http://localhost:5000'
         : '');
+import AuthEventStream from './eventStream';
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
@@ -1655,7 +1656,7 @@ function StudentAppInner() {
 
     let es = null;
     try {
-      es = new EventSource(`${API_BASE}/api/system/stream`);
+      es = new AuthEventStream(`${API_BASE}/api/system/stream`, () => localStorage.getItem('student_token'));
       es.onmessage = (evt) => {
         if (cancelled) return;
         try {

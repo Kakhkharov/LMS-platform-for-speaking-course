@@ -1,3 +1,4 @@
+import AuthEventStream from './eventStream';
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import LearningSummary from './learning/LearningSummary';
 
@@ -164,7 +165,7 @@ export default function StudentProgress({ profile = null, onPremiumRequired = nu
 
     let es = null;
     try {
-      es = new EventSource(`${API_BASE}/api/system/stream`);
+      es = new AuthEventStream(`${API_BASE}/api/system/stream`, () => localStorage.getItem('student_token'));
       es.onmessage = (evt) => {
         try {
           const parsed = JSON.parse(evt.data || '{}');

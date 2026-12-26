@@ -6,6 +6,7 @@ const API_BASE =
         ['5173', '5174', '5175'].includes(window.location.port))
         ? 'http://localhost:5000'
         : '');
+import AuthEventStream from './eventStream';
 import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import AudioWaveformPlayer, { isAudioMediaFile, resolveAudioMediaUrl } from './AudioWaveformPlayer';
@@ -228,7 +229,7 @@ export default function TasksDashboard({ adminProfile, courses = [], students = 
 
     let es = null;
     try {
-      es = new EventSource(`${API_BASE}/api/system/stream`);
+      es = new AuthEventStream(`${API_BASE}/api/system/stream`, () => localStorage.getItem('admin_token') || localStorage.getItem('token'));
       es.onmessage = (evt) => {
         try {
           const parsed = JSON.parse(evt.data || '{}');

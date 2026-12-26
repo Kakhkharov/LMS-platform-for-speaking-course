@@ -1,3 +1,4 @@
+import AuthEventStream from './eventStream';
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import * as XLSX from 'xlsx';
 
@@ -182,7 +183,7 @@ export default function AdminProgress({ courses = [], students = [], onSessionEx
 
     let es = null;
     try {
-      es = new EventSource(`${API_BASE}/api/system/stream`);
+      es = new AuthEventStream(`${API_BASE}/api/system/stream`, () => localStorage.getItem('admin_token') || localStorage.getItem('token'));
       es.onmessage = (evt) => {
         try {
           const parsed = JSON.parse(evt.data || '{}');

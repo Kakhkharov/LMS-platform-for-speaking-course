@@ -6,6 +6,7 @@ const API_BASE =
         ['5173', '5174', '5175'].includes(window.location.port))
         ? 'http://localhost:5000'
         : '');
+import AuthEventStream from './eventStream';
 import React, { useState, useEffect } from 'react';
 import { trackRecording } from './IdleLogout';
 import { createPortal } from 'react-dom';
@@ -281,7 +282,7 @@ export default function CourseAssignments({
 
     let es = null;
     try {
-      es = new EventSource(`${API_BASE}/api/system/stream`);
+      es = new AuthEventStream(`${API_BASE}/api/system/stream`, () => localStorage.getItem('student_token'));
       es.onmessage = (evt) => {
         try {
           const parsed = JSON.parse(evt.data || '{}');

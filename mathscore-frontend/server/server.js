@@ -121,7 +121,7 @@ const PORT = process.env.PORT || 5000;
 
 const startTime = Date.now();
 let maintenanceMode = false;
-let sseClients = [];
+const eventStream = require('./eventStream').createEventStream();
 
 app.use(helmet({ 
   contentSecurityPolicy: false,
@@ -218,18 +218,10 @@ const upload = {
 app.get('/api', (req, res) => res.json({ status: 'ok', service: 'Practise LMS API' }));
 app.get('/api/health', (req, res) => res.json({ status: 'ok', time: new Date().toISOString() }));
 
-app.get('/api/system/stream', (req, res) => {
-  res.setHeader('Content-Type', 'text/event-stream');
-  res.setHeader('Cache-Control', 'no-cache');
-  res.setHeader('Connection', 'keep-alive');
-  res.flushHeaders();
-  sseClients.push(res);
-  req.on('close', () => { sseClients = sseClients.filter(client => client !== res); });
-});
+app.get('/api/system/stream', authenticateToken, eventStream.handler);
 
 function broadcastToDashboard(type, data) {
-  const payload = JSON.stringify({ type, data, timestamp: new Date().toISOString() });
-  sseClients.forEach(client => { client.write(`data: ${payload}\n\n`); });
+  eventStream.broadcast(type, data);
 }
 
 async function sendNotificationToUser(userId, title, message) {
@@ -3261,7 +3253,7 @@ app.post('/api/lessons/:id/complete', authenticateToken, async (req, res) => {
   }
 });
 
-app.get('/api/system/stats', async (req, res) => {
+app.get('/api/system/stats', authenticateToken, requireRole('admin'), async (req, res) => {
   const uptime = Math.floor((Date.now() - startTime) / 1000);
   const totalCourses = await db.prisma.course.count();
   const totalTests = await db.prisma.test.count();

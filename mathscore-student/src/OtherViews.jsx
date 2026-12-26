@@ -1,3 +1,4 @@
+import AuthEventStream from './eventStream';
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import FocusPractice from './learning/FocusPractice';
 
@@ -2069,7 +2070,7 @@ export function BattleView({ profile, onStatsUpdate, focusBattleId, onClearFocus
 
     let es = null;
     try {
-      es = new EventSource(`${API_BASE}/api/system/stream`);
+      es = new AuthEventStream(`${API_BASE}/api/system/stream`, () => localStorage.getItem('student_token'));
       es.onmessage = (evt) => {
         try {
           const parsed = JSON.parse(evt.data || '{}');

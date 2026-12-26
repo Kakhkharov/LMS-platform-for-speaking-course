@@ -6,6 +6,7 @@ const API_BASE =
         ['5173', '5174', '5175'].includes(window.location.port))
         ? 'http://localhost:5000'
         : '');
+import AuthEventStream from './eventStream';
 import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import Cropper from 'react-easy-crop';
 import { getCroppedImg } from './cropImage';
@@ -754,7 +755,7 @@ function App() {
     if (currentPage === 'login') return;
     let es = null;
     try {
-      es = new EventSource(`${API_BASE}/api/system/stream`);
+      es = new AuthEventStream(`${API_BASE}/api/system/stream`, () => localStorage.getItem('admin_token') || localStorage.getItem('token'));
       es.addEventListener('admin_activity_log', async () => {
         try {
           const r = await fetchWithAuth('/api/admin/activity-logs');
