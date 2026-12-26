@@ -3872,7 +3872,7 @@ function App() {
 
                 {/* VIEW 9.1c: LIVE CLASSES MANAGEMENT */}
                 {currentPage === 'live-classes' && (
-                  <AdminLiveClasses />
+                  <AdminLiveClasses courses={courses} />
                 )}
 
                 {/* VIEW 9.1d: 30-DAY CHALLENGES MANAGEMENT */}

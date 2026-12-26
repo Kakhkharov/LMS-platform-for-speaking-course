@@ -21,13 +21,18 @@ function getCourseChallenges(dbData, course) {
     .sort((a, b) => Number(a.day) - Number(b.day));
 }
 
-// Kursga biriktirilmagan talaba (masalan, qo'lda VIP qilingan) eski challenge'larni ko'rishda davom etadi.
-function getStudentCourses(dbData, student) {
+// Talabaga haqiqatda biriktirilgan kurslar (takrorsiz).
+function getAssignedCourses(student) {
   const titles = [
     ...(student?.userCourses || []).map((uc) => decode(uc.course?.title)),
     ...decode(student?.course).split(',').map((t) => t.trim())
   ].filter((t) => t && !['speaking practice (free)', 'kurs tayinlanmagan'].includes(t.toLowerCase()));
-  const unique = titles.filter((t, i) => titles.findIndex((x) => isSameCourse(x, t)) === i);
+  return titles.filter((t, i) => titles.findIndex((x) => isSameCourse(x, t)) === i);
+}
+
+// Kursga biriktirilmagan talaba (masalan, qo'lda VIP qilingan) eski challenge'larni ko'rishda davom etadi.
+function getStudentCourses(dbData, student) {
+  const unique = getAssignedCourses(student);
   const legacy = getLegacyCourse(dbData);
   if (!student?.userCourses?.length && !unique.some((t) => isSameCourse(t, legacy))) unique.push(legacy);
   return unique;
@@ -35,6 +40,22 @@ function getStudentCourses(dbData, student) {
 
 const isStudentInCourse = (dbData, student, course) =>
   getStudentCourses(dbData, student).some((t) => isSameCourse(t, course));
+
+// Jonli darslar: kursi yozilmagan eski darslar eski kursga tegishli. Talaba faqat o'z kursi darslarini
+// ko'radi; eski kurs darslari boshqa kursga biriktirilgan talabaga hech qachon qo'shilmaydi.
+const withLiveClassCourse = (dbData, cls) => ({ ...cls, course: decode(cls?.course) || getLegacyCourse(dbData) });
+
+function isStudentInLiveCourse(dbData, student, course) {
+  if (!student) return false;
+  const assigned = getAssignedCourses(student);
+  return (assigned.length ? assigned : [getLegacyCourse(dbData)]).some((t) => isSameCourse(t, course));
+}
+
+function getStudentLiveClasses(dbData, student) {
+  return (Array.isArray(dbData?.liveClasses) ? dbData.liveClasses : [])
+    .map((cls) => withLiveClassCourse(dbData, cls))
+    .filter((cls) => isStudentInLiveCourse(dbData, student, cls.course));
+}
 
 // Qo'lda bo'yalgan kunlar kaliti: eski kurs uchun "5", boshqalari uchun "kurs nomi::5".
 function overrideKey(dbData, course, day) {
@@ -58,7 +79,7 @@ function shiftOverridesAfterDelete(dbData, course, deletedDay) {
   });
 }
 
-// Kurs nomi o'zgarsa, uning challenge'lari va belgilari yangi nomga o'tadi. O'zgarish bo'lsa true.
+// Kurs nomi o'zgarsa, uning challenge'lari, jonli darslari va belgilari yangi nomga o'tadi. O'zgarish bo'lsa true.
 function renameCourse(dbData, oldTitle, newTitle) {
   if (!decode(oldTitle) || !decode(newTitle) || isSameCourse(oldTitle, newTitle)) return false;
   if (isSameCourse(getLegacyCourse(dbData), oldTitle)) {
@@ -72,8 +93,8 @@ function renameCourse(dbData, oldTitle, newTitle) {
       });
     });
   }
-  (dbData.challenges || []).forEach((ch) => {
-    if (ch.course && isSameCourse(ch.course, oldTitle)) ch.course = decode(newTitle);
+  [...(dbData.challenges || []), ...(dbData.liveClasses || [])].forEach((item) => {
+    if (item.course && isSameCourse(item.course, oldTitle)) item.course = decode(newTitle);
   });
   return true;
 }
@@ -86,6 +107,9 @@ module.exports = {
   getCourseChallenges,
   getStudentCourses,
   isStudentInCourse,
+  withLiveClassCourse,
+  isStudentInLiveCourse,
+  getStudentLiveClasses,
   overrideKey,
   shiftOverridesAfterDelete,
   renameCourse

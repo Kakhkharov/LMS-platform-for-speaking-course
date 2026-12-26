@@ -4102,9 +4102,10 @@ const DEFAULT_LIVE_CLASSES = [
   }
 ];
 
-app.get('/api/live-classes', (req, res) => {
-  const authUser = getOptionalAuthUser(req);
-  if (authUser && authUser.role === 'student' && getStudentTariff(authUser.id) === 'FREE') {
+// Talaba faqat o'z kursining jonli darslarini oladi; hammasini faqat admin ko'radi.
+app.get('/api/live-classes', authenticateToken, async (req, res) => {
+  const isStudent = req.user.role === 'student';
+  if (isStudent && getStudentTariff(req.user.id) === 'FREE') {
     return res.status(403).json({
       error: "Bu bo'limdan foydalanish uchun Speaking kursga qo'shilishingiz kerak.",
       code: 'PREMIUM_REQUIRED'
@@ -4118,21 +4119,39 @@ app.get('/api/live-classes', (req, res) => {
   } else if (!Array.isArray(dbData.liveClasses)) {
     dbData.liveClasses = [];
   }
-  res.json(dbData.liveClasses);
+  if (!isStudent) return res.json(dbData.liveClasses.map(cls => challengeCourses.withLiveClassCourse(dbData, cls)));
+  try {
+    const student = await db.prisma.user.findUnique({
+      where: { id: req.user.id },
+      include: { userCourses: { include: { course: true } } }
+    });
+    res.json(challengeCourses.getStudentLiveClasses(dbData, student));
+  } catch (err) {
+    console.error("Live classes list error:", err);
+    res.status(500).json({ error: "Jonli darslarni yuklashda xatolik yuz berdi." });
+  }
 });
 
-app.post('/api/live-classes', async (req, res) => {
+app.post('/api/live-classes', authenticateToken, requireRole('admin'), async (req, res) => {
   try {
-    const dbData = readLandingDB();
-    if (!Array.isArray(dbData.liveClasses)) dbData.liveClasses = [];
-
     const { title, platform, url, date, time, description } = req.body;
     if (!title || !url || !date || !time) {
       return res.status(400).json({ error: "Sarlavha, havola, sana va vaqt kiritilishi shart." });
     }
+    const wantedCourse = challengeCourses.decode(req.body.course);
+    if (!wantedCourse) return res.status(400).json({ error: "Kursni tanlang." });
+    const catalog = await db.prisma.course.findMany({ select: { title: true } });
+    const targetCourse = catalog.find(c => challengeCourses.isSameCourse(c.title, wantedCourse));
+    if (!targetCourse) {
+      return res.status(400).json({ error: "Kurs topilmadi. Sahifani yangilab, kursni qayta tanlang." });
+    }
+
+    const dbData = readLandingDB();
+    if (!Array.isArray(dbData.liveClasses)) dbData.liveClasses = [];
 
     const newClass = {
       id: Date.now(),
+      course: challengeCourses.decode(targetCourse.title),
       title: title.trim(),
       platform: platform === 'youtube' ? 'youtube' : 'google-meet',
       url: url.trim(),
@@ -4145,20 +4164,27 @@ app.post('/api/live-classes', async (req, res) => {
     dbData.liveClassesInitialized = true;
     dbData.liveClasses.unshift(newClass);
     writeLandingDB(dbData);
-    broadcastToDashboard('live_class_created', newClass);
-    broadcastToDashboard('live_classes_update', dbData.liveClasses);
+    // Bu oqim hammaga ochiq: dars mazmuni va havolasi yuborilmaydi, talaba ro'yxatni o'zi qayta so'raydi.
+    broadcastToDashboard('live_classes_update', {});
 
-    // Barcha talabalarga jonli dars haqida bildirishnoma
+    // Faqat shu kursdagi VIP talabalarga bildirishnoma
     try {
-      const allStudents = await db.prisma.user.findMany({ where: { role: 'student' }, select: { id: true } });
-      for (const s of allStudents) {
+      const students = await db.prisma.user.findMany({
+        where: { role: 'student', status: { not: 'Chetlashtirilgan' } },
+        include: { userCourses: { include: { course: true } } }
+      });
+      for (const s of students) {
+        if (getStudentTariff(s.id) === 'FREE') continue;
+        if (!challengeCourses.isStudentInLiveCourse(dbData, s, newClass.course)) continue;
         await sendNotificationToUser(
           s.id,
           "Yangi Jonli Dars (Live Class)! 🔴",
           `"${newClass.title}" jonli darsi rejalashtirildi. Boshlanish sanasi: ${newClass.date}, vaqti: ${newClass.time}. Havola: ${newClass.platform === 'google-meet' ? 'Google Meet' : 'YouTube'}.`
         );
       }
-    } catch (e) {}
+    } catch (e) {
+      console.error("Live class notify error:", e);
+    }
 
     res.status(201).json(newClass);
   } catch (err) {
@@ -4167,7 +4193,7 @@ app.post('/api/live-classes', async (req, res) => {
   }
 });
 
-app.delete('/api/live-classes/:id', (req, res) => {
+app.delete('/api/live-classes/:id', authenticateToken, requireRole('admin'), (req, res) => {
   try {
     const dbData = readLandingDB();
     if (!Array.isArray(dbData.liveClasses)) dbData.liveClasses = [];
@@ -4176,7 +4202,6 @@ app.delete('/api/live-classes/:id', (req, res) => {
     dbData.liveClassesInitialized = true;
     writeLandingDB(dbData);
     broadcastToDashboard('live_class_deleted', { id: idStr });
-    broadcastToDashboard('live_classes_update', dbData.liveClasses);
     res.json({ success: true, count: dbData.liveClasses.length });
   } catch (err) {
     res.status(500).json({ error: err.message });

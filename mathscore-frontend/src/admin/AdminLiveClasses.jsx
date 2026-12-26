@@ -33,8 +33,24 @@ const toDmyDate = (ymd) => {
   return ymd;
 };
 
-export default function AdminLiveClasses() {
+const getAuthHeaders = () => {
+  const token = localStorage.getItem('admin_token') || localStorage.getItem('token') || '';
+  return token ? { Authorization: `Bearer ${token}` } : {};
+};
+
+const cleanText = (str) => String(str || '')
+  .replace(/&#x27;|&#39;/g, "'")
+  .replace(/&quot;/g, '"')
+  .replace(/&amp;/g, '&')
+  .trim();
+
+export default function AdminLiveClasses({ courses = [] }) {
   const [classes, setClasses] = useState([]);
+  const [course, setCourse] = useState('');
+  const [courseFilter, setCourseFilter] = useState('');
+  const courseTitles = [...new Set(courses.map(c => cleanText(c.title)).filter(Boolean))];
+  const filterTitles = [...new Set([...courseTitles, ...classes.map(c => cleanText(c.course)).filter(Boolean)])];
+  const visibleClasses = courseFilter ? classes.filter(c => cleanText(c.course) === courseFilter) : classes;
   const [showAddModal, setShowAddModal] = useState(false);
 
   // Form states (3-talab)
@@ -48,7 +64,7 @@ export default function AdminLiveClasses() {
 
   const fetchClasses = async () => {
     try {
-      const res = await fetch(`${API_BASE}/api/live-classes`);
+      const res = await fetch(`${API_BASE}/api/live-classes`, { headers: getAuthHeaders() });
       if (res.ok) {
         const data = await res.json();
         setClasses(data);
@@ -64,6 +80,10 @@ export default function AdminLiveClasses() {
 
   const handleAddClass = async (e) => {
     e.preventDefault();
+    if (!course) {
+      alert("Iltimos, kursni tanlang!");
+      return;
+    }
     if (!title.trim() || !url.trim() || !date.trim() || !time.trim()) {
       alert("Iltimos, barcha maydonlarni to'ldiring!");
       return;
@@ -73,8 +93,9 @@ export default function AdminLiveClasses() {
     try {
       const res = await fetch(`${API_BASE}/api/live-classes`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
         body: JSON.stringify({
+          course,
           title,
           platform,
           url,
@@ -88,12 +109,15 @@ export default function AdminLiveClasses() {
         const newClass = await res.json();
         setClasses(prev => [newClass, ...prev]);
         setShowAddModal(false);
+        setCourse('');
+        setCourseFilter('');
         setTitle('');
         setUrl('');
         setDesc('');
-        alert("Yangi jonli dars muvaffaqiyatli rejalashtirildi va talabalarga Push bildirishnoma yuborildi!");
+        alert("Yangi jonli dars muvaffaqiyatli rejalashtirildi va shu kurs talabalariga Push bildirishnoma yuborildi!");
       } else {
-        alert("Xatolik yuz berdi");
+        const errData = await res.json().catch(() => ({}));
+        alert(errData.error || "Xatolik yuz berdi");
       }
     } catch (err) {
       alert("Ulanish xatosi: " + err.message);
@@ -105,7 +129,7 @@ export default function AdminLiveClasses() {
   const handleDeleteClass = async (id) => {
     if (!confirm("Haqiqatan ham bu jonli darsni o'chirmoqchimisiz?")) return;
     try {
-      const res = await fetch(`${API_BASE}/api/live-classes/${id}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE}/api/live-classes/${id}`, { method: 'DELETE', headers: getAuthHeaders() });
       if (res.ok) {
         setClasses(prev => prev.filter(c => String(c.id) !== String(id)));
       } else {
@@ -129,7 +153,7 @@ export default function AdminLiveClasses() {
             </h1>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Google Meet va YouTube jonli darslarini tashkil qilish. Talabalar dashboardidagi "Live Classes" kartasida aks etadi.
+            Google Meet va YouTube jonli darslarini tashkil qilish. Har bir dars faqat tanlangan kurs talabalarining "Live Classes" kartasida ko'rinadi.
           </p>
         </div>
 
@@ -142,9 +166,29 @@ export default function AdminLiveClasses() {
         </button>
       </div>
 
+      {/* Kurs bo'yicha filtr */}
+      <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+        <label htmlFor="live-course-filter" className="text-xs font-bold text-slate-800 dark:text-slate-200">Kurs bo'yicha ko'rish</label>
+        <select
+          id="live-course-filter"
+          value={courseFilter}
+          onChange={(e) => setCourseFilter(e.target.value)}
+          className="px-3.5 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:border-rose-500 focus:outline-hidden cursor-pointer"
+        >
+          <option value="">Barcha kurslar</option>
+          {filterTitles.map(t => <option key={t} value={t}>{t}</option>)}
+        </select>
+      </div>
+
+      {visibleClasses.length === 0 && (
+        <p className="py-10 text-center text-xs font-medium text-slate-500 dark:text-slate-400 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700">
+          {courseFilter ? "Bu kursda hozircha jonli darslar yo'q." : "Hozircha jonli darslar yo'q."}
+        </p>
+      )}
+
       {/* List */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        {classes.map((cls) => {
+        {visibleClasses.map((cls) => {
           const isGMeet = cls.platform === 'google-meet';
           return (
             <div
@@ -169,6 +213,12 @@ export default function AdminLiveClasses() {
                   </button>
                 </div>
 
+                {cls.course && (
+                  <p className="flex items-center gap-1 text-xs font-bold text-blue-700 dark:text-blue-300">
+                    <span className="material-symbols-outlined text-[16px]">school</span>
+                    <span>{cleanText(cls.course)}</span>
+                  </p>
+                )}
                 <h3 className="font-outfit font-black text-base text-slate-900 dark:text-white">
                   {cls.title}
                 </h3>
@@ -226,6 +276,25 @@ export default function AdminLiveClasses() {
             </div>
 
             <form onSubmit={handleAddClass} className="p-6 space-y-4">
+              <div>
+                <label htmlFor="live-course" className="text-xs font-bold text-slate-800 dark:text-slate-200 block mb-1">
+                  Kursni tanlang <span className="text-rose-500">*</span>
+                </label>
+                <select
+                  id="live-course"
+                  value={course}
+                  onChange={(e) => setCourse(e.target.value)}
+                  required
+                  className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:border-rose-500 focus:outline-hidden cursor-pointer"
+                >
+                  <option value="">— Kursni tanlang —</option>
+                  {courseTitles.map(t => <option key={t} value={t}>{t}</option>)}
+                </select>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                  Dars va havolasi faqat shu kurs talabalariga ko'rinadi.
+                </p>
+              </div>
+
               <div>
                 <label className="text-xs font-bold text-slate-800 dark:text-slate-200 block mb-1">
                   Dars Nomi <span className="text-rose-500">*</span>

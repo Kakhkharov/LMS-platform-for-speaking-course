@@ -1672,14 +1672,9 @@ function StudentAppInner() {
             if (delId) {
               setLiveClasses(prev => prev.filter(c => String(c.id) !== String(delId)));
             }
-          } else if (parsed.type === 'live_class_created') {
-            if (parsed.data) {
-              setLiveClasses(prev => [parsed.data, ...prev.filter(c => String(c.id) !== String(parsed.data.id))]);
-            }
           } else if (parsed.type === 'live_classes_update') {
-            if (Array.isArray(parsed.data)) {
-              setLiveClasses(parsed.data);
-            }
+            // Oqim hammaga umumiy, shuning uchun talaba o'z kursi darslarini serverdan qayta oladi.
+            window.dispatchEvent(new Event('live-classes-changed'));
           } else if (parsed.type === 'course_deleted') {
             const delCourseId = parsed.data?.id;
             if (delCourseId) {
@@ -3272,8 +3267,12 @@ function StudentAppInner() {
     };
     fetchLive();
     const iv = setInterval(fetchLive, 8000);
-    return () => clearInterval(iv);
-  }, [profile?.tariff]);
+    window.addEventListener('live-classes-changed', fetchLive);
+    return () => {
+      clearInterval(iv);
+      window.removeEventListener('live-classes-changed', fetchLive);
+    };
+  }, [profile?.tariff, profile?.id]);
 
   useEffect(() => {
     if (currentPage !== 'dashboard') {
