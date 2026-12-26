@@ -3054,69 +3054,50 @@ function App() {
                     <div>
                       <h1 className="admin-page-title">Xush kelibsiz, {adminProfile.name || 'Admin'}</h1>
                       <p className="admin-muted mt-1">
-                        {students.filter(s => s.tariff !== 'FREE' && s.status !== 'Chetlashtirilgan').length} nafar VIP talaba, {totalUnreadChats} ta o'qilmagan chat.
+                        {totalUnreadChats} ta o'qilmagan chat.
                       </p>
                     </div>
 
                     {/* Stats Grid */}
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                      <div className="modern-card modern-card-hover p-6">
-                        <div className="flex justify-between items-start">
-                          <div>
-                            <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Umumiy Daromad</p>
-                            {(() => {
-                              const total = students.reduce((sum, student) => sum + getStudentRevenue(student, courses), 0);
-                              const formattedRevenue = total.toLocaleString('ru-RU');
-                              return <h3 className="text-3xl font-black text-slate-900 dark:text-white mt-2">{formattedRevenue} <span className="text-sm font-bold text-slate-500 dark:text-slate-400">UZS</span></h3>;
-                            })()}
-                          </div>
-                          <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center">
-                            <span className="material-symbols-outlined text-[24px]">payments</span>
-                          </div>
+                    {(() => {
+                      const active = students.filter(s => s.status !== 'Chetlashtirilgan');
+                      const freeCount = active.filter(s => s.tariff === 'FREE').length;
+                      const revenue = students.reduce((sum, student) => sum + getStudentRevenue(student, courses), 0);
+                      const monthRevenue = yearlyData[new Date().getMonth()].daromad;
+                      const cards = [
+                        { label: 'Umumiy Daromad', value: revenue.toLocaleString('ru-RU'), unit: 'UZS', note: `Bu oy: +${monthRevenue.toLocaleString('ru-RU')}`, icon: 'payments', tone: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400', wide: true },
+                        { label: 'Faol Talabalar', value: active.length, unit: 'nafar', note: 'VIP va Free jami', icon: 'group', tone: 'bg-indigo-500/10 text-indigo-500' },
+                        { label: 'VIP Talabalar', value: active.length - freeCount, unit: 'nafar', note: 'VIP tarifida', icon: 'workspace_premium', tone: 'bg-amber-500/10 text-amber-600 dark:text-amber-400' },
+                        { label: 'Free Talabalar', value: freeCount, unit: 'nafar', note: 'Free tarifida', icon: 'person', tone: 'bg-sky-500/10 text-sky-600 dark:text-sky-400' },
+                        { label: 'Jami Kurslar', value: courses.length, unit: 'ta', note: "Platformadagi yo'nalishlar", icon: 'auto_stories', tone: 'bg-pink-500/10 text-pink-500' }
+                      ];
+                      return (
+                        <div className="grid grid-cols-2 xl:grid-cols-5 gap-3">
+                          {cards.map(card => (
+                            <div key={card.label} className={`modern-card modern-card-hover p-4 min-w-0 ${card.wide ? 'col-span-2 xl:col-span-1' : ''}`}>
+                              <div className="flex items-center justify-between gap-2">
+                                <p className="text-xs font-bold text-slate-500 dark:text-slate-400 truncate">{card.label}</p>
+                                <span className={`w-8 h-8 shrink-0 rounded-lg flex items-center justify-center ${card.tone}`}>
+                                  <span className="material-symbols-outlined text-[18px]">{card.icon}</span>
+                                </span>
+                              </div>
+                              <h3 className="text-xl font-black text-slate-900 dark:text-white mt-1 whitespace-nowrap">
+                                {card.value} <span className="text-xs font-bold text-slate-500 dark:text-slate-400">{card.unit}</span>
+                              </h3>
+                              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1 truncate" title={card.note}>{card.note}</p>
+                            </div>
+                          ))}
                         </div>
-                        <p className="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-4 flex items-center gap-1">
-                          <span className="material-symbols-outlined text-[16px]">trending_up</span> Bu oy: +{yearlyData[new Date().getMonth()].daromad.toLocaleString('ru-RU')} UZS
-                        </p>
-                      </div>
-
-                      <div className="modern-card modern-card-hover p-6">
-                        <div className="flex justify-between items-start">
-                          <div>
-                            <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Faol Talabalar</p>
-                            <h3 className="text-3xl font-black text-slate-900 dark:text-white mt-2">{students.length} <span className="text-sm font-bold text-slate-500 dark:text-slate-400">nafar</span></h3>
-                          </div>
-                          <div className="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
-                            <span className="material-symbols-outlined text-[24px]">group</span>
-                          </div>
-                        </div>
-                        <p className="text-xs font-bold text-indigo-500 mt-4 flex items-center gap-1">
-                          Ta'lim olayotgan talabalar
-                        </p>
-                      </div>
-
-                      <div className="modern-card modern-card-hover p-6">
-                        <div className="flex justify-between items-start">
-                          <div>
-                            <p className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Jami Kurslar</p>
-                            <h3 className="text-3xl font-black text-slate-900 dark:text-white mt-2">{courses.length} <span className="text-sm font-bold text-slate-500 dark:text-slate-400">ta</span></h3>
-                          </div>
-                          <div className="w-12 h-12 rounded-xl bg-pink-500/10 text-pink-500 flex items-center justify-center">
-                            <span className="material-symbols-outlined text-[24px]">auto_stories</span>
-                          </div>
-                        </div>
-                        <p className="text-xs font-bold text-pink-500 mt-4 flex items-center gap-1">
-                          Platformadagi yo'nalishlar
-                        </p>
-                      </div>
-                    </div>
+                      );
+                    })()}
 
                     {/* Charts Row */}
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                      <div className="modern-card p-6 space-y-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                      <div className="modern-card p-4 space-y-3">
                         <div className="flex justify-between items-center">
                           <h4 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">Sotuvlar Tahlili (Oyma-oy)</h4>
                         </div>
-                        <div className="h-64">
+                        <div className="h-52">
                           <ResponsiveContainer width="100%" height="100%">
                             <BarChart data={yearlyData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#cbd5e1" opacity={0.3} />
@@ -3129,11 +3110,11 @@ function App() {
                         </div>
                       </div>
 
-                      <div className="modern-card p-6 space-y-6">
+                      <div className="modern-card p-4 space-y-3">
                         <div className="flex justify-between items-center">
                           <h4 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">Daromad Trendi ({currentYear}-yil)</h4>
                         </div>
-                        <div className="h-64">
+                        <div className="h-52">
                           <ResponsiveContainer width="100%" height="100%">
                             <AreaChart data={yearlyData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                               <defs>
