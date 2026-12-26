@@ -7,6 +7,7 @@ const API_BASE =
         ? 'http://localhost:5000'
         : '');
 import AuthEventStream from './eventStream';
+import { getRevenueReport, getYearlyData, isActiveStudent, isActiveVip } from './revenue';
 import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import Cropper from 'react-easy-crop';
 import { getCroppedImg } from './cropImage';
@@ -97,28 +98,6 @@ export function insertAdminUzbekChar(char) {
   target.dispatchEvent(new Event('input', { bubbles: true }));
   target.dispatchEvent(new Event('change', { bubbles: true }));
   target.focus();
-}
-
-const MONTHS = ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyun', 'Iyul', 'Avg', 'Sen', 'Okt', 'Noy', 'Dek'];
-
-// Talaba kurslarining umumiy narxi ("Umumiy daromad" va grafiklar bir xil hisoblanadi)
-function getStudentRevenue(student, courses) {
-  const own = student.courses?.length
-    ? student.courses.map(sc => courses.find(c => c.id === sc.id || c.title === sc.title))
-    : [courses.find(c => c.title.toLowerCase() === (student.course || '').toLowerCase())];
-  return own.reduce((sum, c) => sum + (Number(c?.price) || 0), 0);
-}
-
-// Joriy yil: qaysi oyda nechta VIP talaba qo'shilgan va ularning kurslari qancha turadi
-function getYearlyData(students, courses, year) {
-  const rows = MONTHS.map(name => ({ name, daromad: 0, sotuv: 0 }));
-  students.forEach(student => {
-    const joined = new Date(student.createdAt || NaN);
-    if (joined.getFullYear() !== year || student.tariff === 'FREE') return;
-    rows[joined.getMonth()].sotuv += 1;
-    rows[joined.getMonth()].daromad += getStudentRevenue(student, courses);
-  });
-  return rows;
 }
 
 const CustomTooltip = ({ active, payload, label }) => {
@@ -2777,6 +2756,7 @@ function App() {
 
   const currentYear = new Date().getFullYear();
   const yearlyData = getYearlyData(students, courses, currentYear);
+  const revenueReport = getRevenueReport(students, courses);
 
   const navigateTo = (page) => {
     setCurrentPage(page);
@@ -3060,15 +3040,14 @@ function App() {
 
                     {/* Stats Grid */}
                     {(() => {
-                      const active = students.filter(s => s.status !== 'Chetlashtirilgan');
-                      const freeCount = active.filter(s => s.tariff === 'FREE').length;
-                      const revenue = students.reduce((sum, student) => sum + getStudentRevenue(student, courses), 0);
+                      const active = students.filter(isActiveStudent);
+                      const vipCount = active.filter(isActiveVip).length;
                       const monthRevenue = yearlyData[new Date().getMonth()].daromad;
                       const cards = [
-                        { label: 'Umumiy Daromad', value: revenue.toLocaleString('ru-RU'), unit: 'UZS', note: `Bu oy: +${monthRevenue.toLocaleString('ru-RU')}`, icon: 'payments', tone: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400', wide: true },
+                        { label: 'Umumiy Daromad', value: revenueReport.total.toLocaleString('ru-RU'), unit: 'UZS', note: `Bu oy: +${monthRevenue.toLocaleString('ru-RU')}`, icon: 'payments', tone: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400', wide: true },
                         { label: 'Faol Talabalar', value: active.length, unit: 'nafar', note: 'VIP va Free jami', icon: 'group', tone: 'bg-indigo-500/10 text-indigo-500' },
-                        { label: 'VIP Talabalar', value: active.length - freeCount, unit: 'nafar', note: 'VIP tarifida', icon: 'workspace_premium', tone: 'bg-amber-500/10 text-amber-600 dark:text-amber-400' },
-                        { label: 'Free Talabalar', value: freeCount, unit: 'nafar', note: 'Free tarifida', icon: 'person', tone: 'bg-sky-500/10 text-sky-600 dark:text-sky-400' },
+                        { label: 'VIP Talabalar', value: vipCount, unit: 'nafar', note: 'VIP tarifida', icon: 'workspace_premium', tone: 'bg-amber-500/10 text-amber-600 dark:text-amber-400' },
+                        { label: 'Free Talabalar', value: active.length - vipCount, unit: 'nafar', note: 'Free tarifida', icon: 'person', tone: 'bg-sky-500/10 text-sky-600 dark:text-sky-400' },
                         { label: 'Jami Kurslar', value: courses.length, unit: 'ta', note: "Platformadagi yo'nalishlar", icon: 'auto_stories', tone: 'bg-pink-500/10 text-pink-500' }
                       ];
                       return (
@@ -3090,6 +3069,45 @@ function App() {
                         </div>
                       );
                     })()}
+
+                    {/* Kurslar bo'yicha daromad */}
+                    <div className="modern-card p-4 space-y-3">
+                      <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                        <h4 className="text-sm font-black text-slate-900 dark:text-white">Kurslar bo'yicha daromad</h4>
+                        <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Faqat faol VIP talabalar</p>
+                      </div>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-xs">
+                          <thead>
+                            <tr className="text-left text-slate-500 dark:text-slate-400">
+                              <th className="font-medium pb-2 pr-3">Kurs</th>
+                              <th className="font-medium pb-2 pr-3 text-right">Narxi</th>
+                              <th className="font-medium pb-2 pr-3 text-right">VIP talaba</th>
+                              <th className="font-medium pb-2 text-right">Daromad</th>
+                            </tr>
+                          </thead>
+                          <tbody className="tabular-nums text-slate-900 dark:text-white">
+                            {revenueReport.rows.map(row => (
+                              <tr key={row.id} className="border-t border-slate-200 dark:border-slate-700">
+                                <td className="py-2 pr-3 font-bold">{row.title}</td>
+                                <td className="py-2 pr-3 text-right whitespace-nowrap">{row.price.toLocaleString('ru-RU')}</td>
+                                <td className="py-2 pr-3 text-right">{row.students}</td>
+                                <td className="py-2 text-right font-bold whitespace-nowrap">{row.revenue.toLocaleString('ru-RU')} UZS</td>
+                              </tr>
+                            ))}
+                            <tr className="border-t border-slate-300 dark:border-slate-600">
+                              <td colSpan={3} className="py-2 pr-3 font-black">Umumiy</td>
+                              <td className="py-2 text-right font-black whitespace-nowrap">{revenueReport.total.toLocaleString('ru-RU')} UZS</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                      {revenueReport.withoutCourse > 0 && (
+                        <p className="text-[11px] font-medium text-amber-700 dark:text-amber-400">
+                          {revenueReport.withoutCourse} nafar VIP talabaga kurs biriktirilmagan, ular hisobga kirmadi.
+                        </p>
+                      )}
+                    </div>
 
                     {/* Charts Row */}
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
