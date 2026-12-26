@@ -6316,7 +6316,7 @@ function StudentAppInner() {
                   >
 
                     {/* Left Sidebar 30-Question Navigator */}
-                    <div className={showDesmos ? "lg:col-span-3 xl:col-span-3 2xl:col-span-2" : "lg:col-span-3"}>
+                    <div className="lg:col-span-3">
                       <div className="bg-surface rounded-xl p-4 border border-outline-variant flex flex-col gap-4 shadow-xs sticky top-4">
                         <div className="flex justify-between items-center pb-2 border-b border-outline-variant">
                           <h3 className="font-outfit text-xs font-bold text-on-surface">Savollar paneli</h3>

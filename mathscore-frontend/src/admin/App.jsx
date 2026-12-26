@@ -1120,9 +1120,9 @@ function App() {
         <span className="font-semibold text-xs inline-flex flex-wrap items-center gap-x-1 gap-y-0.5">
           {parts.map((part, index) => {
             if (part.startsWith('$$') && part.endsWith('$$')) {
-              return <BlockMath key={index} math={part.slice(2, -2)} />;
+              return <span key={index} dangerouslySetInnerHTML={{ __html: katex.renderToString(part.slice(2, -2), { displayMode: true, throwOnError: false }) }} />;
             } else if (part.startsWith('$') && part.endsWith('$')) {
-              return <InlineMath key={index} math={part.slice(1, -1)} />;
+              return <span key={index} dangerouslySetInnerHTML={{ __html: katex.renderToString(part.slice(1, -1), { displayMode: false, throwOnError: false }) }} />;
             }
             return <span key={index}>{part}</span>;
           })}
@@ -2399,6 +2399,7 @@ function App() {
       "Email": s.email,
       "Telefon": s.phone || '-',
       "Kursi": (s.courses && s.courses.length > 0) ? s.courses.map(c => c.title).join(', ') : s.course,
+      "Tarif": s.tariff === 'FREE' ? 'Free' : 'VIP',
       "Qo'shilgan sana": s.createdAt ? new Date(s.createdAt).toLocaleDateString('uz-UZ') : '-',
       "Tugash muddati": s.deadline ? new Date(s.deadline).toLocaleDateString('uz-UZ') : '-',
       "Holati": s.status === 'Muddati tugagan' ? 'Muddati tugagan' : s.status === 'Chetlashtirilgan' ? 'Chetlashtirilgan' : 'Aktiv'
@@ -4641,7 +4642,7 @@ function App() {
                                         if (newCount > updatedQs.length) {
                                           const toAdd = newCount - updatedQs.length;
                                           const extraQs = Array.from({ length: toAdd }, () => ({
-                                            id: generateUUID(),
+                                            id: crypto.randomUUID(),
                                             type: 'multiple',
                                             text: '',
                                             imageUrl: null,
