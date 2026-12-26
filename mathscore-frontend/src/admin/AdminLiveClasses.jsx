@@ -44,6 +44,15 @@ const cleanText = (str) => String(str || '')
   .replace(/&amp;/g, '&')
   .trim();
 
+// Brauzer qaysi mintaqada bo'lmasin, sana Toshkent vaqtida ko'rsatiladi.
+const formatTashkent = (ms) => {
+  const d = new Date(ms + 5 * 60 * 60 * 1000);
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${pad(d.getUTCDate())}-${pad(d.getUTCMonth() + 1)}-${d.getUTCFullYear()} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}`;
+};
+const todayDmy = () => formatTashkent(Date.now()).slice(0, 10);
+const KEEP_AFTER_END_MS = 3 * 24 * 60 * 60 * 1000;
+
 export default function AdminLiveClasses({ courses = [] }) {
   const [classes, setClasses] = useState([]);
   const [course, setCourse] = useState('');
@@ -57,10 +66,12 @@ export default function AdminLiveClasses({ courses = [] }) {
   const [title, setTitle] = useState('');
   const [platform, setPlatform] = useState('google-meet');
   const [url, setUrl] = useState('');
-  const [date, setDate] = useState('09-11-2026'); // dd-mm-yyyy
+  const [date, setDate] = useState(todayDmy); // dd-mm-yyyy
   const [time, setTime] = useState('19:00'); // HH:mm
   const [desc, setDesc] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [editing, setEditing] = useState(null); // { id, date, time }
+  const [isSavingTime, setIsSavingTime] = useState(false);
 
   const fetchClasses = async () => {
     try {
@@ -126,6 +137,29 @@ export default function AdminLiveClasses({ courses = [] }) {
     }
   };
 
+  const handleSaveTime = async (e) => {
+    e.preventDefault();
+    setIsSavingTime(true);
+    try {
+      const res = await fetch(`${API_BASE}/api/live-classes/${editing.id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
+        body: JSON.stringify({ date: editing.date, time: editing.time })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setClasses(prev => prev.map(c => (String(c.id) === String(data.id) ? data : c)));
+        setEditing(null);
+      } else {
+        alert(data.error || "Vaqtni saqlab bo'lmadi");
+      }
+    } catch (err) {
+      alert("Ulanish xatosi: " + err.message);
+    } finally {
+      setIsSavingTime(false);
+    }
+  };
+
   const handleDeleteClass = async (id) => {
     if (!confirm("Haqiqatan ham bu jonli darsni o'chirmoqchimisiz?")) return;
     try {
@@ -153,7 +187,7 @@ export default function AdminLiveClasses({ courses = [] }) {
             </h1>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-            Google Meet va YouTube jonli darslarini tashkil qilish. Har bir dars faqat tanlangan kurs talabalarining "Live Classes" kartasida ko'rinadi.
+            Google Meet va YouTube jonli darslarini tashkil qilish. Har bir dars faqat tanlangan kurs talabalarining "Live Classes" kartasida ko'rinadi. Yakunlangan dars 3 kundan keyin avtomatik o'chadi.
           </p>
         </div>
 
@@ -190,6 +224,8 @@ export default function AdminLiveClasses({ courses = [] }) {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {visibleClasses.map((cls) => {
           const isGMeet = cls.platform === 'google-meet';
+          const isEnded = Boolean(cls.deletesAt) && Date.now() >= cls.deletesAt - KEEP_AFTER_END_MS;
+          const isEditing = String(editing?.id) === String(cls.id);
           return (
             <div
               key={cls.id}
@@ -249,6 +285,55 @@ export default function AdminLiveClasses({ courses = [] }) {
                   <span className="material-symbols-outlined text-[14px]">open_in_new</span>
                 </a>
               </div>
+
+              {isEditing ? (
+                <form onSubmit={handleSaveTime} className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="date"
+                    aria-label="Yangi sana"
+                    value={toIsoDate(editing.date)}
+                    onChange={(e) => e.target.value && setEditing(prev => ({ ...prev, date: toDmyDate(e.target.value) }))}
+                    required
+                    className="px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:border-rose-500 focus:outline-hidden"
+                  />
+                  <input
+                    type="time"
+                    aria-label="Yangi vaqt"
+                    value={editing.time}
+                    onChange={(e) => setEditing(prev => ({ ...prev, time: e.target.value }))}
+                    required
+                    className="px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-xs font-bold text-slate-900 dark:text-white focus:border-rose-500 focus:outline-hidden"
+                  />
+                  <button
+                    type="submit"
+                    disabled={isSavingTime}
+                    className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs disabled:opacity-50 cursor-pointer"
+                  >
+                    {isSavingTime ? 'Saqlanmoqda...' : 'Saqlash'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setEditing(null)}
+                    className="px-3 py-2 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                  >
+                    Bekor qilish
+                  </button>
+                </form>
+              ) : (
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className={`text-[11px] font-medium ${isEnded ? 'text-amber-700 dark:text-amber-400' : 'text-slate-500 dark:text-slate-400'}`}>
+                    {cls.deletesAt ? `${isEnded ? 'Yakunlangan. ' : ''}${formatTashkent(cls.deletesAt)} da avtomatik o'chadi` : ''}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setEditing({ id: cls.id, date: cls.date, time: cls.time })}
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[16px]">edit_calendar</span>
+                    <span>Vaqtni o'zgartirish</span>
+                  </button>
+                </div>
+              )}
             </div>
           );
         })}

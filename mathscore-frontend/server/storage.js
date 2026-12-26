@@ -136,8 +136,10 @@ async function uploadLocalFile(localPath, filename, contentType) {
 
 // ---------- JSON data store (former db.json) ----------
 
-async function readDbJson() {
-  const obj = await getObject(DB_KEY);
+const readDbJson = () => readJson(DB_KEY);
+
+async function readJson(key) {
+  const obj = await getObject(key);
   if (!obj) return null;
   return JSON.parse(await bodyToString(obj.Body));
 }
@@ -246,6 +248,7 @@ module.exports = {
   listKeys,
   uploadLocalFile,
   readDbJson,
+  readJson,
   writeDbJson,
   backupDbJson,
   serveUploadFromS3,

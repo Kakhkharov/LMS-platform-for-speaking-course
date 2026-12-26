@@ -42,6 +42,7 @@ const db = require('./db');
 const s3 = require('./storage');
 const { gradeShortAnswerQuestion } = require('./geminiGrader');
 const challengeCourses = require('./challengeCourses');
+const liveClassExpiry = require('./liveClassExpiry');
 const {
   getStrongPasswordError,
   getOneTimePasswordError,
@@ -4102,6 +4103,15 @@ const DEFAULT_LIVE_CLASSES = [
   }
 ];
 
+const cleanLiveClasses = liveClassExpiry.createLiveClassCleaner({
+  db, s3, readLandingDB, writeLandingDB, flushLandingStore, broadcastToDashboard
+});
+
+const formatLiveClassForAdmin = (dbData, cls) => ({
+  ...challengeCourses.withLiveClassCourse(dbData, cls),
+  deletesAt: liveClassExpiry.getDeleteAtMs(cls)
+});
+
 // Talaba faqat o'z kursining jonli darslarini oladi; hammasini faqat admin ko'radi.
 app.get('/api/live-classes', authenticateToken, async (req, res) => {
   const isStudent = req.user.role === 'student';
@@ -4119,7 +4129,8 @@ app.get('/api/live-classes', authenticateToken, async (req, res) => {
   } else if (!Array.isArray(dbData.liveClasses)) {
     dbData.liveClasses = [];
   }
-  if (!isStudent) return res.json(dbData.liveClasses.map(cls => challengeCourses.withLiveClassCourse(dbData, cls)));
+  dbData.liveClasses = dbData.liveClasses.filter(cls => !liveClassExpiry.isExpired(cls));
+  if (!isStudent) return res.json(dbData.liveClasses.map(cls => formatLiveClassForAdmin(dbData, cls)));
   try {
     const student = await db.prisma.user.findUnique({
       where: { id: req.user.id },
@@ -4138,6 +4149,8 @@ app.post('/api/live-classes', authenticateToken, requireRole('admin'), async (re
     if (!title || !url || !date || !time) {
       return res.status(400).json({ error: "Sarlavha, havola, sana va vaqt kiritilishi shart." });
     }
+    const scheduleError = liveClassExpiry.getScheduleError(date, time);
+    if (scheduleError) return res.status(400).json({ error: scheduleError });
     const wantedCourse = challengeCourses.decode(req.body.course);
     if (!wantedCourse) return res.status(400).json({ error: "Kursni tanlang." });
     const catalog = await db.prisma.course.findMany({ select: { title: true } });
@@ -4176,19 +4189,38 @@ app.post('/api/live-classes', authenticateToken, requireRole('admin'), async (re
       for (const s of students) {
         if (getStudentTariff(s.id) === 'FREE') continue;
         if (!challengeCourses.isStudentInLiveCourse(dbData, s, newClass.course)) continue;
-        await sendNotificationToUser(
-          s.id,
-          "Yangi Jonli Dars (Live Class)! 🔴",
-          `"${newClass.title}" jonli darsi rejalashtirildi. Boshlanish sanasi: ${newClass.date}, vaqti: ${newClass.time}. Havola: ${newClass.platform === 'google-meet' ? 'Google Meet' : 'YouTube'}.`
-        );
+        await sendNotificationToUser(s.id, liveClassExpiry.NOTICE_TITLE, liveClassExpiry.buildNotice(newClass));
       }
     } catch (e) {
       console.error("Live class notify error:", e);
     }
 
-    res.status(201).json(newClass);
+    res.status(201).json(formatLiveClassForAdmin(dbData, newClass));
   } catch (err) {
     console.error("Live class create error:", err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Dars vaqtini o'zgartirish: 3 kunlik muddat yangi vaqtdan qayta hisoblanadi.
+app.put('/api/live-classes/:id', authenticateToken, requireRole('admin'), (req, res) => {
+  try {
+    const date = String(req.body?.date || '').trim();
+    const time = String(req.body?.time || '').trim();
+    const scheduleError = liveClassExpiry.getScheduleError(date, time);
+    if (scheduleError) return res.status(400).json({ error: scheduleError });
+
+    const dbData = readLandingDB();
+    const list = Array.isArray(dbData.liveClasses) ? dbData.liveClasses : [];
+    const index = list.findIndex(c => String(c.id) === String(req.params.id));
+    if (index === -1) return res.status(404).json({ error: "Jonli dars topilmadi yoki o'chirilgan." });
+
+    list[index] = liveClassExpiry.reschedule(list[index], date, time);
+    writeLandingDB(dbData);
+    broadcastToDashboard('live_classes_update', {});
+    res.json(formatLiveClassForAdmin(dbData, list[index]));
+  } catch (err) {
+    console.error("Live class update error:", err);
     res.status(500).json({ error: err.message });
   }
 });
@@ -6989,6 +7021,8 @@ function startHttpServer() {
     setInterval(() => {
       processDueScheduledPushes().catch(() => {});
     }, 3000);
+    // Muddati tugagan jonli darslarni har daqiqada tekshirib o'chiradi.
+    setInterval(() => cleanLiveClasses(), 60 * 1000);
   });
 }
 

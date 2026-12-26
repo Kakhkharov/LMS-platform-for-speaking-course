@@ -1671,6 +1671,7 @@ function StudentAppInner() {
             const delId = parsed.data?.id;
             if (delId) {
               setLiveClasses(prev => prev.filter(c => String(c.id) !== String(delId)));
+              setSelectedLiveClass(prev => (String(prev?.id) === String(delId) ? null : prev));
             }
           } else if (parsed.type === 'live_classes_update') {
             // Oqim hammaga umumiy, shuning uchun talaba o'z kursi darslarini serverdan qayta oladi.
